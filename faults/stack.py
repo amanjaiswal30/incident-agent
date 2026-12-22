@@ -115,8 +115,24 @@ def wait_healthy(timeout: float = 300) -> None:
     wait_for("a healthy system", probe, timeout, every=4)
 
 
+def wait_until_up() -> None:
+    for name, url in (("tools-server", f"{TOOLS}/actuator/health"), ("prometheus", f"{PROMETHEUS}/api/v1/alerts"),
+                      ("payments", f"{PAYMENTS}/metrics"), ("the load generator", f"{LOAD}/config")):
+        wait_for(name, lambda: responds(url), 240)
+
+
+def responds(url: str) -> bool:
+    """Any HTTP answer will do, including an error status."""
+    try:
+        urllib.request.urlopen(url, timeout=5).close()
+    except urllib.error.HTTPError:
+        pass
+    return True
+
+
 def reset() -> None:
     """Undoes every fault, whichever one was active."""
+    wait_until_up()
     compose("start", "redis")
     wait_for("redis", lambda: redis("ping") == "PONG", 30)
     redis("config", "set", "maxmemory", "0")
