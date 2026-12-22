@@ -1,0 +1,11 @@
+# Tests the whole path without a real model: docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up
+services:
+  fake-model:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/fake_model.py"]
+    volumes: ["./evals/fake_model.py:/fake_model.py:ro"]
+    networks: [agent]
+  agent-service:
+    environment:
+      LLM_BASE_URL: http://fake-model:8099/v1
+      LLM_MODEL: fake-rules

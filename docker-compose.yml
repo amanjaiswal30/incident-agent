@@ -1,7 +1,21 @@
 name: incident-agent
 
 # Local demo only: ports listen on 127.0.0.1 and the passwords are throwaway values.
+#
+# Networks enforce who can reach what. The agent shares a network with the gateway but not with the
+# tools server, so it can't get around the approval step.
+
+x-java: &java
+  init: true
+  restart: unless-stopped
+
 services:
+  # --- the system that breaks ---
+  runtime-init:
+    image: busybox:1.37
+    command: sh -c "mkdir -p /runtime/logs /runtime/config && chmod -R 777 /runtime"
+    volumes: ["runtime:/runtime"]
+
   kafka:
     image: apache/kafka:4.1.0
     environment:
@@ -9,9 +23,9 @@ services:
       KAFKA_PROCESS_ROLES: broker,controller
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:29092
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:29092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
@@ -19,7 +33,7 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
       KAFKA_HEAP_OPTS: -Xmx512m
-    ports: ["127.0.0.1:29092:29092"]
+    networks: [demo]
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list"]
       interval: 5s
@@ -27,68 +41,97 @@ services:
       retries: 30
 
   postgres:
-    # Includes pgvector, which runbook search needs later.
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_DB: demo
       POSTGRES_USER: demo
       POSTGRES_PASSWORD: demo
-    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    networks: [demo, agent]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U demo -d demo"]
-      interval: 5s
-      retries: 20
+      # Over TCP: the temporary server that runs init.sql only listens on a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d demo"]
+      interval: 3s
+      retries: 60
 
   redis:
     image: redis:7.4-alpine
-    ports: ["127.0.0.1:6379:6379"]
+    networks: [demo]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
+      interval: 3s
       retries: 20
 
+  payments:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/payments.py"]
+    environment: { RUNTIME_DIR: /runtime }
+    volumes: ["./demo-system/scripts/payments.py:/payments.py:ro", "runtime:/runtime"]
+    ports: ["127.0.0.1:8091:8091"]
+    networks: [demo]
+    depends_on:
+      runtime-init: { condition: service_completed_successfully }
+
   order-api:
+    <<: *java
     build:
       context: .
-      dockerfile: demo-system/Dockerfile
-      args: { MODULE: order-api }
+      args: { SERVICE: demo-system/order-api }
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-    ports: ["127.0.0.1:8080:8080"]
+      PAYMENTS_URL: http://payments:8091/authorize
+      RUNTIME_DIR: /runtime
+      JAVA_TOOL_OPTIONS: -Xmx256m
+    volumes: ["runtime:/runtime"]
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:9100:9100"]
+    networks: [demo]
     depends_on:
       kafka: { condition: service_healthy }
+      runtime-init: { condition: service_completed_successfully }
 
   order-worker:
+    <<: *java
     build:
       context: .
-      dockerfile: demo-system/Dockerfile
-      args: { MODULE: order-worker }
+      args: { SERVICE: demo-system/order-worker }
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       DB_URL: jdbc:postgresql://postgres:5432/demo
       REDIS_HOST: redis
-    ports: ["127.0.0.1:8081:8081"]
+      RUNTIME_DIR: /runtime
+      JAVA_TOOL_OPTIONS: -Xmx256m
+    volumes: ["runtime:/runtime"]
+    ports: ["127.0.0.1:9101:9100"]
+    networks: [demo]
     depends_on:
       kafka: { condition: service_healthy }
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
+      runtime-init: { condition: service_completed_successfully }
 
   load-generator:
     image: python:3.12-alpine
     command: ["python", "-u", "/load.py"]
-    environment:
-      TARGET: http://order-api:8080/orders
-      ORDERS_PER_SECOND: "10"
-    volumes: ["./demo-system/load.py:/load.py:ro"]
+    environment: { TARGET: "http://order-api:8080/orders" }
+    volumes: ["./demo-system/scripts/load.py:/load.py:ro"]
+    ports: ["127.0.0.1:8090:8090"]
+    networks: [demo]
     depends_on: [order-api]
 
+  # --- monitoring ---
   kafka-exporter:
     # Measures lag from the broker's side, so it still works when the worker is down.
     image: danielqsj/kafka-exporter:v1.9.0
     command: ["--kafka.server=kafka:9092"]
     restart: unless-stopped
+    networks: [demo]
     depends_on:
       kafka: { condition: service_healthy }
+
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.79.0
+    command: ["--redis.addr=redis://redis:6379"]
+    networks: [demo]
 
   prometheus:
     image: prom/prometheus:v3.5.0
@@ -96,3 +139,82 @@ services:
       - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./infra/alerts.yml:/etc/prometheus/alerts.yml:ro
     ports: ["127.0.0.1:9090:9090"]
+    networks: [demo]
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    volumes: ["./infra/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    networks: [demo, agent]
+
+  # --- the agent ---
+  tools-server:
+    <<: *java
+    build:
+      context: .
+      args: { SERVICE: tools-server }
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/demo
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PROMETHEUS_URL: http://prometheus:9090
+      ORDER_API_MANAGEMENT: http://order-api:9100
+      ORDER_WORKER_MANAGEMENT: http://order-worker:9100
+      RUNTIME_DIR: /runtime
+      KNOWLEDGE_DIR: /knowledge
+      EMBEDDINGS: ${EMBEDDINGS:-none}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://api.openai.com/v1}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-not-set}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+    volumes: ["runtime:/runtime", "./knowledge:/knowledge:ro"]
+    ports: ["127.0.0.1:8082:8082"]
+    networks: [demo, tools]
+    depends_on:
+      postgres: { condition: service_healthy }
+      runtime-init: { condition: service_completed_successfully }
+
+  gateway-redis:
+    # Separate from the demo's Redis, which faults take down on purpose.
+    image: redis:7.4-alpine
+    networks: [gateway-only]
+
+  gateway:
+    <<: *java
+    build:
+      context: .
+      args: { SERVICE: gateway }
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/demo
+      REDIS_HOST: gateway-redis
+      TOOLS_URL: http://tools-server:8082
+      APPROVER_TOKEN: ${APPROVER_TOKEN:-local-demo}
+    ports: ["127.0.0.1:8084:8084"]
+    networks: [agent, tools, gateway-only]
+    depends_on:
+      postgres: { condition: service_healthy }
+      tools-server: { condition: service_started }
+
+  agent-service:
+    <<: *java
+    build:
+      context: .
+      args: { SERVICE: agent-service }
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/demo
+      GATEWAY_URL: http://gateway:8084
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-not-set}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4.1-mini}
+      MAX_DURATION: ${MAX_DURATION:-2m}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8083:8083"]
+    networks: [agent]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+networks:
+  demo:
+  agent:
+  tools:
+  gateway-only:
+
+volumes:
+  runtime:

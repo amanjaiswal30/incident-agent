@@ -1,21 +1,43 @@
 server:
   port: 8080
+  tomcat:
+    mbeanregistry:
+      enabled: true
+    threads:
+      min-spare: 1
 spring:
   application:
     name: order-api
+  config:
+    # Settings changed at run time land here. The service reads them when it starts.
+    import: optional:file:${RUNTIME_DIR:.runtime}/config/order-api.properties
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
 app:
-  topic: orders
+  event-version: 1
+  payments-url: ${PAYMENTS_URL:http://localhost:8091/authorize}
+  payment-timeout: 2s
+  payment-attempts: 2
 management:
+  server:
+    # A separate port, so metrics still work when every request thread is busy.
+    port: 9100
   endpoints:
     web:
       exposure:
-        include: health,prometheus
+        include: health,prometheus,restart
+  endpoint:
+    restart:
+      access: unrestricted
 logging:
+  file:
+    name: ${RUNTIME_DIR:.runtime}/logs/order-api.jsonl
+  level:
+    org.apache.kafka: WARN
   structured:
     format:
       console: logstash
+      file: logstash
     json:
       add:
         service: order-api

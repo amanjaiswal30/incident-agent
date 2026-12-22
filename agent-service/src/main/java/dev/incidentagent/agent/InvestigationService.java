@@ -1,0 +1,91 @@
+package dev.incidentagent.agent;
+
+import dev.incidentagent.agent.Diagnosis.Action;
+import dev.incidentagent.agent.Diagnosis.Status;
+import dev.incidentagent.mcp.ToolBox;
+import dev.incidentagent.mcp.ToolCallException;
+import jakarta.annotation.PreDestroy;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Service;
+import tools.jackson.databind.json.JsonMapper;
+
+@Service
+class InvestigationService {
+
+    private static final Logger log = LoggerFactory.getLogger(InvestigationService.class);
+
+    private final Investigator investigator;
+    private final InvestigationStore store;
+    private final ToolBox gateway;
+    private final AgentProperties properties;
+    private final JsonMapper json;
+    private final ExecutorService workers = Executors.newFixedThreadPool(4);
+
+    InvestigationService(Investigator investigator, InvestigationStore store, ToolBox gateway,
+            AgentProperties properties, JsonMapper json) {
+        this.investigator = investigator;
+        this.store = store;
+        this.gateway = gateway;
+        this.properties = properties;
+        this.json = json;
+    }
+
+    @EventListener(ApplicationReadyEvent.class)
+    void failInterruptedRuns() {
+        int count = store.failInterrupted();
+        if (count > 0) log.warn("Marked {} interrupted investigations as failed", count);
+    }
+
+    /** Starts in the background. Empty if the same alert is already being investigated. */
+    Optional<UUID> start(Alert alert, String alertKey, Strategy strategy, boolean useKnowledge, boolean proposeActions) {
+        var id = UUID.randomUUID();
+        if (!store.start(id, alert, alertKey, strategy, properties.modelName())) return Optional.empty();
+        workers.submit(() -> run(id, alert, strategy, useKnowledge, proposeActions));
+        return Optional.of(id);
+    }
+
+    private void run(UUID id, Alert alert, Strategy strategy, boolean useKnowledge, boolean proposeActions) {
+        var seq = new AtomicInteger();
+        Recorder recorder = (kind, name, evidence, request, response, latency) ->
+                store.addStep(id, seq.incrementAndGet(), kind, name, evidence, request, response, latency);
+        try {
+            var outcome = investigator.investigate(id.toString(), alert, strategy, useKnowledge, recorder);
+            var action = outcome.diagnosis().proposedAction();
+            if (proposeActions && action != null && outcome.diagnosis().status() == Status.DIAGNOSED) {
+                propose(id, action, recorder);
+            }
+            store.finish(id, outcome);
+            log.info("Investigation {} finished: {} {}", id, outcome.diagnosis().status(), outcome.diagnosis().faultType());
+        } catch (Exception e) {
+            log.error("Investigation {} failed", id, e);
+            store.fail(id, e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    /** Sends the action to the gateway, which holds it until a person approves. A failure here keeps the diagnosis. */
+    private void propose(UUID id, Action action, Recorder recorder) {
+        long start = System.nanoTime();
+        String answer;
+        try {
+            answer = gateway.call(action.tool(), action.arguments(), Map.of("investigationId", id.toString())).text();
+        } catch (ToolCallException e) {
+            answer = "ERROR: " + e.getMessage();
+        }
+        recorder.step("ACTION", action.tool(), null, json.writeValueAsString(action.arguments()), answer,
+                (System.nanoTime() - start) / 1_000_000);
+    }
+
+    @PreDestroy
+    void stop() {
+        workers.shutdownNow();
+    }
+}

@@ -1,11 +1,30 @@
+# Alerts describe symptoms only. Naming a cause here would give the agent the answer.
 groups:
-  - name: kafka
+  - name: orders
     rules:
       - alert: ConsumerLagHigh
-        expr: sum by (consumergroup, topic, partition) (kafka_consumergroup_lag{consumergroup="order-worker"}) > 50
-        for: 30s
-        labels:
-          severity: page
+        expr: sum by (consumergroup, topic) (kafka_consumergroup_lag{consumergroup="order-worker", topic="orders"}) > 50
+        for: 20s
         annotations:
-          # States the symptom only. Naming a cause here would give the agent the answer.
-          summary: "Consumer group {{ $labels.consumergroup }} is behind on {{ $labels.topic }} partition {{ $labels.partition }}"
+          summary: "Orders are waiting to be processed: consumer group order-worker is behind on topic orders"
+      - alert: OrderProcessingSlow
+        expr: >
+          sum(rate(order_processing_seconds_sum[30s])) / sum(rate(order_processing_seconds_count[30s])) > 0.06
+        for: 20s
+        annotations:
+          summary: "Average order processing time is above 60 ms"
+      - alert: OrderErrorsHigh
+        expr: sum(rate(http_server_requests_seconds_count{job="order-api", uri="/orders", status=~"5.."}[30s])) > 0.5
+        for: 20s
+        annotations:
+          summary: "Customers are getting errors when they place orders"
+      - alert: OrderThroughputLow
+        expr: sum(rate(http_server_requests_seconds_count{job="order-api", uri="/orders", status="202"}[30s])) < 8
+        for: 40s
+        annotations:
+          summary: "Fewer orders than usual are being accepted"
+      - alert: OrderTrafficHigh
+        expr: sum(rate(http_server_requests_seconds_count{job="order-api", uri="/orders"}[30s])) > 25
+        for: 20s
+        annotations:
+          summary: "Order traffic is well above normal"

@@ -3,6 +3,9 @@ server:
 spring:
   application:
     name: order-worker
+  config:
+    # Settings changed at run time land here. The service reads them when it starts.
+    import: optional:file:${RUNTIME_DIR:.runtime}/config/order-worker.properties
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
     consumer:
@@ -14,28 +17,55 @@ spring:
       ack-mode: record
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
-    username: ${DB_USER:demo}
-    password: ${DB_PASSWORD:demo}
-  sql:
-    init:
-      mode: always
+    username: ${DB_USER:worker}
+    password: ${DB_PASSWORD:worker}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+      # Start even when the database is unavailable, and keep retrying.
+      initialization-fail-timeout: -1
   data:
     redis:
       host: ${REDIS_HOST:localhost}
+      timeout: 1s
+      connect-timeout: 1s
 app:
   topic: orders
+  release: 1.4.0
+  handling-time: 15ms
+  fraud-check-time: 0ms
+  profile-cache-ttl: 10m
+  audit-trail-enabled: false
+  keep-order-history: false
 management:
+  server:
+    port: 9100
+  health:
+    db:
+      enabled: false
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:
-        include: health,prometheus
+        include: health,prometheus,restart,skiprecord
+  endpoint:
+    restart:
+      access: unrestricted
+    skiprecord:
+      access: unrestricted
 logging:
+  file:
+    name: ${RUNTIME_DIR:.runtime}/logs/order-worker.jsonl
   level:
+    org.apache.kafka: WARN
+    io.lettuce: "OFF"
     # The listener already logs each failure once; hide the framework's duplicate stack traces.
     org.springframework.kafka.listener: "OFF"
   structured:
     format:
       console: logstash
+      file: logstash
     json:
       add:
         service: order-worker

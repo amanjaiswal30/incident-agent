@@ -1,0 +1,136 @@
+"""Talks to the running Docker Compose stack. Standard library only."""
+import json
+import subprocess
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOLS, AGENT, GATEWAY = "http://localhost:8082", "http://localhost:8083", "http://localhost:8084"
+PROMETHEUS, PAYMENTS, LOAD = "http://localhost:9090", "http://localhost:8091", "http://localhost:8090"
+KAFKA = "/opt/kafka/bin"
+GROUP, TOPIC = "order-worker", "orders"
+
+
+class StackError(RuntimeError):
+    pass
+
+
+def compose(*args: str, stdin: str = "", check: bool = True) -> str:
+    result = subprocess.run(["docker", "compose", *args], cwd=ROOT, input=stdin, capture_output=True, text=True)
+    if check and result.returncode:
+        raise StackError(f"docker compose {' '.join(args)} failed:\n{result.stdout}{result.stderr}")
+    return result.stdout
+
+
+def request(method: str, url: str, body=None, headers=None, timeout: float = 40):
+    data = None if body is None else json.dumps(body).encode()
+    req = urllib.request.Request(url, data, {"Content-Type": "application/json", **(headers or {})}, method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        text = response.read()
+    return json.loads(text) if text else None
+
+
+def wait_for(what: str, probe, timeout: float, every: float = 2):
+    """Returns the first truthy result. Connection errors count as "not yet"."""
+    deadline = time.monotonic() + timeout
+    last = None
+    while time.monotonic() < deadline:
+        try:
+            value = probe()
+            if value:
+                return value
+            last = value
+        except (OSError, StackError, ValueError) as error:
+            last = error
+        time.sleep(every)
+    raise StackError(f"timed out after {timeout:.0f}s waiting for {what} (last: {last})")
+
+
+def sql(statement: str) -> str:
+    return compose("exec", "-T", "postgres", "psql", "-U", "demo", "-d", "demo", "-v", "ON_ERROR_STOP=1",
+                   "-qAt", "-c", statement)
+
+
+def redis(*args: str) -> str:
+    return compose("exec", "-T", "redis", "redis-cli", *args).strip()
+
+
+def produce(key: str, *values: str) -> None:
+    compose("exec", "-T", "kafka", f"{KAFKA}/kafka-console-producer.sh", "--bootstrap-server", "kafka:9092",
+            "--topic", TOPIC, "--property", "parse.key=true", "--property", "key.separator=|",
+            stdin="".join(f"{key}|{value}\n" for value in values))
+
+
+def consume(topic: str, count: int = 1) -> str:
+    return compose("exec", "-T", "kafka", f"{KAFKA}/kafka-console-consumer.sh", "--bootstrap-server", "kafka:9092",
+                   "--topic", topic, "--from-beginning", "--max-messages", str(count), "--timeout-ms", "15000",
+                   check=False)
+
+
+def change(service: str, setting: str, value: str, summary: str) -> dict:
+    """Changes a setting, records it in the change log and restarts the service."""
+    return request("POST", f"{TOOLS}/admin/changes",
+                   {"service": service, "setting": setting, "value": value, "summary": summary})
+
+
+def note(service: str, summary: str) -> dict:
+    return request("POST", f"{TOOLS}/admin/changes", {"service": service, "summary": summary})
+
+
+def query(promql: str) -> dict:
+    """Instant query, as {sorted label values: number}."""
+    url = f"{PROMETHEUS}/api/v1/query?" + urllib.parse.urlencode({"query": promql})
+    return {",".join(v for _, v in sorted(r["metric"].items())): float(r["value"][1])
+            for r in request("GET", url)["data"]["result"]}
+
+
+def lag() -> dict:
+    return query(f'sum by (partition) (kafka_consumergroup_lag{{consumergroup="{GROUP}",topic="{TOPIC}"}})')
+
+
+def firing_alerts() -> list:
+    alerts = request("GET", f"{PROMETHEUS}/api/v1/alerts")["data"]["alerts"]
+    return [a for a in alerts if a["state"] == "firing"]
+
+
+def is_healthy() -> bool:
+    lags = lag()
+    accepted = sum(query('sum(rate(http_server_requests_seconds_count{job="order-api",uri="/orders",status="202"}[20s]))')
+                   .values())
+    pending = request("GET", f"{PROMETHEUS}/api/v1/alerts")["data"]["alerts"]
+    return len(lags) == 3 and max(lags.values()) < 20 and accepted > 8 and not pending
+
+
+def wait_healthy(timeout: float = 300) -> None:
+    good = 0
+
+    def probe():
+        nonlocal good
+        good = good + 1 if is_healthy() else 0
+        return good >= 3
+
+    wait_for("a healthy system", probe, timeout, every=4)
+
+
+def reset() -> None:
+    """Undoes every fault, whichever one was active."""
+    compose("start", "redis")
+    wait_for("redis", lambda: redis("ping") == "PONG", 30)
+    redis("config", "set", "maxmemory", "0")
+    sql("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE application_name = 'reporting-job'")
+    sql("ALTER ROLE worker PASSWORD 'worker'")
+    sql("CREATE INDEX IF NOT EXISTS order_history_customer_id_idx ON order_history (customer_id)")
+    request("POST", f"{PAYMENTS}/config", {})
+    request("POST", f"{LOAD}/config", {})
+    request("DELETE", f"{TOOLS}/admin/changes")
+    # Kafka accepts an outside offset change only while the group is inactive, so the worker stops first.
+    compose("stop", "order-worker")
+    try:
+        wait_for("the offset reset", lambda: "NEW-OFFSET" in compose(
+            "exec", "-T", "kafka", f"{KAFKA}/kafka-consumer-groups.sh", "--bootstrap-server", "kafka:9092",
+            "--group", GROUP, "--topic", TOPIC, "--reset-offsets", "--to-latest", "--execute", check=False), 90)
+    finally:
+        compose("start", "order-worker")

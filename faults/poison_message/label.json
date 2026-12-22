@@ -1,8 +1,0 @@
-{
-  "component": "order-worker",
-  "faultType": "POISON_MESSAGE",
-  "requiredEvidence": [
-    "Lag grows on exactly one partition while the committed offset does not move",
-    "order-worker logs repeated parse failures for that same partition and offset"
-  ]
-}

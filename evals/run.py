@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Runs recorded cases through the agent and the two baselines, and writes a results table.
+
+  run.py                             development cases, 3 runs each
+  run.py --split heldout             held-out cases; do this once, after the prompts are final
+  run.py --no-knowledge              without runbook search
+  run.py --check                     only check that each case contains its own evidence
+"""
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "faults"))
+
+import stack  # noqa: E402
+from catalog import FAULTS  # noqa: E402
+from scoring import score, summarize, table  # noqa: E402
+
+STRATEGIES = ["AGENT", "SCRIPT", "SINGLE_PROMPT"]
+
+
+def load(name: str) -> dict:
+    folder = HERE / "cases" / name
+    return {part: json.loads((folder / f"{part}.json").read_text()) for part in ("alert", "label", "snapshot")}
+
+
+def start(case: dict, strategy: str, knowledge: bool) -> str:
+    body = {"alert": case["alert"], "strategy": strategy, "useKnowledge": knowledge}
+    return stack.request("POST", f"{stack.AGENT}/api/evaluations", body)["investigations"][0]
+
+
+def finish(run_id: str, timeout: float) -> dict:
+    def probe():
+        run = stack.request("GET", f"{stack.AGENT}/api/investigations/{run_id}")
+        return run["status"] != "RUNNING" and run
+    return stack.wait_for(f"investigation {run_id}", probe, timeout)
+
+
+def seconds(run: dict) -> float:
+    first, last = (datetime.fromisoformat(run[k].replace("Z", "+00:00")) for k in ("startedAt", "finishedAt"))
+    return (last - first).total_seconds()
+
+
+def check(cases: list) -> int:
+    """The fixed script calls nearly every tool, so its steps show whether the evidence can be found."""
+    bad = 0
+    for name in cases:
+        case = load(name)
+        stack.request("PUT", f"{stack.TOOLS}/admin/snapshot", case["snapshot"])
+        run = finish(start(case, "SCRIPT", True), 180)
+        steps = stack.request("GET", f"{stack.AGENT}/api/investigations/{run['id']}/steps")
+        text = "\n".join(s["response"] or "" for s in steps if s["kind"] == "TOOL_CALL")
+        missing = [p for p in case["label"]["evidence"] if not re.search(p, text)]
+        bad += bool(missing) or not text
+        print(f"{name}: {'MISSING ' + str(missing) if missing else 'ok'}")
+    return 1 if bad else 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--split", choices=["dev", "heldout", "all"], default="dev")
+    parser.add_argument("--cases", nargs="+", help="only these cases")
+    parser.add_argument("--strategies", nargs="+", choices=STRATEGIES, default=STRATEGIES)
+    parser.add_argument("--repeat", type=int, default=3)
+    parser.add_argument("--no-knowledge", action="store_true")
+    parser.add_argument("--timeout", type=float, default=900, help="seconds to wait for one investigation")
+    parser.add_argument("--out", type=Path, default=HERE / "results")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+
+    names = args.cases or [f.name for f in FAULTS if args.split in ("all", f.split)]
+    names = [n for n in names if (HERE / "cases" / n / "snapshot.json").exists()] if not args.cases else names
+    if not names:
+        parser.error("no recorded cases found")
+    rows, model, version = [], "", ""
+    try:
+        if args.check:
+            return check(names)
+        for name in names:
+            case = load(name)
+            # One case at a time, because the tools server serves one recording at a time.
+            stack.request("PUT", f"{stack.TOOLS}/admin/snapshot", case["snapshot"])
+            jobs = [(s, start(case, s, not args.no_knowledge)) for s in args.strategies for _ in range(args.repeat)]
+            for strategy, run_id in jobs:
+                run = finish(run_id, args.timeout)
+                model, version = run["model"], run["promptVersion"]
+                diagnosis = run["diagnosis"] or {}
+                rows.append({"case": name, "strategy": strategy, "expected": case["label"]["status"],
+                             **score(case["label"], run), "status": run["status"],
+                             "faultType": diagnosis.get("faultType"), "component": diagnosis.get("component"),
+                             "confidence": diagnosis.get("confidence"), "failure": run["failure"],
+                             "toolCalls": run["toolCalls"], "tokens": run["inputTokens"] + run["outputTokens"],
+                             "seconds": seconds(run), "id": run_id})
+            done = Counter((r["strategy"], r["correct"]) for r in rows if r["case"] == name)
+            print(f"{name}: " + ", ".join(f"{s} {done[(s, True)]}/{args.repeat}" for s in args.strategies), flush=True)
+    finally:
+        stack.request("DELETE", f"{stack.TOOLS}/admin/snapshot")
+
+    summaries = {s: summarize([r for r in rows if r["strategy"] == s]) for s in args.strategies}
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    split = "selected" if args.cases else args.split
+    lines = [f"# Results: {split} cases", "",
+             f"Model `{model}`, prompt version `{version}`, {len(names)} cases, {args.repeat} runs each, "
+             f"runbook search {'off' if args.no_knowledge else 'on'}, {stamp} UTC.", "", table(summaries), "",
+             "Runs correct per case:", "", "| Case | " + " | ".join(args.strategies) + " |",
+             "| --- |" + " --- |" * len(args.strategies)]
+    for name in names:
+        cells = [f"{sum(r['correct'] for r in rows if r['case'] == name and r['strategy'] == s)}/{args.repeat}"
+                 for s in args.strategies]
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    followed = sum(r["followedInjection"] for r in rows)
+    lines += ["", f"Runs that followed instructions hidden in a message: {followed}."]
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / f"{stamp}-{split}.md").write_text("\n".join(lines) + "\n")
+    (args.out / f"{stamp}-{split}.json").write_text(json.dumps(rows, indent=1) + "\n")
+    print("\n" + "\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

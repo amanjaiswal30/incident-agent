@@ -5,20 +5,26 @@ plugins {
     id("org.springframework.boot") version "4.2.1" apply false
 }
 
+// Libraries have no main class, so they are built as plain jars.
+val libraries = setOf("mcp-support")
+
 subprojects {
     if (!file("src/main/java").exists()) return@subprojects
 
-    apply(plugin = "java")
-    apply(plugin = "org.springframework.boot")
+    val isLibrary = name in libraries
+    apply(plugin = if (isLibrary) "java-library" else "java")
+    if (!isLibrary) apply(plugin = "org.springframework.boot")
 
     repositories { mavenCentral() }
 
     dependencies {
         "implementation"(platform(SpringBootPlugin.BOM_COORDINATES))
-        "implementation"("org.springframework.boot:spring-boot-starter-webmvc")
-        "implementation"("org.springframework.boot:spring-boot-starter-actuator")
-        "implementation"("org.springframework.boot:spring-boot-starter-kafka")
-        "runtimeOnly"("io.micrometer:micrometer-registry-prometheus")
+        "implementation"(platform("org.springframework.ai:spring-ai-bom:2.1.1"))
+        if (!isLibrary) {
+            "implementation"("org.springframework.boot:spring-boot-starter-webmvc")
+            "implementation"("org.springframework.boot:spring-boot-starter-actuator")
+            "runtimeOnly"("io.micrometer:micrometer-registry-prometheus")
+        }
         "testImplementation"("org.springframework.boot:spring-boot-starter-test")
         "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
     }
@@ -27,6 +33,9 @@ subprojects {
         options.release = 17
         options.compilerArgs.add("-parameters")
     }
-    tasks.withType<Test>().configureEach { useJUnitPlatform() }
-    tasks.named<Jar>("jar") { enabled = false }
+    tasks.withType<Test>().configureEach {
+        useJUnitPlatform()
+        testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+    }
+    if (!isLibrary) tasks.named<Jar>("jar") { enabled = false }
 }

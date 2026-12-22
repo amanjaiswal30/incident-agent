@@ -1,0 +1,235 @@
+package dev.incidentagent.tools;
+
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.io.UncheckedIOException;
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse.BodyHandlers;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import org.apache.kafka.clients.admin.Admin;
+import org.apache.kafka.clients.admin.OffsetSpec;
+import org.apache.kafka.clients.consumer.ConsumerConfig;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.serialization.StringDeserializer;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
+@Component
+class LiveTelemetry implements Telemetry {
+
+    static final String GROUP = "order-worker";
+    static final String TOPIC = "orders";
+    private static final int PARTITIONS = 3;
+    private static final int LOG_TAIL_BYTES = 4_000_000;
+
+    private final ToolsProperties properties;
+    private final JdbcClient jdbc;
+    private final JsonMapper json;
+    private final ChangeLog changeLog;
+    private final HttpClient http = HttpClient.newHttpClient();
+    private Admin admin;
+
+    LiveTelemetry(ToolsProperties properties, JdbcClient jdbc, JsonMapper json, ChangeLog changeLog) {
+        this.properties = properties;
+        this.jdbc = jdbc;
+        this.json = json;
+        this.changeLog = changeLog;
+    }
+
+    @Override
+    public Instant now() {
+        return Instant.now();
+    }
+
+    @Override
+    public List<LogLine> logs(Instant since) {
+        Path dir = properties.runtimeDir().resolve("logs");
+        if (!Files.isDirectory(dir)) return List.of();
+        var lines = new ArrayList<LogLine>();
+        try (var files = Files.newDirectoryStream(dir, "*.jsonl")) {
+            for (Path file : files) {
+                for (String line : tail(file).split("\n")) {
+                    parse(line).filter(entry -> !entry.time().isBefore(since)).ifPresent(lines::add);
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        lines.sort(Comparator.comparing(LogLine::time));
+        return lines;
+    }
+
+    private static String tail(Path file) throws IOException {
+        try (var in = new RandomAccessFile(file.toFile(), "r")) {
+            long start = Math.max(0, in.length() - LOG_TAIL_BYTES);
+            in.seek(start);
+            var bytes = new byte[(int) (in.length() - start)];
+            in.readFully(bytes);
+            return new String(bytes, StandardCharsets.UTF_8);
+        }
+    }
+
+    private Optional<LogLine> parse(String line) {
+        try {
+            var node = json.readTree(line);
+            if (!node.hasNonNull("@timestamp") || !node.hasNonNull("message")) return Optional.empty();
+            return Optional.of(new LogLine(
+                    OffsetDateTime.parse(node.get("@timestamp").asString()).toInstant(),
+                    node.path("service").asString("unknown"),
+                    node.path("level").asString("INFO"),
+                    node.get("message").asString(),
+                    node.hasNonNull("partition") ? Integer.valueOf(node.get("partition").asString()) : null,
+                    node.hasNonNull("offset") ? Long.valueOf(node.get("offset").asString()) : null));
+        } catch (JacksonException | java.time.DateTimeException | NumberFormatException e) {
+            return Optional.empty(); // The first line of a tail is often cut in half.
+        }
+    }
+
+    @Override
+    public ConsumerGroup consumerGroup() {
+        var ends = new HashMap<TopicPartition, OffsetSpec>();
+        for (int p = 0; p < PARTITIONS; p++) ends.put(new TopicPartition(TOPIC, p), OffsetSpec.latest());
+        try {
+            var committed = admin().listConsumerGroupOffsets(GROUP).partitionsToOffsetAndMetadata()
+                    .get(10, TimeUnit.SECONDS);
+            var latest = admin().listOffsets(ends).all().get(10, TimeUnit.SECONDS);
+            var group = admin().describeConsumerGroups(List.of(GROUP)).describedGroups().get(GROUP)
+                    .get(10, TimeUnit.SECONDS);
+            var owners = new HashMap<TopicPartition, String>();
+            group.members().forEach(member -> member.assignment().topicPartitions()
+                    .forEach(partition -> owners.put(partition, member.clientId())));
+            var partitions = new ArrayList<PartitionState>();
+            for (int p = 0; p < PARTITIONS; p++) {
+                var partition = new TopicPartition(TOPIC, p);
+                var offset = committed.get(partition);
+                partitions.add(new PartitionState(TOPIC, p, offset == null ? null : offset.offset(),
+                        latest.get(partition).offset(), owners.get(partition)));
+            }
+            return new ConsumerGroup(GROUP, group.groupState().toString(), partitions);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted", e);
+        } catch (ExecutionException | TimeoutException e) {
+            throw new IllegalStateException("Kafka did not answer: " + e.getMessage(), e);
+        }
+    }
+
+    private synchronized Admin admin() {
+        if (admin == null) {
+            admin = Admin.create(Map.of("bootstrap.servers", properties.kafkaBootstrapServers()));
+        }
+        return admin;
+    }
+
+    @Override
+    public List<Series> metric(MetricCatalog.Metric metric, Instant since) {
+        Instant end = now();
+        String url = "%s/api/v1/query_range?query=%s&start=%d&end=%d&step=15".formatted(
+                properties.prometheusUrl(), URLEncoder.encode(metric.query(), StandardCharsets.UTF_8),
+                since.getEpochSecond(), end.getEpochSecond());
+        try {
+            var request = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(10)).build();
+            var body = json.readTree(http.send(request, BodyHandlers.ofString()).body());
+            if (!"success".equals(body.path("status").asString(""))) {
+                throw new IllegalStateException("Prometheus rejected the query: " + body.path("error").asString(""));
+            }
+            var result = new ArrayList<Series>();
+            for (JsonNode series : body.at("/data/result")) {
+                var labels = new HashMap<String, String>();
+                series.get("metric").properties().forEach(label -> {
+                    if (!List.of("__name__", "instance", "pool", "application").contains(label.getKey())) {
+                        labels.put(label.getKey(), label.getValue().asString());
+                    }
+                });
+                var points = new ArrayList<Point>();
+                for (JsonNode point : series.get("values")) {
+                    double value = Double.parseDouble(point.get(1).asString().replace("Inf", "Infinity"));
+                    if (Double.isFinite(value)) {
+                        points.add(new Point(Instant.ofEpochSecond(point.get(0).asLong()), value));
+                    }
+                }
+                if (!points.isEmpty()) result.add(new Series(labels, points));
+            }
+            return result;
+        } catch (IOException e) {
+            throw new UncheckedIOException("Prometheus did not answer", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted", e);
+        }
+    }
+
+    @Override
+    public Optional<TopicRecord> record(String topic, int partition, long offset) {
+        var config = Map.<String, Object>of(
+                ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, properties.kafkaBootstrapServers(),
+                ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 1,
+                ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "none",
+                ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
+        // No group ID, so reading here never affects order-worker.
+        try (var consumer = new KafkaConsumer<>(config, new StringDeserializer(), new StringDeserializer())) {
+            var target = new TopicPartition(topic, partition);
+            long end = consumer.endOffsets(List.of(target), Duration.ofSeconds(5)).getOrDefault(target, 0L);
+            if (offset < 0 || offset >= end) return Optional.empty();
+            consumer.assign(List.of(target));
+            consumer.seek(target, offset);
+            for (var found : consumer.poll(Duration.ofSeconds(5)).records(target)) {
+                return Optional.of(new TopicRecord(topic, partition, found.offset(),
+                        Instant.ofEpochMilli(found.timestamp()), found.key(), found.value()));
+            }
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public List<Change> changes() {
+        return changeLog.all();
+    }
+
+    @Override
+    public Database database() {
+        var sessions = jdbc.sql("""
+                SELECT pid, coalesce(application_name, '') AS application, usename AS username, coalesce(state, '') AS state,
+                       coalesce(wait_event_type || ':' || wait_event, 'nothing') AS waiting_on,
+                       coalesce(extract(epoch FROM now() - coalesce(xact_start, query_start)), 0)::bigint AS seconds,
+                       array_to_string(pg_blocking_pids(pid), ',') AS blocked_by,
+                       left(regexp_replace(query, '\\s+', ' ', 'g'), 160) AS query
+                FROM pg_stat_activity
+                WHERE datname = current_database() AND usename IS NOT NULL
+                  AND (usename = 'worker' OR application_name NOT IN ('PostgreSQL JDBC Driver', ''))
+                ORDER BY (state = 'idle'), seconds DESC LIMIT 25
+                """).query((row, n) -> new Session(row.getInt("pid"), row.getString("application"),
+                row.getString("username"), row.getString("state"), row.getString("waiting_on"),
+                row.getLong("seconds"), row.getString("blocked_by"), row.getString("query"))).list();
+        var tables = jdbc.sql("""
+                SELECT relname, seq_scan, seq_tup_read, coalesce(idx_scan, 0) AS idx_scan, n_live_tup
+                FROM pg_stat_user_tables WHERE relname IN ('orders', 'order_history') ORDER BY relname
+                """).query((row, n) -> new TableUse(row.getString(1), row.getLong(2), row.getLong(3),
+                row.getLong(4), row.getLong(5))).list();
+        var indexes = jdbc.sql("""
+                SELECT indexdef FROM pg_indexes WHERE tablename IN ('orders', 'order_history') ORDER BY indexname
+                """).query(String.class).list();
+        return new Database(sessions, tables, indexes);
+    }
+}

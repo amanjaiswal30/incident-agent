@@ -1,0 +1,43 @@
+server:
+  port: 8084
+  error:
+    include-message: always
+spring:
+  application:
+    name: gateway
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
+    username: demo
+    password: ${DB_PASSWORD:demo}
+    hikari:
+      maximum-pool-size: 4
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 1s
+      connect-timeout: 1s
+  ai:
+    mcp:
+      server:
+        name: incident-gateway
+        type: sync
+        protocol: streamable
+        request-timeout: 30s
+gateway:
+  tools-url: ${TOOLS_URL:http://localhost:8082}
+  approval-ttl: 10m
+  approver-token: ${APPROVER_TOKEN:local-demo}
+  ui-origin: ${UI_ORIGIN:http://localhost:8083}
+  write-tools:
+    - skip_to_dlq
+    - restart_service
+    - rollback_change
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    redis:
+      enabled: false

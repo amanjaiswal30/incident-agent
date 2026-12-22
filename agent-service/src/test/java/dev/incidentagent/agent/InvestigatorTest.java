@@ -1,0 +1,218 @@
+package dev.incidentagent.agent;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import dev.incidentagent.agent.Diagnosis.Status;
+import dev.incidentagent.agent.ModelClient.Reply;
+import dev.incidentagent.agent.ModelClient.ToolSpec;
+import dev.incidentagent.mcp.ToolBox;
+import dev.incidentagent.mcp.ToolCallException;
+import dev.incidentagent.mcp.ToolResult;
+import io.modelcontextprotocol.spec.McpSchema.Tool;
+import io.modelcontextprotocol.spec.McpSchema.ToolAnnotations;
+import java.time.Duration;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.messages.AssistantMessage.ToolCall;
+import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.ToolResponseMessage;
+import tools.jackson.databind.json.JsonMapper;
+
+class InvestigatorTest {
+
+    private static final String GOOD = """
+            {"status":"DIAGNOSED","component":"order-worker","faultType":"POISON_MESSAGE","summary":"s",
+             "evidence":[{"id":"E1","quote":"partition=1 offset=98 Cannot parse"}],"confidence":"HIGH",
+             "proposedAction":{"tool":"skip_to_dlq","partition":1,"offset":98}}""";
+    private static final Alert ALERT = new Alert("firing", Map.of("alertname", "ConsumerLagHigh"), null, null, null);
+
+    private final ScriptedModel model = new ScriptedModel();
+    private final FakeTools tools = new FakeTools();
+    private final List<String> steps = new ArrayList<>();
+
+    @Test
+    void investigatesThenAcceptsARealQuote() {
+        model.calls("search_logs", "{\"level\":\"ERROR\"}").submits(GOOD);
+
+        var outcome = run(Strategy.AGENT);
+
+        assertThat(outcome.diagnosis().faultType()).isEqualTo("POISON_MESSAGE");
+        assertThat(outcome.toolCalls()).isEqualTo(1);
+        assertThat(outcome.inputTokens()).isEqualTo(20);
+        assertThat(steps).containsExactly("MODEL_CALL", "TOOL_CALL", "MODEL_CALL", "EVIDENCE_CHECK");
+    }
+
+    @Test
+    void rejectsAnInventedQuoteOnceThenGivesUp() {
+        String invented = GOOD.replace("Cannot parse", "disk is full");
+        model.calls("search_logs", "{}").submits(invented).submits(invented);
+
+        var outcome = run(Strategy.AGENT);
+
+        assertThat(outcome.diagnosis().status()).isEqualTo(Status.INSUFFICIENT_EVIDENCE);
+        assertThat(outcome.problem()).contains("does not appear in that result");
+    }
+
+    @Test
+    void lettingTheModelCorrectItselfWorks() {
+        model.calls("search_logs", "{}").submits(GOOD.replace("\"E1\"", "\"E9\"")).submits(GOOD);
+
+        assertThat(run(Strategy.AGENT).diagnosis().status()).isEqualTo(Status.DIAGNOSED);
+    }
+
+    @Test
+    void stopsAtTheToolCallLimitAndOffersOnlySubmit() {
+        for (int i = 0; i < 3; i++) model.calls("search_logs", "{}");
+        model.submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
+
+        var outcome = run(Strategy.AGENT);
+
+        assertThat(outcome.toolCalls()).isEqualTo(3);
+        assertThat(model.offered.get(model.offered.size() - 1)).containsExactly("submit_diagnosis");
+    }
+
+    @Test
+    void manyCallsInOneReplyCannotPassTheLimit() {
+        model.repliesWith(java.util.stream.IntStream.range(0, 9)
+                .mapToObj(i -> new ToolCall("c" + i, "function", "search_logs", "{}")).toList());
+        model.submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
+
+        assertThat(run(Strategy.AGENT).toolCalls()).isEqualTo(3);
+        // Every call still gets an answer, which model APIs require.
+        assertThat(model.lastToolResponses()).hasSize(9);
+    }
+
+    @Test
+    void writeToolsAreNeverOfferedOrRun() {
+        model.calls("skip_to_dlq", "{\"partition\":1,\"offset\":98}")
+                .submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
+
+        run(Strategy.AGENT);
+
+        assertThat(model.offered.get(0)).doesNotContain("skip_to_dlq");
+        assertThat(tools.called).isEmpty();
+    }
+
+    @Test
+    void aToolFailureBecomesAResultInsteadOfEndingTheRun() {
+        tools.failing = true;
+        model.calls("search_logs", "{}").submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
+
+        assertThat(run(Strategy.AGENT).diagnosis().status()).isEqualTo(Status.INSUFFICIENT_EVIDENCE);
+        assertThat(model.lastToolResponses().get(0)).contains("ERROR: the tool did not answer");
+    }
+
+    @Test
+    void badArgumentsAreReportedToTheModel() {
+        model.calls("search_logs", "{oops").submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
+
+        run(Strategy.AGENT);
+
+        assertThat(model.lastToolResponses().get(0)).contains("not valid JSON");
+    }
+
+    @Test
+    void remindsAModelThatOnlyTalksThenStops() {
+        model.says("I think it is Kafka.").says("Still Kafka.");
+
+        assertThat(run(Strategy.AGENT).problem()).contains("without submitting");
+    }
+
+    @Test
+    void baselinesGetTheirEvidenceUpFrontAndNoTools() {
+        model.submits(GOOD);
+
+        var outcome = run(Strategy.SINGLE_PROMPT);
+
+        assertThat(outcome.diagnosis().status()).isEqualTo(Status.DIAGNOSED);
+        assertThat(tools.called).hasSize(5);
+        assertThat(model.offered.get(0)).containsExactly("submit_diagnosis");
+    }
+
+    @Test
+    void anActionMustTargetSomethingSeenInAResult() {
+        var results = Map.of("E1", new EvidenceCheck.Result("search_logs", "partition=1 offset=98 Cannot parse"));
+        var json = JsonMapper.builder().build();
+
+        assertThat(EvidenceCheck.problems(json.readValue(GOOD, Diagnosis.class), results)).isEmpty();
+        assertThat(EvidenceCheck.problems(json.readValue(GOOD.replace("\"offset\":98", "\"offset\":9"),
+                Diagnosis.class), results)).containsExactly("no result shows partition=1 offset=9");
+        var runbook = Map.of("E1", new EvidenceCheck.Result("search_knowledge", "partition=1 offset=98 Cannot parse"));
+        assertThat(EvidenceCheck.problems(json.readValue(GOOD, Diagnosis.class), runbook))
+                .containsExactly("E1 is a runbook, which is advice and not evidence");
+    }
+
+    private Investigator.Outcome run(Strategy strategy) {
+        var limits = new AgentProperties("unused", "scripted", 3, 1_000_000, Duration.ofMinutes(1), 6_000);
+        return new Investigator(model, tools, limits, JsonMapper.builder().build())
+                .investigate("run-1", ALERT, strategy, true, (kind, name, id, request, response, ms) -> steps.add(kind));
+    }
+
+    private static class FakeTools implements ToolBox {
+        final List<String> called = new ArrayList<>();
+        boolean failing;
+
+        @Override
+        public List<Tool> list() {
+            return List.of(tool("search_logs", true), tool("skip_to_dlq", false));
+        }
+
+        private static Tool tool(String name, boolean readOnly) {
+            return new Tool(name, null, name, Map.of("type", "object"), null,
+                    new ToolAnnotations(null, readOnly, !readOnly, null, null, null), null, null);
+        }
+
+        @Override
+        public ToolResult call(String tool, Map<String, Object> args, Map<String, Object> meta) {
+            called.add(tool);
+            if (failing) throw new ToolCallException("timeout", null);
+            return new ToolResult("12:00:00 ERROR order-worker partition=1 offset=98 Cannot parse", false);
+        }
+    }
+
+    private static class ScriptedModel extends ModelClient {
+        private final Deque<AssistantMessage> replies = new ArrayDeque<>();
+        final List<List<String>> offered = new ArrayList<>();
+        private List<Message> seen = List.of();
+
+        ScriptedModel() {
+            super(null);
+        }
+
+        ScriptedModel calls(String tool, String args) {
+            return repliesWith(List.of(new ToolCall("c" + replies.size(), "function", tool, args)));
+        }
+
+        ScriptedModel submits(String diagnosis) {
+            return calls("submit_diagnosis", diagnosis);
+        }
+
+        ScriptedModel says(String text) {
+            replies.add(new AssistantMessage(text));
+            return this;
+        }
+
+        ScriptedModel repliesWith(List<ToolCall> calls) {
+            replies.add(AssistantMessage.builder().content("").toolCalls(calls).build());
+            return this;
+        }
+
+        List<String> lastToolResponses() {
+            return seen.stream().filter(ToolResponseMessage.class::isInstance).map(ToolResponseMessage.class::cast)
+                    .reduce((a, b) -> b).orElseThrow().getResponses().stream()
+                    .map(ToolResponseMessage.ToolResponse::responseData).toList();
+        }
+
+        @Override
+        Reply ask(List<Message> messages, List<ToolSpec> tools) {
+            seen = List.copyOf(messages);
+            offered.add(tools.stream().map(ToolSpec::name).toList());
+            return new Reply(replies.remove(), 10, 1);
+        }
+    }
+}

@@ -12,24 +12,24 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: 17 }
-      - run: ./gradlew --no-daemon build
-      - run: python3 -m unittest -v
-        working-directory: faults/poison_message
-  fault:
-    # Runs the real stack and proves the fault reproduces 5 times out of 5.
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - run: ./gradlew --no-daemon --continue build
+      - run: python3 -m unittest -v test_evals
+        working-directory: evals
+  end-to-end:
+    # Real services, fake model: fault -> alert -> diagnosis -> approval -> fix.
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml
     steps:
       - uses: actions/checkout@v5
       - run: docker compose up -d --build
-      - run: python3 faults/poison_message/fault.py repeat --runs 5
-      - name: Alert fires
-        run: |
-          python3 faults/poison_message/fault.py inject
-          python3 faults/poison_message/fault.py alert
+      - run: python3 evals/end_to_end.py
+      - name: Every recorded case contains its own evidence
+        run: if ls evals/cases/*/snapshot.json >/dev/null 2>&1; then python3 evals/run.py --split all --check; fi
       - if: failure()
         run: |
           docker compose ps -a
-          docker compose logs --tail 60
+          docker compose logs --tail 80 agent-service gateway tools-server order-worker order-api alertmanager

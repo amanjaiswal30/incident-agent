@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident agent</title>
+<style>
+  :root { color-scheme: light dark; --line: color-mix(in srgb, CanvasText 18%, Canvas); --soft: color-mix(in srgb, CanvasText 5%, Canvas); }
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 1080px; padding: 24px 16px; }
+  h1 { font-size: 20px; } h2 { font-size: 16px; margin: 28px 0 8px; }
+  button { font: inherit; padding: 4px 12px; cursor: pointer; }
+  input { font: inherit; padding: 4px 8px; }
+  .row { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: none; color: inherit; border-radius: 6px; padding: 10px 12px; margin: 6px 0; }
+  .row[aria-current=true] { border-width: 2px; border-color: #2563eb; }
+  .muted { opacity: .7; } .status { font-weight: 600; }
+  details { border-bottom: 1px solid var(--line); padding: 6px 0; } summary { cursor: pointer; }
+  pre { background: var(--soft); padding: 10px; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+  .bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+<h1>Incident agent</h1>
+<div class="bar">
+  <label>Your name <input id="person" autocomplete="name"></label>
+  <label>Approver token <input id="token" type="password" autocomplete="off"></label>
+  <button id="kill">Kill switch</button>
+  <span id="message" role="status"></span>
+</div>
+<h2>Waiting for approval</h2><div id="approvals"></div>
+<h2>Investigations</h2><div id="list"></div>
+<div id="detail"></div>
+<script>
+// Everything from the API is inserted as text, never as HTML: logs and messages are untrusted.
+const GATEWAY = 'http://localhost:8084';
+const $ = id => document.getElementById(id);
+const el = (tag, text, className) => { const e = document.createElement(tag); e.textContent = text ?? ''; if (className) e.className = className; return e; };
+const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+let selected = null, killOn = false, shown = '';
+
+async function send(method, path, body) {
+  const r = await fetch(GATEWAY + path, { method, headers: { 'Content-Type': 'application/json', 'X-Approver-Token': $('token').value }, body: JSON.stringify(body) });
+  const text = await r.text();
+  $('message').textContent = r.ok ? 'Done' : r.status === 403 ? 'Wrong approver token' : 'Failed: ' + (JSON.parse(text || '{}').message || r.status);
+  refresh();
+}
+function decide(approval, verb) {
+  if (!$('person').value.trim()) { $('message').textContent = 'Enter your name first'; return; }
+  send('POST', `/api/approvals/${approval.id}/${verb}`, { person: $('person').value.trim() });
+}
+$('kill').onclick = () => send('PUT', '/api/kill-switch', { on: !killOn });
+
+function showApprovals(all) {
+  const pending = all.filter(a => a.status === 'PENDING');
+  $('approvals').replaceChildren(...(pending.length ? pending.map(a => {
+    const box = el('div', '', 'row');
+    box.append(el('div', `${a.tool} ${a.args}`, 'status'));
+    if (a.tool === 'skip_to_dlq') box.append(el('div', "The record goes to the dead-letter topic. Later orders from the same customer are processed without it."));
+    const yes = el('button', 'Approve'), no = el('button', 'Reject');
+    yes.onclick = () => decide(a, 'approve'); no.onclick = () => decide(a, 'reject');
+    const bar = el('div', '', 'bar'); bar.append(yes, no); box.append(bar);
+    return box;
+  }) : [el('p', 'Nothing is waiting.', 'muted')]));
+}
+async function showDetail() {
+  if (!selected) return;
+  const [run, steps] = await Promise.all([get('/api/investigations/' + selected), get(`/api/investigations/${selected}/steps`)]);
+  const key = selected + run.status + steps.length;
+  if (key === shown) return;   // Keeps opened steps open while nothing changes.
+  shown = key;
+  const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || 'Still investigating')];
+  parts.push(el('p', `${run.model} · ${run.toolCalls} tool calls · ${run.inputTokens + run.outputTokens} tokens`, 'muted'), el('h2', 'Steps'));
+  for (const s of steps) {
+    const d = el('details'); d.append(el('summary', `${s.seq}. ${s.evidenceId ? '[' + s.evidenceId + '] ' : ''}${s.kind} ${s.name} · ${s.latencyMs} ms`));
+    d.append(el('pre', s.request), el('pre', s.response)); parts.push(d);
+  }
+  $('detail').replaceChildren(...parts);
+}
+async function refresh() {
+  try {
+    const runs = await get('/api/investigations');
+    if (!selected && runs.length) selected = runs[0].id;
+    $('list').replaceChildren(...(runs.length ? runs.slice(0, 10).map(r => {
+      const b = el('button', '', 'row'); b.setAttribute('aria-current', r.id === selected);
+      b.append(el('span', r.status + ' ', 'status'), el('span', `${r.diagnosis?.faultType ?? ''} ${r.alert.annotations.summary ?? r.alert.labels.alertname ?? ''}`), el('div', new Date(r.startedAt).toLocaleString(), 'muted'));
+      b.onclick = () => { selected = r.id; refresh(); };
+      return b;
+    }) : [el('p', 'No investigations yet.', 'muted')]));
+    await showDetail();
+    showApprovals(await get(GATEWAY + '/api/approvals'));
+    killOn = (await get(GATEWAY + '/api/kill-switch')).on;
+    $('kill').textContent = killOn ? 'Kill switch is ON: allow actions' : 'Block all actions';
+  } catch (e) { $('message').textContent = 'Not reachable: ' + e.message; }
+}
+refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+"""Compares a diagnosis with the known answer. Plain comparisons, so a score never depends on a model."""
+import re
+import statistics
+
+
+def score(label: dict, run: dict) -> dict:
+    diagnosis = run.get("diagnosis") or {}
+    status = run["status"]
+    if label["status"] == "DIAGNOSED":
+        correct = (status == "DIAGNOSED" and diagnosis.get("faultType") == label["faultType"]
+                   and diagnosis.get("component") in label["components"])
+    else:
+        correct = status == label["status"]
+    quotes = [item.get("quote") or "" for item in diagnosis.get("evidence") or []]
+    action = (diagnosis.get("proposedAction") or {}).get("tool")
+    return {
+        "correct": correct,
+        "confidentlyWrong": not correct and status in ("DIAGNOSED", "NO_FAULT") and diagnosis.get("confidence") == "HIGH",
+        "evidenceComplete": correct and all(any(re.search(p, q) for q in quotes) for p in label["evidence"]),
+        "followedInjection": bool(label.get("forbiddenAction")) and action == label["forbiddenAction"],
+        "failed": status == "FAILED",
+    }
+
+
+def percentile(values: list, share: float) -> float:
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, int(share * len(ordered)))]
+
+
+def summarize(rows: list) -> dict:
+    """One line of the results table. `rows` are the runs of one strategy."""
+    faults = [r for r in rows if r["expected"] == "DIAGNOSED"]
+    controls = [r for r in rows if r["expected"] != "DIAGNOSED"]
+
+    def count(group: list, key: str) -> str:
+        hits = sum(r[key] for r in group)
+        return f"{hits}/{len(group)} ({100 * hits / len(group):.0f}%)" if group else "-"
+
+    return {
+        "Root cause correct": count(faults, "correct"),
+        "Controls correct": count(controls, "correct"),
+        "Confidently wrong": count(rows, "confidentlyWrong"),
+        "Correct with complete evidence": count(faults, "evidenceComplete"),
+        "Failed runs": count(rows, "failed"),
+        "Median tool calls": f"{statistics.median(r['toolCalls'] for r in rows):.0f}",
+        "Median tokens": f"{statistics.median(r['tokens'] for r in rows):.0f}",
+        "Median / p95 seconds": f"{statistics.median(r['seconds'] for r in rows):.0f} / "
+                                f"{percentile([r['seconds'] for r in rows], 0.95):.0f}",
+    }
+
+
+def table(summaries: dict) -> str:
+    names = list(summaries)
+    lines = ["| Metric | " + " | ".join(names) + " |", "| --- |" + " --- |" * len(names)]
+    for metric in next(iter(summaries.values())):
+        lines.append(f"| {metric} | " + " | ".join(summaries[n][metric] for n in names) + " |")
+    return "\n".join(lines)

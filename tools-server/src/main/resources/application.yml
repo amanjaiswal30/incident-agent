@@ -1,0 +1,52 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: tools-server
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
+    username: demo
+    password: ${DB_PASSWORD:demo}
+    hikari:
+      maximum-pool-size: 4
+      data-source-properties:
+        # Never hang behind the lock that is being investigated.
+        options: -c statement_timeout=5000
+  ai:
+    mcp:
+      server:
+        name: incident-tools
+        type: sync
+        protocol: streamable
+        request-timeout: 30s
+    openai:
+      base-url: ${EMBEDDING_BASE_URL:https://api.openai.com/v1}
+      api-key: ${EMBEDDING_API_KEY:not-set}
+      embedding:
+        model: ${EMBEDDING_MODEL:text-embedding-3-small}
+    model:
+      # Set EMBEDDINGS=openai to add vector search. The default is keyword search only.
+      embedding: ${EMBEDDINGS:none}
+      chat: none
+      image: none
+      moderation: none
+      decision: none
+      audio:
+        speech: none
+        transcription: none
+tools:
+  kafka-bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+  prometheus-url: ${PROMETHEUS_URL:http://localhost:9090}
+  runtime-dir: ${RUNTIME_DIR:.runtime}
+  knowledge-dir: ${KNOWLEDGE_DIR:knowledge}
+  management-urls:
+    order-api: ${ORDER_API_MANAGEMENT:http://localhost:9100}
+    order-worker: ${ORDER_WORKER_MANAGEMENT:http://localhost:9101}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+logging:
+  level:
+    org.apache.kafka: WARN
