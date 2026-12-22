@@ -1,0 +1,11 @@
+{
+ "status": "firing",
+ "labels": {
+  "alertname": "ConsumerLagWarning"
+ },
+ "startsAt": "2026-12-22T18:00:52Z",
+ "annotations": {
+  "summary": "Consumer group order-worker has a lag above 1 on topic orders",
+  "threshold": "1"
+ }
+}

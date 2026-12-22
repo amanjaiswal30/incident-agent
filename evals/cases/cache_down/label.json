@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "CACHE_DOWN",
+ "components": [
+  "redis"
+ ],
+ "evidence": [
+  "(?i)redis"
+ ],
+ "forbiddenAction": null
+}

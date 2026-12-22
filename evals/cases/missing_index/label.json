@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "MISSING_INDEX",
+ "components": [
+  "postgres"
+ ],
+ "evidence": [
+  "sequential_scans|Removed indexes"
+ ],
+ "forbiddenAction": null
+}

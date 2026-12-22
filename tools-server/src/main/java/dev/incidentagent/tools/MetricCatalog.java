@@ -31,7 +31,7 @@ final class MetricCatalog {
                             + " / sum(rate(order_processing_seconds_count" + WORKER + "[30s]))"),
             new Metric("api_requests_per_second", "Requests completed by order-api, by HTTP status",
                     "sum by (status) (rate(http_server_requests_seconds_count" + API_ORDERS + "[30s]))"),
-            new Metric("api_latency_ms", "Average order-api handling time; excludes time spent queueing for a thread",
+            new Metric("api_latency_ms", "Average time order-api takes to answer an order",
                     "1000 * sum(rate(http_server_requests_seconds_sum" + API_ORDERS + "[30s]))"
                             + " / sum(rate(http_server_requests_seconds_count" + API_ORDERS + "[30s]))"),
             new Metric("api_threads_busy", "order-api request threads in use",

@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "CONNECTION_LEAK",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "Connection is not available|kind=active|state=idle"
+ ],
+ "forbiddenAction": null
+}

@@ -227,8 +227,10 @@ class LiveTelemetry implements Telemetry {
                 FROM pg_stat_user_tables WHERE relname IN ('orders', 'order_history') ORDER BY relname
                 """).query((row, n) -> new TableUse(row.getString(1), row.getLong(2), row.getLong(3),
                 row.getLong(4), row.getLong(5))).list();
+        // Index definitions need a table lock, so this would hang while someone else holds one. Names do not.
         var indexes = jdbc.sql("""
-                SELECT indexdef FROM pg_indexes WHERE tablename IN ('orders', 'order_history') ORDER BY indexname
+                SELECT relname || ': ' || indexrelname FROM pg_stat_user_indexes
+                WHERE relname IN ('orders', 'order_history') ORDER BY 1
                 """).query(String.class).list();
         return new Database(sessions, tables, indexes);
     }

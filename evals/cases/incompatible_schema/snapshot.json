@@ -1,0 +1,3078 @@
+{
+ "capturedAt": "2026-12-22T17:50:42.674449398Z",
+ "logs": [
+  {
+   "time": "2026-12-22T17:49:36.427449276Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Commencing graceful shutdown. Waiting for active requests to complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:36.538832373Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Graceful shutdown complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:36.544774551Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Commencing graceful shutdown. Waiting for active requests to complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:36.554323042Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Graceful shutdown complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:40.549628486Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Starting OrderApiApplication using Java 17.0.21.1 with PID 7 (/app.jar started by app in /)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:40.634650239Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "No active profile set, falling back to 1 default profile: \"default\"",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:42.704448137Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Tomcat initialized with port 8080 (http)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:43.136787169Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Starting service [Tomcat]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:43.137865242Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Starting Servlet engine: [Apache Tomcat/11.0.30]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:43.217010706Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Root WebApplicationContext: initialization completed in 2419 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.010592684Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Tomcat started on port 8080 (http) with context path '/'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.136763748Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Initializing Spring DispatcherServlet 'dispatcherServlet'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.139748317Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Initializing Servlet 'dispatcherServlet'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.144527141Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Completed initialization in 4 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.171835931Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Tomcat initialized with port 9100 (http)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.176694946Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Starting service [Tomcat]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.179252613Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Starting Servlet engine: [Apache Tomcat/11.0.30]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.184587730Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Root WebApplicationContext: initialization completed in 166 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.221809795Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Exposing 3 endpoints beneath base path '/actuator'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.353848767Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Tomcat started on port 9100 (http) with context path '/'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:45.389939309Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Started OrderApiApplication in 6.466 seconds (process running for 7.875)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:46.046943757Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:46.047920719Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:46.058554797Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:47.134015182Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:47.136606801Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:47.141433524Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:48.146384917Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:48.148910962Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:48.158601422Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:49.157834316Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:49.164212727Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:49.166939523Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:49.733816572Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Initializing Spring DispatcherServlet 'dispatcherServletRegistration'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:49.734796826Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Initializing Servlet 'dispatcherServletRegistration'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:49.735996268Z",
+   "service": "order-api",
+   "level": "INFO",
+   "message": "Completed initialization in 0 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:49:50.163776285Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:50.166734641Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:50.169642934Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:51.167526947Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:51.169336896Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:51.171986207Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:52.171755783Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:52.173870438Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:52.178747031Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:53.174984706Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:53.180928578Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:53.182557383Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:54.178721619Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:54.185776388Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:54.187825555Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:55.187918705Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:55.198121966Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:55.201302251Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:56.194930891Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:56.205977292Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:56.207590013Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:57.199092656Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:57.215900059Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:57.217817907Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:58.202790602Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:58.220452607Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:58.221835819Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:49:59.205795605Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:49:59.223651030Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:49:59.225220075Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:00.211458239Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:00.227397411Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:00.229841957Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:01.219548813Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:01.230753253Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:01.233132768Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:02.228071052Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:02.234224004Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:02.238103521Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:03.237271023Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:03.241752670Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:03.246834721Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:04.246782737Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:04.247694585Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:04.257564977Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:05.252817343Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:05.254907673Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:05.262628932Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:06.259096077Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:06.260161960Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:06.265824352Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:07.264220031Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:07.264734898Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:07.268357139Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:08.267599055Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:08.270306155Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:08.271561865Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:09.272635503Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:09.273587236Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:09.275249268Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:10.279378949Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:10.283666527Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:10.284721021Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:11.285446763Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:11.292705552Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:11.296732961Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:12.289840399Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:12.295569330Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:12.299411896Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:13.293090929Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:13.298189072Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:13.301809939Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:14.296202969Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:14.300916945Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:14.304484954Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:15.299292748Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:15.303573386Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:15.306873216Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:16.302310768Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:16.311451398Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:16.312902712Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:17.305548147Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:17.316691313Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:17.316776147Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:18.311288618Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:18.324345073Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:18.329176043Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:19.323151433Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:19.334411781Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:19.336994897Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:20.327681457Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:20.340100724Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:20.349196564Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:21.334485551Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:21.356777748Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:21.358995656Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:22.340476833Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:22.362091551Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:22.364936291Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:23.343495764Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:23.366586720Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:23.368490770Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:24.346613308Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:24.372182663Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:24.372182685Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:25.350449690Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:25.376440119Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:25.378344784Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:26.355665190Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:26.383857475Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:26.388697713Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:27.366643070Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:27.389971713Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:27.392950598Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:28.371159561Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:28.394680613Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:28.401000997Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:29.376130093Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:29.399783236Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:29.405021299Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:30.379889574Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:30.402573037Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:30.408786579Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:31.382858971Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:31.405241629Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:31.412276535Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:32.385709682Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:32.408857589Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:32.420625250Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:33.390730122Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:33.414824944Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:33.427612984Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:34.394971182Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:34.422024561Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:34.431691028Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:35.398596287Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:35.427254667Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:35.437503271Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:36.401613875Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:36.431463905Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:36.440478490Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:37.404424595Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:37.434537720Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:37.443351760Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:38.407586388Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:38.437677093Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:38.445866999Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:39.410794848Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:39.440518845Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:39.448564437Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  },
+  {
+   "time": "2026-12-22T17:50:40.414275701Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 2,
+   "offset": 1217
+  },
+  {
+   "time": "2026-12-22T17:50:40.444508242Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 0,
+   "offset": 1495
+  },
+  {
+   "time": "2026-12-22T17:50:40.451954690Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`) | caused by MismatchedInputException: Cannot deserialize value of type `java.math.BigDecimal` from Object value (token `JsonToken.START_OBJECT`)  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"amount\"])",
+   "partition": 1,
+   "offset": 1683
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 1495,
+    "endOffset": 1680,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 1683,
+    "endOffset": 1904,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 1217,
+    "endOffset": 1373,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 4.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 55.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 105.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 148.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 60.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 120.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 181.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 44.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 84.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 130.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1368.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1435.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 1480.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1495.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1495.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 1495.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 1495.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1558.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1599.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 1659.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1683.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1683.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 1683.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 1683.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1113.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1155.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 1201.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1217.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1217.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 1217.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 1217.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 3.68
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 4.16
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 3.3200000000000003
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1.68
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 2.2
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 3.3200000000000003
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 3.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 3.72
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 3.68
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 2.72
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 2.48
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 4.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 4.04
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 2.6
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 2.64
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1.8
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1.8800000000000001
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 2.68
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 2.96
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1.9868473694738946
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 3.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 5.159380874295085
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 18.228263511999998
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 17.930160400000005
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 17.910557420000004
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 17.76230668217056
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1.3449742444444448
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 1.2449585333333335
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 1.3083937200000004
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 5.84
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 6.256333333333333
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 9.96
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 159.95447620799996
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 159.91875554399985
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 159.6031739719997
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 200.82336926712316
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 166.65213826000002
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 165.77730563855422
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 164.62056311199999
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 5.84
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 6.256333333333333
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 152.3015593959999
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 152.19119918000024
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 152.1224720119999
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 157.22600085616426
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 154.40287670666666
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 154.242682812
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 153.98006566799998
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 5.159380874295085
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 2.4292144775390625
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 2.4292144775390625
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 2.4292144775390625
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 2.4292144775390625
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 24.593785405158997
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 17.959165573120117
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 12.108495831489563
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 15.30035138130188
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 14.53639268875122
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 12.545201182365417
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 19.967076182365417
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 18.24977993965149
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 15.784785151481628
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 14.68043327331543
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 17.80543327331543
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 15.358251333236694
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 14.232620596885681
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 13.544857501983643
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.04800000000000004
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 0.18400000000000005
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.041708888888888865
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.07599999999999998
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.036000000000000004
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.027999999999999917
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.03200000000000003
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.03600000000000003
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 0.01599808023037237
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.06799999999999995
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.07999999999999996
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.028000000000000025
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:50:36Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1493,
+   "time": "2026-12-22T17:49:35.806Z",
+   "key": "customer-48",
+   "value": "{\"orderId\":\"b9266f7c-d03c-4c62-af97-086c0c6a8475\",\"customerId\":\"customer-48\",\"amount\":136.94,\"paymentRef\":\"pay-27b251e8-7dc2-49d6-94f1-2bf75857657e\",\"placedAt\":\"2026-12-22T17:49:35.806081368Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1494,
+   "time": "2026-12-22T17:49:35.906Z",
+   "key": "customer-27",
+   "value": "{\"orderId\":\"11fc8fec-9b24-4410-a5d1-506feb565cab\",\"customerId\":\"customer-27\",\"amount\":124.74,\"paymentRef\":\"pay-8a9fb524-2246-4b2b-a4a6-dbfdf9dce83c\",\"placedAt\":\"2026-12-22T17:49:35.905970626Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1495,
+   "time": "2026-12-22T17:49:45.954Z",
+   "key": "customer-28",
+   "value": "{\"orderId\":\"3868da7b-13b0-4f5b-abc6-2325574fb1bf\",\"customerId\":\"customer-28\",\"amount\":{\"value\":113.61,\"currency\":\"EUR\"},\"paymentRef\":\"pay-270197b0-a94c-46a1-b75e-f316e4db4f1a\",\"placedAt\":\"2026-12-22T17:49:45.728290023Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1496,
+   "time": "2026-12-22T17:49:45.953Z",
+   "key": "customer-29",
+   "value": "{\"orderId\":\"ac072e15-5a34-47a0-bdfd-2d4b8ec10f34\",\"customerId\":\"customer-29\",\"amount\":{\"value\":5.94,\"currency\":\"EUR\"},\"paymentRef\":\"pay-2755bc10-9845-4f8d-8af8-5f5fa1e4512d\",\"placedAt\":\"2026-12-22T17:49:45.727412500Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1497,
+   "time": "2026-12-22T17:49:45.956Z",
+   "key": "customer-42",
+   "value": "{\"orderId\":\"23868c50-50b9-4d85-8ddb-5918f6b2f028\",\"customerId\":\"customer-42\",\"amount\":{\"value\":89.83,\"currency\":\"EUR\"},\"paymentRef\":\"pay-bafa3c26-dec1-4f15-8004-11e7e0fb1400\",\"placedAt\":\"2026-12-22T17:49:45.728205904Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1498,
+   "time": "2026-12-22T17:49:45.956Z",
+   "key": "customer-50",
+   "value": "{\"orderId\":\"6a90fa68-60f8-4003-a1a0-3b797ec72faf\",\"customerId\":\"customer-50\",\"amount\":{\"value\":141.77,\"currency\":\"EUR\"},\"paymentRef\":\"pay-4bbaf69e-89e7-4a59-b20b-d897e5a810ee\",\"placedAt\":\"2026-12-22T17:49:45.934743809Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1499,
+   "time": "2026-12-22T17:49:46.145Z",
+   "key": "customer-27",
+   "value": "{\"orderId\":\"8f514fac-cea9-433e-9783-4deb40a42375\",\"customerId\":\"customer-27\",\"amount\":{\"value\":163.44,\"currency\":\"EUR\"},\"paymentRef\":\"pay-8a78fcc5-0d3e-43e2-b476-58ecf9b5f22c\",\"placedAt\":\"2026-12-22T17:49:46.139246435Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1681,
+   "time": "2026-12-22T17:49:36.108Z",
+   "key": "customer-21",
+   "value": "{\"orderId\":\"67752e6d-965c-4112-8e77-640f54d6c88e\",\"customerId\":\"customer-21\",\"amount\":56.54,\"paymentRef\":\"pay-f0162c59-2d27-4ce4-a6e5-fa9ef22d9832\",\"placedAt\":\"2026-12-22T17:49:36.108372637Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1682,
+   "time": "2026-12-22T17:49:36.406Z",
+   "key": "customer-54",
+   "value": "{\"orderId\":\"bc736ba2-61db-49e5-ae72-d486308fac73\",\"customerId\":\"customer-54\",\"amount\":48.82,\"paymentRef\":\"pay-faa2f6ab-3e28-426e-b8ac-ae9be9dc498e\",\"placedAt\":\"2026-12-22T17:49:36.406183491Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1683,
+   "time": "2026-12-22T17:49:45.956Z",
+   "key": "customer-54",
+   "value": "{\"orderId\":\"36128cc6-8a1b-4601-ab8b-8aebcf3a1922\",\"customerId\":\"customer-54\",\"amount\":{\"value\":76.21,\"currency\":\"EUR\"},\"paymentRef\":\"pay-c03afffd-1ed5-419a-9b4c-18ba86f722ce\",\"placedAt\":\"2026-12-22T17:49:45.815221579Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1684,
+   "time": "2026-12-22T17:49:45.956Z",
+   "key": "customer-39",
+   "value": "{\"orderId\":\"9db302f9-af87-43fa-b1ae-92a49778a9a8\",\"customerId\":\"customer-39\",\"amount\":{\"value\":166.78,\"currency\":\"EUR\"},\"paymentRef\":\"pay-aa31d5b0-cf8c-4437-83a9-bc481918f98b\",\"placedAt\":\"2026-12-22T17:49:45.724853327Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1685,
+   "time": "2026-12-22T17:49:46.075Z",
+   "key": "customer-51",
+   "value": "{\"orderId\":\"41edce6d-e071-489c-942d-c75dfc6e8b16\",\"customerId\":\"customer-51\",\"amount\":{\"value\":64.33,\"currency\":\"EUR\"},\"paymentRef\":\"pay-dce9971a-8ad4-43f7-a285-0d91aabb38cd\",\"placedAt\":\"2026-12-22T17:49:46.075663557Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1686,
+   "time": "2026-12-22T17:49:46.268Z",
+   "key": "customer-52",
+   "value": "{\"orderId\":\"1068bada-67ed-4d28-9214-e5204e4e92e9\",\"customerId\":\"customer-52\",\"amount\":{\"value\":186.86,\"currency\":\"EUR\"},\"paymentRef\":\"pay-32c3c295-358f-4057-807f-34460bd67c2d\",\"placedAt\":\"2026-12-22T17:49:46.267721332Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1687,
+   "time": "2026-12-22T17:49:46.735Z",
+   "key": "customer-17",
+   "value": "{\"orderId\":\"d782e6d1-f2d8-42f5-9c0b-692bda0f2b2a\",\"customerId\":\"customer-17\",\"amount\":{\"value\":173.24,\"currency\":\"EUR\"},\"paymentRef\":\"pay-0076d00b-71e9-4b18-89f2-d2fe477987fe\",\"placedAt\":\"2026-12-22T17:49:46.734901634Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1215,
+   "time": "2026-12-22T17:49:36.307Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"11f8a153-b446-45ae-ad44-96100088016f\",\"customerId\":\"customer-37\",\"amount\":86.89,\"paymentRef\":\"pay-92edf948-9752-41ab-88ab-b67071653610\",\"placedAt\":\"2026-12-22T17:49:36.307096807Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1216,
+   "time": "2026-12-22T17:49:36.508Z",
+   "key": "customer-41",
+   "value": "{\"orderId\":\"dac977bc-89d0-47c9-b08d-17e823dbe713\",\"customerId\":\"customer-41\",\"amount\":33.28,\"paymentRef\":\"pay-0208795a-cdc0-4e26-9a8c-e652ed45b5ce\",\"placedAt\":\"2026-12-22T17:49:36.508590055Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1217,
+   "time": "2026-12-22T17:49:45.954Z",
+   "key": "customer-9",
+   "value": "{\"orderId\":\"c17c9710-cfa9-42cc-b406-50d51b521c22\",\"customerId\":\"customer-9\",\"amount\":{\"value\":108.55,\"currency\":\"EUR\"},\"paymentRef\":\"pay-a2595c34-8380-49e4-a3a4-861fa045a34f\",\"placedAt\":\"2026-12-22T17:49:45.728136908Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1218,
+   "time": "2026-12-22T17:49:45.956Z",
+   "key": "customer-2",
+   "value": "{\"orderId\":\"d005222e-7e97-4732-b972-42c076432daa\",\"customerId\":\"customer-2\",\"amount\":{\"value\":189.96,\"currency\":\"EUR\"},\"paymentRef\":\"pay-386b0d18-942e-4214-8db5-b5082d860104\",\"placedAt\":\"2026-12-22T17:49:45.726217330Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1219,
+   "time": "2026-12-22T17:49:46.358Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"8a4acc03-0f22-48f7-a46b-a0a3457f7735\",\"customerId\":\"customer-37\",\"amount\":{\"value\":149.52,\"currency\":\"EUR\"},\"paymentRef\":\"pay-609484fd-83b3-4336-b793-14dacdcdab5a\",\"placedAt\":\"2026-12-22T17:49:46.358254608Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1220,
+   "time": "2026-12-22T17:49:46.530Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"a37b597d-1354-42a7-947f-10d7e513e5fc\",\"customerId\":\"customer-37\",\"amount\":{\"value\":30.51,\"currency\":\"EUR\"},\"paymentRef\":\"pay-d27b7ce1-8dd5-4a30-8858-6eccf4554537\",\"placedAt\":\"2026-12-22T17:49:46.528590315Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1221,
+   "time": "2026-12-22T17:49:47.021Z",
+   "key": "customer-46",
+   "value": "{\"orderId\":\"78889ad8-9835-428c-898e-88496385662d\",\"customerId\":\"customer-46\",\"amount\":{\"value\":48.48,\"currency\":\"EUR\"},\"paymentRef\":\"pay-6d64c213-de90-446c-9bbd-18e82e2fabd2\",\"placedAt\":\"2026-12-22T17:49:47.021494300Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-ff8a1f",
+   "time": "2026-12-22T17:49:06.091121162Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-ec28aa",
+   "time": "2026-12-22T17:49:06.095257505Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-d17252",
+   "time": "2026-12-22T17:49:36.100595618Z",
+   "service": "order-api",
+   "setting": "app.event-version",
+   "oldValue": null,
+   "newValue": "2",
+   "summary": "Order events now carry the currency"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 1071,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 67,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   },
+   {
+    "pid": 1072,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 66,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   },
+   {
+    "pid": 1074,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 65,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1075,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 64,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1079,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 62,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1077,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 62,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1070,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 60,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1078,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 57,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1073,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 56,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1076,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 50,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 3,
+    "rowsReadBySequentialScans": 1500000,
+    "indexScans": 4399,
+    "liveRows": 1500000
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 4395,
+    "liveRows": 4404
+   }
+  ],
+  "indexes": [
+   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "MEMORY_LEAK",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "Java heap space|OutOfMemoryError|heap"
+ ],
+ "forbiddenAction": null
+}

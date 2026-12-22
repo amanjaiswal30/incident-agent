@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "WRONG_TOPIC",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "orders-v2"
+ ],
+ "forbiddenAction": null
+}

@@ -1,0 +1,4677 @@
+{
+ "capturedAt": "2026-12-22T17:58:35.267684301Z",
+ "logs": [
+  {
+   "time": "2026-12-22T17:57:47.318507Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Provider unavailable: refused 828 requests in the last 10s",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:54.798236094Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:54.893514729Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:54.985452032Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.087311241Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.183909551Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.280444936Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.386595646Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.492318684Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.586368928Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.687092248Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.790072635Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.882531481Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:55.985975093Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.095472427Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.176641008Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.303121933Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.399976021Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.487400082Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.583424869Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.684347982Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.788284854Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.912441869Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:56.974916706Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.070579307Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.170984180Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.281656441Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.318823Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Provider unavailable: refused 839 requests in the last 10s",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.319107Z",
+   "service": "payments",
+   "level": "WARN",
+   "message": "Rate limit exceeded: received 100 requests/s, limit 40/s, rejected 157 in the last 10s",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.372264276Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.470860234Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.581212092Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.672005805Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.771083216Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.877008969Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:57.971758213Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.070472033Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.171375608Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.271194516Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.370564573Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.470516532Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.571712265Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.671308375Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.775224578Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.872012720Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:58.976081927Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.070641924Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.176737576Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.275901801Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.370659108Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.477906927Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.576717212Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.670070941Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.771573989Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.869931987Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:57:59.971668548Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.072585269Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.170411547Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.271336124Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.386546683Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.472388803Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.569909181Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.671680380Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.770550154Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.871002332Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:00.969956478Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.070823822Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.169746726Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.273579193Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.370686836Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.470237225Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.570395684Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.669854290Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.770644698Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.873201331Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:01.971362096Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.073222537Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.172276509Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.291778520Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.381400851Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.481072293Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.603901525Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.699241807Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.781106674Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.888775571Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:02.992471334Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.125356926Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.210525018Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.278383538Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments is unreachable: IOException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.391600101Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.484078003Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.594950803Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.720167467Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.780438136Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.886984489Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:03.985340910Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.096668461Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.181099134Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.280319852Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.391930036Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.482283398Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.584635267Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.683083729Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.784175073Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.869113163Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:04.970053593Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.071021686Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.190802463Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.270484334Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.370502405Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.473315201Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.571078606Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.669984160Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.771431159Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.869311335Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:05.970220814Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.075642629Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.169906654Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.269732225Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.370454286Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.474398103Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.569779453Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.670675646Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.769576603Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.870611497Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:06.972054128Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.073722909Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.169561057Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.285243230Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.319320Z",
+   "service": "payments",
+   "level": "WARN",
+   "message": "Rate limit exceeded: received 100 requests/s, limit 40/s, rejected 995 in the last 10s",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.371249071Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.470233845Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.570072232Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.669797249Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.772156901Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.873036202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:07.971371919Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.071066571Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.169840044Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.272471036Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.370293270Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.470227824Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.569950341Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.670353765Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.785599496Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.869359882Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:08.970364801Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.070340502Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.170345003Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.272972589Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.370346005Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.470701626Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.572365458Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.670059973Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.775194782Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.875809500Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:09.977685263Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.071126638Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.171274897Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.276438635Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.384668021Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.487114437Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.586261894Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.689242598Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.782645146Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.876884126Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:10.987535223Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.101542764Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.181910288Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.281411905Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.389323077Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.481404276Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.584398801Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.680475138Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.775102077Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.889203685Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:11.981688365Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.089205554Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.186382523Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.307395697Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.395224015Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.477970483Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.588011188Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.674184809Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.773848770Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.870183318Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:12.974280586Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.069288147Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.170191709Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.272518788Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.371368326Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.468925255Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.569776751Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.669400987Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.769746875Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.868935609Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:13.979658154Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.069475410Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.169602319Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.274917295Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.373469290Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.469924463Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.599231581Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.674586036Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.803782926Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.890912555Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:14.989432470Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.079587742Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.175626015Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.270075141Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.370144251Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.470065680Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.574446495Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.679528895Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.771970212Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.869951984Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:15.969780781Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.069279307Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.169299029Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.269735900Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.368839434Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.469222257Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.570205341Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.671416993Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.769975013Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.869943014Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:16.973321390Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.069452129Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.172929690Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.274686443Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.319674Z",
+   "service": "payments",
+   "level": "WARN",
+   "message": "Rate limit exceeded: received 100 requests/s, limit 40/s, rejected 999 in the last 10s",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.369861534Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.477847206Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.573483109Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.671309185Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.768509086Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.869133950Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:17.978433462Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.091178818Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.183145954Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.283908476Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.380547435Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.503189888Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.584815952Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.682473658Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.782906037Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.874270415Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:18.976440794Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.077059748Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.174016134Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.282097310Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.380789391Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.480068060Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.577956966Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.678308402Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.779402207Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.879690853Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:19.984041499Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.079860214Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.176305707Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.269042895Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.368490777Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.468296446Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.568446133Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.669069311Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.768517822Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.868827791Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:20.969911209Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.071721832Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.174248854Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.269152205Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.369056296Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.468919806Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.568522306Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.669084376Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.768963414Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.868604082Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:21.968921294Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.069161245Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.174067846Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.271276630Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.370204007Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.469257568Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.569371460Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.668902658Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.769102759Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.868279651Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:22.975176277Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.068948216Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.169673504Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.269277644Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.368895043Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.468579447Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.571076694Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.669070087Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.769690009Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.871287221Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:23.969056336Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.068675340Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.173337585Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.284550501Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.370765840Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.469089883Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.576008669Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.668813501Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.770281595Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.869143114Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:24.969497201Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.070940715Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.169562530Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.269858984Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.369105902Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.469640177Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.574952956Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.674119066Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.789006104Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.877494688Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:25.982950724Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.084934205Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.186194161Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.280892402Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.392264021Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.482190044Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.578417875Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.679429454Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.781702300Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.883717456Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:26.980450418Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.082549975Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.198906905Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.307053762Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.319965Z",
+   "service": "payments",
+   "level": "WARN",
+   "message": "Rate limit exceeded: received 99 requests/s, limit 40/s, rejected 988 in the last 10s",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.387218193Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.475019197Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.575434168Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.680720307Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.776020344Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.878986699Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:27.969966840Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.075096292Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.169189140Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.269090441Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.368742512Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.468412234Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.578751287Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.668676632Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.768205393Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.868496450Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:28.968935618Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.068567613Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.173922315Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.269859667Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.368896857Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.469043448Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.569637064Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.668142675Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.769219684Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.873261785Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:29.969357475Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.074714870Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.173819677Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.270136927Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.368747452Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.487223225Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.567778805Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.678966950Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.767978914Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.868057925Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:30.968609652Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.069394321Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.168460354Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.269290915Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.368034438Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.468618961Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.567933048Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.667994850Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.768602006Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.868237891Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:31.968797645Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.068109909Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.168585063Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.271949085Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.371494160Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.468067755Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.569075491Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.668931649Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.770391474Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.868638292Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:32.969682461Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.073184173Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments is unreachable: IOException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.173342951Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.284086423Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.379643441Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments is unreachable: IOException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.484943028Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.591850691Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.690546452Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.786976126Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.882577151Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:33.980564020Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:34.081304044Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:34.191572146Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:34.280013156Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:34.387304722Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments is unreachable: IOException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:34.498531012Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:34.578952233Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:58:34.685400679Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 10 attempts: payments returned HTTP 503",
+   "partition": null,
+   "offset": null
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 3128,
+    "endOffset": 3128,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 3515,
+    "endOffset": 3515,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 2604,
+    "endOffset": 2604,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 3005.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 3059.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 3110.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 3128.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 3128.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 3128.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 3128.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 3395.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 3455.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 3502.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 3515.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 3515.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 3515.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 3515.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 2508.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 2544.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 2596.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 2604.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 2604.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 2604.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 2604.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 2.92
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 3.52
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 3.6
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 2.12
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 3.56
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 3.72
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 3.36
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 1.84
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 3.52
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 2.7600000000000002
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 3.04
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 1.6
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 5.2
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 18.180334376000005
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 18.038098356000006
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 17.95786936399999
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 18.07429092307693
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 4.977
+     }
+    ]
+   },
+   {
+    "labels": {
+     "status": "503"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 6.689666666666666
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 158.77419892799935
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 158.4615002720002
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 158.4766882439999
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 158.45067943000004
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 24.274291713333334
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 20.399628928
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 18.157509016000006
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 66.89666666666666
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 100.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 100.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 4.977
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 151.8268631560004
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 151.7056845319994
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 151.8001923239999
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 151.86834912999984
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 2.0888432653333333
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 1.7521893756000002
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 1.5950869827999994
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 5.2
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 2.4634475708007812
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 2.4292755126953125
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 2.4292755126953125
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 2.4292755126953125
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 2.4292755126953125
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 26.6204833984375
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 19.377708435058594
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 26.799583435058594
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 18.974030017852783
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 11.794331669807434
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 21.174663305282593
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 17.269057035446167
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 18.45647394657135
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 15.709257125854492
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 13.757017254829407
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 15.710139274597168
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 17.272639274597168
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 18.835139274597168
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 20.007014274597168
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.02400000000000002
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.02400000000000002
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.3639999999999999
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.13379333333333332
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.08000000000000002
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.10799999999999998
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.052000000000000046
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.06399999999999995
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0119999999999999
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:57:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:30Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:57:45Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:00Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:15Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:30Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 3126,
+   "time": "2026-12-22T17:57:30.712Z",
+   "key": "customer-29",
+   "value": "{\"orderId\":\"92ae82f5-05c6-462c-adde-6a8fa3f46fc0\",\"customerId\":\"customer-29\",\"amount\":15.2,\"paymentRef\":\"pay-0208e66d-b173-41ec-86a6-72231718ed0c\",\"placedAt\":\"2026-12-22T17:57:30.712562538Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 3127,
+   "time": "2026-12-22T17:57:31.020Z",
+   "key": "customer-10",
+   "value": "{\"orderId\":\"698e181b-829d-43fa-b98b-f0e913a11cf6\",\"customerId\":\"customer-10\",\"amount\":9.47,\"paymentRef\":\"pay-565f22a1-0105-4f2d-951f-39e97c135bfc\",\"placedAt\":\"2026-12-22T17:57:31.020910298Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3513,
+   "time": "2026-12-22T17:57:30.613Z",
+   "key": "customer-25",
+   "value": "{\"orderId\":\"d0e0562e-0b9d-404c-aafa-bdb11da50550\",\"customerId\":\"customer-25\",\"amount\":104.72,\"paymentRef\":\"pay-f73d8897-6354-4980-a83d-a0298d1d9241\",\"placedAt\":\"2026-12-22T17:57:30.613126038Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3514,
+   "time": "2026-12-22T17:57:30.918Z",
+   "key": "customer-3",
+   "value": "{\"orderId\":\"68b60bb5-2f4e-48de-bb55-2838bd5f3d6b\",\"customerId\":\"customer-3\",\"amount\":106.65,\"paymentRef\":\"pay-b225337b-3f55-4a38-8546-757c7c361369\",\"placedAt\":\"2026-12-22T17:57:30.918248312Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2602,
+   "time": "2026-12-22T17:57:30.817Z",
+   "key": "customer-11",
+   "value": "{\"orderId\":\"27389f67-a6f0-4e71-9eff-be1b37a799b0\",\"customerId\":\"customer-11\",\"amount\":120.85,\"paymentRef\":\"pay-9e567769-68cf-4821-a113-3ad64a90f908\",\"placedAt\":\"2026-12-22T17:57:30.817267265Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2603,
+   "time": "2026-12-22T17:57:31.113Z",
+   "key": "customer-38",
+   "value": "{\"orderId\":\"cbf459f1-418c-429f-b0f7-4f972508cbc4\",\"customerId\":\"customer-38\",\"amount\":151.67,\"paymentRef\":\"pay-8b9d6193-1045-469d-98d2-9ef770856ce0\",\"placedAt\":\"2026-12-22T17:57:31.113299191Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-7a70c6",
+   "time": "2026-12-22T17:57:00.650983198Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-57ddd5",
+   "time": "2026-12-22T17:57:00.656214136Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-6c9e13",
+   "time": "2026-12-22T17:57:30.664305577Z",
+   "service": "order-api",
+   "setting": "app.payment-attempts",
+   "oldValue": null,
+   "newValue": "10",
+   "summary": "Raised payment attempts to improve the success rate"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 3573,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 60,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3586,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 56,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3583,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 55,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3587,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 48,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3575,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 42,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3574,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 40,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3576,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 39,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3589,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 39,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3585,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 38,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 3588,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 36,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 1703,
+    "rowsReadBySequentialScans": 852000000,
+    "indexScans": 2305,
+    "liveRows": 1499977
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 7358,
+    "liveRows": 7358
+   }
+  ],
+  "indexes": [
+   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

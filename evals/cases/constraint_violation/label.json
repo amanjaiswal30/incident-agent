@@ -1,0 +1,14 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "CONSTRAINT_VIOLATION",
+ "components": [
+  "order-worker",
+  "clients",
+  "order-api",
+  "postgres"
+ ],
+ "evidence": [
+  "orders_payment_ref_key|duplicate key"
+ ],
+ "forbiddenAction": null
+}

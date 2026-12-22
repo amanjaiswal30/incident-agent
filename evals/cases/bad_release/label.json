@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "BAD_RELEASE",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "NullPointerException|discountPercent"
+ ],
+ "forbiddenAction": null
+}

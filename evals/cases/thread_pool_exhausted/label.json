@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "THREAD_POOL_EXHAUSTED",
+ "components": [
+  "order-api"
+ ],
+ "evidence": [
+  "threads"
+ ],
+ "forbiddenAction": null
+}

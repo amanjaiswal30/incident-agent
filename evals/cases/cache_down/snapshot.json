@@ -1,0 +1,2017 @@
+{
+ "capturedAt": "2026-12-22T17:49:30.868059646Z",
+ "logs": [
+  {
+   "time": "2026-12-22T17:48:37.526977131Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:37.639745609Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:37.728760349Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:39.559033368Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:39.652177033Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:39.735606329Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:41.563759043Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:41.655941587Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:41.741036405Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:43.567618076Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:43.661073861Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:43.744433488Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:45.573468844Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:45.672240222Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:45.759310745Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:47.577337244Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:47.676577168Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:47.765575353Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:49.582222080Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:49.681822753Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:49.769201428Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:51.585812330Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:51.685403212Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:51.773392045Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:53.592439474Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:53.689616887Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:53.782174295Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:55.596311507Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:55.692981902Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:55.785685133Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:57.599691582Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:57.696481154Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:57.789262556Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:48:59.603076340Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:48:59.699988575Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:48:59.794576466Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:01.612833162Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:01.708594116Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:01.799310237Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:03.618034912Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:03.712574051Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:03.802756440Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:05.621562508Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:05.716151028Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:05.806826492Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:07.626151388Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:07.724161538Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:07.812843241Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:09.630332556Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:09.727799520Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:09.817446671Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:11.633994849Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:11.732116887Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:11.824145462Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:13.637848484Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:13.735568352Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:13.827963646Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:15.648579687Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:15.746100343Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:15.837002645Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:17.654466834Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:17.749454328Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:17.840313330Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:19.658236675Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:19.753156069Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:19.843971040Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:21.662005411Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:21.756787621Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:21.847536732Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:23.666485034Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:23.767739399Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:23.854191870Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:25.670510499Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:25.772734591Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:25.857802042Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  },
+  {
+   "time": "2026-12-22T17:49:27.674363689Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 2,
+   "offset": 1091
+  },
+  {
+   "time": "2026-12-22T17:49:27.777602574Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 1,
+   "offset": 1483
+  },
+  {
+   "time": "2026-12-22T17:49:27.862542176Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: Redis command timed out | caused by RedisCommandTimeoutException: Command timed out after 1 second(s)",
+   "partition": 0,
+   "offset": 1326
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 1326,
+    "endOffset": 1514,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 1483,
+    "endOffset": 1679,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 1091,
+    "endOffset": 1240,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 39.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 91.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 141.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 39.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 98.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 154.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 30.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 69.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 113.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 1214.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 1258.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 1311.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 1326.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1326.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1326.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 1355.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 1421.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 1465.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 1483.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1483.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1483.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 989.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 1029.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 1082.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 1091.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1091.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1091.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 3.4
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 3.52
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 3.48
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 3.2
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 4.16
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 4.2
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 3.56
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 3.84
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 3.7600000000000002
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 2.4
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 3.36
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 2.92
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 2.68
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 3.04
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 0.74075
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.43512
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.56
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 5.32
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 18.168882952000004
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 18.162058564000006
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 18.185773260000005
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 138.23047578528232
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1001.6568236439464
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1001.3747052307693
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 159.8410125999999
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 160.11120555599973
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 160.21719609599995
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 159.82451931600008
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 159.04061951599988
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 159.09002556799987
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 152.1060760119999
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 152.1760284840002
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 152.28003470000021
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 152.25234285999977
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 151.9982283559998
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 152.01913665600026
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 5.32
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 2.4634170532226562
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 17.13104248046875
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 24.16229248046875
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 19.563671946525574
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 27.376171946525574
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 24.94354248046875
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 23.966532945632935
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 21.983131766319275
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 15.893009305000305
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 21.752384305000305
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 25.658634305000305
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 16.398096084594727
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 19.913721084594727
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.040000000000000036
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.040000000000000036
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.09200000000000008
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 0.09200000000000008
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.028000000000000025
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.052000000000000046
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.02400000000000002
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.027999999999999917
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.027999999999999917
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.02400000000000002
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:48:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:48:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:49:21Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1324,
+   "time": "2026-12-22T17:48:35.914Z",
+   "key": "customer-29",
+   "value": "{\"orderId\":\"f4c57401-c4d8-486a-9c9a-ba0e8a2107b1\",\"customerId\":\"customer-29\",\"amount\":195.82,\"paymentRef\":\"pay-a22d975c-514d-405c-b2b5-18c8c57441f5\",\"placedAt\":\"2026-12-22T17:48:35.914082752Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1325,
+   "time": "2026-12-22T17:48:36.211Z",
+   "key": "customer-24",
+   "value": "{\"orderId\":\"3a0c7624-a326-475c-a364-58dc2e9929ae\",\"customerId\":\"customer-24\",\"amount\":179.46,\"paymentRef\":\"pay-afab10fb-1f82-4c5a-b478-9f04c8273470\",\"placedAt\":\"2026-12-22T17:48:36.211364822Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1326,
+   "time": "2026-12-22T17:48:36.720Z",
+   "key": "customer-47",
+   "value": "{\"orderId\":\"6ef6249f-d49f-4298-b243-c697693fb0ca\",\"customerId\":\"customer-47\",\"amount\":167.43,\"paymentRef\":\"pay-4f095be1-01ff-4c96-8263-be85bc7511d1\",\"placedAt\":\"2026-12-22T17:48:36.720025632Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1327,
+   "time": "2026-12-22T17:48:36.812Z",
+   "key": "customer-47",
+   "value": "{\"orderId\":\"7ba0fe64-afc3-448a-9924-dcfab78a9c93\",\"customerId\":\"customer-47\",\"amount\":164.9,\"paymentRef\":\"pay-849e3e93-e01d-4ef4-b0f1-d59d1347cdcd\",\"placedAt\":\"2026-12-22T17:48:36.811945444Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1328,
+   "time": "2026-12-22T17:48:36.910Z",
+   "key": "customer-36",
+   "value": "{\"orderId\":\"f77b6143-61fc-48e8-9e1c-236dc941a51d\",\"customerId\":\"customer-36\",\"amount\":43.97,\"paymentRef\":\"pay-666b3c59-fccc-4e4d-a81e-5ef41ec774e1\",\"placedAt\":\"2026-12-22T17:48:36.910623802Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1329,
+   "time": "2026-12-22T17:48:37.219Z",
+   "key": "customer-27",
+   "value": "{\"orderId\":\"a978e0d1-8ace-439b-a7d0-037a476093fa\",\"customerId\":\"customer-27\",\"amount\":92.24,\"paymentRef\":\"pay-01d422c7-f2e2-4bef-8397-f6ddfacc1eea\",\"placedAt\":\"2026-12-22T17:48:37.218927599Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1330,
+   "time": "2026-12-22T17:48:37.313Z",
+   "key": "customer-47",
+   "value": "{\"orderId\":\"4d56c288-2aed-4302-b4a9-15838c6bf327\",\"customerId\":\"customer-47\",\"amount\":108.96,\"paymentRef\":\"pay-9bfa833c-33cc-49f0-aec9-799bbe2a09bc\",\"placedAt\":\"2026-12-22T17:48:37.313099676Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1481,
+   "time": "2026-12-22T17:48:36.311Z",
+   "key": "customer-4",
+   "value": "{\"orderId\":\"3916659d-a880-4f86-8d91-6c264a74f213\",\"customerId\":\"customer-4\",\"amount\":8.3,\"paymentRef\":\"pay-d530fb28-665c-40db-8109-dc1aad6af7b9\",\"placedAt\":\"2026-12-22T17:48:36.310920004Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1482,
+   "time": "2026-12-22T17:48:36.412Z",
+   "key": "customer-15",
+   "value": "{\"orderId\":\"9499e05e-9208-4f35-bdcd-ab5e24d45474\",\"customerId\":\"customer-15\",\"amount\":134.89,\"paymentRef\":\"pay-4f57ffcf-5e4e-4a7b-99bd-f26ebb5b2a23\",\"placedAt\":\"2026-12-22T17:48:36.412608463Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1483,
+   "time": "2026-12-22T17:48:36.619Z",
+   "key": "customer-21",
+   "value": "{\"orderId\":\"9f85e7ae-1849-43b3-8c9b-2d94b745da3f\",\"customerId\":\"customer-21\",\"amount\":40.12,\"paymentRef\":\"pay-b0bccb11-0794-45cd-b2e3-5c45d80d5cd2\",\"placedAt\":\"2026-12-22T17:48:36.619914846Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1484,
+   "time": "2026-12-22T17:48:37.014Z",
+   "key": "customer-25",
+   "value": "{\"orderId\":\"3a0b9056-60aa-410e-9ef2-04778c3350e5\",\"customerId\":\"customer-25\",\"amount\":153.64,\"paymentRef\":\"pay-251e3142-7c8b-4487-92cf-f15fe1e45050\",\"placedAt\":\"2026-12-22T17:48:37.014613848Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1485,
+   "time": "2026-12-22T17:48:37.711Z",
+   "key": "customer-25",
+   "value": "{\"orderId\":\"881cc49d-eed5-4a28-855f-799053717780\",\"customerId\":\"customer-25\",\"amount\":174.08,\"paymentRef\":\"pay-135a32f1-4952-4d8c-8330-bbd311ea9c86\",\"placedAt\":\"2026-12-22T17:48:37.711592130Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1486,
+   "time": "2026-12-22T17:48:38.013Z",
+   "key": "customer-40",
+   "value": "{\"orderId\":\"378f5ccf-27eb-4027-b490-737aaaa5bfb5\",\"customerId\":\"customer-40\",\"amount\":96.12,\"paymentRef\":\"pay-b679703a-0c33-4c83-9116-90551e42bc73\",\"placedAt\":\"2026-12-22T17:48:38.012931320Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1487,
+   "time": "2026-12-22T17:48:38.411Z",
+   "key": "customer-20",
+   "value": "{\"orderId\":\"4b5f2126-a167-420d-8029-9b00e4206902\",\"customerId\":\"customer-20\",\"amount\":39.82,\"paymentRef\":\"pay-431e1667-6e7c-4d31-a8ff-e7c0b2cb765f\",\"placedAt\":\"2026-12-22T17:48:38.411298209Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1089,
+   "time": "2026-12-22T17:48:35.510Z",
+   "key": "customer-55",
+   "value": "{\"orderId\":\"e5cfc80c-3055-469d-9bf3-06be78663846\",\"customerId\":\"customer-55\",\"amount\":112.43,\"paymentRef\":\"pay-754704cf-00cf-4a10-9d1e-5d7620ab549a\",\"placedAt\":\"2026-12-22T17:48:35.510366528Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1090,
+   "time": "2026-12-22T17:48:36.110Z",
+   "key": "customer-38",
+   "value": "{\"orderId\":\"9f3c67d0-1153-4e6b-b19f-cb02f45e5012\",\"customerId\":\"customer-38\",\"amount\":191.76,\"paymentRef\":\"pay-6c4946b5-587c-4e51-9fd1-11f8015d9627\",\"placedAt\":\"2026-12-22T17:48:36.110053618Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1091,
+   "time": "2026-12-22T17:48:36.511Z",
+   "key": "customer-8",
+   "value": "{\"orderId\":\"ace3c2a6-8108-4654-be72-add8362d62ce\",\"customerId\":\"customer-8\",\"amount\":173.72,\"paymentRef\":\"pay-b12412af-c91c-4e33-93de-2c58598e1f51\",\"placedAt\":\"2026-12-22T17:48:36.511655569Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1092,
+   "time": "2026-12-22T17:48:37.112Z",
+   "key": "customer-46",
+   "value": "{\"orderId\":\"a5ef60e4-9a11-4806-b405-296577c88414\",\"customerId\":\"customer-46\",\"amount\":129.72,\"paymentRef\":\"pay-13133a4b-033a-4a50-9116-1b53136b6017\",\"placedAt\":\"2026-12-22T17:48:37.111939063Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1093,
+   "time": "2026-12-22T17:48:37.611Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"51fa4f37-6c23-40a3-84ff-25d3c4f290b4\",\"customerId\":\"customer-37\",\"amount\":74.73,\"paymentRef\":\"pay-e4f4ccf0-02b7-4976-9dae-37f8ae3f3386\",\"placedAt\":\"2026-12-22T17:48:37.611080551Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1094,
+   "time": "2026-12-22T17:48:37.912Z",
+   "key": "customer-56",
+   "value": "{\"orderId\":\"6a3a8cc4-ee75-4eb3-9d8d-b50ce9cd94e0\",\"customerId\":\"customer-56\",\"amount\":71.01,\"paymentRef\":\"pay-a281b0a0-09fb-4d23-b286-270aaf8fdc02\",\"placedAt\":\"2026-12-22T17:48:37.911987778Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1095,
+   "time": "2026-12-22T17:48:38.114Z",
+   "key": "customer-55",
+   "value": "{\"orderId\":\"ed30c0d7-7016-4625-b042-b7ddae167f39\",\"customerId\":\"customer-55\",\"amount\":22.16,\"paymentRef\":\"pay-c0fc8200-b3f5-497f-adaf-089e877fd587\",\"placedAt\":\"2026-12-22T17:48:38.114142794Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-0d8c2a",
+   "time": "2026-12-22T17:48:06.184037868Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-4ef253",
+   "time": "2026-12-22T17:48:06.193707428Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 956,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 51,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 951,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 47,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 950,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 42,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 955,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 37,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 949,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 35,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 953,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 34,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 957,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 33,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 952,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 33,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 954,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 33,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 948,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 32,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 3,
+    "rowsReadBySequentialScans": 1500000,
+    "indexScans": 3436,
+    "liveRows": 1499977
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 3436,
+    "liveRows": 3429
+   }
+  ],
+  "indexes": [
+   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

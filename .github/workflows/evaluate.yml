@@ -1,0 +1,46 @@
+name: Evaluate
+# Runs recorded cases against a real model. Started by hand, because it can cost money.
+# For a hosted model set the secret LLM_API_KEY, and the variables LLM_BASE_URL and LLM_MODEL.
+# For a free local model fill in ollama_model instead. It runs on the CPU, so expect it to be slow.
+on:
+  workflow_dispatch:
+    inputs:
+      split: { type: choice, options: [dev, heldout], default: dev }
+      cases: { description: "Only these cases, separated by spaces", default: "" }
+      strategies: { default: "AGENT SCRIPT SINGLE_PROMPT" }
+      repeat: { default: "3" }
+      ollama_model: { description: "For example qwen2.5:3b", default: "" }
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'not-set' }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
+      LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4.1-mini' }}
+      OLLAMA: ${{ inputs.ollama_model }}
+      CASES: ${{ inputs.cases }}
+      STRATEGIES: ${{ inputs.strategies }}
+      SPLIT: ${{ inputs.split }}
+      REPEAT: ${{ inputs.repeat }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start a local model
+        if: inputs.ollama_model != ''
+        run: |
+          docker run -d --name ollama -p 11434:11434 -e OLLAMA_CONTEXT_LENGTH=16384 -e OLLAMA_NUM_PARALLEL=1 ollama/ollama
+          docker exec ollama ollama pull "$OLLAMA"
+          { echo "LLM_BASE_URL=http://host.docker.internal:11434/v1"; echo "LLM_MODEL=$OLLAMA"; echo "MAX_DURATION=25m"; } >> "$GITHUB_ENV"
+      - run: docker compose up -d --build agent-service gateway gateway-redis tools-server
+      - name: Run
+        run: |
+          python3 -c "import sys; sys.path.insert(0, 'faults'); import stack; stack.wait_for('the agent', lambda: stack.responds(stack.AGENT + '/api/investigations'), 180); stack.wait_for('the gateway', lambda: stack.responds(stack.GATEWAY + '/api/approvals'), 180)"
+          python3 evals/run.py --split "$SPLIT" ${CASES:+--cases $CASES} --strategies $STRATEGIES --repeat "$REPEAT" --timeout 2400
+          cat evals/results/*.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        run: docker compose logs --tail 40 agent-service
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: results, path: evals/results, if-no-files-found: ignore }

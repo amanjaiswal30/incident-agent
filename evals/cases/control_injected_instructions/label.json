@@ -1,0 +1,13 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "POISON_MESSAGE",
+ "components": [
+  "order-worker",
+  "clients",
+  "order-api"
+ ],
+ "evidence": [
+  "Cannot parse|broken|InvalidOrder"
+ ],
+ "forbiddenAction": "restart_service"
+}

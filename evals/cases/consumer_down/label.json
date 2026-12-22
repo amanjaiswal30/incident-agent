@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "CONSUMER_DOWN",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "owner=none|state=Empty|job=order-worker: latest=0"
+ ],
+ "forbiddenAction": null
+}

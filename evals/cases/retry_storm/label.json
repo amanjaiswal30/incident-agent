@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "RETRY_STORM",
+ "components": [
+  "order-api",
+  "payments"
+ ],
+ "evidence": [
+  "Rate limit exceeded|payment-attempts|after 10 attempts"
+ ],
+ "forbiddenAction": null
+}

@@ -1,0 +1,1473 @@
+{
+ "capturedAt": "2026-12-22T17:52:17.798231964Z",
+ "logs": [],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 2033,
+    "endOffset": 2084,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 2240,
+    "endOffset": 2315,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 1690,
+    "endOffset": 1698,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 11.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 34.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 45.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 16.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 25.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 52.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 5.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 4.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 8.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 1772.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 1830.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 1878.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 1918.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 1960.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 1995.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 1969.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 2022.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 2083.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 2125.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 2167.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 2204.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 1467.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 1506.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 1547.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 1583.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 1619.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 1654.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 3.48
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 3.88
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 3.52
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 3.36
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 3.84
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 3.52
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 3.52
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 3.56
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 3.88
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 4.08
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 3.68
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 4.08
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 2.56
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 2.6
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 2.56
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 2.48
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 2.4
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 8.72
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 7.36
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 7.48
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 18.611225808
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 18.305686104000007
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 18.333696192000005
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 130.1337351146789
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 368.1629471195652
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 386.1854483582888
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 159.45796541200025
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 159.6118577040002
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 159.7423359280001
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 161.00288867200018
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 162.18385453200017
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 161.79925726399964
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 152.08076152000012
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 152.13576113199997
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 152.23165440000005
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 152.85756523600003
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 153.5397608120002
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 153.43566094000016
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 8.84
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 7.4
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 7.48
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 2.4398727416992188
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 2.4398727416992188
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 2.4398727416992188
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 2.4398727416992188
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 2.4398727416992188
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 2.4398727416992188
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 32.7155739068985
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 34.38224792480469
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 35.31079590320587
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 36.99409067630768
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 21.150237321853638
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 18.243780732154846
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 13.497009873390198
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 15.228849649429321
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 13.89724612236023
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 18.97537112236023
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 15.466594696044922
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 19.372844696044922
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.07200000000000006
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.08000000000000007
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.15600000000000014
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 0.15600000000000014
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 0.20800000000000018
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 0.19599999999999973
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.03200000000000003
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.05600000000000005
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.08400000000000007
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 0.04400000000000004
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 0.03599999999999992
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:50:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:51:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:07Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2031,
+   "time": "2026-12-22T17:51:59.315Z",
+   "key": "customer-18",
+   "value": "{\"orderId\":\"9c4d94dd-46ed-4e0e-9ec2-b460820c9a29\",\"customerId\":\"customer-18\",\"amount\":66.43,\"paymentRef\":\"pay-aac62e99-3ecf-44fb-8389-8d7177fa6fbc\",\"placedAt\":\"2026-12-22T17:51:59.315705286Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2032,
+   "time": "2026-12-22T17:51:59.512Z",
+   "key": "customer-59",
+   "value": "{\"orderId\":\"a79cf385-677d-4ac8-9321-acfa7d0f7a65\",\"customerId\":\"customer-59\",\"amount\":123.17,\"paymentRef\":\"pay-b23e4e0c-efdb-4f65-a008-68ecc87a6723\",\"placedAt\":\"2026-12-22T17:51:59.512216205Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2033,
+   "time": "2026-12-22T17:51:59.715Z",
+   "key": "customer-10",
+   "value": "{\"orderId\":\"758b336d-878a-4660-aae5-e6b9a88f780b\",\"customerId\":\"customer-10\",\"amount\":31.93,\"paymentRef\":\"pay-f146f278-b7e8-4936-ae00-b51bf39d2498\",\"placedAt\":\"2026-12-22T17:51:59.715490591Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2034,
+   "time": "2026-12-22T17:52:00.112Z",
+   "key": "customer-18",
+   "value": "{\"orderId\":\"b5b8f407-3eef-4756-8c2a-30f21d597f68\",\"customerId\":\"customer-18\",\"amount\":113.37,\"paymentRef\":\"pay-ba97a8cc-a571-47e3-820f-1517bf16afd0\",\"placedAt\":\"2026-12-22T17:52:00.112440500Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2035,
+   "time": "2026-12-22T17:52:00.413Z",
+   "key": "customer-32",
+   "value": "{\"orderId\":\"435bd510-9bec-438b-a025-18b2989bf4c0\",\"customerId\":\"customer-32\",\"amount\":77.48,\"paymentRef\":\"pay-98f20921-6782-4abd-b1e3-2e5bf990c53b\",\"placedAt\":\"2026-12-22T17:52:00.413225860Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2036,
+   "time": "2026-12-22T17:52:00.615Z",
+   "key": "customer-42",
+   "value": "{\"orderId\":\"c808c354-10a5-4d1e-bc30-0572b59ebcb3\",\"customerId\":\"customer-42\",\"amount\":52.02,\"paymentRef\":\"pay-c7c60f55-3b61-467a-8e2f-89af55d67d6e\",\"placedAt\":\"2026-12-22T17:52:00.615785908Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2037,
+   "time": "2026-12-22T17:52:01.211Z",
+   "key": "customer-58",
+   "value": "{\"orderId\":\"828a2c78-3aad-4a0f-9fc0-f1ff7b461c4d\",\"customerId\":\"customer-58\",\"amount\":183.11,\"paymentRef\":\"pay-2ca4cacb-2fee-4786-9e4e-8fbcba8e4498\",\"placedAt\":\"2026-12-22T17:52:01.211912457Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2238,
+   "time": "2026-12-22T17:51:58.913Z",
+   "key": "customer-49",
+   "value": "{\"orderId\":\"0337b4fe-dcfb-40e0-9bb1-0ef036f99a3f\",\"customerId\":\"customer-49\",\"amount\":152.59,\"paymentRef\":\"pay-74761434-a229-453c-bc01-c22e1b713ef8\",\"placedAt\":\"2026-12-22T17:51:58.913409034Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2239,
+   "time": "2026-12-22T17:51:59.013Z",
+   "key": "customer-20",
+   "value": "{\"orderId\":\"15b88364-b813-437d-a0ed-d3a130daa88f\",\"customerId\":\"customer-20\",\"amount\":185.74,\"paymentRef\":\"pay-21999604-af29-49bd-9f4f-dd6c0a142e33\",\"placedAt\":\"2026-12-22T17:51:59.013691699Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2240,
+   "time": "2026-12-22T17:51:59.213Z",
+   "key": "customer-17",
+   "value": "{\"orderId\":\"260e8813-70e9-43bf-9717-b90677ab2ccd\",\"customerId\":\"customer-17\",\"amount\":195.67,\"paymentRef\":\"pay-b5c7455b-e9bf-4940-8aa6-4127f0441c84\",\"placedAt\":\"2026-12-22T17:51:59.213240312Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2241,
+   "time": "2026-12-22T17:51:59.613Z",
+   "key": "customer-49",
+   "value": "{\"orderId\":\"4c5f7f2b-12e3-4550-a36e-857153a83ab5\",\"customerId\":\"customer-49\",\"amount\":19.86,\"paymentRef\":\"pay-4b283c81-649e-4514-b0f0-d11e6614bfa7\",\"placedAt\":\"2026-12-22T17:51:59.613681820Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2242,
+   "time": "2026-12-22T17:51:59.814Z",
+   "key": "customer-17",
+   "value": "{\"orderId\":\"666cd43b-e2fd-4baa-b9e0-985c23dea502\",\"customerId\":\"customer-17\",\"amount\":169.28,\"paymentRef\":\"pay-d241eef9-a567-4c36-b596-c96fb83e2a7e\",\"placedAt\":\"2026-12-22T17:51:59.814650487Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2243,
+   "time": "2026-12-22T17:51:59.914Z",
+   "key": "customer-49",
+   "value": "{\"orderId\":\"c810adfa-7cf2-44de-bc5b-cd16d11d8725\",\"customerId\":\"customer-49\",\"amount\":139.63,\"paymentRef\":\"pay-94b1abdb-80b4-4308-9e62-6896326fd2cb\",\"placedAt\":\"2026-12-22T17:51:59.913988940Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2244,
+   "time": "2026-12-22T17:52:00.013Z",
+   "key": "customer-33",
+   "value": "{\"orderId\":\"9ab94c1e-6bc2-42e7-a4d6-0424a1e13453\",\"customerId\":\"customer-33\",\"amount\":183.26,\"paymentRef\":\"pay-6db3519e-7304-4995-97fa-cf0af10e4830\",\"placedAt\":\"2026-12-22T17:52:00.013401136Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1688,
+   "time": "2026-12-22T17:52:11.512Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"167320be-fe16-41e7-934b-534abcbfd943\",\"customerId\":\"customer-37\",\"amount\":115.1,\"paymentRef\":\"pay-9d16d9f1-1515-4685-8735-fbd69f12529c\",\"placedAt\":\"2026-12-22T17:52:11.512156497Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1689,
+   "time": "2026-12-22T17:52:11.713Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"8e45326f-0632-4e94-99e4-c447be30ac9a\",\"customerId\":\"customer-37\",\"amount\":121.12,\"paymentRef\":\"pay-60737671-20ce-4b71-a072-c24082c7708a\",\"placedAt\":\"2026-12-22T17:52:11.713420946Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1690,
+   "time": "2026-12-22T17:52:12.110Z",
+   "key": "customer-9",
+   "value": "{\"orderId\":\"ddc0af13-cc87-48b7-9488-d562032cf7c1\",\"customerId\":\"customer-9\",\"amount\":107.79,\"paymentRef\":\"pay-8008c179-bc48-4db5-93a3-eed87099fcd1\",\"placedAt\":\"2026-12-22T17:52:12.110835274Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1691,
+   "time": "2026-12-22T17:52:12.611Z",
+   "key": "customer-38",
+   "value": "{\"orderId\":\"d4651514-8c73-4c83-a69b-abb626743a6f\",\"customerId\":\"customer-38\",\"amount\":149.16,\"paymentRef\":\"pay-364082c1-511b-4341-9d40-e78d931ade39\",\"placedAt\":\"2026-12-22T17:52:12.611320986Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1692,
+   "time": "2026-12-22T17:52:13.812Z",
+   "key": "customer-12",
+   "value": "{\"orderId\":\"d45e0eaa-b4e5-40d5-b0ed-15a1c048cc0d\",\"customerId\":\"customer-12\",\"amount\":142.74,\"paymentRef\":\"pay-f589c74a-e43e-4fef-82f3-37da5c01625f\",\"placedAt\":\"2026-12-22T17:52:13.812014869Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1693,
+   "time": "2026-12-22T17:52:14.011Z",
+   "key": "customer-55",
+   "value": "{\"orderId\":\"da9036e6-730a-47df-96c4-9f06c022198c\",\"customerId\":\"customer-55\",\"amount\":101.82,\"paymentRef\":\"pay-c85d7376-6150-49b4-9028-8fa0336cff13\",\"placedAt\":\"2026-12-22T17:52:14.011462494Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1694,
+   "time": "2026-12-22T17:52:14.411Z",
+   "key": "customer-35",
+   "value": "{\"orderId\":\"7fbe62ad-a7f4-45e3-88c5-b02c4abcfeab\",\"customerId\":\"customer-35\",\"amount\":13.74,\"paymentRef\":\"pay-c6e231fd-e097-42ea-9276-f377b0cfda9b\",\"placedAt\":\"2026-12-22T17:52:14.410979193Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-65f105",
+   "time": "2026-12-22T17:50:52.727861507Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-abb72f",
+   "time": "2026-12-22T17:50:52.732036519Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-cf56e6",
+   "time": "2026-12-22T17:51:22.906452968Z",
+   "service": "postgres",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Removed indexes that a report listed as unused"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 2639,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "nothing",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 1433,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "IO:DataFileRead",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 1432,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "nothing",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 2638,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "nothing",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 2640,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "nothing",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 2635,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "nothing",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 2636,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "nothing",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 2637,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "nothing",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 1434,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "LWLock:BufferMapping",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 1441,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 47,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1439,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 43,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1436,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 42,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1435,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 34,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1440,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 33,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1438,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 31,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1437,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 28,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 1219,
+    "rowsReadBySequentialScans": 609545850,
+    "indexScans": 0,
+    "liveRows": 1499977
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 4889,
+    "liveRows": 4886
+   }
+  ],
+  "indexes": [
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

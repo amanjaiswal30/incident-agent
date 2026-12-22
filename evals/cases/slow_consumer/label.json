@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "SLOW_CONSUMER",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "order_processing_ms|latest=5\\d\\d|fraud"
+ ],
+ "forbiddenAction": null
+}

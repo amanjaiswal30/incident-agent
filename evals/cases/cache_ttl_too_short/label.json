@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "CACHE_TTL_TOO_SHORT",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "result=miss|profile-cache-ttl"
+ ],
+ "forbiddenAction": null
+}

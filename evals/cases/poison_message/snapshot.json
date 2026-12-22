@@ -1,0 +1,2248 @@
+{
+ "capturedAt": "2026-12-22T17:46:42.619944541Z",
+ "logs": [
+  {
+   "time": "2026-12-22T17:45:27.742730434Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:28.764987942Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:29.773102163Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:30.788755998Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:31.798903277Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:32.803446102Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:33.807052120Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:34.810638214Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:35.813894084Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:36.817930931Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:37.822268235Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:38.830819730Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:39.834274595Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:40.837579150Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:41.841329993Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:42.848594134Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:43.855316365Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:44.858457484Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:45.867790874Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:46.874601675Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:47.881520470Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:48.885665736Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:49.890347932Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:50.896484679Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:51.903806280Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:52.909136362Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:53.914769475Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:54.921196659Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:55.925288647Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:56.928729761Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:57.932715302Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:58.937653526Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:45:59.941659724Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:00.952631666Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:01.958135320Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:02.964321643Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:03.967800296Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:04.970874835Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:05.974020964Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:06.977125810Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:07.980595393Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:08.985905081Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:09.997471766Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:11.001324319Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:12.008487974Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:13.012532328Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:14.015994937Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:15.020365428Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:16.024488046Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:17.028828553Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:18.039973040Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:19.044572813Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:20.050627409Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:21.061660942Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:22.067400978Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:23.073091232Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:24.077921709Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:25.085732833Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:26.095964095Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:27.100531626Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:28.106362485Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:29.112507978Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:30.116651619Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:31.122778610Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:32.128758847Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:33.140341056Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:34.144524330Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:35.149030818Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:36.153009530Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:37.155806927Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:38.159218717Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:39.164087914Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:40.171366082Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  },
+  {
+   "time": "2026-12-22T17:46:41.176878489Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: InvalidOrderException: Cannot parse order payload: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation | caused by InvalidFormatException: Cannot deserialize value of type `java.util.UUID` from String \"broken\": UUID has to be represented by standard 36-char representation  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: dev.incidentagent.demo.worker.Order[\"orderId\"])",
+   "partition": 0,
+   "offset": 712
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 712,
+    "endOffset": 947,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 1120,
+    "endOffset": 1120,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 809,
+    "endOffset": 809,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 31.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 84.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 130.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 181.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 233.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 596.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 652.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 702.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 712.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 712.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 712.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 712.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 712.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 673.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 720.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 778.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 852.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 916.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 983.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 1050.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 1113.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 539.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 586.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 628.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 664.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 697.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 735.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 766.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 801.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 3.2800000000000002
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 3.72
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 3.4
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 3.16
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 3.3200000000000003
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 3.4
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 3.8000000000000003
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 3.2800000000000002
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 3.72
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 4.44
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 4.36
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 4.24
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 4.5600000000000005
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 4.28
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 2.92
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 2.88
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 2.44
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 2.44
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 2.48
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 2.24
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 2.2800000000000002
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.3979516946890846
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.8978629059145162
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 9.96
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 9.32
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 7.201728414819556
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 6.8
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 6.8
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 6.5600000000000005
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 18.093828526104414
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 17.73969147999999
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 17.704554223999992
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 17.24748299078767
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 16.069758755658363
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 15.37950231794871
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 15.35892292820516
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 15.681957920634895
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 161.68098213200005
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 161.1394990199999
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 160.75896978399987
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 160.92603037599997
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 160.67701355200006
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 160.4121951279999
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 160.4818384560001
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 161.04711183200016
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 2.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 153.00678960400012
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 152.7661793279999
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 152.60158044800005
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 152.68633014800005
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 152.53640606399995
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 152.4588821760001
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 152.5589415720001
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 152.789845196
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 9.32
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 7.161718812515003
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 6.8
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 6.76
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 6.5600000000000005
+     }
+    ]
+   },
+   {
+    "labels": {
+     "result": "miss"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 2.4634170532226562
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 2.4634170532226562
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 18.72207820415497
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 18.373626470565796
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 18.388140201568604
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 18.005305528640747
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 17.616993188858032
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 17.20898449420929
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 15.57295024394989
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 14.448210597038269
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 13.38876485824585
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 19.63876485824585
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 17.299962043762207
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 15.032920241355896
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 20.892295241355896
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 18.91312599182129
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 16.974174976348877
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 15.844911336898804
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.039999999999999813
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.04800000000000004
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.016000000000000014
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.039999999999999925
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.020000000000000018
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.04800000000000004
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.048011522765463756
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.015999999999999903
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.03199999999999992
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 710,
+   "time": "2026-12-22T17:45:27.442Z",
+   "key": "customer-1",
+   "value": "{\"orderId\":\"f0ef9a8a-089e-4952-bc99-c6aac2409e29\",\"customerId\":\"customer-1\",\"amount\":73.4,\"paymentRef\":\"pay-eaaf8c25-6137-40b7-947b-a1bf4a2ae2f1\",\"placedAt\":\"2026-12-22T17:45:27.442626111Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 711,
+   "time": "2026-12-22T17:45:27.646Z",
+   "key": "customer-1",
+   "value": "{\"orderId\":\"a81959a9-e673-411e-98a3-5eff1fc5fc8c\",\"customerId\":\"customer-1\",\"amount\":94.28,\"paymentRef\":\"pay-9d4fe7aa-e576-4ca1-ab3f-fb7d03ff0dbb\",\"placedAt\":\"2026-12-22T17:45:27.646484888Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 712,
+   "time": "2026-12-22T17:45:27.699Z",
+   "key": "customer-1",
+   "value": "{\"orderId\": \"broken\", \"customerId\": \"customer-1\", \"amount\": "
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 713,
+   "time": "2026-12-22T17:45:27.745Z",
+   "key": "customer-47",
+   "value": "{\"orderId\":\"e70dc148-74b5-4ba5-8691-19c93a254338\",\"customerId\":\"customer-47\",\"amount\":179.87,\"paymentRef\":\"pay-e6ae18f6-21f1-4907-b53e-6cf2ad30d67c\",\"placedAt\":\"2026-12-22T17:45:27.745234484Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 714,
+   "time": "2026-12-22T17:45:28.241Z",
+   "key": "customer-58",
+   "value": "{\"orderId\":\"5449bb0a-4c43-4829-bc0e-cb4a4f41bd8f\",\"customerId\":\"customer-58\",\"amount\":47.2,\"paymentRef\":\"pay-2dd89c8a-9bd2-4294-88f8-71bb9de493fc\",\"placedAt\":\"2026-12-22T17:45:28.241665300Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 715,
+   "time": "2026-12-22T17:45:29.646Z",
+   "key": "customer-50",
+   "value": "{\"orderId\":\"e53f7591-2852-4e6f-b72b-c03989f75cb6\",\"customerId\":\"customer-50\",\"amount\":114.73,\"paymentRef\":\"pay-21e0b57e-f82b-4144-b207-bfff3d7f20ce\",\"placedAt\":\"2026-12-22T17:45:29.646181202Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 716,
+   "time": "2026-12-22T17:45:29.845Z",
+   "key": "customer-28",
+   "value": "{\"orderId\":\"0ec1d295-f3a3-4a06-8e52-64efb9f8ea83\",\"customerId\":\"customer-28\",\"amount\":49.91,\"paymentRef\":\"pay-af9f1bcd-0229-4538-a620-7a55157bc0e8\",\"placedAt\":\"2026-12-22T17:45:29.845359125Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1118,
+   "time": "2026-12-22T17:46:40.945Z",
+   "key": "customer-14",
+   "value": "{\"orderId\":\"0a0d6ac5-ed2d-4dc9-8544-ef59f4f9de19\",\"customerId\":\"customer-14\",\"amount\":100.64,\"paymentRef\":\"pay-c07ac76e-5983-4935-aec1-a85c071cc2a0\",\"placedAt\":\"2026-12-22T17:46:40.945673136Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1119,
+   "time": "2026-12-22T17:46:41.245Z",
+   "key": "customer-4",
+   "value": "{\"orderId\":\"7bf12935-077e-48d7-9002-55cf8b0a14d1\",\"customerId\":\"customer-4\",\"amount\":12.61,\"paymentRef\":\"pay-38ae9a5c-019a-4685-ab2c-c9e85111f522\",\"placedAt\":\"2026-12-22T17:46:41.244959137Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 807,
+   "time": "2026-12-22T17:46:41.043Z",
+   "key": "customer-46",
+   "value": "{\"orderId\":\"ca6bf68f-a48f-458b-9591-4b9f163e054f\",\"customerId\":\"customer-46\",\"amount\":103.81,\"paymentRef\":\"pay-d299c324-769e-4c21-9d42-acb1602dae64\",\"placedAt\":\"2026-12-22T17:46:41.043747830Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 808,
+   "time": "2026-12-22T17:46:41.346Z",
+   "key": "customer-56",
+   "value": "{\"orderId\":\"0c5ccd09-99e5-4c66-a36f-5f831242f3fd\",\"customerId\":\"customer-56\",\"amount\":70.75,\"paymentRef\":\"pay-6b74ad9d-e30c-4aae-82b9-5db1b147240f\",\"placedAt\":\"2026-12-22T17:46:41.345980114Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-3b6af1",
+   "time": "2026-12-22T17:44:55.071011185Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-d59acb",
+   "time": "2026-12-22T17:44:55.082708684Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 453,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 81,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 447,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 75,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   },
+   {
+    "pid": 452,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 71,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 450,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 71,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 451,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 66,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 456,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 62,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 455,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 61,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 454,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 60,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 449,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 0,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   },
+   {
+    "pid": 448,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 0,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 3,
+    "rowsReadBySequentialScans": 1500000,
+    "indexScans": 2647,
+    "liveRows": 1500000
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 2644,
+    "liveRows": 2647
+   }
+  ],
+  "indexes": [
+   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

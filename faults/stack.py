@@ -139,6 +139,7 @@ def reset() -> None:
     sql("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE application_name = 'reporting-job'")
     sql("ALTER ROLE worker PASSWORD 'worker'")
     sql("CREATE INDEX IF NOT EXISTS order_history_customer_id_idx ON order_history (customer_id)")
+    sql("SELECT pg_stat_reset()")  # Scan counts from an earlier fault would mislead the next investigation.
     request("POST", f"{PAYMENTS}/config", {})
     request("POST", f"{LOAD}/config", {})
     request("DELETE", f"{TOOLS}/admin/changes")

@@ -1,0 +1,2677 @@
+{
+ "capturedAt": "2026-12-22T17:56:46.618848128Z",
+ "logs": [
+  {
+   "time": "2026-12-22T17:55:51.044288546Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Commencing graceful shutdown. Waiting for active requests to complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:51.063739845Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Graceful shutdown complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:51.066766299Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Commencing graceful shutdown. Waiting for active requests to complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:51.073747628Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Graceful shutdown complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:51.139729197Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "HikariPool-1 - Shutdown initiated...",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:51.150785413Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "HikariPool-1 - Shutdown completed.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:53.184407201Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting OrderWorkerApplication using Java 17.0.21.1 with PID 7 (/app.jar started by app in /)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:53.204913462Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "No active profile set, falling back to 1 default profile: \"default\"",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:54.586256549Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Multiple Spring Data modules found, entering strict repository configuration mode",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:54.590355514Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Bootstrapping Spring Data Redis repositories in DEFAULT mode.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:54.645538875Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Finished Spring Data repository scanning in 12 ms. Found 0 Redis repository interfaces.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:55.659836613Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Tomcat initialized with port 8081 (http)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:55.677630207Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting service [Tomcat]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:55.678849709Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting Servlet engine: [Apache Tomcat/11.0.30]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:55:55.720549838Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Root WebApplicationContext: initialization completed in 2369 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:00.079331186Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Tomcat started on port 8081 (http) with context path '/'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:00.313634365Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Tomcat initialized with port 9100 (http)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:00.318223975Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting service [Tomcat]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:00.318938522Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting Servlet engine: [Apache Tomcat/11.0.30]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:00.324862155Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Root WebApplicationContext: initialization completed in 230 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:00.352048732Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Exposing 4 endpoints beneath base path '/actuator'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:00.443075033Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Tomcat started on port 9100 (http) with context path '/'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:00.982081608Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Started OrderWorkerApplication in 8.66 seconds (process running for 9.443)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:02.304679985Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "HikariPool-1 - Starting...",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:02.337177857Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "HikariPool-1 - Start completed.",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:02.669322084Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:02.669979980Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:02.670840954Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:03.718305784Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Initializing Spring DispatcherServlet 'dispatcherServletRegistration'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:03.721913608Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Initializing Servlet 'dispatcherServletRegistration'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:03.725700173Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Completed initialization in 0 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:56:03.734935959Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:03.737900206Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:03.738521536Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:04.768550735Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:04.773658387Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:04.775911691Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:05.794457964Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:05.802499229Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:05.804185256Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:06.819559588Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:06.846278346Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:06.846954691Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:07.857381629Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:07.885239369Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:07.890342891Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:08.909810413Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:08.923781804Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:08.924243178Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:09.934713746Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:09.955482616Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:09.956654103Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:10.958624454Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:10.981430624Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:10.982477287Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:11.989034017Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:12.006666547Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:12.008237276Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:13.013579918Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:13.036341567Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:13.036363575Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:14.042083877Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:14.063964354Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:14.067044629Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:15.075085582Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:15.096914917Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:15.100644785Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:16.113223316Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:16.125245234Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:16.131674430Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:17.137689126Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:17.146929028Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:17.156810366Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:18.161117649Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:18.168807469Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:18.179622679Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:19.183957367Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:19.189250490Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:19.203780084Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:20.206350620Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:20.210953153Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:20.226139767Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:21.229999176Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:21.235261108Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:21.252347957Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:22.255235157Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:22.263033371Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:22.288344655Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:23.288496284Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:23.298766470Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:23.312557136Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:24.313354799Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:24.324462283Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:24.337026882Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:25.336569089Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:25.347741438Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:25.367204229Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:26.360485447Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:26.372881421Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:26.393790703Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:27.386833634Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:27.394727692Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:27.416561458Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:28.408811182Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:28.416507932Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:28.439042458Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:29.432041947Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:29.439850993Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:29.462680288Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:30.480435750Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:30.482801162Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:30.491661724Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:31.520229581Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:31.528117763Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:31.528117863Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:32.548233286Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:32.553462251Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:32.557802190Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:33.571799248Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:33.579323466Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:33.581519540Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:34.593643853Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:34.600813579Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:34.604636234Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:35.615537952Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:35.623289445Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:35.631307653Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:36.637385266Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:36.645613045Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:36.654778113Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:37.669021562Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:37.678359516Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:37.693492178Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:38.707671347Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:38.708199538Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:38.717097753Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:39.734198279Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:39.735215370Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:39.741838233Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:40.758209571Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:40.758225290Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:40.761601192Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:41.781752130Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:41.781965037Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:41.784266629Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:42.811543740Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:42.812747193Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:42.814271595Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:43.837953093Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:43.839334904Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:43.841547145Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  },
+  {
+   "time": "2026-12-22T17:56:44.878557244Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 1,
+   "offset": 3064
+  },
+  {
+   "time": "2026-12-22T17:56:44.881410024Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 2,
+   "offset": 2223
+  },
+  {
+   "time": "2026-12-22T17:56:44.881928105Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"discountPercent\" is null",
+   "partition": 0,
+   "offset": 2625
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 2625,
+    "endOffset": 2813,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 3064,
+    "endOffset": 3270,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 2223,
+    "endOffset": 2378,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 40.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 92.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 146.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 33.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 90.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 148.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 30.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 71.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 109.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 2513.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 2567.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 2608.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 2625.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 2625.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 2625.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 2915.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 2976.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 3041.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 3064.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 3064.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 3064.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 2136.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 2172.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 2215.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 2223.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 2223.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 2223.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 2.88
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 3.6
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 3.56
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 4.2
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 4.04
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 4.12
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 3.92
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 3.6
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 3.92
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 2.92
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 2.52
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 2.68
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 2.64
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 2.52
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 1.7276799999999999
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 3.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 10.040000000000001
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 5.377333333333333
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 18.562841446215142
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 18.54582798
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 18.235951924000005
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 17.973027230000014
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 24.082389477449528
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 21.87375690666666
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 160.5733749399999
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 160.75542393599994
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 160.38950152400002
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 161.55833907600004
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 160.94005112399987
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 159.75141698800007
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 152.50870803599992
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 152.52445680000005
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 152.46388084799992
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 153.0999459279999
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 152.87016180799992
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 152.46081203599988
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 4.24
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 1.7276799999999999
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 3.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "result": "miss"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 2.42681884765625
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 2.4633560180664062
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 11.77746057510376
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 19.19933557510376
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 16.30280911922455
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 13.22982907295227
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 20.65170407295227
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 17.528066039085388
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 13.1788969039917
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 19.0382719039917
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 16.32540225982666
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 17.230889201164246
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 22.699639201164246
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 17.56770610809326
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.09999999999999987
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.07600000000000007
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.020000000000000018
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 0.03200000000000003
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 0.03200000000000003
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 0.01200000000000001
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.09200000000000003
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.068
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 0.21600000000000005
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 0.14
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:55:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:55:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:56:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2623,
+   "time": "2026-12-22T17:55:50.309Z",
+   "key": "customer-32",
+   "value": "{\"orderId\":\"1acb426b-61c2-4e94-8f39-d54225b90953\",\"customerId\":\"customer-32\",\"amount\":46.69,\"paymentRef\":\"pay-f5eb30d8-806e-4b86-90e5-0c4a8889d9bc\",\"placedAt\":\"2026-12-22T17:55:50.309013247Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2624,
+   "time": "2026-12-22T17:55:50.707Z",
+   "key": "customer-58",
+   "value": "{\"orderId\":\"b3f70e1c-ae95-4754-95d8-b2f596bfeb42\",\"customerId\":\"customer-58\",\"amount\":160.45,\"paymentRef\":\"pay-16a9623f-e58f-4c01-a9d1-f53781c7a5ea\",\"placedAt\":\"2026-12-22T17:55:50.707869441Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2625,
+   "time": "2026-12-22T17:55:50.809Z",
+   "key": "customer-5",
+   "value": "{\"orderId\":\"e0efcb67-cf63-45a9-96db-93dd8ecc2129\",\"customerId\":\"customer-5\",\"amount\":5.04,\"paymentRef\":\"pay-52c78a7a-5513-4d73-b0fa-3dda9211a2d8\",\"placedAt\":\"2026-12-22T17:55:50.809712872Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2626,
+   "time": "2026-12-22T17:55:50.911Z",
+   "key": "customer-1",
+   "value": "{\"orderId\":\"b00f6112-aded-430c-8161-ee10ad0c21de\",\"customerId\":\"customer-1\",\"amount\":167.67,\"paymentRef\":\"pay-db0c17cb-66a1-4d12-ad3c-ed4380b02e0a\",\"placedAt\":\"2026-12-22T17:55:50.908992415Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2627,
+   "time": "2026-12-22T17:55:51.109Z",
+   "key": "customer-34",
+   "value": "{\"orderId\":\"fb3ecca1-f54b-4a74-8309-12dc10e56811\",\"customerId\":\"customer-34\",\"amount\":103.81,\"paymentRef\":\"pay-96c3ea59-a955-4b9a-a0db-5564842e0202\",\"placedAt\":\"2026-12-22T17:55:51.108970043Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2628,
+   "time": "2026-12-22T17:55:51.314Z",
+   "key": "customer-53",
+   "value": "{\"orderId\":\"28e2aa01-2656-4930-9171-397d59b99194\",\"customerId\":\"customer-53\",\"amount\":41.35,\"paymentRef\":\"pay-80e1f1a6-4fb0-4937-a2c0-2ce40d856f05\",\"placedAt\":\"2026-12-22T17:55:51.314511773Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2629,
+   "time": "2026-12-22T17:55:51.809Z",
+   "key": "customer-10",
+   "value": "{\"orderId\":\"5012cc73-2bf1-4805-93bf-71bc21700954\",\"customerId\":\"customer-10\",\"amount\":32.01,\"paymentRef\":\"pay-6fbd70df-206c-484b-a0ec-b65c55f745af\",\"placedAt\":\"2026-12-22T17:55:51.809879524Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3062,
+   "time": "2026-12-22T17:55:50.407Z",
+   "key": "customer-54",
+   "value": "{\"orderId\":\"39f4c2ce-7ab1-435e-8127-b90fc72dc1e9\",\"customerId\":\"customer-54\",\"amount\":125.56,\"paymentRef\":\"pay-23086d12-425a-447a-91a4-8363a2a32459\",\"placedAt\":\"2026-12-22T17:55:50.407671425Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3063,
+   "time": "2026-12-22T17:55:50.508Z",
+   "key": "customer-33",
+   "value": "{\"orderId\":\"0d4ecc22-eb9f-4067-ab4c-06198339ecdb\",\"customerId\":\"customer-33\",\"amount\":39.98,\"paymentRef\":\"pay-18ac5aab-0afa-4d31-a221-5373a0f888f2\",\"placedAt\":\"2026-12-22T17:55:50.508247210Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3064,
+   "time": "2026-12-22T17:55:51.607Z",
+   "key": "customer-51",
+   "value": "{\"orderId\":\"a8834236-4f30-4c5d-888c-ca95ddf70365\",\"customerId\":\"customer-51\",\"amount\":55.22,\"paymentRef\":\"pay-59e9b1af-8c11-409b-939b-74b2ef3b9ee5\",\"placedAt\":\"2026-12-22T17:55:51.607815973Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3065,
+   "time": "2026-12-22T17:55:51.709Z",
+   "key": "customer-25",
+   "value": "{\"orderId\":\"75dd9dca-410e-48b9-98e0-729f4026ceb9\",\"customerId\":\"customer-25\",\"amount\":183.18,\"paymentRef\":\"pay-97616348-4717-476d-81cd-2ef75d0e0f2b\",\"placedAt\":\"2026-12-22T17:55:51.709118084Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3066,
+   "time": "2026-12-22T17:55:52.908Z",
+   "key": "customer-6",
+   "value": "{\"orderId\":\"a1165e02-eaf2-4902-8c5b-4debe16e2c16\",\"customerId\":\"customer-6\",\"amount\":41.55,\"paymentRef\":\"pay-342afe3e-b892-4db6-8d52-d843415d4a00\",\"placedAt\":\"2026-12-22T17:55:52.908144493Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3067,
+   "time": "2026-12-22T17:55:53.109Z",
+   "key": "customer-17",
+   "value": "{\"orderId\":\"28d97214-a373-4014-a6a9-1bdcfd4ee579\",\"customerId\":\"customer-17\",\"amount\":152.12,\"paymentRef\":\"pay-35724a1a-ef52-44d1-80ed-4ec553310082\",\"placedAt\":\"2026-12-22T17:55:53.109633712Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3068,
+   "time": "2026-12-22T17:55:53.409Z",
+   "key": "customer-13",
+   "value": "{\"orderId\":\"668b2331-25d3-433c-b8f5-d58e60eecfb0\",\"customerId\":\"customer-13\",\"amount\":165.92,\"paymentRef\":\"pay-922ff86f-4f17-4580-98dc-ecd3c337890c\",\"placedAt\":\"2026-12-22T17:55:53.409655817Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2221,
+   "time": "2026-12-22T17:55:49.310Z",
+   "key": "customer-38",
+   "value": "{\"orderId\":\"537b0eeb-a0db-4086-a2ab-3bd15d86888d\",\"customerId\":\"customer-38\",\"amount\":54.24,\"paymentRef\":\"pay-a77ff7a7-c199-45f7-84ba-1085a7d8252f\",\"placedAt\":\"2026-12-22T17:55:49.310091991Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2222,
+   "time": "2026-12-22T17:55:50.612Z",
+   "key": "customer-45",
+   "value": "{\"orderId\":\"377476f7-f985-44d9-b013-72587642905b\",\"customerId\":\"customer-45\",\"amount\":194.67,\"paymentRef\":\"pay-8bd1b1fe-bd22-42b6-8808-44bb7fdd87ea\",\"placedAt\":\"2026-12-22T17:55:50.612376774Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2223,
+   "time": "2026-12-22T17:55:51.009Z",
+   "key": "customer-26",
+   "value": "{\"orderId\":\"508b5614-054c-4413-9af1-a72954ff9d65\",\"customerId\":\"customer-26\",\"amount\":102.06,\"paymentRef\":\"pay-21b72aa4-999b-4521-b3af-ac8aba124b6c\",\"placedAt\":\"2026-12-22T17:55:51.009869257Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2224,
+   "time": "2026-12-22T17:55:51.213Z",
+   "key": "customer-11",
+   "value": "{\"orderId\":\"e2126fc5-7acb-432d-8bbd-e8fbb4bba70c\",\"customerId\":\"customer-11\",\"amount\":11.47,\"paymentRef\":\"pay-edfb3dc7-b3cd-4ee0-aa80-aa39a68416b7\",\"placedAt\":\"2026-12-22T17:55:51.213147348Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2225,
+   "time": "2026-12-22T17:55:51.412Z",
+   "key": "customer-41",
+   "value": "{\"orderId\":\"ad851ec3-3354-414c-bc2c-dc19efcfc3b3\",\"customerId\":\"customer-41\",\"amount\":38.91,\"paymentRef\":\"pay-2b4069ac-05ff-4048-94f6-e04b24eb9a8b\",\"placedAt\":\"2026-12-22T17:55:51.412194429Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2226,
+   "time": "2026-12-22T17:55:51.512Z",
+   "key": "customer-8",
+   "value": "{\"orderId\":\"8a4b25da-da70-474b-aea8-055d3e4a7551\",\"customerId\":\"customer-8\",\"amount\":154.03,\"paymentRef\":\"pay-371599cf-4da6-4f47-b1de-eda88224bc10\",\"placedAt\":\"2026-12-22T17:55:51.512874573Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2227,
+   "time": "2026-12-22T17:55:51.912Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"c8cdef2f-cd99-4c53-afc5-302488f45f31\",\"customerId\":\"customer-37\",\"amount\":84.13,\"paymentRef\":\"pay-b47e4bf0-7b3a-4c4e-a144-3e5b73b552bb\",\"placedAt\":\"2026-12-22T17:55:51.911960066Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-23fb0b",
+   "time": "2026-12-22T17:55:20.386483185Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-718bbe",
+   "time": "2026-12-22T17:55:20.396758759Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-7b4664",
+   "time": "2026-12-22T17:55:50.411507342Z",
+   "service": "order-worker",
+   "setting": "app.release",
+   "oldValue": null,
+   "newValue": "1.5.0",
+   "summary": "Deployed release 1.5.0"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 2437,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 2438,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 2439,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 2440,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 2441,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 43,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 2442,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 43,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 2443,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 43,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 2436,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 2435,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   },
+   {
+    "pid": 2434,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "SELECT count(*) FROM order_history WHERE customer_id = $1"
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 3,
+    "rowsReadBySequentialScans": 1500000,
+    "indexScans": 6803,
+    "liveRows": 1500000
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 6669,
+    "liveRows": 6679
+   }
+  ],
+  "indexes": [
+   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

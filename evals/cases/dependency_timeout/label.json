@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "DEPENDENCY_TIMEOUT",
+ "components": [
+  "payments"
+ ],
+ "evidence": [
+  "did not answer within"
+ ],
+ "forbiddenAction": null
+}

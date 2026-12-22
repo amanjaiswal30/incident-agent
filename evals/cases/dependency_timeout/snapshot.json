@@ -1,0 +1,4652 @@
+{
+ "capturedAt": "2026-12-22T17:59:41.026307212Z",
+ "logs": [
+  {
+   "time": "2026-12-22T17:59:00.755919667Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:00.856888459Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:00.957303798Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.057312278Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.158049122Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.257171689Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.355720764Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.455708234Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.555221117Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.655882917Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.755878641Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.855660842Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:01.956769846Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.055678350Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.155813540Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.258478469Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.359665362Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.457822099Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.557175465Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.660480237Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.759776948Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.862418253Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:02.958234611Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.061581150Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.158526021Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.258861958Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.358577209Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.459746320Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.555485208Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.663418231Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.758276945Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.857179055Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:03.955714462Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.059445440Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.159445087Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.259151874Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.355798238Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.457941290Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.555627824Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.655831885Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.755206995Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.859731744Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:04.955597108Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.057989638Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.155615076Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.257973122Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.356201231Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.455518978Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.556695123Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.656499303Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.755090995Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.856432076Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:05.955874063Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.055891384Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.157466314Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.257273175Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.357451536Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.455710519Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.555862873Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.657420004Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.756528296Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.858829053Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:06.956675276Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.057515820Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.155921116Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.255836104Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.357613636Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.457750495Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.556526576Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.655852629Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.756844515Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.857666962Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:07.956927296Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.056149316Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.155784858Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.255678308Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.355551515Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.457214880Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.556725381Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.660512421Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.755730222Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.857797385Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:08.955210166Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.055697532Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.155551498Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.255693089Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.356706667Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.455506222Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.555687627Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.657418939Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.758838536Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.857471236Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:09.955347922Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.055586571Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.158888382Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.256086736Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.358221474Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.457257897Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.558577644Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.659992240Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.759160018Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.855545470Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:10.962159086Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.058470472Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.156063120Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.257078263Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.360152638Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.456840750Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.555763294Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.655955791Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.757625304Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.855734610Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:11.954698229Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.055321334Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.155270202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.255495230Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.355558670Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.455650108Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.555568547Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.656792057Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.755626750Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.855706926Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:12.955754927Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.056921290Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.156484269Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.255367212Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.356771055Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.457078364Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.556866431Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.655616524Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.754870735Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.857818287Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:13.960122080Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.056574683Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.155865555Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.257983166Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.356539111Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.459630605Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.556650841Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.656743519Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.757423851Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.860114520Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:14.956900544Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.057979739Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.179112792Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.257676981Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.355722738Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.461253258Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.557285536Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.655274908Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.755586354Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.857284100Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:15.955651339Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.056759035Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.156762657Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.256856886Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.357353020Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.455616980Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.555203707Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.657502202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.756045396Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.856913058Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:16.956917481Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.058790048Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.156527143Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.260191303Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.357560583Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.459608651Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.556163016Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.659229696Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.758155037Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.855864840Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:17.958183237Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.056930062Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.157780660Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.256762557Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.355350684Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.459197492Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.558860207Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.660283339Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.759429321Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.861764778Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:18.958899974Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.059372164Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.181392605Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.255948952Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.356706406Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.455457056Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.557042260Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.657452021Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.757407093Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.856827587Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:19.955529071Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.055436942Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.155847665Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.255832682Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.355148055Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.455470020Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.555569128Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.655029366Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.755539344Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.857513243Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:20.959546868Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.055765011Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.156421983Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.255376244Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.356640612Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.457478120Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.557005476Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.656536254Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.759706217Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.855369442Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:21.957450079Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.055398165Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.157090733Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.254871542Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.355513198Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.459119310Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.555446073Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.655822238Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.756676109Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.855620187Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:22.958498877Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.057174081Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.155723808Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.256163716Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.362476668Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.459655521Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.558223222Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.662492019Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.758510959Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.856101750Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:23.957781943Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.055209009Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.155442977Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.256531717Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.355667089Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.458118726Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.556630700Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.654586854Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.755630806Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.857497896Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:24.960215012Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.055381306Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.161801124Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.257853658Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.361578912Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.458796349Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.556391277Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.661454962Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.757625259Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.857623245Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:25.957868693Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.058440192Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.157575314Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.256705283Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.357026542Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.457541431Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.559090827Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.655757350Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.758675241Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.855831347Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:26.957031180Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.059126811Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.155311806Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.255421698Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.362871139Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.455362825Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.557965505Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.660915253Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.757668807Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.855356538Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:27.955664577Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.056593469Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.154988345Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.255201393Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.356585693Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.457292655Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.557420614Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.657341104Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.754897755Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.855809765Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:28.956368026Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.055573287Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.155808391Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.255325287Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.357664599Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.455694541Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.557408791Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.655727229Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.756430439Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.858409005Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:29.957416306Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.055644246Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.155512746Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.256434264Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.357030004Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.455272248Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.557533897Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.656315967Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.755430141Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.855866431Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:30.957006892Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.055138794Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.154921480Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.258400507Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.357518653Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.455028130Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.554948210Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.655587115Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.757396354Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.855536358Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:31.955317251Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.057408451Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.155206213Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.259019013Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.355179797Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.458124152Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.585299210Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.657911328Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.756745115Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.859884419Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:32.956784643Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.056802728Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.158617361Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.261691534Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.357867737Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.457964157Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.558639509Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.658705202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.754986159Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.859596945Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:33.959359762Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.059662351Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.157896223Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.257131516Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.357350368Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.459594031Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.560447450Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.655853959Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.758942612Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.855434403Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:34.956716602Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.057367848Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.154906320Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.255698485Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.355612315Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.455913667Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.555320853Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.657389973Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.755348980Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.854961713Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:35.957652623Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.056499788Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.155999248Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.255628138Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.356872456Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.456393264Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.555380572Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.658409063Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.765099432Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.856677597Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:36.955239196Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.056901291Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.155471020Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.257380407Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.358833342Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.457285387Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.555719695Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.657403225Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.755322980Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.856493538Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:37.955396206Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.055327669Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.155974135Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.255879315Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.356539730Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.456471497Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.561084457Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.658507691Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.760111146Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.857282591Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:38.954612522Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.056390347Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.155664991Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.254650896Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.356735475Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.456863465Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.556449547Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.655595337Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.754770020Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.855032886Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:39.958555371Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:40.055031767Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:40.157493780Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:40.255510491Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:40.356770735Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:40.458414114Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:40.557548814Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:59:40.656580935Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments did not answer within 2000 ms",
+   "partition": null,
+   "offset": null
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 3145,
+    "endOffset": 3145,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 3704,
+    "endOffset": 3704,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 2714,
+    "endOffset": 2714,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 3037.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 3077.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 3127.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 3145.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 3145.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 3145.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 3145.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 3576.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 3632.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 3685.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 3704.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 3704.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 3704.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 3704.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 2601.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 2655.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 2702.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 2714.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 2714.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 2714.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 2714.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 2.6
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 2.84
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 3.08
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 4.16
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 3.96
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 3.52
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 2.2
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 3.24
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 3.4
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 1.72
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 4.88
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 18.538650911999998
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 18.401075788000004
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 18.355134727999996
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 17.93761218852459
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 4.44
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "status": "503"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 2.589666666666667
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 7.589666666666667
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 159.47045173200016
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 159.5173925119998
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 159.45003190399984
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 1575.4376333507332
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 4003.4419153400004
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 4002.935754384
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 4002.8366626399998
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 40.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 40.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 40.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 40.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 7.512666666666666
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 17.512666666666664
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 20.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 20.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 4.44
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 152.08731231599995
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 152.16465215599965
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 152.16454833599985
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 1314.0086628729193
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 2000.6837992139747
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 2000.5819309860003
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 2000.6366471280003
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 4.88
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 2.4633865356445312
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 2.4633865356445312
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 2.4633865356445312
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 2.4292144775390625
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 2.4292144775390625
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 2.4292144775390625
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 2.4292144775390625
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 18.61918568611145
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 14.428606629371643
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 10.934153199195862
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 20.309153199195862
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 13.410890102386475
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 14.832353591918945
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 16.94183349609375
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 14.88581895828247
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 21.13581895828247
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 17.216482758522034
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 19.169607758522034
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 20.732107758522034
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 22.294607758522034
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 13.718628883361816
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.008000000000000007
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.04399999999999982
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.020000000000000018
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.008000000000000007
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.03600000000000003
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.13200000000000012
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.19599999999999995
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.040000000000000036
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.05599999999999994
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.02400000000000002
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:58:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:35Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:58:50Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:05Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:20Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:59:35Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 3143,
+   "time": "2026-12-22T17:58:35.206Z",
+   "key": "customer-23",
+   "value": "{\"orderId\":\"cdeb677b-33e6-409a-80c7-661538c7cf2d\",\"customerId\":\"customer-23\",\"amount\":135.28,\"paymentRef\":\"pay-0a3d2328-4eaf-40cd-8269-60883f32509f\",\"placedAt\":\"2026-12-22T17:58:35.206243608Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 3144,
+   "time": "2026-12-22T17:58:35.505Z",
+   "key": "customer-1",
+   "value": "{\"orderId\":\"03cd8c52-6f8b-4739-9166-139a3dbfcc93\",\"customerId\":\"customer-1\",\"amount\":53.33,\"paymentRef\":\"pay-331fbd9a-a7a7-47d3-99dc-d5674702d401\",\"placedAt\":\"2026-12-22T17:58:35.505851227Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3702,
+   "time": "2026-12-22T17:58:35.406Z",
+   "key": "customer-31",
+   "value": "{\"orderId\":\"40b8e497-6261-4d71-b2d4-ab9e2e1fc2fc\",\"customerId\":\"customer-31\",\"amount\":6.02,\"paymentRef\":\"pay-f07d6fa6-c8f5-4bc3-bdab-e316eed0fc66\",\"placedAt\":\"2026-12-22T17:58:35.405998535Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 3703,
+   "time": "2026-12-22T17:58:35.606Z",
+   "key": "customer-13",
+   "value": "{\"orderId\":\"b807be6e-feb2-425c-9726-fd42675e6ce7\",\"customerId\":\"customer-13\",\"amount\":42.92,\"paymentRef\":\"pay-1566d2af-d7b4-4bfa-a02f-8d4547f6876d\",\"placedAt\":\"2026-12-22T17:58:35.606221545Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2712,
+   "time": "2026-12-22T17:58:35.711Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"eb58f772-e667-4bd2-9a5b-d055ee7a439f\",\"customerId\":\"customer-37\",\"amount\":133.63,\"paymentRef\":\"pay-5b92daf7-a57e-4c94-835f-91128fff43b8\",\"placedAt\":\"2026-12-22T17:58:35.711155080Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 2713,
+   "time": "2026-12-22T17:58:35.806Z",
+   "key": "customer-55",
+   "value": "{\"orderId\":\"e8f9f480-ea5d-4f08-a93c-1cf0ef8060ce\",\"customerId\":\"customer-55\",\"amount\":191.36,\"paymentRef\":\"pay-0767a070-1543-4dba-9dd4-8b737a176188\",\"placedAt\":\"2026-12-22T17:58:35.805954490Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-625b6f",
+   "time": "2026-12-22T17:58:05.680237145Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-556590",
+   "time": "2026-12-22T17:58:05.691847141Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 2639,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2637,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 56,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2622,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 54,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2635,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 49,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2631,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 47,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2636,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 45,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2634,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2633,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 42,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2629,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 41,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2638,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 38,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 3,
+    "rowsReadBySequentialScans": 1500000,
+    "indexScans": 7857,
+    "liveRows": 1500000
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 7715,
+    "liveRows": 7723
+   }
+  ],
+  "indexes": [
+   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

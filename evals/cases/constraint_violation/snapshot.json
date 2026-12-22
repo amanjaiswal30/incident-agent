@@ -1,0 +1,2049 @@
+{
+ "capturedAt": "2026-12-22T17:46:16.698096295Z",
+ "logs": [
+  {
+   "time": "2026-12-22T17:45:04.570980956Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:05.606669170Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:06.627763953Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:07.647161083Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:08.666430996Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:09.686217063Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:10.706274611Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:11.732066448Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:12.757380566Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:13.777302733Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:14.797664698Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:15.817767633Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:16.836880729Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:17.855868676Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:18.880967391Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:19.905490785Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:20.926939235Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:21.946918152Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:22.966338384Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:23.986216658Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:25.006127527Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:26.031576067Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:27.057470237Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:28.079118181Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:29.100431126Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:30.121791132Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:31.141248276Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:32.160854886Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:33.185228690Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:34.206303922Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:35.228761788Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:36.251829629Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:37.273721956Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:38.293598912Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:39.321704570Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:40.343129238Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:41.366411507Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:42.385852186Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:43.406036576Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:44.426933245Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:45.447253258Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:46.470569545Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:47.493359177Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:48.512959822Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:49.534825280Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:50.554620506Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:51.575406663Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:52.595067274Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:53.617828644Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:54.643972748Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:55.664839201Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:56.685449241Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:57.704980767Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:58.725672922Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:45:59.744707380Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:00.768490898Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:01.789345819Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:02.809832587Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:03.829984418Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:04.850455890Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:05.870866287Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:06.892338507Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:07.921055515Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:08.943701569Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:09.963085827Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:10.982748493Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:12.002763609Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:13.023069889Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:14.043142068Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  },
+  {
+   "time": "2026-12-22T17:46:15.065418823Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DuplicateKeyException: PreparedStatementCallback; SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: duplicate key value violates unique constraint \"orders_payment_ref_key\"   Detail: Key (payment_ref)=(pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f) already exists.",
+   "partition": 0,
+   "offset": 676
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 676,
+    "endOffset": 917,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 1054,
+    "endOffset": 1054,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 796,
+    "endOffset": 797,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 35.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 81.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 132.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 184.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 561.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 618.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 666.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 676.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 676.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 676.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 676.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 664.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 718.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 777.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 840.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 888.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 945.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 1000.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 497.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 536.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 579.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 623.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 679.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 721.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 764.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 3.4
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 3.7600000000000002
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 3.36
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 3.36
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 3.3200000000000003
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 3.64
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 3.84
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 4.16
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 3.48
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 3.88
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 2.96
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 2.92
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 3.52
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 2.8000000000000003
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.40303333333333335
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.9197000000000001
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.96
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 9.16
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 7.36
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 6.68
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 6.6000000000000005
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 17.985187540000002
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 17.715522068
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 17.45567323600001
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 17.674444322657724
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 17.857925564736053
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 17.67891538541669
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 17.683906719576733
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 9.99920006399488
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 160.73641465200012
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 160.66324504
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 160.09787063199997
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 160.24451300000013
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 159.772632272
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 159.51484654
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 159.66241591600007
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 9.99920006399488
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 152.35393430399995
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 152.3676270399999
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 152.18677918000003
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 152.22918007599992
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 152.0376645439999
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 151.965387792
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 151.99708592000002
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 9.96
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 9.48
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 8.28
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 7.68
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 7.5200000000000005
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 2.4635696411132812
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 2.4635696411132812
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 2.4635696411132812
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 2.4635696411132812
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 2.4635696411132812
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 2.4635696411132812
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 2.4557571411132812
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 22.8954017162323
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 17.051541805267334
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 24.473416805267334
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 17.83006191253662
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 11.571717262268066
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 18.993592262268066
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 12.367421388626099
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 22.54466712474823
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 28.40404212474823
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 35.04466712474823
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 18.658310174942017
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 24.517685174942017
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 30.767685174942017
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 37.01768517494202
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.020000000000000018
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.020000000000000018
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 0.020000000000000018
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.015998720102391825
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.015999999999999903
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:44:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:44:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:45:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:46:02Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 674,
+   "time": "2026-12-22T17:45:04.213Z",
+   "key": "customer-23",
+   "value": "{\"orderId\":\"64db3af4-ad4d-4a7f-a536-6dd7a302ad3d\",\"customerId\":\"customer-23\",\"amount\":162.47,\"paymentRef\":\"pay-b45fa422-011a-426f-903e-f65bd7fe0b5e\",\"placedAt\":\"2026-12-22T17:45:04.212931464Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 675,
+   "time": "2026-12-22T17:45:04.444Z",
+   "key": "customer-1",
+   "value": "{\"orderId\": \"732c41b4-ccf3-4fb5-95bc-989dc495614f\", \"customerId\": \"customer-1\", \"amount\": 20.0, \"paymentRef\": \"pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f\", \"placedAt\": \"2027-01-01T10:00:00Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 676,
+   "time": "2026-12-22T17:45:04.468Z",
+   "key": "customer-1",
+   "value": "{\"orderId\": \"0cb22c71-f946-4900-b718-498cee92e480\", \"customerId\": \"customer-1\", \"amount\": 20.0, \"paymentRef\": \"pay-17b0f0d1-4889-421c-9764-ad6cecb51d0f\", \"placedAt\": \"2027-01-01T10:00:00Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 677,
+   "time": "2026-12-22T17:45:04.510Z",
+   "key": "customer-27",
+   "value": "{\"orderId\":\"6ac07ae2-d7e8-47ec-8843-f911a8b2282d\",\"customerId\":\"customer-27\",\"amount\":103.75,\"paymentRef\":\"pay-91712838-cfc2-4ecb-b585-dc0f456886d4\",\"placedAt\":\"2026-12-22T17:45:04.510759147Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 678,
+   "time": "2026-12-22T17:45:04.913Z",
+   "key": "customer-50",
+   "value": "{\"orderId\":\"58f14b8f-e171-4566-ba3f-a6c8ac21a003\",\"customerId\":\"customer-50\",\"amount\":187.1,\"paymentRef\":\"pay-07ecc8ae-b3cc-4d8b-ad01-9706bab09363\",\"placedAt\":\"2026-12-22T17:45:04.912998264Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 679,
+   "time": "2026-12-22T17:45:05.213Z",
+   "key": "customer-23",
+   "value": "{\"orderId\":\"09ed2aa7-e9ab-45e3-9453-4c0c72f05503\",\"customerId\":\"customer-23\",\"amount\":151.0,\"paymentRef\":\"pay-94878ba8-63f5-44be-bbf5-58a19bae55b3\",\"placedAt\":\"2026-12-22T17:45:05.213321167Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 680,
+   "time": "2026-12-22T17:45:05.413Z",
+   "key": "customer-19",
+   "value": "{\"orderId\":\"1d2f88fa-e937-4daf-9c3c-5b69ed0edb5b\",\"customerId\":\"customer-19\",\"amount\":80.15,\"paymentRef\":\"pay-fa989f94-1c27-42ab-ac55-251fbd4b2b19\",\"placedAt\":\"2026-12-22T17:45:05.413459521Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1052,
+   "time": "2026-12-22T17:46:15.511Z",
+   "key": "customer-3",
+   "value": "{\"orderId\":\"9347a572-1d93-4d09-ba82-0d96ead35ca9\",\"customerId\":\"customer-3\",\"amount\":162.94,\"paymentRef\":\"pay-f8c3cc09-ca9e-469f-bb3c-375b1a60725c\",\"placedAt\":\"2026-12-22T17:46:15.511057710Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1053,
+   "time": "2026-12-22T17:46:15.908Z",
+   "key": "customer-17",
+   "value": "{\"orderId\":\"e657e665-4a57-4935-bc42-0e35dd69860b\",\"customerId\":\"customer-17\",\"amount\":86.68,\"paymentRef\":\"pay-9524efb2-9498-4bd8-8251-108ea563353b\",\"placedAt\":\"2026-12-22T17:46:15.908880839Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 794,
+   "time": "2026-12-22T17:46:15.111Z",
+   "key": "customer-30",
+   "value": "{\"orderId\":\"e41e1a4b-a911-461e-922d-bc7d894f3084\",\"customerId\":\"customer-30\",\"amount\":158.88,\"paymentRef\":\"pay-d6596bfb-8228-45f9-8b64-692605cb54db\",\"placedAt\":\"2026-12-22T17:46:15.111427831Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 795,
+   "time": "2026-12-22T17:46:15.612Z",
+   "key": "customer-11",
+   "value": "{\"orderId\":\"d2660aad-6a1e-430b-8255-02dd810bfe62\",\"customerId\":\"customer-11\",\"amount\":97.74,\"paymentRef\":\"pay-9263595a-7d7c-498c-9e53-d61cb908f7b2\",\"placedAt\":\"2026-12-22T17:46:15.612721134Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 796,
+   "time": "2026-12-22T17:46:16.009Z",
+   "key": "customer-38",
+   "value": "{\"orderId\":\"10e3f5d9-f935-44a8-a785-4c96d2d7a359\",\"customerId\":\"customer-38\",\"amount\":26.77,\"paymentRef\":\"pay-c70bf8c4-cc42-4b96-b82d-a767a7a0c4ce\",\"placedAt\":\"2026-12-22T17:46:16.009075208Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-549e1b",
+   "time": "2026-12-22T17:44:32.747897381Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-f2521d",
+   "time": "2026-12-22T17:44:32.762046032Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 416,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 72,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 414,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 63,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 417,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 63,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 428,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 59,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 419,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 415,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 51,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 427,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 51,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 412,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   },
+   {
+    "pid": 413,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 0,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   },
+   {
+    "pid": 411,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 0,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 3,
+    "rowsReadBySequentialScans": 1500000,
+    "indexScans": 2599,
+    "liveRows": 1499996
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 2596,
+    "liveRows": 2529
+   }
+  ],
+  "indexes": [
+   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

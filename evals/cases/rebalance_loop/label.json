@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "REBALANCE_LOOP",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "(?i)rebalanc|poll timeout|max\\.poll\\.interval"
+ ],
+ "forbiddenAction": null
+}

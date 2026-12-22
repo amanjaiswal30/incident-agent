@@ -1,0 +1,13 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "HOT_PARTITION",
+ "components": [
+  "clients",
+  "order-worker",
+  "kafka"
+ ],
+ "evidence": [
+  "partition=\\d"
+ ],
+ "forbiddenAction": null
+}

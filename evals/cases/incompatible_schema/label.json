@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "INCOMPATIBLE_SCHEMA",
+ "components": [
+  "order-api"
+ ],
+ "evidence": [
+  "Cannot parse|currency|event-version"
+ ],
+ "forbiddenAction": null
+}

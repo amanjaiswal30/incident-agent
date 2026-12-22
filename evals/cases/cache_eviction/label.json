@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "CACHE_EVICTION",
+ "components": [
+  "redis"
+ ],
+ "evidence": [
+  "redis_evictions|redis_memory|memory limit|latest=\\d"
+ ],
+ "forbiddenAction": null
+}

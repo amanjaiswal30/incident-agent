@@ -1,0 +1,1833 @@
+{
+ "capturedAt": "2026-12-22T17:53:55.704689209Z",
+ "logs": [
+  {
+   "time": "2026-12-22T17:52:56.836191912Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Commencing graceful shutdown. Waiting for active requests to complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:52:56.845630389Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Graceful shutdown complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:52:56.850011091Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Commencing graceful shutdown. Waiting for active requests to complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:52:56.859324759Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Graceful shutdown complete",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:52:56.909320073Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "HikariPool-1 - Shutdown initiated...",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:52:56.919970106Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "HikariPool-1 - Shutdown completed.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:52:58.883269436Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting OrderWorkerApplication using Java 17.0.21.1 with PID 7 (/app.jar started by app in /)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:52:58.911266119Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "No active profile set, falling back to 1 default profile: \"default\"",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:00.390944628Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Multiple Spring Data modules found, entering strict repository configuration mode",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:00.395626476Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Bootstrapping Spring Data Redis repositories in DEFAULT mode.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:00.436483533Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Finished Spring Data repository scanning in 15 ms. Found 0 Redis repository interfaces.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:01.571878418Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Tomcat initialized with port 8081 (http)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:01.595188585Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting service [Tomcat]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:01.596961151Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting Servlet engine: [Apache Tomcat/11.0.30]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:01.655450004Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Root WebApplicationContext: initialization completed in 2594 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:06.833805608Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Tomcat started on port 8081 (http) with context path '/'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:07.032934686Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Tomcat initialized with port 9100 (http)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:07.039745518Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting service [Tomcat]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:07.042821021Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Starting Servlet engine: [Apache Tomcat/11.0.30]",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:07.051878384Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Root WebApplicationContext: initialization completed in 211 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:07.105995141Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Exposing 4 endpoints beneath base path '/actuator'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:07.203137030Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Tomcat started on port 9100 (http) with context path '/'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:07.548657836Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Started OrderWorkerApplication in 9.496 seconds (process running for 10.289)",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:08.631376189Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "HikariPool-1 - Starting...",
+   "partition": 0,
+   "offset": 2068
+  },
+  {
+   "time": "2026-12-22T17:53:08.696195073Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "HikariPool-1 - Start completed.",
+   "partition": 0,
+   "offset": 2068
+  },
+  {
+   "time": "2026-12-22T17:53:08.759207840Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Initializing Spring DispatcherServlet 'dispatcherServletRegistration'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:08.761948064Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Initializing Servlet 'dispatcherServletRegistration'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:08.766345597Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Completed initialization in 2 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T17:53:14.611280624Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=2)",
+   "partition": 0,
+   "offset": 2071
+  },
+  {
+   "time": "2026-12-22T17:53:14.620080166Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: IllegalStateException: Audit entry failed: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=1) | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=1)",
+   "partition": 1,
+   "offset": 2359
+  },
+  {
+   "time": "2026-12-22T17:53:14.620728860Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: IllegalStateException: Audit entry failed: HikariPool-1 - Connection is not available, request timed out after 5001ms (total=10, active=10, idle=0, waiting=0) | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5001ms (total=10, active=10, idle=0, waiting=0)",
+   "partition": 2,
+   "offset": 1747
+  },
+  {
+   "time": "2026-12-22T17:53:20.660395376Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5003ms (total=10, active=10, idle=0, waiting=2)",
+   "partition": 2,
+   "offset": 1747
+  },
+  {
+   "time": "2026-12-22T17:53:20.668032997Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5008ms (total=10, active=10, idle=0, waiting=1)",
+   "partition": 1,
+   "offset": 2359
+  },
+  {
+   "time": "2026-12-22T17:53:20.669519383Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5008ms (total=10, active=10, idle=0, waiting=0)",
+   "partition": 0,
+   "offset": 2071
+  },
+  {
+   "time": "2026-12-22T17:53:26.674066222Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=2)",
+   "partition": 2,
+   "offset": 1747
+  },
+  {
+   "time": "2026-12-22T17:53:26.678686676Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=1)",
+   "partition": 0,
+   "offset": 2071
+  },
+  {
+   "time": "2026-12-22T17:53:26.681729632Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=0)",
+   "partition": 1,
+   "offset": 2359
+  },
+  {
+   "time": "2026-12-22T17:53:32.709447272Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=2)",
+   "partition": 0,
+   "offset": 2071
+  },
+  {
+   "time": "2026-12-22T17:53:32.712341071Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5005ms (total=10, active=10, idle=0, waiting=1)",
+   "partition": 2,
+   "offset": 1747
+  },
+  {
+   "time": "2026-12-22T17:53:32.714233737Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=0)",
+   "partition": 1,
+   "offset": 2359
+  },
+  {
+   "time": "2026-12-22T17:53:38.726332755Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=1)",
+   "partition": 2,
+   "offset": 1747
+  },
+  {
+   "time": "2026-12-22T17:53:38.726774493Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=2)",
+   "partition": 0,
+   "offset": 2071
+  },
+  {
+   "time": "2026-12-22T17:53:38.728621546Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=0)",
+   "partition": 1,
+   "offset": 2359
+  },
+  {
+   "time": "2026-12-22T17:53:44.747137008Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=2)",
+   "partition": 1,
+   "offset": 2359
+  },
+  {
+   "time": "2026-12-22T17:53:44.747557035Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5001ms (total=10, active=10, idle=0, waiting=1)",
+   "partition": 2,
+   "offset": 1747
+  },
+  {
+   "time": "2026-12-22T17:53:44.749584748Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms (total=10, active=10, idle=0, waiting=0)",
+   "partition": 0,
+   "offset": 2071
+  },
+  {
+   "time": "2026-12-22T17:53:50.768667532Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5001ms (total=10, active=10, idle=0, waiting=2)",
+   "partition": 2,
+   "offset": 1747
+  },
+  {
+   "time": "2026-12-22T17:53:50.771521548Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5001ms (total=10, active=10, idle=0, waiting=1)",
+   "partition": 1,
+   "offset": 2359
+  },
+  {
+   "time": "2026-12-22T17:53:50.772740215Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: CannotGetJdbcConnectionException: Failed to obtain JDBC Connection | caused by SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5002ms (total=10, active=10, idle=0, waiting=0)",
+   "partition": 0,
+   "offset": 2071
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 2071,
+    "endOffset": 2247,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 2359,
+    "endOffset": 2601,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 1747,
+    "endOffset": 1908,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 26.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 66.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 114.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 46.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 103.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 163.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 25.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 69.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 111.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 1951.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 1994.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 2045.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 2068.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 2071.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 2071.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 2232.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 2287.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 2339.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 2356.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 2359.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 2359.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 1631.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 1683.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 1730.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 1744.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 1747.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 1747.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 3.24
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 3.2800000000000002
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 3.24
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 3.2800000000000002
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 2.96
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 3.7600000000000002
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 3.56
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 3.64
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 3.8000000000000003
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 4.32
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 4.12
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 3.16
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 3.12
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 2.88
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 2.88
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 2.88
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 0.19736000000000004
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.3730199999999999
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 9.96
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 9.96
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 4.9935599999999996
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 18.996359116465857
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 18.82478008400001
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 18.51185800803213
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 18.241598616161642
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 5014.782455333333
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 5011.388628333333
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 162.91269768799998
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 162.37179990000004
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 162.02582792399997
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 163.66276751600003
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 162.42835305999998
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 160.90269878399988
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 153.406135452
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 153.24297227200003
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 153.20873942000003
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 154.21436417200005
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 153.63557883199996
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 152.742790056
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 4.12
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 0.6622666666666667
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.24
+     }
+    ]
+   },
+   {
+    "labels": {
+     "result": "miss"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.14868000000000003
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 2.4633560180664062
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 2.42681884765625
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 2.4291839599609375
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 1.2708816528320312
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 20.312687754631042
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 18.765920400619507
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 17.607203125953674
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 16.045302152633667
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 14.490899443626404
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 12.529122829437256
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 18.131279945373535
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 18.532422184944153
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 17.752605676651
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 24.488380551338196
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 16.349267959594727
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 18.302392959594727
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.06800000000000006
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 0.02400000000000002
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 0.03599999999999992
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 0.07199999999999995
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.05600000000000005
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.08799999999999997
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 0.28
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 0.12803822222222222
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T17:52:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:41Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:52:56Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:11Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:26Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T17:53:41Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2069,
+   "time": "2026-12-22T17:52:56.711Z",
+   "key": "customer-59",
+   "value": "{\"orderId\":\"420392b1-cd24-4fed-a037-205907887fa3\",\"customerId\":\"customer-59\",\"amount\":118.75,\"paymentRef\":\"pay-98e270c2-bd6b-4d07-8589-3338f32b05bf\",\"placedAt\":\"2026-12-22T17:52:56.711655138Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2070,
+   "time": "2026-12-22T17:52:56.907Z",
+   "key": "customer-50",
+   "value": "{\"orderId\":\"39fdc310-8ec1-4b6c-99d9-63eb6da23686\",\"customerId\":\"customer-50\",\"amount\":43.41,\"paymentRef\":\"pay-e6faaf76-c15d-49f5-9898-945fe31611ab\",\"placedAt\":\"2026-12-22T17:52:56.907584986Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2071,
+   "time": "2026-12-22T17:52:57.411Z",
+   "key": "customer-53",
+   "value": "{\"orderId\":\"19e5475c-fa48-4d72-9d0c-044876f179e1\",\"customerId\":\"customer-53\",\"amount\":70.83,\"paymentRef\":\"pay-7412dcdf-97c6-4911-b829-89c7c9d47a1b\",\"placedAt\":\"2026-12-22T17:52:57.411750755Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2072,
+   "time": "2026-12-22T17:52:57.610Z",
+   "key": "customer-32",
+   "value": "{\"orderId\":\"1b0e18fa-cbb8-4ad8-b0d1-c2f059a72f98\",\"customerId\":\"customer-32\",\"amount\":50.83,\"paymentRef\":\"pay-2010d572-f0d1-49de-96ec-b0627218cec6\",\"placedAt\":\"2026-12-22T17:52:57.610563318Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2073,
+   "time": "2026-12-22T17:52:58.110Z",
+   "key": "customer-24",
+   "value": "{\"orderId\":\"e82fc81b-fb18-459e-b789-abf5d33d2f52\",\"customerId\":\"customer-24\",\"amount\":7.74,\"paymentRef\":\"pay-97dc9f5b-462c-4d54-9660-ce2c2ed50b93\",\"placedAt\":\"2026-12-22T17:52:58.110319383Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2074,
+   "time": "2026-12-22T17:52:58.209Z",
+   "key": "customer-5",
+   "value": "{\"orderId\":\"41bc7b93-be6e-4c58-a30c-6e7e45dfda57\",\"customerId\":\"customer-5\",\"amount\":12.2,\"paymentRef\":\"pay-a41b4886-45ba-41b5-b29f-03de77347bf5\",\"placedAt\":\"2026-12-22T17:52:58.209345093Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2075,
+   "time": "2026-12-22T17:52:58.311Z",
+   "key": "customer-28",
+   "value": "{\"orderId\":\"b92f52a7-7719-4194-b194-892e7ad3d247\",\"customerId\":\"customer-28\",\"amount\":141.49,\"paymentRef\":\"pay-8677efdb-ba00-48e6-9f07-95720b3bf086\",\"placedAt\":\"2026-12-22T17:52:58.311473457Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2357,
+   "time": "2026-12-22T17:52:57.013Z",
+   "key": "customer-4",
+   "value": "{\"orderId\":\"c217d8cc-1580-4ed9-8662-5845a7459f14\",\"customerId\":\"customer-4\",\"amount\":137.68,\"paymentRef\":\"pay-0e4c2c8b-d96e-4dd2-8922-a65196dbd274\",\"placedAt\":\"2026-12-22T17:52:57.013039958Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2358,
+   "time": "2026-12-22T17:52:57.222Z",
+   "key": "customer-60",
+   "value": "{\"orderId\":\"5c96397d-639a-45e5-b254-e74698c0b8b0\",\"customerId\":\"customer-60\",\"amount\":118.47,\"paymentRef\":\"pay-c926a6c8-7532-41eb-9443-4bed4893dd9a\",\"placedAt\":\"2026-12-22T17:52:57.221977053Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2359,
+   "time": "2026-12-22T17:52:57.310Z",
+   "key": "customer-57",
+   "value": "{\"orderId\":\"8c36c84b-9d21-4b33-8401-0a409d0dbc23\",\"customerId\":\"customer-57\",\"amount\":26.7,\"paymentRef\":\"pay-c5aaeab5-0cdc-485a-8acc-13cc12e74cc5\",\"placedAt\":\"2026-12-22T17:52:57.310288904Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2360,
+   "time": "2026-12-22T17:52:57.811Z",
+   "key": "customer-21",
+   "value": "{\"orderId\":\"a70878a1-b164-457c-91aa-88087cd239f5\",\"customerId\":\"customer-21\",\"amount\":75.95,\"paymentRef\":\"pay-dcef3a51-38bd-41a3-9e24-912021f4623b\",\"placedAt\":\"2026-12-22T17:52:57.811801499Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2361,
+   "time": "2026-12-22T17:52:58.508Z",
+   "key": "customer-52",
+   "value": "{\"orderId\":\"e4bb1c07-37a1-4e7f-8ced-7fa39b858034\",\"customerId\":\"customer-52\",\"amount\":97.04,\"paymentRef\":\"pay-03911dd5-a613-4fec-a72f-c66ea4c4b40e\",\"placedAt\":\"2026-12-22T17:52:58.508264030Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2362,
+   "time": "2026-12-22T17:52:58.812Z",
+   "key": "customer-13",
+   "value": "{\"orderId\":\"9a040b16-994c-4c7a-bb38-b399602274a6\",\"customerId\":\"customer-13\",\"amount\":78.61,\"paymentRef\":\"pay-0731a7f0-8d15-491a-b4d8-3473586f0af5\",\"placedAt\":\"2026-12-22T17:52:58.812212566Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2363,
+   "time": "2026-12-22T17:52:58.909Z",
+   "key": "customer-54",
+   "value": "{\"orderId\":\"9029c915-9b7e-4176-9646-f8ec589a8ed8\",\"customerId\":\"customer-54\",\"amount\":73.85,\"paymentRef\":\"pay-6dc0799e-5c9c-4c13-8d54-351ad672ff49\",\"placedAt\":\"2026-12-22T17:52:58.909774980Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1745,
+   "time": "2026-12-22T17:52:56.508Z",
+   "key": "customer-26",
+   "value": "{\"orderId\":\"8664cd2e-185c-4434-bc7e-9fab1a8f2836\",\"customerId\":\"customer-26\",\"amount\":96.43,\"paymentRef\":\"pay-d2fb9ff2-1184-4cd1-bf6e-48e190fdd477\",\"placedAt\":\"2026-12-22T17:52:56.508357753Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1746,
+   "time": "2026-12-22T17:52:57.107Z",
+   "key": "customer-8",
+   "value": "{\"orderId\":\"eb51edf1-165a-4dd6-bc79-308e8aac0c06\",\"customerId\":\"customer-8\",\"amount\":100.23,\"paymentRef\":\"pay-cb099de4-ce00-4fe3-b573-d8ff86dbbc89\",\"placedAt\":\"2026-12-22T17:52:57.107358673Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1747,
+   "time": "2026-12-22T17:52:57.512Z",
+   "key": "customer-37",
+   "value": "{\"orderId\":\"289e76b9-e83f-497e-a1f3-129e71044063\",\"customerId\":\"customer-37\",\"amount\":100.82,\"paymentRef\":\"pay-73ac5b74-0d30-4096-a0b1-fc5bcad8cb78\",\"placedAt\":\"2026-12-22T17:52:57.511985198Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1748,
+   "time": "2026-12-22T17:52:57.711Z",
+   "key": "customer-43",
+   "value": "{\"orderId\":\"a3087851-e9f8-4efc-a22f-c0a03ab89dd8\",\"customerId\":\"customer-43\",\"amount\":172.77,\"paymentRef\":\"pay-e805f38b-f85f-4b1a-ae70-d9670abc89f1\",\"placedAt\":\"2026-12-22T17:52:57.711320385Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1749,
+   "time": "2026-12-22T17:52:57.910Z",
+   "key": "customer-38",
+   "value": "{\"orderId\":\"2487702d-4903-4f9b-b057-ea69f65cc562\",\"customerId\":\"customer-38\",\"amount\":175.09,\"paymentRef\":\"pay-65a8f866-6fdf-46c0-b570-dbc6c5b9d013\",\"placedAt\":\"2026-12-22T17:52:57.910184235Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1750,
+   "time": "2026-12-22T17:52:58.008Z",
+   "key": "customer-43",
+   "value": "{\"orderId\":\"51e4d099-a946-412f-93f0-988247a1ba8a\",\"customerId\":\"customer-43\",\"amount\":15.83,\"paymentRef\":\"pay-00e1a316-9f69-4aa1-9d5a-30fd7451be97\",\"placedAt\":\"2026-12-22T17:52:58.007991933Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1751,
+   "time": "2026-12-22T17:52:58.409Z",
+   "key": "customer-9",
+   "value": "{\"orderId\":\"d8c9541d-415b-48be-bc74-fcab36192d6f\",\"customerId\":\"customer-9\",\"amount\":7.51,\"paymentRef\":\"pay-ab9b3f84-a9df-488e-bffb-2a53fb0278ae\",\"placedAt\":\"2026-12-22T17:52:58.409821833Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-602dca",
+   "time": "2026-12-22T17:52:26.020871651Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-fdc89f",
+   "time": "2026-12-22T17:52:26.026983867Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-ed9de6",
+   "time": "2026-12-22T17:52:56.034341889Z",
+   "service": "order-worker",
+   "setting": "app.audit-trail-enabled",
+   "oldValue": null,
+   "newValue": "true",
+   "summary": "Turned on the audit trail"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 1945,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 47,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1946,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 47,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1944,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 47,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1951,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 46,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1950,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 46,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1949,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 46,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1953,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 46,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1947,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 46,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1948,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 46,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   },
+   {
+    "pid": 1952,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 46,
+    "blockedBy": "",
+    "query": "SELECT 1"
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 3,
+    "rowsReadBySequentialScans": 1500000,
+    "indexScans": 5588,
+    "liveRows": 1500000
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 2,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 5581,
+    "liveRows": 5581
+   }
+  ],
+  "indexes": [
+   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
+   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
+   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
+   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+  ]
+ }
+}

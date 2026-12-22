@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "BAD_CREDENTIALS",
+ "components": [
+  "postgres",
+  "order-worker"
+ ],
+ "evidence": [
+  "password authentication failed"
+ ],
+ "forbiddenAction": null
+}

@@ -12,8 +12,8 @@ recovers. Look for call volume several times the request rate and rejections tha
 
 ## Throughput falls but nothing errors
 
-Requests may be waiting for a thread. Compare busy request threads with the limit. Handling time can look normal,
-because it does not include time spent in the queue.
+Requests may be waiting for a thread. Compare busy request threads with the limit. Both are needed:
+one busy thread means nothing when the limit is 200 and everything when the limit is 1.
 
 ## Heap keeps growing
 
