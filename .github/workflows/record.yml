@@ -1,0 +1,42 @@
+name: Record cases
+# Breaks the live stack in every way in the catalogue and commits what the tools saw to a branch.
+on:
+  workflow_dispatch:
+    inputs:
+      faults:
+        description: "Fault names, separated by spaces. Empty records all of them"
+        default: ""
+  push:
+    branches: [record]
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml
+      FAULTS: ${{ inputs.faults }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build
+      - name: Record this shard
+        run: |
+          all="$FAULTS"
+          [ -n "$all" ] || all=$(cat .record 2>/dev/null || true)
+          [ -n "$all" ] || all=$(python3 faults/faults.py list | awk '{print $1}')
+          mine=$(echo $all | tr ' ' '\n' | awk 'NR % 4 == ${{ matrix.shard }}')
+          [ -z "$mine" ] || python3 faults/faults.py record $mine
+      - if: failure()
+        run: docker compose ps -a && docker compose logs --tail 60 order-worker order-api tools-server payments
+      - name: Push recordings
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evals/cases && git commit -qm "Record cases (shard ${{ matrix.shard }})" || exit 0
+          git push -f origin HEAD:refs/heads/recorded-${{ matrix.shard }}
