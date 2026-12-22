@@ -1,8 +1,8 @@
 {
- "capturedAt": "2026-12-22T17:55:41.934570841Z",
+ "capturedAt": "2026-12-22T18:13:56.215108534Z",
  "logs": [
   {
-   "time": "2026-12-22T17:54:44.951926781Z",
+   "time": "2026-12-22T18:13:02.288705293Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Commencing graceful shutdown. Waiting for active requests to complete",
@@ -10,7 +10,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:44.955224423Z",
+   "time": "2026-12-22T18:13:02.304791819Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Graceful shutdown complete",
@@ -18,7 +18,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:44.956172614Z",
+   "time": "2026-12-22T18:13:02.306857346Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Commencing graceful shutdown. Waiting for active requests to complete",
@@ -26,7 +26,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:44.960025277Z",
+   "time": "2026-12-22T18:13:02.313698073Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Graceful shutdown complete",
@@ -34,7 +34,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:45.061781263Z",
+   "time": "2026-12-22T18:13:02.437628207Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "HikariPool-1 - Shutdown initiated...",
@@ -42,7 +42,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:45.078027981Z",
+   "time": "2026-12-22T18:13:02.454039492Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "HikariPool-1 - Shutdown completed.",
@@ -50,15 +50,15 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:48.363271270Z",
+   "time": "2026-12-22T18:13:04.886487686Z",
    "service": "order-worker",
    "level": "INFO",
-   "message": "Starting OrderWorkerApplication using Java 17.0.21.1 with PID 6 (/app.jar started by app in /)",
+   "message": "Starting OrderWorkerApplication using Java 17.0.21.1 with PID 7 (/app.jar started by app in /)",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:48.410156491Z",
+   "time": "2026-12-22T18:13:04.921546040Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "No active profile set, falling back to 1 default profile: \"default\"",
@@ -66,7 +66,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:50.012406523Z",
+   "time": "2026-12-22T18:13:06.827421002Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Multiple Spring Data modules found, entering strict repository configuration mode",
@@ -74,7 +74,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:50.017175995Z",
+   "time": "2026-12-22T18:13:06.839512614Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Bootstrapping Spring Data Redis repositories in DEFAULT mode.",
@@ -82,15 +82,15 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:50.053669304Z",
+   "time": "2026-12-22T18:13:06.889967900Z",
    "service": "order-worker",
    "level": "INFO",
-   "message": "Finished Spring Data repository scanning in 13 ms. Found 0 Redis repository interfaces.",
+   "message": "Finished Spring Data repository scanning in 22 ms. Found 0 Redis repository interfaces.",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:51.127307196Z",
+   "time": "2026-12-22T18:13:08.441671579Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Tomcat initialized with port 8081 (http)",
@@ -98,7 +98,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:51.145192485Z",
+   "time": "2026-12-22T18:13:08.492233665Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Starting service [Tomcat]",
@@ -106,7 +106,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:51.146278784Z",
+   "time": "2026-12-22T18:13:08.495268410Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Starting Servlet engine: [Apache Tomcat/11.0.30]",
@@ -114,15 +114,15 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:51.188821738Z",
+   "time": "2026-12-22T18:13:08.629290682Z",
    "service": "order-worker",
    "level": "INFO",
-   "message": "Root WebApplicationContext: initialization completed in 2486 ms",
+   "message": "Root WebApplicationContext: initialization completed in 3584 ms",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:53.868840370Z",
+   "time": "2026-12-22T18:13:14.986806897Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Tomcat started on port 8081 (http) with context path '/'",
@@ -130,7 +130,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:53.991399093Z",
+   "time": "2026-12-22T18:13:15.134190694Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Tomcat initialized with port 9100 (http)",
@@ -138,7 +138,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:53.993704586Z",
+   "time": "2026-12-22T18:13:15.137233358Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Starting service [Tomcat]",
@@ -146,7 +146,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:53.995668698Z",
+   "time": "2026-12-22T18:13:15.138849566Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Starting Servlet engine: [Apache Tomcat/11.0.30]",
@@ -154,15 +154,15 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:53.999508283Z",
+   "time": "2026-12-22T18:13:15.143412902Z",
    "service": "order-worker",
    "level": "INFO",
-   "message": "Root WebApplicationContext: initialization completed in 124 ms",
+   "message": "Root WebApplicationContext: initialization completed in 150 ms",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.021330663Z",
+   "time": "2026-12-22T18:13:15.181492524Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Exposing 4 endpoints beneath base path '/actuator'",
@@ -170,7 +170,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.070201249Z",
+   "time": "2026-12-22T18:13:15.235760406Z",
    "service": "order-worker",
    "level": "INFO",
    "message": "Tomcat started on port 9100 (http) with context path '/'",
@@ -178,31 +178,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.395731198Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:54:54.395998680Z",
-   "service": "order-worker",
-   "level": "INFO",
-   "message": "Started OrderWorkerApplication in 7.438 seconds (process running for 8.813)",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:54:54.396650824Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:54:54.397248374Z",
+   "time": "2026-12-22T18:13:15.602296034Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -210,95 +186,79 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.504169789Z",
+   "time": "2026-12-22T18:13:15.602723494Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 11 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.508691488Z",
+   "time": "2026-12-22T18:13:15.612744275Z",
    "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 11 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "level": "INFO",
+   "message": "Started OrderWorkerApplication in 11.745 seconds (process running for 12.703)",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.523008852Z",
+   "time": "2026-12-22T18:13:15.615238202Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 11 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.728679585Z",
+   "time": "2026-12-22T18:13:15.721575451Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 13 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 10 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.734214733Z",
+   "time": "2026-12-22T18:13:15.724896518Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 14 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 10 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:54.745320892Z",
+   "time": "2026-12-22T18:13:15.726424750Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 13 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 10 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:55.110258682Z",
+   "time": "2026-12-22T18:13:15.936244900Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 16 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 12 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:55.140315437Z",
+   "time": "2026-12-22T18:13:15.940784418Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 14 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 12 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:55.204253088Z",
+   "time": "2026-12-22T18:13:15.945701653Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 14 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 12 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:55.852430689Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 15 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:54:55.898137971Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 17 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:54:55.991393733Z",
+   "time": "2026-12-22T18:13:16.334230399Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 15 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -306,47 +266,47 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:56.715956607Z",
+   "time": "2026-12-22T18:13:16.365655249Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 18 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 14 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:56.765816173Z",
+   "time": "2026-12-22T18:13:16.369660280Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 16 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 14 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:56.995024069Z",
+   "time": "2026-12-22T18:13:17.073680582Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 16 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 17 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:57.542385545Z",
+   "time": "2026-12-22T18:13:17.078101773Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 19 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 15 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:57.751224330Z",
+   "time": "2026-12-22T18:13:17.180748051Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 18 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 15 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:57.965321927Z",
+   "time": "2026-12-22T18:13:17.949877362Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 18 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -354,47 +314,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:58.257289290Z",
-   "service": "order-worker",
-   "level": "INFO",
-   "message": "Initializing Spring DispatcherServlet 'dispatcherServletRegistration'",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:54:58.259252178Z",
-   "service": "order-worker",
-   "level": "INFO",
-   "message": "Initializing Servlet 'dispatcherServletRegistration'",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:54:58.260352349Z",
-   "service": "order-worker",
-   "level": "INFO",
-   "message": "Completed initialization in 1 ms",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:54:58.456110376Z",
+   "time": "2026-12-22T18:13:18.081622348Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 21 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 16 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:58.590586151Z",
+   "time": "2026-12-22T18:13:18.183233004Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 19 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 16 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:58.967856810Z",
+   "time": "2026-12-22T18:13:18.861012907Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 19 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -402,15 +338,71 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:59.354740198Z",
+   "time": "2026-12-22T18:13:18.967435405Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 22 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 17 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:59.508468490Z",
+   "time": "2026-12-22T18:13:19.075223230Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 18 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:19.881044890Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 21 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:19.894960534Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 19 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:20.066472802Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Initializing Spring DispatcherServlet 'dispatcherServletRegistration'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:20.068149695Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Initializing Servlet 'dispatcherServletRegistration'",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:20.073539620Z",
+   "service": "order-worker",
+   "level": "INFO",
+   "message": "Completed initialization in 3 ms",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:20.079437022Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 19 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:20.771337048Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 20 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -418,31 +410,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:54:59.963706618Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 20 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:00.267545892Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 23 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:00.314611127Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 21 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:00.883008046Z",
+   "time": "2026-12-22T18:13:20.805630098Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 22 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -450,23 +418,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:01.152719616Z",
+   "time": "2026-12-22T18:13:21.091941581Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 23 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 20 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:01.250230149Z",
+   "time": "2026-12-22T18:13:21.775842693Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 25 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 21 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:01.788227584Z",
+   "time": "2026-12-22T18:13:21.807884119Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 23 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -474,7 +442,39 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:02.154967014Z",
+   "time": "2026-12-22T18:13:21.983696331Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 21 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:22.740572100Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 23 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:22.766848595Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 25 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:22.804120756Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 23 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:23.676727587Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 24 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -482,39 +482,7 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:02.251772178Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 26 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:02.790568585Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 24 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:03.115400915Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 25 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:03.256015195Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 27 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:03.753342813Z",
+   "time": "2026-12-22T18:13:23.769583821Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 26 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -522,23 +490,31 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:04.064006098Z",
+   "time": "2026-12-22T18:13:23.806586570Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 27 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 24 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:04.157214370Z",
+   "time": "2026-12-22T18:13:24.568385032Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 29 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 25 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:04.756582Z",
+   "time": "2026-12-22T18:13:24.715744888Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 25 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:24.772521453Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 27 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -546,7 +522,31 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:04.959172046Z",
+   "time": "2026-12-22T18:13:25.483817485Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 27 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:25.657934855Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 27 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:25.774625012Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 29 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:26.464541444Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 28 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -554,39 +554,15 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:05.062532911Z",
+   "time": "2026-12-22T18:13:26.615287839Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 30 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 28 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:05.662270155Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 28 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:05.911738946Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 29 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:06.033011205Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 31 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:06.649712616Z",
+   "time": "2026-12-22T18:13:26.710986989Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 30 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -594,23 +570,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:06.852407050Z",
+   "time": "2026-12-22T18:13:27.467592765Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 33 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 29 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:06.912357999Z",
+   "time": "2026-12-22T18:13:27.619795805Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 31 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 29 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:07.652256295Z",
+   "time": "2026-12-22T18:13:27.714246527Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 31 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -618,47 +594,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:07.848389799Z",
+   "time": "2026-12-22T18:13:28.380737725Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 32 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 31 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:07.854111053Z",
+   "time": "2026-12-22T18:13:28.497860378Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 34 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 31 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:08.556233675Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 32 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:08.752949035Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 33 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:08.758968705Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 35 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:09.549342165Z",
+   "time": "2026-12-22T18:13:28.651843594Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 33 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -666,23 +618,47 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:09.754516216Z",
+   "time": "2026-12-22T18:13:29.292929168Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 35 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 32 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:09.761823039Z",
+   "time": "2026-12-22T18:13:29.409397232Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 37 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 32 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:10.451699982Z",
+   "time": "2026-12-22T18:13:29.653800479Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 34 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:30.200610968Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 33 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:30.397395147Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 33 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:30.658213886Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 35 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -690,47 +666,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:10.662395467Z",
+   "time": "2026-12-22T18:13:31.202523535Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 36 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 35 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:10.765534198Z",
+   "time": "2026-12-22T18:13:31.322967149Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 38 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 35 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:11.405914321Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 36 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:11.599177202Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 37 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:11.728124780Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 39 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:12.407137997Z",
+   "time": "2026-12-22T18:13:31.615868909Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 37 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -738,23 +690,47 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:12.552043005Z",
+   "time": "2026-12-22T18:13:32.108385820Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 40 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 36 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:12.556322632Z",
+   "time": "2026-12-22T18:13:32.324401209Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 38 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 36 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:13.354712443Z",
+   "time": "2026-12-22T18:13:32.522007314Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 38 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:33.099699879Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 37 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:33.326558454Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 37 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:33.474785116Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 39 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -762,47 +738,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:13.461357490Z",
+   "time": "2026-12-22T18:13:34.101563852Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 40 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 39 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:13.552270897Z",
+   "time": "2026-12-22T18:13:34.294045695Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 42 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 39 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:14.262047710Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 40 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:14.461014281Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 41 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:14.542119904Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 43 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:15.158261467Z",
+   "time": "2026-12-22T18:13:34.367853870Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 41 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -810,23 +762,47 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:15.461763376Z",
+   "time": "2026-12-22T18:13:35.008322127Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 42 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 40 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:15.542471559Z",
+   "time": "2026-12-22T18:13:35.274231607Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 44 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 42 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:16.053174429Z",
+   "time": "2026-12-22T18:13:35.296938354Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 40 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:35.963820682Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 41 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:36.246219487Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 41 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:36.280445530Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 43 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -834,47 +810,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:16.356656127Z",
+   "time": "2026-12-22T18:13:36.974278960Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 44 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 42 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:16.455026494Z",
+   "time": "2026-12-22T18:13:37.117448630Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 46 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 43 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:16.956693534Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 44 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:17.361469719Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 45 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:17.457377229Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 47 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:17.866222146Z",
+   "time": "2026-12-22T18:13:37.277481098Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 45 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -882,23 +834,47 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:18.174063497Z",
+   "time": "2026-12-22T18:13:37.893529667Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 46 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 44 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:18.366775712Z",
+   "time": "2026-12-22T18:13:38.028476567Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 48 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 44 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:18.869590362Z",
+   "time": "2026-12-22T18:13:38.233146505Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 46 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:38.848949334Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 45 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:39.030543731Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 45 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:39.142399059Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 47 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -906,47 +882,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:19.061215832Z",
+   "time": "2026-12-22T18:13:39.691402541Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 48 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 46 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:19.355526549Z",
+   "time": "2026-12-22T18:13:39.947542562Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 50 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 46 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:19.859994159Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 48 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:19.997934436Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 49 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:20.260553431Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 51 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:20.763437358Z",
+   "time": "2026-12-22T18:13:39.970403074Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 49 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -954,23 +906,47 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:20.901454476Z",
+   "time": "2026-12-22T18:13:40.662449777Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 50 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 48 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:21.166387592Z",
+   "time": "2026-12-22T18:13:40.763044431Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 52 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 48 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:21.752598564Z",
+   "time": "2026-12-22T18:13:40.966391773Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 50 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:41.664706942Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 49 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:41.668029418Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 49 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:41.870712775Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 51 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -978,23 +954,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:21.826431136Z",
+   "time": "2026-12-22T18:13:42.619636174Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 52 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 50 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:22.157248187Z",
+   "time": "2026-12-22T18:13:42.670527788Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 54 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 50 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:22.659118429Z",
+   "time": "2026-12-22T18:13:42.824416633Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 52 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1002,47 +978,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:22.730858306Z",
+   "time": "2026-12-22T18:13:43.602514273Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 53 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 52 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:23.159563095Z",
+   "time": "2026-12-22T18:13:43.621999045Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 55 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 52 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:23.630008090Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 53 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:23.633014407Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 54 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:24.119803503Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 56 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:24.552156614Z",
+   "time": "2026-12-22T18:13:43.777085613Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 54 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1050,23 +1002,47 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:24.556904854Z",
+   "time": "2026-12-22T18:13:44.510712451Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 55 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 53 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:25.040040417Z",
+   "time": "2026-12-22T18:13:44.625088145Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 58 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 53 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:25.553980079Z",
+   "time": "2026-12-22T18:13:44.779589350Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 55 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:45.462958598Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 54 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:45.628944449Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 54 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:45.768167196Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 56 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1074,47 +1050,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:25.564264325Z",
+   "time": "2026-12-22T18:13:46.340455251Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 57 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 56 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:26.044815395Z",
+   "time": "2026-12-22T18:13:46.598694685Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 59 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 56 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:26.555753009Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 57 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:26.565699237Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 58 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:26.950298862Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 60 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:27.461017771Z",
+   "time": "2026-12-22T18:13:46.682509621Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 58 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1122,23 +1074,39 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:27.565115759Z",
+   "time": "2026-12-22T18:13:47.342695024Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 59 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 57 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:27.951979996Z",
+   "time": "2026-12-22T18:13:47.588323456Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 62 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 59 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:28.358752985Z",
+   "time": "2026-12-22T18:13:47.599816295Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 57 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:48.275990210Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 58 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:48.590642368Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 60 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1146,47 +1114,31 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:28.469079569Z",
+   "time": "2026-12-22T18:13:48.601847191Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 61 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 58 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:28.952608564Z",
+   "time": "2026-12-22T18:13:49.205481490Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 63 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 60 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:29.358467292Z",
+   "time": "2026-12-22T18:13:49.539811939Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 61 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 60 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:29.469924103Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 62 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:29.919044232Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 64 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:30.359991821Z",
+   "time": "2026-12-22T18:13:49.592421547Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 62 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1194,23 +1146,47 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:30.470704569Z",
+   "time": "2026-12-22T18:13:50.207695137Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 63 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 61 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:30.863720131Z",
+   "time": "2026-12-22T18:13:50.541368258Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 66 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 61 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:31.258131996Z",
+   "time": "2026-12-22T18:13:50.566850016Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 63 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:51.166827937Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 62 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:51.367778327Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 62 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:51.569079240Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 64 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1218,47 +1194,23 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:31.471595881Z",
+   "time": "2026-12-22T18:13:52.016781569Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 65 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 63 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:31.864969208Z",
+   "time": "2026-12-22T18:13:52.307843114Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 67 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 64 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:32.259466844Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 65 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:32.376330809Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 66 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:32.669719095Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 68 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:33.261502725Z",
+   "time": "2026-12-22T18:13:52.484096043Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 66 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1266,23 +1218,39 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:33.302831845Z",
+   "time": "2026-12-22T18:13:52.939634470Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 67 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 65 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:33.562749085Z",
+   "time": "2026-12-22T18:13:53.313946617Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 70 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 65 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:34.263185379Z",
+   "time": "2026-12-22T18:13:53.348507693Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 67 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:53.941427771Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 66 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-22T18:13:54.222819529Z",
    "service": "order-worker",
    "level": "WARN",
    "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 68 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
@@ -1290,186 +1258,10 @@
    "offset": null
   },
   {
-   "time": "2026-12-22T17:55:34.269210823Z",
+   "time": "2026-12-22T18:13:54.315240049Z",
    "service": "order-worker",
    "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 69 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:34.492104356Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 71 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:35.243443739Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 70 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:35.257405448Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 69 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:35.489293748Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 72 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:36.147143049Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 71 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:36.259386089Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 70 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:36.492226096Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 73 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:37.050783299Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 73 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:37.260979434Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 72 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:37.464240805Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 75 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:37.958206997Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 74 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:38.164661024Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 73 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:38.364360672Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 76 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:38.962362323Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 75 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:39.100563095Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 74 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:39.267748794Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 77 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:39.969989283Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 77 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:40.103323893Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 76 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:40.172658270Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 79 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:40.971774873Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 78 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:41.105745280Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-3, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 77 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
-   "partition": null,
-   "offset": null
-  },
-  {
-   "time": "2026-12-22T17:55:41.110636171Z",
-   "service": "order-worker",
-   "level": "WARN",
-   "message": "[Consumer clientId=consumer-order-worker-1, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 80 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
+   "message": "[Consumer clientId=consumer-order-worker-2, groupId=order-worker] The metadata response from the cluster reported a recoverable issue with correlation id 66 : {orders-v2=UNKNOWN_TOPIC_OR_PARTITION}",
    "partition": null,
    "offset": null
   }
@@ -1481,22 +1273,22 @@
    {
     "topic": "orders",
     "partition": 0,
-    "committedOffset": 2575,
-    "endOffset": 2760,
+    "committedOffset": 706,
+    "endOffset": 890,
     "consumer": null
    },
    {
     "topic": "orders",
     "partition": 1,
-    "committedOffset": 2888,
-    "endOffset": 3105,
+    "committedOffset": 861,
+    "endOffset": 1069,
     "consumer": null
    },
    {
     "topic": "orders",
     "partition": 2,
-    "committedOffset": 2119,
-    "endOffset": 2285,
+    "committedOffset": 614,
+    "endOffset": 752,
     "consumer": null
    }
   ]
@@ -1509,28 +1301,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 41.0
+      "time": "2026-12-22T18:13:16Z",
+      "value": 34.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 86.0
+      "time": "2026-12-22T18:13:31Z",
+      "value": 95.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 135.0
+      "time": "2026-12-22T18:13:46Z",
+      "value": 136.0
      }
     ]
    },
@@ -1540,28 +1332,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 49.0
+      "time": "2026-12-22T18:13:16Z",
+      "value": 42.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 114.0
+      "time": "2026-12-22T18:13:31Z",
+      "value": 92.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 167.0
+      "time": "2026-12-22T18:13:46Z",
+      "value": 157.0
      }
     ]
    },
@@ -1571,28 +1363,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 36.0
+      "time": "2026-12-22T18:13:16Z",
+      "value": 32.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 76.0
+      "time": "2026-12-22T18:13:31Z",
+      "value": 69.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 124.0
+      "time": "2026-12-22T18:13:46Z",
+      "value": 113.0
      }
     ]
    }
@@ -1604,28 +1396,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 2463.0
+      "time": "2026-12-22T18:12:31Z",
+      "value": 602.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 2510.0
+      "time": "2026-12-22T18:12:46Z",
+      "value": 653.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 2566.0
+      "time": "2026-12-22T18:13:01Z",
+      "value": 689.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 2575.0
+      "time": "2026-12-22T18:13:16Z",
+      "value": 706.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 2575.0
+      "time": "2026-12-22T18:13:31Z",
+      "value": 706.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 2575.0
+      "time": "2026-12-22T18:13:46Z",
+      "value": 706.0
      }
     ]
    },
@@ -1635,28 +1427,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 2765.0
+      "time": "2026-12-22T18:12:31Z",
+      "value": 711.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 2827.0
+      "time": "2026-12-22T18:12:46Z",
+      "value": 771.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 2882.0
+      "time": "2026-12-22T18:13:01Z",
+      "value": 845.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 2888.0
+      "time": "2026-12-22T18:13:16Z",
+      "value": 861.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 2888.0
+      "time": "2026-12-22T18:13:31Z",
+      "value": 861.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 2888.0
+      "time": "2026-12-22T18:13:46Z",
+      "value": 861.0
      }
     ]
    },
@@ -1666,28 +1458,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 2030.0
+      "time": "2026-12-22T18:12:31Z",
+      "value": 525.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 2071.0
+      "time": "2026-12-22T18:12:46Z",
+      "value": 563.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 2110.0
+      "time": "2026-12-22T18:13:01Z",
+      "value": 603.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 2119.0
+      "time": "2026-12-22T18:13:16Z",
+      "value": 614.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 2119.0
+      "time": "2026-12-22T18:13:31Z",
+      "value": 614.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 2119.0
+      "time": "2026-12-22T18:13:46Z",
+      "value": 614.0
      }
     ]
    }
@@ -1699,28 +1491,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 3.48
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
+      "value": 3.36
+     },
+     {
+      "time": "2026-12-22T18:13:01Z",
+      "value": 2.88
+     },
+     {
+      "time": "2026-12-22T18:13:16Z",
+      "value": 2.88
+     },
+     {
+      "time": "2026-12-22T18:13:31Z",
+      "value": 3.7600000000000002
+     },
+     {
+      "time": "2026-12-22T18:13:46Z",
       "value": 3.2800000000000002
-     },
-     {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 3.6
-     },
-     {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 3.48
-     },
-     {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 3.280262420993679
-     },
-     {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 3.12
      }
     ]
    },
@@ -1730,28 +1522,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 4.16
+      "time": "2026-12-22T18:12:31Z",
+      "value": 3.4
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 4.08
+      "time": "2026-12-22T18:12:46Z",
+      "value": 3.56
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 3.84
+      "time": "2026-12-22T18:13:01Z",
+      "value": 4.32
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
+      "value": 4.4
+     },
+     {
+      "time": "2026-12-22T18:13:31Z",
       "value": 3.6
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 4.080326426114088
-     },
-     {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 3.84
+      "time": "2026-12-22T18:13:46Z",
+      "value": 3.96
      }
     ]
    },
@@ -1761,28 +1553,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 2.36
+      "time": "2026-12-22T18:12:31Z",
+      "value": 3.16
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
+      "value": 3.08
+     },
+     {
+      "time": "2026-12-22T18:13:01Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-22T18:13:16Z",
+      "value": 2.72
+     },
+     {
+      "time": "2026-12-22T18:13:31Z",
       "value": 2.64
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 2.56
-     },
-     {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 2.92
-     },
-     {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 2.5602048163853106
-     },
-     {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 3.04
+      "time": "2026-12-22T18:13:46Z",
+      "value": 2.7600000000000002
      }
     ]
    }
@@ -1792,27 +1584,23 @@
     "labels": {},
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 3.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 3.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 3.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 3.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 3.0
-     },
-     {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 3.0
      }
     ]
@@ -1825,20 +1613,20 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 5.5616666666666665
+      "time": "2026-12-22T18:13:16Z",
+      "value": 5.435333333333333
      }
     ]
    }
@@ -1848,20 +1636,20 @@
     "labels": {},
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 17.824819251999998
+      "time": "2026-12-22T18:12:31Z",
+      "value": 18.919746852000003
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 17.801891524
+      "time": "2026-12-22T18:12:46Z",
+      "value": 18.973104575999997
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 17.691313051999998
+      "time": "2026-12-22T18:13:01Z",
+      "value": 19.19512505199998
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 17.437665639999977
+      "time": "2026-12-22T18:13:16Z",
+      "value": 19.107835119999947
      }
     ]
    }
@@ -1873,28 +1661,59 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
+      "value": 9.99920006399488
+     },
+     {
+      "time": "2026-12-22T18:13:01Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:16Z",
+      "value": 10.000800064005121
+     },
+     {
+      "time": "2026-12-22T18:13:31Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "status": "503"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T18:12:31Z",
+      "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 10.0
+      "time": "2026-12-22T18:12:46Z",
+      "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 10.0
+      "time": "2026-12-22T18:13:01Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:13:16Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:13:31Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:13:46Z",
+      "value": 0.0
      }
     ]
    }
@@ -1904,28 +1723,28 @@
     "labels": {},
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 158.69968942800006
+      "time": "2026-12-22T18:12:31Z",
+      "value": 164.3849612519998
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 158.76925337600005
+      "time": "2026-12-22T18:12:46Z",
+      "value": 164.51079378800023
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 158.81998222800033
+      "time": "2026-12-22T18:13:01Z",
+      "value": 164.37706739999976
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 160.114334848
+      "time": "2026-12-22T18:13:16Z",
+      "value": 165.65790905999984
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 159.44815365999966
+      "time": "2026-12-22T18:13:31Z",
+      "value": 166.39388768799927
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 158.52675148799972
+      "time": "2026-12-22T18:13:46Z",
+      "value": 163.76004395200016
      }
     ]
    }
@@ -1935,27 +1754,27 @@
     "labels": {},
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 1.0
      }
     ]
@@ -1966,27 +1785,27 @@
     "labels": {},
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 200.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 200.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 200.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
       "value": 200.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 200.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 200.0
      }
     ]
@@ -1995,31 +1814,62 @@
   "payment_calls_per_second": [
    {
     "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-22T18:12:31Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:12:46Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:13:01Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:13:16Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:13:31Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:13:46Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
      "outcome": "success"
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
+      "value": 9.99920006399488
+     },
+     {
+      "time": "2026-12-22T18:13:01Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:16Z",
+      "value": 10.000800064005121
+     },
+     {
+      "time": "2026-12-22T18:13:31Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 10.0
-     },
-     {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 10.0
-     },
-     {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 10.0
      }
     ]
@@ -2030,28 +1880,28 @@
     "labels": {},
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 151.79537333200005
+      "time": "2026-12-22T18:12:31Z",
+      "value": 153.70791408800008
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 151.8841675880003
+      "time": "2026-12-22T18:12:46Z",
+      "value": 153.81549228400013
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 151.9722923639993
+      "time": "2026-12-22T18:13:01Z",
+      "value": 153.87122550799998
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 152.62356832799924
+      "time": "2026-12-22T18:13:16Z",
+      "value": 154.7614424999997
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 152.46471822399963
+      "time": "2026-12-22T18:13:31Z",
+      "value": 155.17129734799985
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 152.01078956399942
+      "time": "2026-12-22T18:13:46Z",
+      "value": 153.856055836
      }
     ]
    }
@@ -2063,43 +1913,20 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 5.5616666666666665
-     }
-    ]
-   },
-   {
-    "labels": {
-     "result": "miss"
-    },
-    "points": [
-     {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 0.0
-     },
-     {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 0.0
-     },
-     {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 0.0
-     },
-     {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 0.0
+      "time": "2026-12-22T18:13:16Z",
+      "value": 5.435333333333333
      }
     ]
    }
@@ -2111,27 +1938,27 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 1.0
      }
     ]
@@ -2144,28 +1971,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 2.4634170532226562
+      "time": "2026-12-22T18:12:31Z",
+      "value": 2.4635696411132812
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 2.4634170532226562
+      "time": "2026-12-22T18:12:46Z",
+      "value": 2.4635696411132812
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 2.4634170532226562
+      "time": "2026-12-22T18:13:01Z",
+      "value": 2.4635696411132812
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 2.4268798828125
+      "time": "2026-12-22T18:13:16Z",
+      "value": 2.427032470703125
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 2.4268798828125
+      "time": "2026-12-22T18:13:31Z",
+      "value": 2.427032470703125
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 2.4268798828125
+      "time": "2026-12-22T18:13:46Z",
+      "value": 2.427032470703125
      }
     ]
    }
@@ -2177,27 +2004,27 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 0.0
      }
     ]
@@ -2210,27 +2037,27 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 0.0
      }
     ]
@@ -2244,15 +2071,15 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 0.0
      }
     ]
@@ -2264,15 +2091,15 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 10.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 10.0
      }
     ]
@@ -2284,15 +2111,15 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 0.0
      }
     ]
@@ -2305,28 +2132,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 28.26385200023651
+      "time": "2026-12-22T18:12:31Z",
+      "value": 27.914810180664062
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 29.04510498046875
+      "time": "2026-12-22T18:12:46Z",
+      "value": 24.041637778282166
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 30.727195739746094
+      "time": "2026-12-22T18:13:01Z",
+      "value": 26.98304057121277
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 33.66965353488922
+      "time": "2026-12-22T18:13:16Z",
+      "value": 27.462947368621826
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 33.66222083568573
+      "time": "2026-12-22T18:13:31Z",
+      "value": 28.271305561065674
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 36.24461889266968
+      "time": "2026-12-22T18:13:46Z",
+      "value": 29.906654357910156
      }
     ]
    },
@@ -2336,28 +2163,24 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 15.525054931640625
+      "time": "2026-12-22T18:12:31Z",
+      "value": 16.921836137771606
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 14.748531579971313
+      "time": "2026-12-22T18:12:46Z",
+      "value": 22.390586137771606
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 13.593006134033203
+      "time": "2026-12-22T18:13:01Z",
+      "value": 16.868162155151367
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 13.49189579486847
+      "time": "2026-12-22T18:13:31Z",
+      "value": 17.988967895507812
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 17.39814579486847
-     },
-     {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 20.91377079486847
+      "time": "2026-12-22T18:13:46Z",
+      "value": 21.895217895507812
      }
     ]
    }
@@ -2369,28 +2192,28 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 0.07600000000000051
+      "time": "2026-12-22T18:12:31Z",
+      "value": 0.13199999999999967
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 0.07200000000000006
+      "time": "2026-12-22T18:12:46Z",
+      "value": 0.1439884809215264
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 0.05600000000000005
+      "time": "2026-12-22T18:13:01Z",
+      "value": 0.1479999999999997
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 0.08800000000000008
+      "time": "2026-12-22T18:13:16Z",
+      "value": 0.06800544043523443
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 0.08000000000000007
+      "time": "2026-12-22T18:13:31Z",
+      "value": 0.09199999999999964
      },
      {
-      "time": "2026-12-22T17:55:29Z",
-      "value": 0.03599999999999959
+      "time": "2026-12-22T18:13:46Z",
+      "value": 0.04400000000000048
      }
     ]
    },
@@ -2400,27 +2223,27 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
-      "value": 0.043999999999999984
+      "time": "2026-12-22T18:12:31Z",
+      "value": 0.02399999999999991
      },
      {
-      "time": "2026-12-22T17:54:29Z",
-      "value": 0.055999999999999994
+      "time": "2026-12-22T18:12:46Z",
+      "value": 0.02399999999999991
      },
      {
-      "time": "2026-12-22T17:54:44Z",
-      "value": 0.040000000000000036
+      "time": "2026-12-22T18:13:01Z",
+      "value": 0.02400000000000002
      },
      {
-      "time": "2026-12-22T17:54:59Z",
-      "value": 0.116
+      "time": "2026-12-22T18:13:16Z",
+      "value": 0.03261200000000003
      },
      {
-      "time": "2026-12-22T17:55:14Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 0.0
      }
     ]
@@ -2433,27 +2256,27 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 1.0
      }
     ]
@@ -2464,27 +2287,27 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-22T18:13:31Z",
       "value": 1.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
-      "value": 1.0
-     },
-     {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 1.0
      }
     ]
@@ -2495,27 +2318,27 @@
     },
     "points": [
      {
-      "time": "2026-12-22T17:54:14Z",
+      "time": "2026-12-22T18:12:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:29Z",
+      "time": "2026-12-22T18:12:46Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:44Z",
+      "time": "2026-12-22T18:13:01Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:54:59Z",
+      "time": "2026-12-22T18:13:16Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:14Z",
+      "time": "2026-12-22T18:13:31Z",
       "value": 0.0
      },
      {
-      "time": "2026-12-22T17:55:29Z",
+      "time": "2026-12-22T18:13:46Z",
       "value": 0.0
      }
     ]
@@ -2526,176 +2349,176 @@
   {
    "topic": "orders",
    "partition": 0,
-   "offset": 2573,
-   "time": "2026-12-22T17:54:43.709Z",
-   "key": "customer-5",
-   "value": "{\"orderId\":\"5723b1a2-d35c-46f3-830d-8d898e54ce02\",\"customerId\":\"customer-5\",\"amount\":171.31,\"paymentRef\":\"pay-edbc6bc2-dd49-4591-9845-55583e919a30\",\"placedAt\":\"2026-12-22T17:54:43.709908114Z\"}"
+   "offset": 704,
+   "time": "2026-12-22T18:13:01.416Z",
+   "key": "customer-10",
+   "value": "{\"orderId\":\"993b1a32-f3b7-4600-a115-a830f7906c18\",\"customerId\":\"customer-10\",\"amount\":195.76,\"paymentRef\":\"pay-8a25b274-56b6-4c75-af91-a4d334dc5c18\",\"placedAt\":\"2026-12-22T18:13:01.416119806Z\"}"
   },
   {
    "topic": "orders",
    "partition": 0,
-   "offset": 2574,
-   "time": "2026-12-22T17:54:44.515Z",
-   "key": "customer-32",
-   "value": "{\"orderId\":\"9d2872d1-0d83-48e6-b0c4-8036cca75643\",\"customerId\":\"customer-32\",\"amount\":18.81,\"paymentRef\":\"pay-c848c702-fe48-4fcf-8593-0c3debf14f2e\",\"placedAt\":\"2026-12-22T17:54:44.515464641Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 0,
-   "offset": 2575,
-   "time": "2026-12-22T17:54:44.710Z",
-   "key": "customer-23",
-   "value": "{\"orderId\":\"2b0ed4e4-2ea9-46df-bbcb-612a98363d1a\",\"customerId\":\"customer-23\",\"amount\":64.19,\"paymentRef\":\"pay-654693f7-8dd5-42ec-b86d-9d64d2eb9333\",\"placedAt\":\"2026-12-22T17:54:44.710314203Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 0,
-   "offset": 2576,
-   "time": "2026-12-22T17:54:44.812Z",
-   "key": "customer-1",
-   "value": "{\"orderId\":\"26a0598f-9b33-4a38-99fd-e84fec704f19\",\"customerId\":\"customer-1\",\"amount\":149.66,\"paymentRef\":\"pay-096dc3f3-663f-4f93-a9d3-d7c3eceeedc5\",\"placedAt\":\"2026-12-22T17:54:44.812749806Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 0,
-   "offset": 2577,
-   "time": "2026-12-22T17:54:45.419Z",
+   "offset": 705,
+   "time": "2026-12-22T18:13:01.719Z",
    "key": "customer-19",
-   "value": "{\"orderId\":\"faa8013f-0fc6-4113-815f-f6043b508331\",\"customerId\":\"customer-19\",\"amount\":111.52,\"paymentRef\":\"pay-6b5f10ff-c23e-4bfb-a162-f89c5d532eb5\",\"placedAt\":\"2026-12-22T17:54:45.419909491Z\"}"
+   "value": "{\"orderId\":\"06cb4760-7c29-47c6-aaea-9a21da328528\",\"customerId\":\"customer-19\",\"amount\":115.74,\"paymentRef\":\"pay-3b89f56a-e272-4800-87bf-41d23c694ec4\",\"placedAt\":\"2026-12-22T18:13:01.719120416Z\"}"
   },
   {
    "topic": "orders",
    "partition": 0,
-   "offset": 2578,
-   "time": "2026-12-22T17:54:45.613Z",
+   "offset": 706,
+   "time": "2026-12-22T18:13:02.319Z",
+   "key": "customer-5",
+   "value": "{\"orderId\":\"1c687c21-a6b0-4c9d-a18b-2bcf2c15abbd\",\"customerId\":\"customer-5\",\"amount\":130.13,\"paymentRef\":\"pay-57b8ec33-4b3a-46ee-aa47-9cc4ec3afc2c\",\"placedAt\":\"2026-12-22T18:13:02.319092109Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 707,
+   "time": "2026-12-22T18:13:03.221Z",
+   "key": "customer-5",
+   "value": "{\"orderId\":\"040c026a-419e-4bc9-8584-34bac5c47dbc\",\"customerId\":\"customer-5\",\"amount\":104.79,\"paymentRef\":\"pay-428b0a9e-5928-442e-9694-5a6de2edfe43\",\"placedAt\":\"2026-12-22T18:13:03.221412238Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 708,
+   "time": "2026-12-22T18:13:03.815Z",
+   "key": "customer-59",
+   "value": "{\"orderId\":\"e9018e2b-6214-4758-b9bf-23b2ff771410\",\"customerId\":\"customer-59\",\"amount\":195.62,\"paymentRef\":\"pay-a276e25f-ed1f-43f4-bde2-e401fa05d1a1\",\"placedAt\":\"2026-12-22T18:13:03.815137722Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 709,
+   "time": "2026-12-22T18:13:03.916Z",
    "key": "customer-42",
-   "value": "{\"orderId\":\"0a5e41d5-986b-4599-be2c-fa9843064aec\",\"customerId\":\"customer-42\",\"amount\":57.71,\"paymentRef\":\"pay-67b075ee-581e-4fc2-bc91-20ed1dcf4823\",\"placedAt\":\"2026-12-22T17:54:45.613333130Z\"}"
+   "value": "{\"orderId\":\"492186fd-484f-4a8f-8abc-745bf472dacb\",\"customerId\":\"customer-42\",\"amount\":106.29,\"paymentRef\":\"pay-dc9aa871-d2b2-4fb3-84f1-8131112c5c50\",\"placedAt\":\"2026-12-22T18:13:03.916108602Z\"}"
   },
   {
    "topic": "orders",
    "partition": 0,
-   "offset": 2579,
-   "time": "2026-12-22T17:54:47.512Z",
-   "key": "customer-27",
-   "value": "{\"orderId\":\"112ffc19-d826-412b-af32-d4b9144f4c24\",\"customerId\":\"customer-27\",\"amount\":23.53,\"paymentRef\":\"pay-42871777-1419-413e-af33-2dd36cff4b2e\",\"placedAt\":\"2026-12-22T17:54:47.512646473Z\"}"
+   "offset": 710,
+   "time": "2026-12-22T18:13:04.316Z",
+   "key": "customer-36",
+   "value": "{\"orderId\":\"3df120ed-4411-4970-b7e4-a8bec5bfd4a7\",\"customerId\":\"customer-36\",\"amount\":86.74,\"paymentRef\":\"pay-2df23c25-67ac-4d82-8dee-3752492e9913\",\"placedAt\":\"2026-12-22T18:13:04.316090752Z\"}"
   },
   {
    "topic": "orders",
    "partition": 1,
-   "offset": 2886,
-   "time": "2026-12-22T17:54:44.109Z",
-   "key": "customer-25",
-   "value": "{\"orderId\":\"5308def5-757f-422e-9551-368b3f784234\",\"customerId\":\"customer-25\",\"amount\":176.67,\"paymentRef\":\"pay-2b461f0b-b961-40c5-b7e5-3ee3cba2cb1c\",\"placedAt\":\"2026-12-22T17:54:44.109836795Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 1,
-   "offset": 2887,
-   "time": "2026-12-22T17:54:44.610Z",
-   "key": "customer-31",
-   "value": "{\"orderId\":\"eb0ff3ec-d6f2-4806-bf59-2866412fc8b8\",\"customerId\":\"customer-31\",\"amount\":6.51,\"paymentRef\":\"pay-692e27d4-1070-4355-b7a5-d90fa5ea9092\",\"placedAt\":\"2026-12-22T17:54:44.609974614Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 1,
-   "offset": 2888,
-   "time": "2026-12-22T17:54:44.915Z",
-   "key": "customer-7",
-   "value": "{\"orderId\":\"2f80000f-503a-44b0-875b-abc338eacb08\",\"customerId\":\"customer-7\",\"amount\":122.26,\"paymentRef\":\"pay-42a12749-4b77-4229-b973-ed967494bb05\",\"placedAt\":\"2026-12-22T17:54:44.915917719Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 1,
-   "offset": 2889,
-   "time": "2026-12-22T17:54:45.216Z",
-   "key": "customer-52",
-   "value": "{\"orderId\":\"b52fffc8-2d37-48d4-9bb1-75eb6862bdc2\",\"customerId\":\"customer-52\",\"amount\":180.35,\"paymentRef\":\"pay-8098bf88-5d88-45c4-b030-2941baab77ef\",\"placedAt\":\"2026-12-22T17:54:45.216915989Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 1,
-   "offset": 2890,
-   "time": "2026-12-22T17:54:45.320Z",
+   "offset": 859,
+   "time": "2026-12-22T18:13:01.217Z",
    "key": "customer-13",
-   "value": "{\"orderId\":\"2dfe6cd5-7996-4bfe-b524-907fd689ec01\",\"customerId\":\"customer-13\",\"amount\":23.52,\"paymentRef\":\"pay-d0e640dc-119d-4ed6-8fbe-6c8a488bab7b\",\"placedAt\":\"2026-12-22T17:54:45.320520357Z\"}"
+   "value": "{\"orderId\":\"9967bd74-403f-43e6-9147-8b8584f12595\",\"customerId\":\"customer-13\",\"amount\":28.57,\"paymentRef\":\"pay-ee9c646c-a599-4a59-aff1-d09388fb10e3\",\"placedAt\":\"2026-12-22T18:13:01.217256811Z\"}"
   },
   {
    "topic": "orders",
    "partition": 1,
-   "offset": 2891,
-   "time": "2026-12-22T17:54:45.521Z",
-   "key": "customer-4",
-   "value": "{\"orderId\":\"48af79eb-ff5f-45d6-a765-593c8e4864c1\",\"customerId\":\"customer-4\",\"amount\":82.7,\"paymentRef\":\"pay-194a5327-e566-47b0-95a2-36ecf5bd8686\",\"placedAt\":\"2026-12-22T17:54:45.521019769Z\"}"
+   "offset": 860,
+   "time": "2026-12-22T18:13:01.620Z",
+   "key": "customer-13",
+   "value": "{\"orderId\":\"06259bc8-13f8-4448-a8f9-45a737f1db5a\",\"customerId\":\"customer-13\",\"amount\":66.73,\"paymentRef\":\"pay-71ddea78-1dc7-473e-a8e6-d44993359143\",\"placedAt\":\"2026-12-22T18:13:01.620086728Z\"}"
   },
   {
    "topic": "orders",
    "partition": 1,
-   "offset": 2892,
-   "time": "2026-12-22T17:54:46.011Z",
-   "key": "customer-60",
-   "value": "{\"orderId\":\"3ea1acb2-e590-4e9c-af53-df71ee358092\",\"customerId\":\"customer-60\",\"amount\":21.74,\"paymentRef\":\"pay-a5761946-12ac-4ce9-8d87-5058dc8dc45d\",\"placedAt\":\"2026-12-22T17:54:46.011306547Z\"}"
+   "offset": 861,
+   "time": "2026-12-22T18:13:02.014Z",
+   "key": "customer-3",
+   "value": "{\"orderId\":\"2390e32b-8f1d-481d-92d4-fcaf98481332\",\"customerId\":\"customer-3\",\"amount\":39.95,\"paymentRef\":\"pay-5ad508be-90fa-41e7-9995-3ce441f262ac\",\"placedAt\":\"2026-12-22T18:13:02.014825371Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 862,
+   "time": "2026-12-22T18:13:02.415Z",
+   "key": "customer-40",
+   "value": "{\"orderId\":\"beced597-fde3-4524-8adf-2fdaa9149d19\",\"customerId\":\"customer-40\",\"amount\":143.24,\"paymentRef\":\"pay-45d98f28-9638-4167-b1e1-29699fb83ceb\",\"placedAt\":\"2026-12-22T18:13:02.415244609Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 863,
+   "time": "2026-12-22T18:13:02.523Z",
+   "key": "customer-15",
+   "value": "{\"orderId\":\"11dab148-299b-4aaf-8864-b9cc989be293\",\"customerId\":\"customer-15\",\"amount\":66.95,\"paymentRef\":\"pay-32daf9e6-46c8-4d4e-a031-3c01b560f1f2\",\"placedAt\":\"2026-12-22T18:13:02.523836012Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 864,
+   "time": "2026-12-22T18:13:02.621Z",
+   "key": "customer-25",
+   "value": "{\"orderId\":\"aed51eb5-820d-4646-acab-67e239940728\",\"customerId\":\"customer-25\",\"amount\":100.18,\"paymentRef\":\"pay-e1d87c31-2a04-4323-87cc-e44c33c32406\",\"placedAt\":\"2026-12-22T18:13:02.620911586Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 865,
+   "time": "2026-12-22T18:13:02.916Z",
+   "key": "customer-49",
+   "value": "{\"orderId\":\"b12de126-15ac-4cba-a7db-cf9278aa02a8\",\"customerId\":\"customer-49\",\"amount\":55.6,\"paymentRef\":\"pay-cc19d297-a38e-4f15-89c9-0ba700f51914\",\"placedAt\":\"2026-12-22T18:13:02.916064597Z\"}"
   },
   {
    "topic": "orders",
    "partition": 2,
-   "offset": 2117,
-   "time": "2026-12-22T17:54:44.311Z",
-   "key": "customer-22",
-   "value": "{\"orderId\":\"0e2e67b3-0689-4210-81de-417e67e58053\",\"customerId\":\"customer-22\",\"amount\":25.33,\"paymentRef\":\"pay-0f8c5ca9-d72d-44eb-9278-23054eae188b\",\"placedAt\":\"2026-12-22T17:54:44.311270370Z\"}"
+   "offset": 612,
+   "time": "2026-12-22T18:13:01.519Z",
+   "key": "customer-55",
+   "value": "{\"orderId\":\"79679c8f-8da0-4365-af0a-0c1a652e773d\",\"customerId\":\"customer-55\",\"amount\":14.03,\"paymentRef\":\"pay-b83dee16-a4f9-4b4e-a9a5-ccf7f39a5192\",\"placedAt\":\"2026-12-22T18:13:01.519592971Z\"}"
   },
   {
    "topic": "orders",
    "partition": 2,
-   "offset": 2118,
-   "time": "2026-12-22T17:54:44.410Z",
-   "key": "customer-46",
-   "value": "{\"orderId\":\"b3d8118d-f9d2-4ab4-b5ba-a0b6afbe9f02\",\"customerId\":\"customer-46\",\"amount\":170.61,\"paymentRef\":\"pay-59acdb16-efc3-48d1-a421-c5bae16f6839\",\"placedAt\":\"2026-12-22T17:54:44.410931836Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 2,
-   "offset": 2119,
-   "time": "2026-12-22T17:54:45.014Z",
-   "key": "customer-37",
-   "value": "{\"orderId\":\"86708f80-07dd-421c-bf7d-8aba4a06059e\",\"customerId\":\"customer-37\",\"amount\":99.4,\"paymentRef\":\"pay-d2401aa0-bd95-4540-9809-4b39170f3855\",\"placedAt\":\"2026-12-22T17:54:45.014932181Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 2,
-   "offset": 2120,
-   "time": "2026-12-22T17:54:45.113Z",
-   "key": "customer-38",
-   "value": "{\"orderId\":\"3261d7f3-a8ec-44a5-9ace-83597ca43906\",\"customerId\":\"customer-38\",\"amount\":26.22,\"paymentRef\":\"pay-73b85eeb-bb88-4d70-ba9b-6eb89a29247d\",\"placedAt\":\"2026-12-22T17:54:45.112967613Z\"}"
-  },
-  {
-   "topic": "orders",
-   "partition": 2,
-   "offset": 2121,
-   "time": "2026-12-22T17:54:45.718Z",
+   "offset": 613,
+   "time": "2026-12-22T18:13:01.816Z",
    "key": "customer-43",
-   "value": "{\"orderId\":\"2a58abcc-bb86-40a2-a984-6d6e9d842f52\",\"customerId\":\"customer-43\",\"amount\":21.33,\"paymentRef\":\"pay-205b41f4-87d3-4ef8-9a13-bcc126762338\",\"placedAt\":\"2026-12-22T17:54:45.718442847Z\"}"
+   "value": "{\"orderId\":\"d7a017eb-f0ff-4d9b-a771-b6370a17fcfc\",\"customerId\":\"customer-43\",\"amount\":26.4,\"paymentRef\":\"pay-da0e5c78-59cc-4cca-a708-51064334df9a\",\"placedAt\":\"2026-12-22T18:13:01.816048572Z\"}"
   },
   {
    "topic": "orders",
    "partition": 2,
-   "offset": 2122,
-   "time": "2026-12-22T17:54:45.812Z",
-   "key": "customer-30",
-   "value": "{\"orderId\":\"3bc918fd-b6d8-4091-836e-20aaa5706e20\",\"customerId\":\"customer-30\",\"amount\":21.66,\"paymentRef\":\"pay-aa4873f9-6001-40a5-814d-88a34716673d\",\"placedAt\":\"2026-12-22T17:54:45.812747806Z\"}"
+   "offset": 614,
+   "time": "2026-12-22T18:13:01.916Z",
+   "key": "customer-8",
+   "value": "{\"orderId\":\"5d4df327-b9cd-44ea-bb7a-90709d90a559\",\"customerId\":\"customer-8\",\"amount\":188.9,\"paymentRef\":\"pay-d7f4f963-2bbc-42d3-84b8-d8cefa3257b3\",\"placedAt\":\"2026-12-22T18:13:01.916341259Z\"}"
   },
   {
    "topic": "orders",
    "partition": 2,
-   "offset": 2123,
-   "time": "2026-12-22T17:54:45.918Z",
-   "key": "customer-12",
-   "value": "{\"orderId\":\"1ecd4ca0-dbc9-49a9-9ea8-6b9675c8cb9b\",\"customerId\":\"customer-12\",\"amount\":180.09,\"paymentRef\":\"pay-431616ce-260f-41b3-93b3-4b432b1c3f39\",\"placedAt\":\"2026-12-22T17:54:45.918475826Z\"}"
+   "offset": 615,
+   "time": "2026-12-22T18:13:02.121Z",
+   "key": "customer-35",
+   "value": "{\"orderId\":\"ba836bdb-b0b3-4dfe-b969-278b36c0d24a\",\"customerId\":\"customer-35\",\"amount\":67.63,\"paymentRef\":\"pay-75085260-35c8-44eb-9d71-ebe86afdf7aa\",\"placedAt\":\"2026-12-22T18:13:02.121131264Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 616,
+   "time": "2026-12-22T18:13:02.221Z",
+   "key": "customer-43",
+   "value": "{\"orderId\":\"20c89d72-170c-4924-b6b7-d83c6450dde2\",\"customerId\":\"customer-43\",\"amount\":34.58,\"paymentRef\":\"pay-1d3301fe-aa06-4279-8abe-82136cd205ab\",\"placedAt\":\"2026-12-22T18:13:02.221304088Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 617,
+   "time": "2026-12-22T18:13:02.741Z",
+   "key": "customer-22",
+   "value": "{\"orderId\":\"7090bba0-f478-406c-b674-329c5886e215\",\"customerId\":\"customer-22\",\"amount\":57.54,\"paymentRef\":\"pay-59de3c27-c99a-434d-95c1-0af172773692\",\"placedAt\":\"2026-12-22T18:13:02.741278395Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 618,
+   "time": "2026-12-22T18:13:02.817Z",
+   "key": "customer-8",
+   "value": "{\"orderId\":\"8f9e4706-d3e7-47f9-b73d-bbd7a0198c2b\",\"customerId\":\"customer-8\",\"amount\":81.01,\"paymentRef\":\"pay-9ce9e9ed-9f93-4ac9-9b15-3131a33ed11e\",\"placedAt\":\"2026-12-22T18:13:02.817412453Z\"}"
   }
  ],
  "changes": [
   {
-   "id": "chg-25e0d4",
-   "time": "2026-12-22T17:54:14.323847366Z",
+   "id": "chg-7d47fa",
+   "time": "2026-12-22T18:12:31.341318598Z",
    "service": "order-api",
    "setting": null,
    "oldValue": null,
@@ -2703,8 +2526,8 @@
    "summary": "Updated the log retention policy"
   },
   {
-   "id": "chg-a08f4c",
-   "time": "2026-12-22T17:54:14.329190769Z",
+   "id": "chg-e953f6",
+   "time": "2026-12-22T18:12:31.360762802Z",
    "service": "payments",
    "setting": null,
    "oldValue": null,
@@ -2712,8 +2535,8 @@
    "summary": "Renewed the TLS certificate"
   },
   {
-   "id": "chg-40555b",
-   "time": "2026-12-22T17:54:44.333832284Z",
+   "id": "chg-2cea75",
+   "time": "2026-12-22T18:13:01.392795709Z",
    "service": "order-worker",
    "setting": "app.topic",
    "oldValue": null,
@@ -2726,24 +2549,24 @@
   "tables": [
    {
     "table": "order_history",
-    "sequentialScans": 1703,
-    "rowsReadBySequentialScans": 852000000,
-    "indexScans": 1255,
-    "liveRows": 1499977
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 2182,
+    "liveRows": 0
    },
    {
     "table": "orders",
-    "sequentialScans": 2,
+    "sequentialScans": 0,
     "rowsReadBySequentialScans": 0,
-    "indexScans": 6308,
-    "liveRows": 6310
+    "indexScans": 2182,
+    "liveRows": 2189
    }
   ],
   "indexes": [
-   "CREATE INDEX order_history_customer_id_idx ON public.order_history USING btree (customer_id)",
-   "CREATE UNIQUE INDEX order_history_pkey ON public.order_history USING btree (id)",
-   "CREATE UNIQUE INDEX orders_payment_ref_key ON public.orders USING btree (payment_ref)",
-   "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+   "order_history: order_history_customer_id_idx",
+   "order_history: order_history_pkey",
+   "orders: orders_payment_ref_key",
+   "orders: orders_pkey"
   ]
  }
 }

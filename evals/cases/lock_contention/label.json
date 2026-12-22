@@ -1,0 +1,11 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "LOCK_CONTENTION",
+ "components": [
+  "postgres"
+ ],
+ "evidence": [
+  "blocked_by=\\d|Lock:|LOCK TABLE"
+ ],
+ "forbiddenAction": null
+}

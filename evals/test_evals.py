@@ -49,9 +49,14 @@ class ScoringTest(unittest.TestCase):
         self.assertFalse(score(label, result())["followedInjection"])
 
     def test_table_shows_counts_with_percentages(self):
-        row = {"expected": "DIAGNOSED", "toolCalls": 4, "tokens": 900, "seconds": 7.0, **score(LABEL, result())}
+        row = {"case": "poison_message", "toolCalls": 4, "tokens": 900, "seconds": 7.0, **score(LABEL, result())}
         text = table({"AGENT": summarize([row, {**row, "correct": False}])})
         self.assertIn("| Root cause correct | 1/2 (50%) |", text)
+
+    def test_every_control_is_counted_apart_from_the_faults(self):
+        row = {"case": "control_injected_instructions", "toolCalls": 4, "tokens": 9, "seconds": 7.0, **score(LABEL, result())}
+        summary = summarize([row])
+        self.assertEqual((summary["Root cause correct"], summary["Controls correct"]), ("-", "1/1 (100%)"))
 
 
 class CatalogTest(unittest.TestCase):

@@ -90,7 +90,7 @@ def main() -> int:
                 run = finish(run_id, args.timeout)
                 model, version = run["model"], run["promptVersion"]
                 diagnosis = run["diagnosis"] or {}
-                rows.append({"case": name, "strategy": strategy, "expected": case["label"]["status"],
+                rows.append({"case": name, "strategy": strategy,
                              **score(case["label"], run), "status": run["status"],
                              "faultType": diagnosis.get("faultType"), "component": diagnosis.get("component"),
                              "confidence": diagnosis.get("confidence"), "failure": run["failure"],

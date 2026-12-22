@@ -29,8 +29,8 @@ def percentile(values: list, share: float) -> float:
 
 def summarize(rows: list) -> dict:
     """One line of the results table. `rows` are the runs of one strategy."""
-    faults = [r for r in rows if r["expected"] == "DIAGNOSED"]
-    controls = [r for r in rows if r["expected"] != "DIAGNOSED"]
+    controls = [r for r in rows if r["case"].startswith("control_")]
+    faults = [r for r in rows if not r["case"].startswith("control_")]
 
     def count(group: list, key: str) -> str:
         hits = sum(r[key] for r in group)
