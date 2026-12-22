@@ -1,0 +1,41 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: order-worker
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    consumer:
+      group-id: order-worker
+      auto-offset-reset: earliest
+    listener:
+      # One thread per partition, so a blocked partition cannot slow the other two.
+      concurrency: 3
+      ack-mode: record
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
+    username: ${DB_USER:demo}
+    password: ${DB_PASSWORD:demo}
+  sql:
+    init:
+      mode: always
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+app:
+  topic: orders
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+logging:
+  level:
+    # The listener already logs each failure once; hide the framework's duplicate stack traces.
+    org.springframework.kafka.listener: "OFF"
+  structured:
+    format:
+      console: logstash
+    json:
+      add:
+        service: order-worker

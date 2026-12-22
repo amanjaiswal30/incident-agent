@@ -1,0 +1,21 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: order-api
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+app:
+  topic: orders
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+logging:
+  structured:
+    format:
+      console: logstash
+    json:
+      add:
+        service: order-api

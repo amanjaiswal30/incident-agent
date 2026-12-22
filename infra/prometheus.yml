@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+rule_files: [alerts.yml]
+scrape_configs:
+  - job_name: services
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["order-api:8080", "order-worker:8081"]
+  - job_name: kafka
+    static_configs:
+      - targets: ["kafka-exporter:9308"]

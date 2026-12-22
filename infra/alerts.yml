@@ -1,0 +1,11 @@
+groups:
+  - name: kafka
+    rules:
+      - alert: ConsumerLagHigh
+        expr: sum by (consumergroup, topic, partition) (kafka_consumergroup_lag{consumergroup="order-worker"}) > 50
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          # States the symptom only. Naming a cause here would give the agent the answer.
+          summary: "Consumer group {{ $labels.consumergroup }} is behind on {{ $labels.topic }} partition {{ $labels.partition }}"
