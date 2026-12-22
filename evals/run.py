@@ -41,6 +41,17 @@ def finish(run_id: str, timeout: float) -> dict:
     return stack.wait_for(f"investigation {run_id}", probe, timeout)
 
 
+def explain(run: dict) -> str:
+    """Why a run was wrong: what it concluded, and what the evidence check said along the way."""
+    diagnosis = run["diagnosis"] or {}
+    steps = stack.request("GET", f"{stack.AGENT}/api/investigations/{run['id']}/steps")
+    rejected = [s["response"] for s in steps if s["kind"] == "EVIDENCE_CHECK" and s["response"] != "accepted"]
+    called = [s["name"] for s in steps if s["kind"] == "TOOL_CALL"]
+    return (f"{run['status']} {diagnosis.get('component')}/{diagnosis.get('faultType')} "
+            f"after {', '.join(called) if len(called) < 13 else f'{len(called)} calls'}. "
+            f"{run['failure'] or diagnosis.get('summary')}" + (f" | rejected: {rejected}" if rejected else ""))
+
+
 def seconds(run: dict) -> float:
     first, last = (datetime.fromisoformat(run[k].replace("Z", "+00:00")) for k in ("startedAt", "finishedAt"))
     return (last - first).total_seconds()
@@ -96,6 +107,9 @@ def main() -> int:
                              "confidence": diagnosis.get("confidence"), "failure": run["failure"],
                              "toolCalls": run["toolCalls"], "tokens": run["inputTokens"] + run["outputTokens"],
                              "seconds": seconds(run), "id": run_id})
+                if not rows[-1]["correct"]:
+                    rows[-1]["why"] = explain(run)
+                    print(f"  {name} {strategy} wrong: {rows[-1]['why']}"[:900], flush=True)
             done = Counter((r["strategy"], r["correct"]) for r in rows if r["case"] == name)
             print(f"{name}: " + ", ".join(f"{s} {done[(s, True)]}/{args.repeat}" for s in args.strategies), flush=True)
     finally:
