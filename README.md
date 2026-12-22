@@ -1,59 +1,97 @@
 # incident-agent
 
-An LLM agent that investigates production incidents, measured on whether it finds the right root cause.
+An LLM agent that investigates production incidents, and a way to measure whether it finds the right cause.
 
-> **Status: Phase 0.** The system that gets broken is built. The agent is not built yet.
+A small order system is broken on purpose in 20 different ways. The agent gets the alert, investigates with
+read-only tools, and reports a root cause with evidence. It can propose a fix, but a person has to approve it.
+Every answer is scored against the known one.
 
-The plan is to inject known faults into a small Kafka, Redis and Postgres system, let an agent
-investigate with read-only tools, and score its diagnosis against the known answer. It will be compared
-with a single LLM prompt and with a fixed script, to show whether an agent is needed at all.
+> **Results:** no accuracy figures are published yet. The code, the 24 recorded cases and the scoring are
+> complete; a full run with a capable model has not been done. See [Measure it](#measure-it).
 
-## Run it
+## Try it
 
-You need Docker and Python 3.9 or later.
-
-```
-docker compose up -d --build
-python3 faults/poison_message/fault.py inject
-python3 faults/poison_message/fault.py check
-python3 faults/poison_message/fault.py reset
-```
-
-Prometheus is at http://localhost:9090. Watch `kafka_consumergroup_lag`: after `inject`, one partition
-climbs and the other two stay near zero. The `ConsumerLagHigh` alert fires after about a minute.
-
-## How the demo system works
+You need Docker with about 6 GB of memory, Python 3.9 or later, and an API key for any OpenAI-compatible model.
 
 ```
-load-generator -> order-api -> Kafka "orders" (3 partitions) -> order-worker -> Postgres, Redis
+cp .env.example .env                              # add your key and model
+docker compose up -d --build                      # the first start takes a few minutes
+python3 faults/faults.py reset                    # waits until everything is healthy
+python3 faults/faults.py inject poison_message
 ```
 
-`order-worker` is fragile on purpose. It retries every failure forever and has no dead-letter topic, so
-a single record it can't parse blocks that partition for good.
+Open http://localhost:8083. Within about a minute an alert starts an investigation. Watch the steps, then
+approve the proposed fix with the approver token from `.env`. The lag drops back to zero.
 
-## Faults
+No API key? `docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build` uses a scripted
+stand-in that only knows this one fault.
 
-| Fault | What happens | Known answer |
-| --- | --- | --- |
-| [`poison_message`](faults/poison_message) | One unparseable record is retried forever | [`label.json`](faults/poison_message/label.json) |
+## How it works
 
-## Roadmap
+```
+ demo system                                       agent
+ clients -> order-api -> Kafka -> order-worker     Alertmanager -> agent-service <-> LLM
+               |                    |                                  |
+            payments         Postgres, Redis                        gateway  <- a person approves
+                                                                       |
+                                                                  tools-server -> live system or a recording
+```
 
-- [x] **0. Demo system** and the first reproducible fault
-- [ ] **1. First diagnosis:** three read-only MCP tools and the agent loop
-- [ ] **2. Measurement:** recorded snapshots, scoring, two baselines
-- [ ] **3. More faults** and runbook search
-- [ ] **4. Gateway:** human approval for every state-changing action
-- [ ] **5. Results** on held-out faults
+1. An alert that names only a symptom starts an investigation.
+2. The model forms hypotheses and chooses one tool call at a time: logs, metrics, consumer group, records,
+   changes, database, runbooks.
+3. It submits a diagnosis that quotes its evidence. Code checks that each quote exists in a real tool result.
+4. If it proposes an action, the gateway holds it until a person approves that exact action.
+
+It may also answer "no fault" or "not enough evidence", and the evaluation rewards that when it is right.
+
+[docs/design.md](docs/design.md) explains the decisions, the trade-offs and the known limits.
+
+## Measure it
+
+The agent is compared with two simpler systems that use the same model, output format and evidence check:
+
+| System | How it gathers evidence |
+| --- | --- |
+| `AGENT` | The model chooses each tool call |
+| `SCRIPT` | The same 25 or so tool calls every time, then one conclusion |
+| `SINGLE_PROMPT` | Five fixed results, then one conclusion |
+
+If `SCRIPT` wins, an agent isn't worth its cost here. That would be a result too.
+
+```
+docker compose up -d --build agent-service gateway gateway-redis tools-server
+python3 evals/run.py                              # 14 development cases, 3 runs each
+python3 evals/run.py --no-knowledge               # does runbook search help?
+python3 evals/run.py --split heldout              # 10 held-out cases: once, when the prompts are final
+```
+
+[docs/evaluation.md](docs/evaluation.md) covers the metrics, the rules for the held-out set and how to record cases.
+
+## Layout
+
+| Folder | What it is |
+| --- | --- |
+| `demo-system` | The services that break: `order-api`, `order-worker`, a payment stub and a load generator |
+| `faults` | How to cause each fault, and its known answer |
+| `tools-server` | MCP server with seven read-only tools and three actions |
+| `gateway` | MCP proxy with policy, approvals and a kill switch |
+| `agent-service` | The investigation loop, evidence check, API and web page |
+| `evals` | Recorded cases, runner, scoring and the end-to-end test |
+| `knowledge` | Runbooks for the search tool |
+
+Built with Java 17, Spring Boot 4.2, Spring AI 2.1, the MCP Java SDK, Kafka, Postgres with pgvector, Redis and
+Python (standard library only).
 
 ## Development
 
 ```
-./gradlew build                                        # Java 17 or later
-cd faults/poison_message && python3 -m unittest -v
+./gradlew build
+cd evals && python3 -m unittest test_evals
 ```
 
-CI starts the full stack and requires the fault to reproduce 5 times out of 5.
+CI also starts the whole stack with the scripted model and checks the full path: fault, alert, diagnosis, refused
+approval, kill switch, approval, fix. It then checks that every recorded case contains its own evidence.
 
 ## License
 
