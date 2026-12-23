@@ -29,6 +29,20 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 3. Run the held-out cases once, when the prompts are final, and publish that number whatever it is.
 4. After changing prompts because of a held-out result, those cases are development cases. Record new ones.
 
+## Do lessons help?
+
+```
+python3 evals/run.py --learn --strategies AGENT    # save every wrong development answer as a lesson
+python3 evals/run.py --split heldout               # without lessons
+python3 evals/run.py --split heldout --lessons     # with them
+```
+
+Development scores with lessons only show that the agent can look up an answer it was given. The held-out comparison shows
+whether it learned something general. The runner refuses to learn from held-out cases. Both held-out runs together count as
+the one final look.
+
+With a hosted model the runner asks before it sends anything. `--allow-outside` answers yes in advance.
+
 ## With GitHub Actions
 
 Start the **Evaluate** workflow. Without the secret `LLM_API_KEY` it uses the free local model on GitHub's CPU, which is slow:

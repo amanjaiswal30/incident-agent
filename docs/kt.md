@@ -210,10 +210,11 @@ sequenceDiagram
 | --- | --- | --- |
 | `investigation` | One run | `status`, `diagnosis`, `failure`, `model`, `prompt_version`, tokens |
 | `step` | One thing that happened in a run | `seq`, `kind`, `name`, `evidence_id`, `request`, `response`, `latency_ms` |
-| `approval` | One requested action | `tool`, `args`, `status`, `decided_by`, `result` |
+| `lesson` | One answer a person checked | `concluded`, `actual`, `correct`, `note` |
+| `approval` | One requested action, or permission to use an outside model | `tool`, `args`, `status`, `decided_by`, `result` |
 | `knowledge_chunk` | One runbook section | `title`, `content` |
 
-`kind` is `MODEL_CALL`, `TOOL_CALL`, `EVIDENCE_CHECK` or `ACTION`.
+`kind` is `MODEL_CALL`, `TOOL_CALL`, `EVIDENCE_CHECK`, `ACTION` or `LESSONS`.
 
 ---
 
@@ -266,6 +267,13 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
 2. Run `docker compose up -d --build`, reset, and inject a development fault such as `slow_consumer`.
 3. Read every step. Did it test a second explanation, or stop at the first one that fitted?
 
+### Lab 5: teach it
+
+1. Open a finished investigation and choose **Was this right?** Give a different cause and a note, then save.
+2. Reset, inject the same fault again, and open the new investigation. Its first step is `LESSONS`.
+3. **Discuss:** you just taught it something false. How would you notice, and how would you undo it?
+   Correcting the same investigation again replaces the lesson.
+
 ## 8. How to change things
 
 ### Add a metric
@@ -279,7 +287,8 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
 
 ### Add a read tool
 
-1. Add a method with `@McpTool` and `readOnlyHint = true` to `ReadTools`. The agent only offers tools with that hint.
+1. Add a method with `@McpTool` and `readOnlyHint = true` to `ReadTools`. The agent only offers tools with that hint. Add
+   `openWorldHint = false` **only if it makes no call outside this machine**. Otherwise the gateway asks a person each time.
 2. If it needs new data, extend `Telemetry`, both implementations, the `Snapshot` record and `capture()` in
    [`AdminController`](../tools-server/src/main/java/dev/incidentagent/tools/AdminController.java). Then record again.
 3. Return short text. Say clearly when there is nothing to show, and never throw for bad input from the model.
@@ -359,6 +368,9 @@ docker compose exec postgres psql -U demo -d demo -c \
 | `agent-service` doesn't start at first | It waits for the model download | `docker compose logs -f ollama` |
 | Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |
 | `agent-service` keeps restarting with "Set LLM_..." | A setting is missing or the key isn't recognised | The message names the setting. `docker compose logs agent-service` |
+| `WAITING_FOR_PERMISSION` | A hosted model, and nobody has agreed yet | Decide on the web page. After 10 minutes it counts as no |
+| `DECLINED` | Someone said no, or nobody answered | Reset and inject again |
+| An SQL error about `lesson` | The database is older than this feature | `docker compose up -d` uses a new volume. If it persists, `docker compose down -v` |
 | `FAILED` with HTTP 401 | Wrong or missing API key | Check `.env`, then `docker compose up -d agent-service` |
 | `FAILED` with HTTP 400 that mentions `reasoning_effort` | The model needs that setting, or rejects it | Set `LLM_REASONING_EFFORT` to `none`, or to nothing |
 | "does not appear in that result" | The model changed the quote | Often a weak model. Compare the quote with the step |
@@ -385,6 +397,7 @@ python3 evals/end_to_end.py                       # from the main folder, with t
 
 **Review checklist**
 
+- [ ] Does it make any call outside this machine? Then a person must be asked first.
 - [ ] Can this change let the model cause an action without a person?
 - [ ] Does text from logs, records or changes stay data, in the prompt and on the web page?
 - [ ] Do the baselines get the same new information as the agent?

@@ -86,14 +86,14 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 </tbody></table></div>
 <h3>All settings are optional</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>
-<tr><td><code>LLM_API_KEY</code></td><td>Switches to a hosted model. OpenAI, Claude, Gemini, Groq and OpenRouter keys are recognised.</td></tr>
+<tr><td><code>LLM_API_KEY</code></td><td>Switches to a hosted model, which then asks before each investigation. OpenAI, Claude, Gemini, Groq and OpenRouter keys are recognised.</td></tr>
 <tr><td><code>LLM_MODEL</code></td><td>Which model. It must support tool calling. OpenAI, Claude, Gemini and Groq have a default.</td></tr>
 <tr><td><code>LLM_PROVIDER</code></td><td>Only if the key isn't recognised: <code>openai</code>, <code>anthropic</code>, <code>gemini</code>, <code>groq</code>, <code>openrouter</code>, <code>mistral</code> or <code>deepseek</code>.</td></tr>
 <tr><td><code>LLM_BASE_URL</code></td><td>Any other service that accepts OpenAI's format, including your own Ollama.</td></tr>
 <tr><td><code>LOCAL_MODEL</code></td><td>Another model from the Ollama library, if your machine can run it.</td></tr>
 <tr><td><code>LLM_REASONING_EFFORT</code></td><td>Set for you: <code>none</code> for the local model and for OpenAI models that accept tools only that way.</td></tr>
 <tr><td><code>APPROVER_TOKEN</code></td><td>A password you choose for approving actions. The default is <code>local-demo</code>.</td></tr>
-<tr><td><code>EMBEDDINGS</code>, <code>EMBEDDING_API_KEY</code></td><td>Adds vector search to the runbooks. Off by default, and not yet tested with a real embedding model.</td></tr>
+<tr><td><code>EMBEDDINGS</code></td><td>Adds vector search to the runbooks, with an embedding model on your own machine. Off by default, and not yet tested with a real one.</td></tr>
 </tbody></table></div>
 <p>Claude and Gemini use their own API formats, and the other providers use OpenAI's. CI tests all three with a stand-in. No hosted provider has been tried with a real key yet.</p>
 <p>Git ignores <code>.env</code>. In GitHub Actions, store the key as a repository secret.</p>
@@ -152,6 +152,8 @@ python3 faults/faults.py inject poison_message</pre>
 <h3>What the evidence check proves</h3>
 <ul><li>Every cited ID exists, and every quote appears in that result as the model saw it. Spacing is ignored.</li><li>Runbook text doesn't count as evidence.</li><li>An action targets a partition, offset or change that some result showed.</li></ul>
 <p class="note">It proves that quotes are real. It can't prove that they support the conclusion. Only the evaluation measures that.</p>
+<h3>Learning from mistakes</h3>
+<p>On the web page, a person can say what the real cause was. If the agent was wrong, the mistake is stored, and later investigations of the same alert see the most frequent ones. Only people can add lessons, because a model that learned from its own guesses would repeat them. Lessons are advice and can't be quoted as evidence. Whether they raise the score has not been measured yet.</p>
 <h3>When something goes wrong</h3>
 <ul><li>A failed tool call becomes an error result that the model can react to.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>Runs cut off by a restart are marked as failed when the service starts again.</li></ul>
 </div></section>
@@ -181,6 +183,9 @@ python3 faults/faults.py inject poison_message</pre>
 <h2>The gateway assumes the model can be fooled</h2>
 <p>Logs and messages can contain text written to influence a model. So the gateway looks only at the tool and its arguments, never at the model's reasons.</p>
 <ul><li>The model is never offered an action as a tool. It can only name one in its diagnosis.</li><li>A tool that is neither read-only nor on the list of known actions is refused.</li><li>An approval covers one exact action. It is tied to a SHA-256 hash of the tool and arguments, and expires after 10 minutes.</li><li>One conditional <code>UPDATE</code> claims the approval, so two clicks can't run an action twice.</li><li>The kill switch blocks new requests and pending approvals. If its Redis can't be read, it counts as on.</li></ul>
+<h3>Nothing leaves the machine without a person</h3>
+<p>With a hosted model, everything an investigation reads is sent to a provider. So each investigation waits for permission before it reads or sends anything. A model on this machine needs none. A tool must declare that it stays inside. Without that, the gateway holds it for approval, even if it only reads.</p>
+<p>This rule is in the code, not in a firewall. The model can't get around it, but a developer who adds an HTTP call could.</p>
 <h3>States of an approval</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>PENDING</code></td><td>Waiting for a person. Shown as <code>EXPIRED</code> after 10 minutes.</td></tr>
@@ -267,7 +272,7 @@ python3 evals/run.py                                     # 14 development cases,
 python3 evals/run.py --no-knowledge                      # does runbook search help?
 python3 evals/run.py --split heldout                     # once, at the end</pre>
 <h3>What CI checks on every push</h3>
-<ul><li>33 Java tests and 13 Python tests.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li></ul>
+<ul><li>Unit tests for the loop, evidence check, policy, permissions, lessons and scoring.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li></ul>
 </div></section>
 
 <section class="band alt" id="data"><div class="in">
@@ -275,6 +280,7 @@ python3 evals/run.py --split heldout                     # once, at the end</pre
 <div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Holds</th></tr></thead><tbody>
 <tr><td><code>investigation</code></td><td>Alert, strategy, status, diagnosis, model, prompt version, tokens and times</td></tr>
 <tr><td><code>step</code></td><td>Every model call, tool call, evidence check and action, in order, with its latency</td></tr>
+<tr><td><code>lesson</code></td><td>Answers a person checked: what the agent concluded, what it really was, and a note</td></tr>
 <tr><td><code>approval</code></td><td>Tool, arguments, hash, state, who decided and the result</td></tr>
 <tr><td><code>knowledge_chunk</code></td><td>Runbook sections with a text index and an optional vector</td></tr></tbody></table></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>

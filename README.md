@@ -92,6 +92,12 @@ stand-in that only knows this one fault.
 3. It submits a diagnosis that quotes its evidence. Code checks that each quote exists in a real tool result.
 4. If it proposes an action, the gateway holds it until a person approves that exact action.
 
+**Nothing leaves your machine without asking.** The free model runs locally. With a hosted model, each investigation waits
+until you allow it, because its logs, metrics and messages are sent to the provider.
+
+**It learns from corrected mistakes.** Tell it the real cause on the web page, and later investigations of the same alert
+are shown that mistake. The model itself doesn't change; it gets better advice.
+
 It may also answer "no fault" or "not enough evidence", and the evaluation rewards that when it is right.
 
 ## Documentation

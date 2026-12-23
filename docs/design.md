@@ -31,6 +31,33 @@ cost is realism: a real on-call engineer doesn't get a list of possible answers,
 - **The kill switch fails closed.** If its Redis can't be read, writes are blocked.
 - **Networks back this up.** The agent has no route to the tools server, and its database user can't touch approvals.
 
+## Nothing leaves the machine without a person
+
+There are only two ways data could go outside, and both ask first:
+
+- **A hosted model.** Everything an investigation reads is sent to it. So the agent asks the gateway for permission before
+  it reads or sends anything, once per investigation, and the request needs the approver token. No answer within 10
+  minutes means no. A model on this machine needs no permission.
+- **A tool that reaches outside.** None exists today. MCP tools can declare `openWorldHint`, and the gateway holds every tool
+  that doesn't say it stays inside. A new tool is therefore held until its author has thought about it.
+
+"Inside" means localhost, the Docker network and `host.docker.internal`. Company networks count as outside. Embedding models
+must be inside, because every search would otherwise send text out.
+
+**What this doesn't cover:** the rule is in the code, not in a firewall. The language model can't get around it, because it
+can only produce text. A developer who adds an HTTP call could. For production, block outgoing traffic at the network too.
+Downloading images and the local model is a normal `docker compose` step that a person starts.
+
+## Learning from mistakes
+
+A person tells the agent the real cause. If it was wrong, the pair "concluded X, was Y" is stored with an optional note, and
+the next investigation of the same alert sees the most frequent ones.
+
+- **Only people can teach it.** If the model stored its own conclusions, one wrong guess would mislead every later run.
+- **Lessons are advice, not evidence.** They have no evidence ID, so a diagnosis can't quote them.
+- **The risk is bias.** After three lessons about one cause, a model may see it everywhere. Compare scores with and without
+  lessons before relying on them.
+
 ## Skipping a Kafka record
 
 Kafka rejects an offset change from outside while the consumer group is active. So `order-worker` does it itself: on
