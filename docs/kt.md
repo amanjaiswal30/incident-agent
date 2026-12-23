@@ -25,7 +25,7 @@ one incident through the code, add a fault, a metric or a tool, and find out why
 | Python | 3.9 or later. No packages to install | `python3 --version` |
 | Memory for Docker | About 12 GB with the free model, about 6 GB with an API key | `docker info --format "{{.MemTotal}}"` (bytes) |
 | Free disk space | About 20 GB with the free model | `docker system df` shows what Docker uses |
-| Free ports | 8080 to 8084, 8090, 8091, 9090, 9100, 9101 | `docker compose up` names a port that is taken |
+| Free ports | 8080, 8082 to 8084, 8090, 8091, 9090, 9100, 9101 | `docker compose up` names a port that is taken |
 | Internet | For the first start: images, libraries and the model |  |
 | JDK | 17 or later. **Only to change the Java code**; running needs none | `java -version` |
 
