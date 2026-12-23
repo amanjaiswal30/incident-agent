@@ -9,7 +9,8 @@
   body { font: 15px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 1080px; padding: 24px 16px; }
   h1 { font-size: 20px; } h2 { font-size: 16px; margin: 28px 0 8px; }
   button { font: inherit; padding: 4px 12px; cursor: pointer; }
-  input { font: inherit; padding: 4px 8px; }
+  input, select, textarea { font: inherit; padding: 4px 8px; }
+  textarea { box-sizing: border-box; width: 100%; }
   .row { box-sizing: border-box; display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: none; color: inherit; border-radius: 6px; padding: 10px 12px; margin: 6px 0; }
   .row[aria-current=true] { border-width: 2px; border-color: #2563eb; }
   .muted { opacity: .7; } .status { font-weight: 600; }
@@ -35,7 +36,7 @@ const GATEWAY = 'http://localhost:8084';
 const $ = id => document.getElementById(id);
 const el = (tag, text, className) => { const e = document.createElement(tag); e.textContent = text ?? ''; if (className) e.className = className; return e; };
 const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
-let selected = null, killOn = false, shown = '';
+let answers = null, selected = null, killOn = false, shown = '';
 
 async function send(method, path, body) {
   const r = await fetch(GATEWAY + path, { method, headers: { 'Content-Type': 'application/json', 'X-Approver-Token': $('token').value }, body: JSON.stringify(body) });
@@ -73,7 +74,34 @@ async function showDetail() {
     const d = el('details'); d.append(el('summary', `${s.seq}. ${s.evidenceId ? '[' + s.evidenceId + '] ' : ''}${s.kind} ${s.name} · ${s.latencyMs} ms`));
     d.append(el('pre', s.request), el('pre', s.response)); parts.push(d);
   }
+  if (run.finishedAt) parts.splice(3, 0, await feedbackForm(run));
   $('detail').replaceChildren(...parts);
+}
+async function feedbackForm(run) {
+  answers ??= await get('/api/answers');
+  const choice = (label, values, value) => {
+    const l = el('label', label + ' '), s = document.createElement('select');
+    s.append(...['', ...values].map(v => new Option(v || 'Choose', v))); s.value = values.includes(value) ? value : ''; l.append(s);
+    return [l, s];
+  };
+  const box = el('details', '', 'row'), d = run.diagnosis ?? {};
+  const [faultLabel, fault] = choice('Real cause', answers.faultTypes, run.status === 'NO_FAULT' ? 'NO_FAULT' : d.faultType);
+  const [placeLabel, place] = choice('Where', answers.components, d.component);
+  const noteLabel = el('label', 'How to recognise it next time (optional)'), note = document.createElement('textarea');
+  note.maxLength = 400; note.rows = 2; noteLabel.append(note);
+  const save = el('button', 'Save'), said = el('span'), bar = el('div', '', 'bar');
+  said.setAttribute('role', 'status');
+  save.onclick = async () => {
+    const person = $('person').value.trim();
+    if (!person) { said.textContent = 'Enter your name at the top first'; return; }
+    const r = await fetch(`/api/investigations/${run.id}/feedback`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ faultType: fault.value, component: place.value || null, note: note.value, person }) });
+    const body = await r.json();
+    said.textContent = !r.ok ? 'Not saved: ' + (body.message || r.status) : body.correct ? 'Saved. The agent was right.' : 'Saved. Later investigations of this alert will see this mistake.';
+  };
+  bar.append(faultLabel, placeLabel);
+  const end = el('div', '', 'bar'); end.append(save, said);
+  box.append(el('summary', 'Was this right? Tell the agent the real cause'), bar, noteLabel, end);
+  return box;
 }
 async function refresh() {
   try {

@@ -29,6 +29,7 @@ class InvestigatorTest {
             {"status":"DIAGNOSED","component":"order-worker","faultType":"POISON_MESSAGE","summary":"s",
              "evidence":[{"id":"E1","quote":"partition=1 offset=98 Cannot parse"}],"confidence":"HIGH",
              "proposedAction":{"tool":"skip_to_dlq","partition":1,"offset":98}}""";
+    private String lessons = "";
     private static final Alert ALERT = new Alert("firing", Map.of("alertname", "ConsumerLagHigh"), null, null, null);
 
     private final ScriptedModel model = new ScriptedModel();
@@ -45,6 +46,17 @@ class InvestigatorTest {
         assertThat(outcome.toolCalls()).isEqualTo(1);
         assertThat(outcome.inputTokens()).isEqualTo(20);
         assertThat(steps).containsExactly("MODEL_CALL", "TOOL_CALL", "MODEL_CALL", "EVIDENCE_CHECK");
+    }
+
+    @Test
+    void earlierMistakesAreShownButCannotBeQuotedAsEvidence() {
+        lessons = "- Concluded BAD_RELEASE in payments, but it was POISON_MESSAGE in order-worker.";
+        String quotesTheLesson = GOOD.replace("partition=1 offset=98 Cannot parse", "Concluded BAD_RELEASE in payments");
+        model.calls("search_logs", "{}").submits(quotesTheLesson).submits(quotesTheLesson);
+
+        assertThat(run(Strategy.AGENT).diagnosis().status()).isEqualTo(Status.INSUFFICIENT_EVIDENCE);
+        assertThat(model.seen.get(1).getText()).contains("Earlier mistakes", "BAD_RELEASE in payments");
+        assertThat(steps.get(0)).isEqualTo("LESSONS");
     }
 
     @Test
@@ -150,7 +162,7 @@ class InvestigatorTest {
     private Investigator.Outcome run(Strategy strategy) {
         var limits = limits();
         return new Investigator(model, tools, limits, JsonMapper.builder().build())
-                .investigate("run-1", ALERT, strategy, true, (kind, name, id, request, response, ms) -> steps.add(kind));
+                .investigate("run-1", ALERT, strategy, true, lessons, (kind, name, id, request, response, ms) -> steps.add(kind));
     }
 
     private static AgentProperties limits() {

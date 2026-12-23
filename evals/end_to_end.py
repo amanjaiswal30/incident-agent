@@ -27,6 +27,14 @@ def expect_status(code: int, method: str, url: str, body: dict, headers: dict) -
     raise AssertionError(f"expected HTTP {code}, but the call succeeded")
 
 
+def lessons_shown(alert: dict) -> list:
+    body = {"alert": alert, "strategy": "AGENT", "useKnowledge": True, "useLessons": True}
+    run_id = stack.request("POST", f"{stack.AGENT}/api/evaluations", body)["investigations"][0]
+    url = f"{stack.AGENT}/api/investigations/{run_id}"
+    stack.wait_for("the next investigation", lambda: stack.request("GET", url)["status"] != "RUNNING", 120)
+    return [s["response"] for s in stack.request("GET", url + "/steps") if s["kind"] == "LESSONS"]
+
+
 def main() -> int:
     stack.wait_healthy(420)
     step("the system is healthy")
@@ -67,6 +75,16 @@ def main() -> int:
     stack.wait_for("lag to clear", lambda: max(stack.lag().values()) < 20, 120)
     assert "broken" in stack.consume("orders.dlq"), "the bad record should be in the dead-letter topic"
     step("lag is gone and the record is in the dead-letter topic")
+
+    feedback = f"{stack.AGENT}/api/investigations/{run['id']}/feedback"
+    real = {"faultType": "BAD_RELEASE", "component": "order-api", "note": "e2e-note", "person": "end-to-end test"}
+    expect_status(400, "POST", feedback, {**real, "faultType": "GREMLINS"}, {})
+    assert stack.request("POST", feedback, {**real, "faultType": "POISON_MESSAGE", "component": "order-worker"})["correct"]
+    assert lessons_shown(run["alert"]) == [], "a right answer is not a mistake"
+    assert not stack.request("POST", feedback, real)["correct"]
+    shown = lessons_shown(run["alert"])
+    assert len(shown) == 1 and "but it was BAD_RELEASE in order-api" in shown[0] and "e2e-note" in shown[0], shown
+    step("a mistake confirmed by a person is shown to the next investigation")
 
     expect_status(404, "GET", f"{stack.AGENT}/api/investigations/{uuid.uuid4()}", None, {})
     reach = stack.compose("exec", "-T", "agent-service", "bash", "-c",

@@ -25,15 +25,17 @@ class InvestigationService {
 
     private final Investigator investigator;
     private final InvestigationStore store;
+    private final Lessons lessons;
     private final ToolBox gateway;
     private final AgentProperties properties;
     private final JsonMapper json;
     private final ExecutorService workers = Executors.newFixedThreadPool(4);
 
-    InvestigationService(Investigator investigator, InvestigationStore store, ToolBox gateway,
+    InvestigationService(Investigator investigator, InvestigationStore store, Lessons lessons, ToolBox gateway,
             AgentProperties properties, JsonMapper json) {
         this.investigator = investigator;
         this.store = store;
+        this.lessons = lessons;
         this.gateway = gateway;
         this.properties = properties;
         this.json = json;
@@ -46,19 +48,22 @@ class InvestigationService {
     }
 
     /** Starts in the background. Empty if the same alert is already being investigated. */
-    Optional<UUID> start(Alert alert, String alertKey, Strategy strategy, boolean useKnowledge, boolean proposeActions) {
+    Optional<UUID> start(Alert alert, String alertKey, Strategy strategy, boolean useKnowledge, boolean useLessons,
+            boolean proposeActions) {
         var id = UUID.randomUUID();
         if (!store.start(id, alert, alertKey, strategy, properties.modelName())) return Optional.empty();
-        workers.submit(() -> run(id, alert, strategy, useKnowledge, proposeActions));
+        workers.submit(() -> run(id, alert, strategy, useKnowledge, useLessons, proposeActions));
         return Optional.of(id);
     }
 
-    private void run(UUID id, Alert alert, Strategy strategy, boolean useKnowledge, boolean proposeActions) {
+    private void run(UUID id, Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons,
+            boolean proposeActions) {
         var seq = new AtomicInteger();
         Recorder recorder = (kind, name, evidence, request, response, latency) ->
                 store.addStep(id, seq.incrementAndGet(), kind, name, evidence, request, response, latency);
         try {
-            var outcome = investigator.investigate(id.toString(), alert, strategy, useKnowledge, recorder);
+            var outcome = investigator.investigate(id.toString(), alert, strategy, useKnowledge,
+                    useLessons ? lessons.recall(alert) : "", recorder);
             var action = outcome.diagnosis().proposedAction();
             if (proposeActions && action != null && outcome.diagnosis().status() == Status.DIAGNOSED) {
                 propose(id, action, recorder);

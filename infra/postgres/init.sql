@@ -81,10 +81,24 @@ CREATE TABLE approval (
     UNIQUE (investigation_id, args_hash)
 );
 
+-- Mistakes a person confirmed. Shown to later investigations of the same alert.
+CREATE TABLE lesson (
+    investigation_id UUID PRIMARY KEY REFERENCES investigation (id),
+    alert_name       TEXT        NOT NULL,
+    concluded        TEXT        NOT NULL,
+    actual           TEXT        NOT NULL,
+    correct          BOOLEAN     NOT NULL,
+    note             TEXT        NOT NULL,
+    person           TEXT        NOT NULL,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX lesson_alert_idx ON lesson (alert_name) WHERE NOT correct;
+
 -- The agent can write its own records but not approvals, so it can't approve its own actions.
 CREATE ROLE agent LOGIN PASSWORD 'agent';
 GRANT SELECT, INSERT, UPDATE ON investigation TO agent;
 GRANT SELECT, INSERT ON step TO agent;
+GRANT SELECT, INSERT, UPDATE ON lesson TO agent;
 
 -- Runbook search. No fixed vector size, so any embedding model works.
 CREATE TABLE knowledge_chunk (

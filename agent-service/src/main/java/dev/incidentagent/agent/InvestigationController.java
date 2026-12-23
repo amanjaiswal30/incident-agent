@@ -3,6 +3,7 @@ package dev.incidentagent.agent;
 import dev.incidentagent.agent.InvestigationStore.Investigation;
 import dev.incidentagent.agent.InvestigationStore.Step;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,15 +25,17 @@ class InvestigationController {
     record Started(List<UUID> investigations) {
     }
 
-    record EvaluationRequest(Alert alert, Strategy strategy, boolean useKnowledge) {
+    record EvaluationRequest(Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons) {
     }
 
     private final InvestigationService service;
     private final InvestigationStore store;
+    private final Lessons lessons;
 
-    InvestigationController(InvestigationService service, InvestigationStore store) {
+    InvestigationController(InvestigationService service, InvestigationStore store, Lessons lessons) {
         this.service = service;
         this.store = store;
+        this.lessons = lessons;
     }
 
     /** Alertmanager webhook. An alert that is already being investigated is ignored. */
@@ -41,7 +44,7 @@ class InvestigationController {
     Started alerts(@RequestBody Webhook webhook) {
         return new Started(webhook.alerts().stream()
                 .filter(alert -> !"resolved".equals(alert.status()))
-                .flatMap(alert -> service.start(alert, alert.key(), Strategy.AGENT, true, true).stream())
+                .flatMap(alert -> service.start(alert, alert.key(), Strategy.AGENT, true, true, true).stream())
                 .toList());
     }
 
@@ -50,7 +53,7 @@ class InvestigationController {
     @ResponseStatus(HttpStatus.ACCEPTED)
     Started evaluate(@RequestBody EvaluationRequest request) {
         return new Started(service.start(request.alert(), "evaluation-" + UUID.randomUUID(), request.strategy(),
-                request.useKnowledge(), false).stream().toList());
+                request.useKnowledge(), request.useLessons(), false).stream().toList());
     }
 
     @GetMapping("/investigations")
@@ -61,6 +64,26 @@ class InvestigationController {
     @GetMapping("/investigations/{id}")
     Investigation find(@PathVariable UUID id) {
         return store.find(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    /** A person says what the real cause was. If the agent was wrong, later investigations are told. */
+    @PostMapping("/investigations/{id}/feedback")
+    Lessons.Saved feedback(@PathVariable UUID id, @RequestBody Lessons.Feedback feedback) {
+        var run = find(id);
+        if (run.finishedAt() == null) throw new ResponseStatusException(HttpStatus.CONFLICT, "Still investigating");
+        try {
+            return lessons.save(run, feedback);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+    }
+
+    /** The answers a person can choose from. */
+    @GetMapping("/answers")
+    Map<String, List<String>> answers() {
+        var faultTypes = new java.util.ArrayList<String>(List.of(Lessons.NO_FAULT));
+        for (FaultType type : FaultType.values()) faultTypes.add(type.name());
+        return Map.of("faultTypes", faultTypes, "components", Diagnosis.COMPONENTS);
     }
 
     @GetMapping("/investigations/{id}/steps")

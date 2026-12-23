@@ -4,6 +4,8 @@
   run.py                             development cases, 3 runs each
   run.py --split heldout             held-out cases; do this once, after the prompts are final
   run.py --no-knowledge              without runbook search
+  run.py --learn --strategies AGENT  save every wrong development answer as a lesson
+  run.py --lessons                   show the agent and the baselines those lessons
   run.py --check                     only check that each case contains its own evidence
 """
 import argparse
@@ -18,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "faults"))
 
 import stack  # noqa: E402
-from catalog import FAULTS  # noqa: E402
+from catalog import BY_NAME, FAULTS  # noqa: E402
 from scoring import score, summarize, table  # noqa: E402
 
 STRATEGIES = ["AGENT", "SCRIPT", "SINGLE_PROMPT"]
@@ -29,8 +31,8 @@ def load(name: str) -> dict:
     return {part: json.loads((folder / f"{part}.json").read_text()) for part in ("alert", "label", "snapshot")}
 
 
-def start(case: dict, strategy: str, knowledge: bool) -> str:
-    body = {"alert": case["alert"], "strategy": strategy, "useKnowledge": knowledge}
+def start(case: dict, strategy: str, knowledge: bool, lessons: bool = False) -> str:
+    body = {"alert": case["alert"], "strategy": strategy, "useKnowledge": knowledge, "useLessons": lessons}
     return stack.request("POST", f"{stack.AGENT}/api/evaluations", body)["investigations"][0]
 
 
@@ -50,6 +52,13 @@ def explain(run: dict) -> str:
     return (f"{run['status']} {diagnosis.get('component')}/{diagnosis.get('faultType')} "
             f"after {', '.join(called) if len(called) < 13 else f'{len(called)} calls'}. "
             f"{run['failure'] or diagnosis.get('summary')}" + (f" | rejected: {rejected}" if rejected else ""))
+
+
+def teach(run_id: str, label: dict) -> None:
+    """Saves the known answer as feedback, as a person would after an incident."""
+    fault = label["faultType"] or "NO_FAULT"
+    stack.request("POST", f"{stack.AGENT}/api/investigations/{run_id}/feedback",
+                  {"faultType": fault, "component": (label["components"] or [None])[0], "note": "", "person": "evaluation"})
 
 
 def seconds(run: dict) -> float:
@@ -81,11 +90,18 @@ def main() -> int:
     parser.add_argument("--no-knowledge", action="store_true")
     parser.add_argument("--timeout", type=float, default=900, help="seconds to wait for one investigation")
     parser.add_argument("--out", type=Path, default=HERE / "results")
+    parser.add_argument("--lessons", action="store_true")
+    parser.add_argument("--learn", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
     names = args.cases or [f.name for f in FAULTS if args.split in ("all", f.split)]
     names = [n for n in names if (HERE / "cases" / n / "snapshot.json").exists()] if not args.cases else names
+    if args.learn and any(BY_NAME[n].split == "heldout" for n in names):
+        parser.error("--learn works only on development cases. Learning from held-out cases would spoil the final score")
+    if args.lessons and any(BY_NAME[n].split == "dev" for n in names):
+        print("Note: lessons can come from these same cases, so this shows recall, not general improvement.\n"
+              "      Compare held-out scores with and without --lessons for that.")
     if not names:
         parser.error("no recorded cases found")
     rows, model, version = [], "", ""
@@ -96,7 +112,7 @@ def main() -> int:
             case = load(name)
             # One case at a time, because the tools server serves one recording at a time.
             stack.request("PUT", f"{stack.TOOLS}/admin/snapshot", case["snapshot"])
-            jobs = [(s, start(case, s, not args.no_knowledge)) for s in args.strategies for _ in range(args.repeat)]
+            jobs = [(s, start(case, s, not args.no_knowledge, args.lessons)) for s in args.strategies for _ in range(args.repeat)]
             for strategy, run_id in jobs:
                 run = finish(run_id, args.timeout)
                 model, version = run["model"], run["promptVersion"]
@@ -109,6 +125,8 @@ def main() -> int:
                              "seconds": seconds(run), "id": run_id})
                 if not rows[-1]["correct"]:
                     rows[-1]["why"] = explain(run)
+                    if args.learn and case["label"]["status"] != "INSUFFICIENT_EVIDENCE":
+                        teach(run_id, case["label"])
                     print(f"  {name} {strategy} wrong: {rows[-1]['why']}"[:900], flush=True)
             done = Counter((r["strategy"], r["correct"]) for r in rows if r["case"] == name)
             print(f"{name}: " + ", ".join(f"{s} {done[(s, True)]}/{args.repeat}" for s in args.strategies), flush=True)
@@ -120,7 +138,7 @@ def main() -> int:
     split = "selected" if args.cases else args.split
     lines = [f"# Results: {split} cases", "",
              f"Model `{model}`, prompt version `{version}`, {len(names)} cases, {args.repeat} runs each, "
-             f"runbook search {'off' if args.no_knowledge else 'on'}, {stamp} UTC.", "", table(summaries), "",
+             f"runbook search {'off' if args.no_knowledge else 'on'}, lessons {'on' if args.lessons else 'off'}, {stamp} UTC.", "", table(summaries), "",
              "Runs correct per case:", "", "| Case | " + " | ".join(args.strategies) + " |",
              "| --- |" + " --- |" * len(args.strategies)]
     for name in names:

@@ -54,8 +54,9 @@ class Investigator {
         this.clock = clock;
     }
 
-    Outcome investigate(String id, Alert alert, Strategy strategy, boolean useKnowledge, Recorder recorder) {
-        return new Run(id, alert, strategy, useKnowledge, recorder).run();
+    Outcome investigate(String id, Alert alert, Strategy strategy, boolean useKnowledge, String lessons,
+            Recorder recorder) {
+        return new Run(id, alert, strategy, useKnowledge, lessons, recorder).run();
     }
 
     /** The state of one investigation. */
@@ -64,6 +65,7 @@ class Investigator {
         private final Alert alert;
         private final Strategy strategy;
         private final boolean useKnowledge;
+        private final String lessons;
         private final Recorder recorder;
         private final Map<String, Object> meta;
         private final Instant deadline = clock.instant().plus(limits.maxDuration());
@@ -75,10 +77,11 @@ class Investigator {
         private int rejections;
         private String lastProblem;
 
-        Run(String id, Alert alert, Strategy strategy, boolean useKnowledge, Recorder recorder) {
+        Run(String id, Alert alert, Strategy strategy, boolean useKnowledge, String lessons, Recorder recorder) {
             this.alert = alert;
             this.strategy = strategy;
             this.useKnowledge = useKnowledge;
+            this.lessons = lessons;
             this.recorder = recorder;
             this.meta = Map.of("investigationId", id);
         }
@@ -86,6 +89,10 @@ class Investigator {
         Outcome run() {
             messages.add(new SystemMessage(Prompts.system(strategy, limits.maxToolCalls())));
             var opening = new StringBuilder("Alert:\n").append(alert.describe());
+            if (!lessons.isEmpty()) {
+                opening.append("\n\nEarlier mistakes on this alert, confirmed by a person:\n").append(lessons);
+                recorder.step("LESSONS", "recall", null, "earlier mistakes on this alert", lessons, 0);
+            }
             for (Call call : strategy.fixedCalls(alert, useKnowledge)) {
                 opening.append("\n\n").append(execute(call.tool(), call.args()));
             }
