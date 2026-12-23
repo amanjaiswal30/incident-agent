@@ -50,7 +50,7 @@ Do this the day before, because the first start downloads several gigabytes:
 
 - [ ] You can open the repository. It may be private, so ask the owner for access.
 - [ ] `docker compose version` and `python3 --version` show the versions above, or later.
-- [ ] The setup at the start of section 7 works, and `python3 faults/faults.py reset` ends with `healthy`.
+- [ ] The setup at the start of section 7 works, and `python3 faults/faults.py reset` ends with `Healthy`.
 - [ ] `./gradlew build` passes.
 
 ## Agenda
@@ -346,6 +346,7 @@ docker compose exec postgres psql -U demo -d demo -c \
 | What you see | Likely cause | What to do |
 | --- | --- | --- |
 | It takes many minutes | The free model on a CPU | Normal. Give Docker more CPUs, use a machine with a GPU, or set a key |
+| `faults.py reset` keeps waiting | It prints what it waits for every 10 seconds | `python3 faults/faults.py status`, then `docker compose ps -a` |
 | `agent-service` doesn't start at first | It waits for the model download | `docker compose logs -f ollama` |
 | Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |
 | `FAILED` with HTTP 401 | Wrong or missing API key | Check `.env`, then `docker compose up -d agent-service` |

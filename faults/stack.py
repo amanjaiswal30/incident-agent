@@ -18,6 +18,10 @@ class StackError(RuntimeError):
     pass
 
 
+def say(text: str) -> None:
+    print(text, flush=True)
+
+
 def compose(*args: str, stdin: str = "", check: bool = True) -> str:
     result = subprocess.run(["docker", "compose", *args], cwd=ROOT, input=stdin, capture_output=True, text=True)
     if check and result.returncode:
@@ -34,8 +38,10 @@ def request(method: str, url: str, body=None, headers=None, timeout: float = 40)
 
 
 def wait_for(what: str, probe, timeout: float, every: float = 2):
-    """Returns the first truthy result. Connection errors count as "not yet"."""
-    deadline = time.monotonic() + timeout
+    """Returns the first truthy result. Connection errors count as "not yet". Reports progress every 10 seconds."""
+    started = time.monotonic()
+    deadline = started + timeout
+    next_report = started + 3
     last = None
     while time.monotonic() < deadline:
         try:
@@ -45,8 +51,20 @@ def wait_for(what: str, probe, timeout: float, every: float = 2):
             last = value
         except (OSError, StackError, ValueError) as error:
             last = error
+        if time.monotonic() >= next_report:
+            say(f"  waiting for {what}: {time.monotonic() - started:.0f}s of at most {timeout:.0f}s"
+                + (f" ({brief(last)})" if last else ""))
+            next_report = time.monotonic() + 10
         time.sleep(every)
     raise StackError(f"timed out after {timeout:.0f}s waiting for {what} (last: {last})")
+
+
+def brief(reason) -> str:
+    if isinstance(reason, urllib.error.HTTPError):
+        return f"HTTP {reason.code}"
+    if isinstance(reason, OSError):
+        return "not answering yet"
+    return " ".join(str(reason).split())[:160]
 
 
 def sql(statement: str) -> str:
@@ -96,23 +114,43 @@ def firing_alerts() -> list:
     return [a for a in alerts if a["state"] == "firing"]
 
 
-def is_healthy() -> bool:
+def health_problems() -> list:
+    """What is still wrong, in words. Empty when the demo system is healthy."""
+    problems = []
     lags = lag()
     accepted = sum(query('sum(rate(http_server_requests_seconds_count{job="order-api",uri="/orders",status="202"}[20s]))')
                    .values())
     pending = request("GET", f"{PROMETHEUS}/api/v1/alerts")["data"]["alerts"]
-    return len(lags) == 3 and max(lags.values()) < 20 and accepted > 8 and not pending
+    if len(lags) < 3:
+        problems.append("Kafka metrics are not complete yet")
+    elif max(lags.values()) >= 20:
+        problems.append(f"order-worker is {max(lags.values()):.0f} orders behind")
+    if accepted <= 8:
+        problems.append(f"order-api accepts {accepted:.1f} orders a second, 10 are expected")
+    if pending:
+        problems.append("alert not cleared: " + ", ".join(sorted({a["labels"]["alertname"] for a in pending})))
+    return problems
 
 
 def wait_healthy(timeout: float = 300) -> None:
-    good = 0
+    say("Waiting until orders flow normally, usually 1 to 2 minutes")
+    good, problems = 0, []
 
     def probe():
-        nonlocal good
-        good = good + 1 if is_healthy() else 0
+        nonlocal good, problems
+        problems = health_problems()
+        good = 0 if problems else good + 1
+        if good < 3 and problems:
+            raise StackError("; ".join(problems))
         return good >= 3
 
     wait_for("a healthy system", probe, timeout, every=4)
+
+
+def check_started() -> None:
+    """Fails at once, with the command to run, instead of waiting for something that was never started."""
+    if not compose("ps", "--services", "--status", "running").split():
+        raise StackError("Nothing is running. Start it with: docker compose up -d --build")
 
 
 def wait_until_up() -> None:
@@ -132,7 +170,10 @@ def responds(url: str) -> bool:
 
 def reset() -> None:
     """Undoes every fault, whichever one was active."""
+    say("Checking that the services are up")
+    check_started()
     wait_until_up()
+    say("Undoing any fault")
     compose("start", "redis")
     wait_for("redis", lambda: redis("ping") == "PONG", 30)
     redis("config", "set", "maxmemory", "0")
@@ -143,6 +184,7 @@ def reset() -> None:
     request("POST", f"{PAYMENTS}/config", {})
     request("POST", f"{LOAD}/config", {})
     request("DELETE", f"{TOOLS}/admin/changes")
+    say("Restarting order-worker at the end of the topic")
     # Kafka accepts an outside offset change only while the group is inactive, so the worker stops first.
     compose("stop", "order-worker")
     try:
