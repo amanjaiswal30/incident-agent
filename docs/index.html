@@ -56,33 +56,40 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <text x="268" y="328">Any OpenAI-compatible API</text><text x="558" y="328">Approves one action</text><text x="791" y="328">Kafka, Postgres,</text><text x="791" y="348">Redis, services</text><text x="971" y="328">24 saved cases</text><text x="971" y="348">for scoring</text></g>
 </svg></div>
 </div></header>
-<nav aria-label="Sections"><a href="#key">API key</a><a href="#run">Run it</a><a href="#trace">One incident</a><a href="#loop">The loop</a><a href="#tools">Tools</a><a href="#gateway">Gateway</a><a href="#demo">Demo system</a><a href="#faults">Faults</a><a href="#eval">Evaluation</a><a href="#data">Data and APIs</a><a href="#limits">Limits</a></nav>
+<nav aria-label="Sections"><a href="#key">Model</a><a href="#run">Run it</a><a href="#trace">One incident</a><a href="#loop">The loop</a><a href="#tools">Tools</a><a href="#gateway">Gateway</a><a href="#demo">Demo system</a><a href="#faults">Faults</a><a href="#eval">Evaluation</a><a href="#data">Data and APIs</a><a href="#limits">Limits</a></nav>
 <main>
 <section class="band" id="key"><div class="in">
-<h2>You need one API key, from any provider with an OpenAI-compatible API</h2>
-<p>Set it as <code>LLM_API_KEY</code> in a file named <code>.env</code>. The model must support tool calling. Nothing else needs an account.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Setting</th><th>Needed</th><th>What it is</th></tr></thead><tbody>
-<tr><td><code>LLM_API_KEY</code></td><td>Yes</td><td>The key from your model provider. A local Ollama model needs none.</td></tr>
-<tr><td><code>LLM_BASE_URL</code></td><td>Has a default</td><td><code>https://api.openai.com/v1</code>. Change it for another provider.</td></tr>
-<tr><td><code>LLM_MODEL</code></td><td>Has a default</td><td><code>gpt-6-luna</code></td></tr>
-<tr><td><code>LLM_REASONING_EFFORT</code></td><td>Depends on the model</td><td><code>none</code> for <code>gpt-6-luna</code>, which refuses tools on the Chat Completions API otherwise. Leave it empty for models that don't have this setting.</td></tr>
-<tr><td><code>APPROVER_TOKEN</code></td><td>Choose your own</td><td>Not from a provider. A password you type to approve an action.</td></tr>
-<tr><td><code>EMBEDDINGS</code>, <code>EMBEDDING_API_KEY</code></td><td>Optional</td><td>Adds vector search to the runbooks. Off by default, and not yet tested with a real embedding model.</td></tr>
+<h2>It runs on a free local model until you add a key</h2>
+<p>With no settings at all, Docker Compose starts Ollama with <code>qwen3.5:4b</code> next to the agent. Nothing leaves your machine. Set <code>LLM_API_KEY</code> in a file named <code>.env</code> and the agent uses a hosted model instead. The local one is then not even downloaded.</p>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>No key</th><th>With a key</th></tr></thead><tbody>
+<tr><td>Model</td><td><code>qwen3.5:4b</code>, or your <code>LOCAL_MODEL</code></td><td><code>gpt-6-luna</code>, or your <code>LLM_MODEL</code></td></tr>
+<tr><td>Cost</td><td>Free</td><td>What your provider charges</td></tr>
+<tr><td>Speed</td><td>Minutes per investigation without a GPU</td><td>Usually much faster</td></tr>
+<tr><td>Memory for Docker</td><td>About 12 GB</td><td>About 6 GB</td></tr>
+<tr><td>Time limit</td><td>15 minutes</td><td>2 minutes</td></tr>
 </tbody></table></div>
-<p>Keep the key in <code>.env</code>, which Git ignores. In GitHub Actions, store it as a repository secret.</p>
+<h3>All settings are optional</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>LLM_API_KEY</code></td><td>Switches to a hosted model. For OpenAI, nothing else is needed.</td></tr>
+<tr><td><code>LLM_BASE_URL</code>, <code>LLM_MODEL</code></td><td>For another provider with an OpenAI-compatible API, or your own Ollama. The model must support tool calling.</td></tr>
+<tr><td><code>LOCAL_MODEL</code></td><td>Another model from the Ollama library, if your machine can run it.</td></tr>
+<tr><td><code>LLM_REASONING_EFFORT</code></td><td>Set for you: <code>none</code> for the local model and for OpenAI models that accept tools only that way.</td></tr>
+<tr><td><code>APPROVER_TOKEN</code></td><td>A password you choose for approving actions. The default is <code>local-demo</code>.</td></tr>
+<tr><td><code>EMBEDDINGS</code>, <code>EMBEDDING_API_KEY</code></td><td>Adds vector search to the runbooks. Off by default, and not yet tested with a real embedding model.</td></tr>
+</tbody></table></div>
+<p>Git ignores <code>.env</code>. In GitHub Actions, store the key as a repository secret.</p>
 </div></section>
 
 <section class="band alt" id="run"><div class="in">
 <h2>Run it on one machine with Docker</h2>
-<p>About 6 GB of memory for Docker, and Python 3.9 or later.</p>
+<p>About 12 GB of memory for Docker with the free model, and Python 3.9 or later.</p>
 <pre>git clone https://github.com/amanjaiswal30/incident-agent
 cd incident-agent
-cp .env.example .env                    # add your key
-docker compose up -d --build            # the first start takes a few minutes
+docker compose up -d --build            # the first start also downloads the model, 3.4 GB
 python3 faults/faults.py reset          # waits until everything is healthy
 python3 faults/faults.py inject poison_message</pre>
-<p>Open <code>http://localhost:8083</code>. The alert starts an investigation within about a minute.</p>
-<h3>Without a key</h3>
+<p>Open <code>http://localhost:8083</code>. The alert starts an investigation within about a minute. The free model then needs some minutes to finish it.</p>
+<h3>Without any model</h3>
 <p>A scripted stand-in replaces the model. It recognises this one fault and nothing else, so it shows how the parts connect and says nothing about accuracy.</p>
 <pre>docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build</pre>
 </div></section>
@@ -110,7 +117,7 @@ python3 faults/faults.py inject poison_message</pre>
 </div><div>
 <h3>Limits for one investigation</h3>
 <div class="scroll"><table><tbody>
-<tr><td>Tool calls</td><td>12</td></tr><tr><td>Tokens</td><td>120,000</td></tr><tr><td>Time</td><td>2 minutes</td></tr><tr><td>Turns</td><td>17</td></tr><tr><td>Rejected answers</td><td>1, then stop</td></tr></tbody></table></div>
+<tr><td>Tool calls</td><td>12</td></tr><tr><td>Tokens</td><td>120,000</td></tr><tr><td>Time</td><td>2 minutes, or 15 with the local model</td></tr><tr><td>Turns</td><td>17</td></tr><tr><td>Rejected answers</td><td>1, then stop</td></tr></tbody></table></div>
 <p>At the call, token or time limit the model gets one last turn and can only submit. A limit is checked between calls, so one slow reply can run past the time.</p>
 </div></div>
 <h3>The diagnosis is a fixed form</h3>
@@ -237,7 +244,7 @@ python3 faults/faults.py inject poison_message</pre>
 <h3>Rules that keep the score honest</h3>
 <ul><li>Tune prompts on development cases only. Every run stores the prompt version.</li><li>Run the held-out cases once, when the prompts are final.</li><li>Show counts next to percentages. With 8 held-out faults, one case is 12.5 points.</li></ul>
 <pre>docker compose up -d --build agent-service gateway gateway-redis tools-server
-python3 evals/run.py --cases poison_message --repeat 1   # a cheap first check of your key and model
+python3 evals/run.py --cases poison_message --repeat 1   # a quick first check
 python3 evals/run.py                                     # 14 development cases, 3 runs each
 python3 evals/run.py --no-knowledge                      # does runbook search help?
 python3 evals/run.py --split heldout                     # once, at the end</pre>

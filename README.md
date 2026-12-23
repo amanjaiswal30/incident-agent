@@ -11,19 +11,26 @@ Every answer is scored against the known one.
 
 ## Try it
 
-You need Docker with about 6 GB of memory, Python 3.9 or later, and an API key for any OpenAI-compatible model.
+You need Docker with about 12 GB of memory and Python 3.9 or later. **No API key:** by default a free model,
+`qwen3.5:4b`, runs on your own machine.
 
 ```
-cp .env.example .env                              # add your key
-docker compose up -d --build                      # the first start takes a few minutes
+docker compose up -d --build                      # the first start also downloads the model, 3.4 GB
 python3 faults/faults.py reset                    # waits until everything is healthy
 python3 faults/faults.py inject poison_message
 ```
 
 Open http://localhost:8083. Within about a minute an alert starts an investigation. Watch the steps, then
-approve the proposed fix with the approver token from `.env`. The lag drops back to zero.
+approve the proposed fix with the approver token `local-demo`. The lag drops back to zero.
 
-No API key? `docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build` uses a scripted
+**The free model shows how the agent works, not how good it can be.** In one quick check on 4 cases it found the right
+cause in 1, and took about 7 minutes per investigation on a 2-core machine.
+
+**Want it faster or better?** To use a
+hosted one, run `cp .env.example .env`, set `LLM_API_KEY`, and start again. Any provider with an OpenAI-compatible API
+works. The local model is then neither downloaded nor started, and Docker needs about 6 GB.
+
+**Only want to see the parts work?** `docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build` uses a scripted
 stand-in that only knows this one fault.
 
 ## How it works

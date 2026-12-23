@@ -114,7 +114,7 @@ sequenceDiagram
 | 2 | [`InvestigationService`](../agent-service/src/main/java/dev/incidentagent/agent/InvestigationService.java) | `start()` returns at once and works in the background. `propose()` sends the action to the gateway |
 | 3 | [`Investigator`](../agent-service/src/main/java/dev/incidentagent/agent/Investigator.java) | **The heart of the project.** `Run.run()` is the loop |
 | 4 | [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/Prompts.java) | What the model is told |
-| 5 | [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/ModelClient.java) | The only class that talks to the model |
+| 5 | [`ModelChoice`](../agent-service/src/main/java/dev/incidentagent/agent/ModelChoice.java) and [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/ModelClient.java) | Free or hosted model, and the only class that talks to it |
 | 6 | [`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/EvidenceCheck.java) | `problems()` returns every reason to reject an answer |
 | 7 | [`ToolPolicy`](../gateway/src/main/java/dev/incidentagent/gateway/ToolPolicy.java) | `handle()`: read, action or refuse |
 | 8 | [`Approvals`](../gateway/src/main/java/dev/incidentagent/gateway/Approvals.java) | `approve()` and the conditional `UPDATE` in `decide()` |
@@ -211,7 +211,8 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
 
 ### Lab 4: use a real model
 
-1. Run `unset COMPOSE_FILE` and `cp .env.example .env`, then add your own API key to `.env`. Never commit that file.
+1. Run `unset COMPOSE_FILE`. With no key, the next step downloads and starts the free model `qwen3.5:4b`. To use a hosted
+   one, run `cp .env.example .env` and set `LLM_API_KEY`. Never commit that file.
 2. Run `docker compose up -d --build`, reset, and inject a development fault such as `slow_consumer`.
 3. Read every step. Did it test a second explanation, or stop at the first one that fitted?
 
@@ -294,8 +295,11 @@ docker compose exec postgres psql -U demo -d demo -c \
 
 | What you see | Likely cause | What to do |
 | --- | --- | --- |
+| It takes many minutes | The free model on a CPU | Normal. Give Docker more CPUs, use a machine with a GPU, or set a key |
+| `agent-service` doesn't start at first | It waits for the model download | `docker compose logs -f ollama` |
+| Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |
 | `FAILED` with HTTP 401 | Wrong or missing API key | Check `.env`, then `docker compose up -d agent-service` |
-| `FAILED` with HTTP 400 that mentions `reasoning_effort` | The model needs that setting, or rejects it | `none` for `gpt-6-luna`; empty for models without it |
+| `FAILED` with HTTP 400 that mentions `reasoning_effort` | The model needs that setting, or rejects it | Set `LLM_REASONING_EFFORT` to `none`, or to nothing |
 | "does not appear in that result" | The model changed the quote | Often a weak model. Compare the quote with the step |
 | "ended without submitting a diagnosis" | The model stopped calling tools | Try a model with better tool calling |
 | The same call over and over | A weak model, or a result that is hard to read | Read the tool's output as if you had never seen it |
