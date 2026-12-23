@@ -45,7 +45,14 @@ stand-in that only knows this one fault.
 
 It may also answer "no fault" or "not enough evidence", and the evaluation rewards that when it is right.
 
-[docs/index.html](docs/index.html) is the full technical page, ready for GitHub Pages. [docs/design.md](docs/design.md) explains the decisions, the trade-offs and the known limits.
+## Documentation
+
+| Document | For |
+| --- | --- |
+| [Knowledge transfer](docs/kt.md) | Developers joining the project: walkthrough, labs, how to change things, debugging |
+| [Technical page](docs/index.html) | The full technical reference. GitHub shows its source; open it in a browser, or publish it with GitHub Pages |
+| [Design](docs/design.md) | Decisions, trade-offs and known limits |
+| [Evaluation](docs/evaluation.md) | Metrics, rules for the held-out set, recording cases |
 
 ## Measure it
 
