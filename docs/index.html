@@ -56,8 +56,24 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <text x="268" y="328">Any OpenAI-compatible API</text><text x="558" y="328">Approves one action</text><text x="791" y="328">Kafka, Postgres,</text><text x="791" y="348">Redis, services</text><text x="971" y="328">24 saved cases</text><text x="971" y="348">for scoring</text></g>
 </svg></div>
 </div></header>
-<nav aria-label="Sections"><a href="#key">Model</a><a href="#run">Run it</a><a href="#trace">One incident</a><a href="#loop">The loop</a><a href="#tools">Tools</a><a href="#gateway">Gateway</a><a href="#demo">Demo system</a><a href="#faults">Faults</a><a href="#eval">Evaluation</a><a href="#data">Data and APIs</a><a href="#limits">Limits</a></nav>
+<nav aria-label="Sections"><a href="#need">Prerequisites</a><a href="#key">Model</a><a href="#run">Run it</a><a href="#trace">One incident</a><a href="#loop">The loop</a><a href="#tools">Tools</a><a href="#gateway">Gateway</a><a href="#demo">Demo system</a><a href="#faults">Faults</a><a href="#eval">Evaluation</a><a href="#data">Data and APIs</a><a href="#limits">Limits</a></nav>
 <main>
+<section class="band alt" id="need"><div class="in">
+<h2>Before you start</h2>
+<p>No API key is needed. Nor are Kafka, Postgres, Redis or Ollama, because Docker runs them. The memory and disk figures are estimates.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Need</th><th>Version or amount</th><th>Check</th></tr></thead><tbody>
+<tr><td>Git</td><td>Any recent version</td><td><code>git --version</code></td></tr>
+<tr><td>Docker with Compose</td><td>Compose 2.24.4 or later. Docker Desktop includes it</td><td><code>docker compose version</code></td></tr>
+<tr><td>Python</td><td>3.9 or later. No packages to install</td><td><code>python3 --version</code></td></tr>
+<tr><td>Memory for Docker</td><td>About 12 GB with the free model, about 6 GB with an API key</td><td><code>docker info --format "{{.MemTotal}}"</code> (bytes)</td></tr>
+<tr><td>Free disk space</td><td>About 20 GB with the free model</td><td><code>docker system df</code> shows what Docker uses</td></tr>
+<tr><td>Free ports</td><td>8080 to 8084, 8090, 8091, 9090, 9100, 9101</td><td><code>docker compose up</code> names a port that is taken</td></tr>
+<tr><td>Internet</td><td>For the first start: images, libraries and the model</td><td></td></tr>
+<tr><td>JDK</td><td>17 or later. <strong>Only to change the Java code</strong>; running needs none</td><td><code>java -version</code></td></tr>
+</tbody></table></div>
+<ul><li><strong>Docker Desktop:</strong> raise the memory under Settings, Resources. The default is often too low.</li><li><strong>Windows:</strong> use WSL 2 and run the commands inside it.</li><li><strong>Mac:</strong> Docker can't use the Mac's GPU. The free model is faster in Ollama installed on the Mac itself. The <a href="https://github.com/amanjaiswal30/incident-agent#prerequisites">README</a> has the settings.</li></ul>
+</div></section>
+
 <section class="band" id="key"><div class="in">
 <h2>It runs on a free local model until you add a key</h2>
 <p>With no settings at all, Docker Compose starts Ollama with <code>qwen3.5:4b</code> next to the agent. Nothing leaves your machine. Set <code>LLM_API_KEY</code> in a file named <code>.env</code> and the agent uses a hosted model instead. The local one is then not even downloaded.</p>
@@ -82,7 +98,6 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 
 <section class="band alt" id="run"><div class="in">
 <h2>Run it on one machine with Docker</h2>
-<p>About 12 GB of memory for Docker with the free model, and Python 3.9 or later.</p>
 <pre>git clone https://github.com/amanjaiswal30/incident-agent
 cd incident-agent
 docker compose up -d --build            # the first start also downloads the model, 3.4 GB

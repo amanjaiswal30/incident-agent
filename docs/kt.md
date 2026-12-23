@@ -3,7 +3,57 @@
 For developers who will run, change or review this project. After it you should be able to explain the design, follow
 one incident through the code, add a fault, a metric or a tool, and find out why an investigation went wrong.
 
-**You need to know:** Java, basic Spring Boot, basic Kafka. No LLM experience is needed; section 2 covers that.
+## Prerequisites
+
+### What you should know
+
+| Topic | Level |
+| --- | --- |
+| Java | Comfortable reading Java 17: records, streams, switch expressions |
+| Spring Boot | Basics: beans, controllers, configuration properties |
+| Kafka | Topics, partitions, offsets, consumer groups. Session 1 is easier if you know what consumer lag is |
+| Docker | Starting a Compose stack and reading logs |
+| Python | Enough to read a short script |
+| LLMs | Nothing. Section 2 covers what you need |
+
+### What to install
+
+| Need | Version or amount | Check |
+| --- | --- | --- |
+| Git | Any recent version | `git --version` |
+| Docker with Compose | Compose 2.24.4 or later. Docker Desktop includes it | `docker compose version` |
+| Python | 3.9 or later. No packages to install | `python3 --version` |
+| Memory for Docker | About 12 GB with the free model, about 6 GB with an API key | `docker info --format "{{.MemTotal}}"` (bytes) |
+| Free disk space | About 20 GB with the free model | `docker system df` shows what Docker uses |
+| Free ports | 8080 to 8084, 8090, 8091, 9090, 9100, 9101 | `docker compose up` names a port that is taken |
+| Internet | For the first start: images, libraries and the model |  |
+| JDK | 17 or later. **Only to change the Java code**; running needs none | `java -version` |
+
+**Not needed:** an API key, Kafka, Postgres, Redis or Ollama on your machine. Docker runs all of them. The memory and disk
+figures are estimates.
+
+- **Docker Desktop:** raise the memory under Settings > Resources. The default is often too low.
+- **Windows:** use WSL 2 and run the commands inside it.
+- **Mac:** Docker can't use the Mac's GPU. The free model is faster in Ollama installed on the Mac itself. Run
+  `ollama pull qwen3.5:4b`, then put these lines in `.env`:
+
+```
+LLM_BASE_URL=http://host.docker.internal:11434/v1
+LLM_MODEL=qwen3.5:4b
+LLM_REASONING_EFFORT=none
+MAX_DURATION=15m
+```
+
+### Before session 3
+
+Do this the day before, because the first start downloads several gigabytes:
+
+- [ ] You can open the repository. It may be private, so ask the owner for access.
+- [ ] `docker compose version` and `python3 --version` show the versions above, or later.
+- [ ] The setup at the start of section 7 works, and `python3 faults/faults.py reset` ends with `healthy`.
+- [ ] `./gradlew build` passes.
+
+## Agenda
 
 | Session | Time | Sections | Outcome |
 | --- | --- | --- | --- |
@@ -171,7 +221,7 @@ sequenceDiagram
 
 Labs 1 to 3 need no API key. They use a scripted stand-in for the model that only knows the poison message fault.
 
-**Set up once** (Docker with about 6 GB of memory, Python 3.9 or later, JDK 17 or later):
+**Set up once.** The labs with the stand-in need about 6 GB of memory for Docker. See [Prerequisites](#prerequisites) for the rest.
 
 ```
 git clone https://github.com/amanjaiswal30/incident-agent && cd incident-agent

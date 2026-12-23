@@ -9,12 +9,41 @@ Every answer is scored against the known one.
 > **Results:** no accuracy figures are published yet. The code, the 24 recorded cases and the scoring are
 > complete; a full run with a capable model has not been done. See [Measure it](#measure-it).
 
-## Try it
+## Prerequisites
 
-You need Docker with about 12 GB of memory and Python 3.9 or later. **No API key:** by default a free model,
-`qwen3.5:4b`, runs on your own machine.
+| Need | Version or amount | Check |
+| --- | --- | --- |
+| Git | Any recent version | `git --version` |
+| Docker with Compose | Compose 2.24.4 or later. Docker Desktop includes it | `docker compose version` |
+| Python | 3.9 or later. No packages to install | `python3 --version` |
+| Memory for Docker | About 12 GB with the free model, about 6 GB with an API key | `docker info --format "{{.MemTotal}}"` (bytes) |
+| Free disk space | About 20 GB with the free model | `docker system df` shows what Docker uses |
+| Free ports | 8080 to 8084, 8090, 8091, 9090, 9100, 9101 | `docker compose up` names a port that is taken |
+| Internet | For the first start: images, libraries and the model |  |
+| JDK | 17 or later. **Only to change the Java code**; running needs none | `java -version` |
+
+**Not needed:** an API key, Kafka, Postgres, Redis or Ollama on your machine. Docker runs all of them. The memory and disk
+figures are estimates.
+
+- **Docker Desktop:** raise the memory under Settings > Resources. The default is often too low.
+- **Windows:** use WSL 2 and run the commands inside it.
+- **Mac:** Docker can't use the Mac's GPU. The free model is faster in Ollama installed on the Mac itself. Run
+  `ollama pull qwen3.5:4b`, then put these lines in `.env`:
 
 ```
+LLM_BASE_URL=http://host.docker.internal:11434/v1
+LLM_MODEL=qwen3.5:4b
+LLM_REASONING_EFFORT=none
+MAX_DURATION=15m
+```
+
+## Try it
+
+**No API key needed:** by default a free model, `qwen3.5:4b`, runs on your own machine.
+
+```
+git clone https://github.com/amanjaiswal30/incident-agent
+cd incident-agent
 docker compose up -d --build                      # the first start also downloads the model, 3.4 GB
 python3 faults/faults.py reset                    # waits until everything is healthy
 python3 faults/faults.py inject poison_message
@@ -26,8 +55,7 @@ approve the proposed fix with the approver token `local-demo`. The lag drops bac
 **The free model shows how the agent works, not how good it can be.** In one quick check on 4 cases it found the right
 cause in 1, and took about 7 minutes per investigation on a 2-core machine.
 
-**Want it faster or better?** To use a
-hosted one, run `cp .env.example .env`, set `LLM_API_KEY`, and start again. Any provider with an OpenAI-compatible API
+**Want it faster or better?** To use a hosted model, run `cp .env.example .env`, set `LLM_API_KEY`, and start again. Any provider with an OpenAI-compatible API
 works. The local model is then neither downloaded nor started, and Docker needs about 6 GB.
 
 **Only want to see the parts work?** `docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build` uses a scripted
