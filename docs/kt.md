@@ -314,6 +314,15 @@ Be stricter here. An action that is missing from any of these places is refused 
 2. Score the development cases before and after. Change one thing at a time.
 3. Don't describe a specific test case in the prompt. The score would rise and the agent would be no better.
 
+### Add a model provider
+
+1. If it accepts OpenAI's format, users can already set `LLM_BASE_URL` and `LLM_MODEL`. To give it a name, add a line to
+   [`Provider`](../agent-service/src/main/java/dev/incidentagent/agent/Provider.java).
+2. For a new format, add the Spring AI starter, a `Format`, and its property prefix in `ModelChoice`. The loop doesn't
+   change, because `ModelClient` uses only Spring AI's common interface.
+3. Teach [`fake_model.py`](../evals/fake_model.py) the format and add it to
+   [`check_providers.py`](../evals/check_providers.py).
+
 ---
 
 ## 9. Scoring a change
@@ -349,6 +358,7 @@ docker compose exec postgres psql -U demo -d demo -c \
 | `faults.py reset` keeps waiting | It prints what it waits for every 10 seconds | `python3 faults/faults.py status`, then `docker compose ps -a` |
 | `agent-service` doesn't start at first | It waits for the model download | `docker compose logs -f ollama` |
 | Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |
+| `agent-service` keeps restarting with "Set LLM_..." | A setting is missing or the key isn't recognised | The message names the setting. `docker compose logs agent-service` |
 | `FAILED` with HTTP 401 | Wrong or missing API key | Check `.env`, then `docker compose up -d agent-service` |
 | `FAILED` with HTTP 400 that mentions `reasoning_effort` | The model needs that setting, or rejects it | Set `LLM_REASONING_EFFORT` to `none`, or to nothing |
 | "does not appear in that result" | The model changed the quote | Often a weak model. Compare the quote with the step |

@@ -55,8 +55,22 @@ approve the proposed fix with the approver token `local-demo`. The lag drops bac
 **The free model shows how the agent works, not how good it can be.** In one quick check on 4 cases it found the right
 cause in 1, and took about 7 minutes per investigation on a 2-core machine.
 
-**Want it faster or better?** To use a hosted model, run `cp .env.example .env`, set `LLM_API_KEY`, and start again. Any provider with an OpenAI-compatible API
-works. The local model is then neither downloaded nor started, and Docker needs about 6 GB.
+**Want it faster or better?** Use a hosted model from any provider. Run `cp .env.example .env`, paste your key into
+`LLM_API_KEY`, and start again. The key selects the provider:
+
+| Provider | Default model | Also set |
+| --- | --- | --- |
+| OpenAI | `gpt-6-luna` | |
+| Claude (Anthropic) | `claude-haiku-5-5` | |
+| Gemini | `gemini-3.8-flash` | `LLM_PROVIDER=gemini` if the key isn't recognised |
+| Groq | `openai/gpt-oss-120b` | |
+| OpenRouter | none | `LLM_MODEL` |
+| Mistral, DeepSeek | none | `LLM_PROVIDER` and `LLM_MODEL` |
+| Anything else that accepts OpenAI's format | none | `LLM_BASE_URL` and `LLM_MODEL` |
+
+`LLM_MODEL` overrides any default. The model must be able to call tools. The local model is then neither downloaded nor
+started, and Docker needs about 6 GB. CI tests all three API formats with a stand-in; no hosted provider has been tried
+with a real key yet.
 
 **Only want to see the parts work?** `docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build` uses a scripted
 stand-in that only knows this one fault.

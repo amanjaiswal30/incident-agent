@@ -20,6 +20,7 @@ jobs:
       LLM_API_KEY: ${{ inputs.local_model == '' && secrets.LLM_API_KEY || '' }}
       LLM_BASE_URL: ${{ inputs.local_model == '' && vars.LLM_BASE_URL || '' }}
       LLM_MODEL: ${{ vars.LLM_MODEL }}
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
       LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT }}
       LOCAL_MODEL: ${{ inputs.local_model }}
       CASES: ${{ inputs.cases }}

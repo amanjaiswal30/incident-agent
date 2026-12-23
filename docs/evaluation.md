@@ -32,7 +32,7 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 ## With GitHub Actions
 
 Start the **Evaluate** workflow. Without the secret `LLM_API_KEY` it uses the free local model on GitHub's CPU, which is slow:
-choose a few cases. With the secret it uses a hosted model; the variables `LLM_BASE_URL` and `LLM_MODEL` are optional.
+choose a few cases. With the secret it uses a hosted model; the variables `LLM_PROVIDER`, `LLM_BASE_URL` and `LLM_MODEL` are optional.
 
 ## Recording again
 

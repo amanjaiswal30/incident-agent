@@ -53,7 +53,7 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <text x="268" y="124">Runs the loop</text><text x="268" y="145">Enforces the limits</text><text x="268" y="166">Checks every quote</text>
 <text x="558" y="124">Reads pass</text><text x="558" y="145">Writes wait</text><text x="558" y="166">Kill switch</text>
 <text x="818" y="124">7 read-only tools, 3 actions</text><text x="818" y="145">The same tools for both sources,</text><text x="818" y="166">so the agent can't tell which it has</text>
-<text x="268" y="328">Any OpenAI-compatible API</text><text x="558" y="328">Approves one action</text><text x="791" y="328">Kafka, Postgres,</text><text x="791" y="348">Redis, services</text><text x="971" y="328">24 saved cases</text><text x="971" y="348">for scoring</text></g>
+<text x="268" y="328">OpenAI, Claude, Gemini, local</text><text x="558" y="328">Approves one action</text><text x="791" y="328">Kafka, Postgres,</text><text x="791" y="348">Redis, services</text><text x="971" y="328">24 saved cases</text><text x="971" y="348">for scoring</text></g>
 </svg></div>
 </div></header>
 <nav aria-label="Sections"><a href="#need">Prerequisites</a><a href="#key">Model</a><a href="#run">Run it</a><a href="#trace">One incident</a><a href="#loop">The loop</a><a href="#tools">Tools</a><a href="#gateway">Gateway</a><a href="#demo">Demo system</a><a href="#faults">Faults</a><a href="#eval">Evaluation</a><a href="#data">Data and APIs</a><a href="#limits">Limits</a></nav>
@@ -78,7 +78,7 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <h2>It runs on a free local model until you add a key</h2>
 <p>With no settings at all, Docker Compose starts Ollama with <code>qwen3.5:4b</code> next to the agent. Nothing leaves your machine. Set <code>LLM_API_KEY</code> in a file named <code>.env</code> and the agent uses a hosted model instead. The local one is then not even downloaded.</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>No key</th><th>With a key</th></tr></thead><tbody>
-<tr><td>Model</td><td><code>qwen3.5:4b</code>, or your <code>LOCAL_MODEL</code></td><td><code>gpt-6-luna</code>, or your <code>LLM_MODEL</code></td></tr>
+<tr><td>Model</td><td><code>qwen3.5:4b</code>, or your <code>LOCAL_MODEL</code></td><td>The provider's default, or your <code>LLM_MODEL</code></td></tr>
 <tr><td>Cost</td><td>Free</td><td>What your provider charges</td></tr>
 <tr><td>Speed</td><td>Minutes per investigation without a GPU</td><td>Usually much faster</td></tr>
 <tr><td>Memory for Docker</td><td>About 12 GB</td><td>About 6 GB</td></tr>
@@ -86,13 +86,16 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 </tbody></table></div>
 <h3>All settings are optional</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>
-<tr><td><code>LLM_API_KEY</code></td><td>Switches to a hosted model. For OpenAI, nothing else is needed.</td></tr>
-<tr><td><code>LLM_BASE_URL</code>, <code>LLM_MODEL</code></td><td>For another provider with an OpenAI-compatible API, or your own Ollama. The model must support tool calling.</td></tr>
+<tr><td><code>LLM_API_KEY</code></td><td>Switches to a hosted model. OpenAI, Claude, Gemini, Groq and OpenRouter keys are recognised.</td></tr>
+<tr><td><code>LLM_MODEL</code></td><td>Which model. It must support tool calling. OpenAI, Claude, Gemini and Groq have a default.</td></tr>
+<tr><td><code>LLM_PROVIDER</code></td><td>Only if the key isn't recognised: <code>openai</code>, <code>anthropic</code>, <code>gemini</code>, <code>groq</code>, <code>openrouter</code>, <code>mistral</code> or <code>deepseek</code>.</td></tr>
+<tr><td><code>LLM_BASE_URL</code></td><td>Any other service that accepts OpenAI's format, including your own Ollama.</td></tr>
 <tr><td><code>LOCAL_MODEL</code></td><td>Another model from the Ollama library, if your machine can run it.</td></tr>
 <tr><td><code>LLM_REASONING_EFFORT</code></td><td>Set for you: <code>none</code> for the local model and for OpenAI models that accept tools only that way.</td></tr>
 <tr><td><code>APPROVER_TOKEN</code></td><td>A password you choose for approving actions. The default is <code>local-demo</code>.</td></tr>
 <tr><td><code>EMBEDDINGS</code>, <code>EMBEDDING_API_KEY</code></td><td>Adds vector search to the runbooks. Off by default, and not yet tested with a real embedding model.</td></tr>
 </tbody></table></div>
+<p>Claude and Gemini use their own API formats, and the other providers use OpenAI's. CI tests all three with a stand-in. No hosted provider has been tried with a real key yet.</p>
 <p>Git ignores <code>.env</code>. In GitHub Actions, store the key as a repository secret.</p>
 </div></section>
 
