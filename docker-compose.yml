@@ -228,6 +228,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/demo
       GATEWAY_URL: http://gateway:8084
       LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_MODEL: ${LLM_MODEL:-}
       LOCAL_MODEL: ${LOCAL_MODEL:-}

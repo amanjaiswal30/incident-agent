@@ -9,6 +9,10 @@ services:
     profiles: !override ["not-needed"]
   agent-service:
     environment:
-      LLM_BASE_URL: http://fake-model:8099/v1
+      # check_providers.py changes these to test the Claude and Gemini formats as well.
+      LLM_PROVIDER: ${FAKE_PROVIDER:-custom}
+      LLM_BASE_URL: ${FAKE_BASE_URL:-http://fake-model:8099/v1}
+      LLM_API_KEY: fake
       LLM_MODEL: fake-rules
       LLM_REASONING_EFFORT: none
+      GOOGLE_GEMINI_BASE_URL: http://fake-model:8099

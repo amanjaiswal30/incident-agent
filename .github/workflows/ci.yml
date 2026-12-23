@@ -29,6 +29,8 @@ jobs:
       - run: python3 evals/end_to_end.py
       - name: Every recorded case contains its own evidence
         run: if ls evals/cases/*/snapshot.json >/dev/null 2>&1; then python3 evals/run.py --split all --check; fi
+      - name: Claude and Gemini formats
+        run: python3 evals/check_providers.py
       - if: failure()
         run: |
           docker compose ps -a

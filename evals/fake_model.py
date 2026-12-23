@@ -1,6 +1,6 @@
 """A stand-in for a language model, used only to test the plumbing in CI.
 
-It speaks enough of the OpenAI chat API to drive one investigation with fixed rules. It recognises the
+It speaks enough of the OpenAI, Claude and Gemini APIs to drive one investigation with fixed rules. It recognises the
 poison message fault and nothing else, so its scores mean nothing.
 """
 import json
@@ -36,9 +36,61 @@ def content_of(message: dict) -> str:
     return content if isinstance(content, str) else "\n".join(part.get("text", "") for part in content)
 
 
+def texts(value) -> str:
+    """Every string inside a JSON value, one per line."""
+    if isinstance(value, str):
+        return value
+    items = value.values() if isinstance(value, dict) else value if isinstance(value, list) else []
+    return "\n".join(texts(item) for item in items)
+
+
+def claude(body: dict) -> tuple:
+    messages = []
+    for message in body["messages"]:
+        parts = message["content"]
+        parts = [{"type": "text", "text": parts}] if isinstance(parts, str) else parts
+        calls = [{"function": {"name": p["name"]}} for p in parts if p["type"] == "tool_use"]
+        messages.append({"role": message["role"], "tool_calls": calls, "content": texts(
+            [p.get("text") or p.get("content") or "" for p in parts])})
+    tools = [{"function": {"name": tool["name"]}} for tool in body.get("tools", [])]
+    name, args = decide({"messages": messages, "tools": tools})
+    return 200, {"id": "msg_fake", "type": "message", "role": "assistant", "model": body["model"],
+                 "content": [{"type": "tool_use", "id": f"toolu_{len(messages)}", "name": name, "input": args}],
+                 "stop_reason": "tool_use", "stop_sequence": None, "usage": {"input_tokens": 100, "output_tokens": 20}}
+
+
+def gemini(body: dict) -> tuple:
+    messages = []
+    for content in body["contents"]:
+        parts = content["parts"]
+        if any("functionCall" in p and not p.get("thoughtSignature") for p in parts):
+            # Newer Gemini models refuse a call that comes back without its signature.
+            return 400, {"error": {"code": 400, "message": "Function call is missing a thought_signature",
+                                   "status": "INVALID_ARGUMENT"}}
+        messages.append({"role": "assistant" if content.get("role") == "model" else "user",
+                         "tool_calls": [{"function": p["functionCall"]} for p in parts if "functionCall" in p],
+                         "content": texts([p.get("text") or p.get("functionResponse", {}).get("response") or "" for p in parts])})
+    tools = [{"function": {"name": f["name"]}} for t in body.get("tools", []) for f in t.get("functionDeclarations", [])]
+    name, args = decide({"messages": messages, "tools": tools})
+    return 200, {"candidates": [{"index": 0, "finishReason": "STOP", "content": {"role": "model", "parts": [
+        {"functionCall": {"name": name, "args": args}, "thoughtSignature": "ZmFrZQ=="}]}}],
+        "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 20, "totalTokenCount": 120}}
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
-        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.headers.get("Transfer-Encoding") == "chunked":
+            data = b""
+            while size := int(self.rfile.readline().strip(), 16):
+                data += self.rfile.read(size)
+                self.rfile.readline()
+            body = json.loads(data)
+        else:
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path.startswith("/v1/messages"):
+            return self.reply(*claude(body))
+        if ":generateContent" in self.path:
+            return self.reply(*gemini(body))
         if body.get("reasoning_effort") != "none":
             # Real models have this rule too, so CI checks that the setting arrives.
             return self.reply(400, {"error": {"message": "Function tools need reasoning_effort none", "type": "invalid"}})

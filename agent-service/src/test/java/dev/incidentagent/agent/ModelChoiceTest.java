@@ -1,6 +1,7 @@
 package dev.incidentagent.agent;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,7 @@ class ModelChoiceTest {
 
     @Test
     void aKeyAloneIsEnoughForAHostedModel() {
-        var choice = ModelChoice.from(Map.of("LLM_API_KEY", "secret"));
+        var choice = ModelChoice.from(Map.of("LLM_API_KEY", "sk-secret"));
 
         assertThat(choice.local()).isFalse();
         assertThat(choice.baseUrl()).isEqualTo("https://api.openai.com/v1");
@@ -42,6 +43,33 @@ class ModelChoiceTest {
 
     @Test
     void theDescriptionNeverContainsTheKey() {
-        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "secret")).describe()).doesNotContain("secret");
+        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "sk-secret")).describe()).doesNotContain("secret");
+    }
+
+    @Test
+    void theKeyAloneSelectsItsProvider() {
+        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "sk-ant-x")).provider()).isEqualTo(Provider.ANTHROPIC);
+        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "AIzax")).provider()).isEqualTo(Provider.GEMINI);
+        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "gsk_x")).baseUrl()).contains("groq");
+        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "sk-or-x", "LLM_MODEL", "m")).provider())
+                .isEqualTo(Provider.OPENROUTER);
+    }
+
+    @Test
+    void eachFormatConfiguresItsOwnClient() {
+        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "sk-ant-x")).properties())
+                .containsEntry("spring.ai.model.chat", "anthropic").containsEntry("spring.ai.anthropic.api-key", "sk-ant-x")
+                .doesNotContainKey("spring.ai.openai.api-key");
+        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "k", "LLM_PROVIDER", "Gemini")).properties())
+                .containsEntry("spring.ai.model.chat", "google-genai");
+    }
+
+    @Test
+    void anUnclearSetupExplainsWhatToSet() {
+        assertThatThrownBy(() -> ModelChoice.from(Map.of("LLM_API_KEY", "xyz"))).hasMessageContaining("Set LLM_PROVIDER")
+                .hasMessageNotContaining("xyz");
+        assertThatThrownBy(() -> ModelChoice.from(Map.of("LLM_API_KEY", "sk-or-x"))).hasMessageContaining("Set LLM_MODEL");
+        assertThatThrownBy(() -> ModelChoice.from(Map.of("LLM_API_KEY", "x", "LLM_PROVIDER", "nope")))
+                .hasMessageContaining("anthropic");
     }
 }

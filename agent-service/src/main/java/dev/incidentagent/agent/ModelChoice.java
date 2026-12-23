@@ -1,5 +1,7 @@
 package dev.incidentagent.agent;
 
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -7,39 +9,55 @@ import java.util.Map;
  * one that Docker Compose starts next to the agent. The same rule is in docker-compose.yml, which
  * leaves the local model out when it isn't needed.
  */
-record ModelChoice(boolean local, String baseUrl, String apiKey, String model, String reasoningEffort,
-        String maxDuration) {
+record ModelChoice(boolean local, Provider provider, String baseUrl, String apiKey, String model,
+        String reasoningEffort, String maxDuration) {
 
     static ModelChoice from(Map<String, String> env) {
         String key = get(env, "LLM_API_KEY", "");
         String url = get(env, "LLM_BASE_URL", "");
+        String name = get(env, "LLM_PROVIDER", "");
         if (key.isEmpty() && url.isEmpty()) {
             // Without "none" a small model spends minutes thinking on a laptop CPU.
-            return new ModelChoice(true, get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"), "not-needed",
-                    get(env, "LOCAL_MODEL", "qwen3.5:4b"), get(env, "LLM_REASONING_EFFORT", "none"),
+            return new ModelChoice(true, Provider.CUSTOM, get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"),
+                    "not-needed", get(env, "LOCAL_MODEL", "qwen3.5:4b"), get(env, "LLM_REASONING_EFFORT", "none"),
                     get(env, "MAX_DURATION", "15m"));
         }
-        String model = get(env, "LLM_MODEL", "gpt-6-luna");
+        Provider provider = !name.isEmpty() ? Provider.named(name) : !url.isEmpty() ? Provider.CUSTOM : Provider.ofKey(key);
+        if (provider == Provider.CUSTOM && url.isEmpty()) {
+            throw new IllegalArgumentException("LLM_PROVIDER custom needs LLM_BASE_URL");
+        }
+        String model = get(env, "LLM_MODEL", provider.defaultModel);
+        if (model.isEmpty()) {
+            throw new IllegalArgumentException("Set LLM_MODEL to a model of "
+                    + (provider == Provider.CUSTOM ? url : provider.name().toLowerCase(Locale.ROOT)) + " that can call tools");
+        }
         // These models accept tools on the Chat Completions API only with reasoning off.
-        String effort = model.startsWith("gpt-6") ? "none" : "";
-        return new ModelChoice(false, url.isEmpty() ? "https://api.openai.com/v1" : url,
-                key.isEmpty() ? "not-needed" : key, model, get(env, "LLM_REASONING_EFFORT", effort),
-                get(env, "MAX_DURATION", "2m"));
+        String effort = provider == Provider.OPENAI && model.startsWith("gpt-6") ? "none" : "";
+        return new ModelChoice(false, provider, url.isEmpty() ? provider.baseUrl : url, key.isEmpty() ? "not-needed" : key,
+                model, get(env, "LLM_REASONING_EFFORT", effort), get(env, "MAX_DURATION", "2m"));
     }
 
     Map<String, Object> properties() {
-        return Map.of(
-                "spring.ai.openai.base-url", baseUrl,
-                "spring.ai.openai.api-key", apiKey,
-                "spring.ai.openai.chat.model", model,
+        var properties = new HashMap<String, Object>(Map.of(
+                "spring.ai.model.chat", provider.format.springName,
                 "agent.model-name", model,
                 "agent.reasoning-effort", reasoningEffort,
-                "agent.max-duration", maxDuration);
+                "agent.max-duration", maxDuration));
+        String prefix = switch (provider.format) {
+            case OPENAI -> "spring.ai.openai";
+            case ANTHROPIC -> "spring.ai.anthropic";
+            case GEMINI -> "spring.ai.google.genai";
+        };
+        properties.put(prefix + ".api-key", apiKey);
+        properties.put(prefix + ".chat.model", model);
+        // The Gemini client has no such property. It reads GOOGLE_GEMINI_BASE_URL itself.
+        if (!baseUrl.isEmpty() && provider.format != Provider.Format.GEMINI) properties.put(prefix + ".base-url", baseUrl);
+        return properties;
     }
 
     String describe() {
-        return local ? "the free local model " + model + " (set LLM_API_KEY to use a hosted one)"
-                : model + " at " + baseUrl;
+        if (local) return "the free local model " + model + " (set LLM_API_KEY to use a hosted one)";
+        return model + " from " + (provider == Provider.CUSTOM ? baseUrl : provider.name().toLowerCase(Locale.ROOT));
     }
 
     /** Docker Compose passes unset variables as empty strings. */

@@ -13,8 +13,9 @@ spring:
     openai:
       # ModelChoice sets the address, key and model from the environment.
       timeout: 900s
+    anthropic:
+      timeout: 300s
     model:
-      chat: openai
       embedding: none
       image: none
       moderation: none
