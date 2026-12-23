@@ -1,7 +1,7 @@
 name: Evaluate
 # Runs recorded cases against a real model. Started by hand, because it can cost money.
-# For a hosted model set the secret LLM_API_KEY, and the variables LLM_BASE_URL and LLM_MODEL.
-# For a free local model fill in ollama_model instead. It runs on the CPU, so expect it to be slow.
+# Without the secret LLM_API_KEY it uses the free local model, on the CPU, so expect it to be slow.
+# With the key it uses a hosted model. LLM_BASE_URL and LLM_MODEL are optional variables.
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ on:
       cases: { description: "Only these cases, separated by spaces", default: "" }
       strategies: { default: "AGENT SCRIPT SINGLE_PROMPT" }
       repeat: { default: "3" }
-      ollama_model: { description: "For example qwen2.5:3b", default: "" }
+      local_model: { description: "Use this local model even if a key is set, for example qwen3.5:4b", default: "" }
 permissions:
   contents: read
 jobs:
@@ -17,25 +17,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'not-set' }}
-      LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
-      LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-6-luna' }}
-      LLM_REASONING_EFFORT: ${{ vars.LLM_MODEL == '' && 'none' || vars.LLM_REASONING_EFFORT }}
-      OLLAMA: ${{ inputs.ollama_model }}
+      LLM_API_KEY: ${{ inputs.local_model == '' && secrets.LLM_API_KEY || '' }}
+      LLM_BASE_URL: ${{ inputs.local_model == '' && vars.LLM_BASE_URL || '' }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT }}
+      LOCAL_MODEL: ${{ inputs.local_model }}
       CASES: ${{ inputs.cases }}
       STRATEGIES: ${{ inputs.strategies }}
       SPLIT: ${{ inputs.split }}
       REPEAT: ${{ inputs.repeat }}
     steps:
       - uses: actions/checkout@v5
-      - name: Start a local model
-        if: inputs.ollama_model != ''
+      - name: Make room for a local model
+        if: env.LLM_API_KEY == '' && env.LLM_BASE_URL == ''
         run: |
-          # The Ollama image and model need more space than the runner has free.
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
-          docker run -d --name ollama -p 11434:11434 -e OLLAMA_CONTEXT_LENGTH=16384 -e OLLAMA_NUM_PARALLEL=1 ollama/ollama
-          docker exec ollama ollama pull "$OLLAMA"
-          { echo "LLM_BASE_URL=http://host.docker.internal:11434/v1"; echo "LLM_MODEL=$OLLAMA"; echo "LLM_REASONING_EFFORT="; echo "MAX_DURATION=25m"; } >> "$GITHUB_ENV"
+          echo "MAX_DURATION=25m" >> "$GITHUB_ENV"
       - run: docker compose up -d --build agent-service gateway gateway-redis tools-server
       - name: Run
         run: |

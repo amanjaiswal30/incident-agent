@@ -11,12 +11,8 @@ spring:
       maximum-pool-size: 6
   ai:
     openai:
-      # Any service with an OpenAI-compatible API works, including Ollama at http://localhost:11434/v1
-      base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
-      api-key: ${LLM_API_KEY:not-set}
-      timeout: 300s
-      chat:
-        model: ${LLM_MODEL:gpt-6-luna}
+      # ModelChoice sets the address, key and model from the environment.
+      timeout: 900s
     model:
       chat: openai
       embedding: none
@@ -28,11 +24,8 @@ spring:
         transcription: none
 agent:
   gateway-url: ${GATEWAY_URL:http://localhost:8084}
-  model-name: ${LLM_MODEL:gpt-6-luna}
-  reasoning-effort: ${LLM_REASONING_EFFORT:}
   max-tool-calls: 12
   max-tokens: ${MAX_TOKENS:120000}
-  max-duration: ${MAX_DURATION:2m}
   max-result-length: 6000
 management:
   endpoints:

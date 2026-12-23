@@ -5,6 +5,8 @@ services:
     command: ["python", "-u", "/fake_model.py"]
     volumes: ["./evals/fake_model.py:/fake_model.py:ro"]
     networks: [agent]
+  ollama:
+    profiles: !override ["not-needed"]
   agent-service:
     environment:
       LLM_BASE_URL: http://fake-model:8099/v1
