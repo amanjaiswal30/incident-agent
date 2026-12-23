@@ -51,7 +51,8 @@ CREATE TABLE investigation (
     finished_at    TIMESTAMPTZ
 );
 -- One open investigation per alert, even if the webhook is delivered twice at once.
-CREATE UNIQUE INDEX one_running_investigation_per_alert ON investigation (alert_key) WHERE status = 'RUNNING';
+CREATE UNIQUE INDEX one_open_investigation_per_alert ON investigation (alert_key)
+    WHERE status IN ('RUNNING', 'WAITING_FOR_PERMISSION');
 
 CREATE TABLE step (
     investigation_id UUID        NOT NULL REFERENCES investigation (id),

@@ -76,6 +76,7 @@ class Approvals {
         if (!hash(approval.tool(), approval.args()).equals(approval.argsHash())) {
             return Optional.of(finish(id, "FAILED", "The arguments changed after the request was made"));
         }
+        if (approval.tool().equals(OutsideModel.NAME)) return Optional.of(finish(id, "EXECUTED", "Permission given"));
         try {
             var args = json.readValue(approval.args(), new TypeReference<Map<String, Object>>() { });
             var result = toolsServer.call(approval.tool(), args, Map.of());

@@ -72,4 +72,20 @@ class ModelChoiceTest {
         assertThatThrownBy(() -> ModelChoice.from(Map.of("LLM_API_KEY", "x", "LLM_PROVIDER", "nope")))
                 .hasMessageContaining("anthropic");
     }
+
+    @Test
+    void onlyModelsOnThisMachineNeedNoPermission() {
+        assertThat(outside(Map.of())).isFalse();
+        assertThat(outside(Map.of("LLM_BASE_URL", "http://host.docker.internal:11434/v1", "LLM_MODEL", "m"))).isFalse();
+        assertThat(outside(Map.of("LLM_API_KEY", "sk-x"))).isTrue();
+        assertThat(outside(Map.of("LLM_API_KEY", "sk-ant-x"))).isTrue();
+        assertThat(outside(Map.of("LLM_API_KEY", "AIzax"))).isTrue();
+        // The Gemini client doesn't use LLM_BASE_URL, so it can't make the call look local.
+        assertThat(outside(Map.of("LLM_API_KEY", "AIzax", "LLM_PROVIDER", "gemini", "LLM_BASE_URL", "http://localhost")))
+                .isTrue();
+    }
+
+    private static boolean outside(Map<String, String> env) {
+        return (boolean) ModelChoice.from(env).properties().get("agent.model-outside");
+    }
 }

@@ -20,10 +20,10 @@ spring:
         protocol: streamable
         request-timeout: 30s
     openai:
-      base-url: ${EMBEDDING_BASE_URL:https://api.openai.com/v1}
+      base-url: ${EMBEDDING_BASE_URL:http://host.docker.internal:11434/v1}
       api-key: ${EMBEDDING_API_KEY:not-set}
       embedding:
-        model: ${EMBEDDING_MODEL:text-embedding-3-small}
+        model: ${EMBEDDING_MODEL:nomic-embed-text}
     model:
       # Set EMBEDDINGS=openai to add vector search. The default is keyword search only.
       embedding: ${EMBEDDINGS:none}

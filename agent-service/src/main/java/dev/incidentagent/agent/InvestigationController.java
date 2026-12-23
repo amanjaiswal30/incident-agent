@@ -31,11 +31,14 @@ class InvestigationController {
     private final InvestigationService service;
     private final InvestigationStore store;
     private final Lessons lessons;
+    private final AgentProperties properties;
 
-    InvestigationController(InvestigationService service, InvestigationStore store, Lessons lessons) {
+    InvestigationController(InvestigationService service, InvestigationStore store, Lessons lessons,
+            AgentProperties properties) {
         this.service = service;
         this.store = store;
         this.lessons = lessons;
+        this.properties = properties;
     }
 
     /** Alertmanager webhook. An alert that is already being investigated is ignored. */
@@ -70,12 +73,20 @@ class InvestigationController {
     @PostMapping("/investigations/{id}/feedback")
     Lessons.Saved feedback(@PathVariable UUID id, @RequestBody Lessons.Feedback feedback) {
         var run = find(id);
-        if (run.finishedAt() == null) throw new ResponseStatusException(HttpStatus.CONFLICT, "Still investigating");
+        if (run.diagnosis() == null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This investigation has no conclusion to correct");
+        }
         try {
             return lessons.save(run, feedback);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
         }
+    }
+
+    /** Lets the evaluation runner ask before it sends recorded data to a model elsewhere. */
+    @GetMapping("/model")
+    Map<String, Object> model() {
+        return Map.of("name", properties.modelName(), "host", properties.modelHost(), "outside", properties.modelOutside());
     }
 
     /** The answers a person can choose from. */

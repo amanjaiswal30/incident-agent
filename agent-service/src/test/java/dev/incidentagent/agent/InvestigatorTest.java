@@ -166,7 +166,7 @@ class InvestigatorTest {
     }
 
     private static AgentProperties limits() {
-        return new AgentProperties("unused", "scripted", "", 3, 1_000_000, Duration.ofMinutes(1), 6_000);
+        return new AgentProperties("unused", "scripted", "", "model", false, 3, 1_000_000, Duration.ofMinutes(1), 6_000);
     }
 
     private static class FakeTools implements ToolBox {

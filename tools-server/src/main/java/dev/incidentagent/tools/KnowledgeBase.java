@@ -1,5 +1,6 @@
 package dev.incidentagent.tools;
 
+import dev.incidentagent.mcp.Destination;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -13,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -35,10 +37,17 @@ class KnowledgeBase {
     private final Path dir;
     private final EmbeddingModel embeddings;
 
-    KnowledgeBase(JdbcClient jdbc, ToolsProperties properties, ObjectProvider<EmbeddingModel> embeddings) {
+    KnowledgeBase(JdbcClient jdbc, ToolsProperties properties, ObjectProvider<EmbeddingModel> embeddings,
+            @Value("${spring.ai.openai.base-url}") String embeddingUrl) {
         this.jdbc = jdbc;
         this.dir = properties.knowledgeDir();
-        this.embeddings = embeddings.getIfAvailable();
+        var model = embeddings.getIfAvailable();
+        if (model != null && Destination.isOutside(embeddingUrl)) {
+            // Every search would send text there without a person being asked.
+            log.warn("Vector search is off: {} is outside this machine. Use a local embedding model.", Destination.host(embeddingUrl));
+            model = null;
+        }
+        this.embeddings = model;
     }
 
     @EventListener(ApplicationReadyEvent.class)

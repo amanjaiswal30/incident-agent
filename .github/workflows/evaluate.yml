@@ -1,7 +1,8 @@
 name: Evaluate
 # Runs recorded cases against a real model. Started by hand, because it can cost money.
 # Without the secret LLM_API_KEY it uses the free local model, on the CPU, so expect it to be slow.
-# With the key it uses a hosted model. LLM_BASE_URL and LLM_MODEL are optional variables.
+# With the key it sends the recorded cases to a hosted model; starting this workflow counts as agreeing.
+# LLM_BASE_URL and LLM_MODEL are optional variables.
 on:
   workflow_dispatch:
     inputs:
@@ -38,7 +39,7 @@ jobs:
       - name: Run
         run: |
           python3 -c "import sys; sys.path.insert(0, 'faults'); import stack; stack.wait_for('the agent', lambda: stack.responds(stack.AGENT + '/api/investigations'), 180); stack.wait_for('the gateway', lambda: stack.responds(stack.GATEWAY + '/api/approvals'), 180)"
-          python3 evals/run.py --split "$SPLIT" ${CASES:+--cases $CASES} --strategies $STRATEGIES --repeat "$REPEAT" --timeout 2400
+          python3 evals/run.py --split "$SPLIT" ${CASES:+--cases $CASES} --strategies $STRATEGIES --repeat "$REPEAT" --timeout 2400 --allow-outside
           cat evals/results/*.md >> "$GITHUB_STEP_SUMMARY"
       - if: always()
         run: docker compose logs --tail 40 agent-service

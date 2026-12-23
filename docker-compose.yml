@@ -164,9 +164,10 @@ services:
       RUNTIME_DIR: /runtime
       KNOWLEDGE_DIR: /knowledge
       EMBEDDINGS: ${EMBEDDINGS:-none}
-      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://api.openai.com/v1}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-http://host.docker.internal:11434/v1}
       EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-not-set}
-      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
+    extra_hosts: ["host.docker.internal:host-gateway"]
     volumes: ["runtime:/runtime", "./knowledge:/knowledge:ro"]
     ports: ["127.0.0.1:8082:8082"]
     networks: [demo, tools]

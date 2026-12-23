@@ -4,7 +4,10 @@ services:
     image: python:3.12-alpine
     command: ["python", "-u", "/fake_model.py"]
     volumes: ["./evals/fake_model.py:/fake_model.py:ro"]
-    networks: [agent]
+    networks:
+      agent:
+        # A name with dots counts as outside, which lets CI test the permission step without leaving.
+        aliases: [llm.outside.test]
   ollama:
     profiles: !override ["not-needed"]
   agent-service:
@@ -15,4 +18,4 @@ services:
       LLM_API_KEY: fake
       LLM_MODEL: fake-rules
       LLM_REASONING_EFFORT: none
-      GOOGLE_GEMINI_BASE_URL: http://fake-model:8099
+      GOOGLE_GEMINI_BASE_URL: ${FAKE_GEMINI_URL:-http://fake-model:8099}

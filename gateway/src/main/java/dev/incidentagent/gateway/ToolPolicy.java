@@ -3,6 +3,7 @@ package dev.incidentagent.gateway;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
 import dev.incidentagent.mcp.ToolResult;
+import java.time.Instant;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,10 +30,11 @@ class ToolPolicy {
         this.approvals = approvals;
     }
 
-    ToolResult handle(String tool, boolean readOnly, Map<String, Object> arguments, Map<String, Object> meta) {
+    ToolResult handle(String tool, boolean readOnly, boolean inside, Map<String, Object> arguments, Map<String, Object> meta) {
         var args = arguments == null ? Map.<String, Object>of() : arguments;
-        if (properties.writeTools().contains(tool)) return requestApproval(tool, args, meta);
+        if (tool.equals(OutsideModel.NAME) || properties.writeTools().contains(tool)) return requestApproval(tool, args, meta);
         if (!readOnly) return refuse(tool, "it is not on the list of allowed tools");
+        if (!inside) return requestApproval(tool, args, meta);
         try {
             return toolsServer.call(tool, args, Map.of());
         } catch (ToolCallException e) {
@@ -46,8 +48,10 @@ class ToolPolicy {
         if (killSwitch.isOn()) return refuse(tool, "the kill switch is on");
         var approval = approvals.request(investigation.toString(), tool, args);
         log.info("{} needs approval {}", tool, approval.id());
+        boolean expired = approval.status().equals("PENDING") && approval.expiresAt().isBefore(Instant.now());
         return new ToolResult("%s approvalId=%s expires=%s".formatted(
-                approval.status().equals("PENDING") ? "PENDING_APPROVAL" : "ALREADY_" + approval.status(),
+                expired ? "ALREADY_EXPIRED"
+                        : approval.status().equals("PENDING") ? "PENDING_APPROVAL" : "ALREADY_" + approval.status(),
                 approval.id(), approval.expiresAt()), false);
     }
 

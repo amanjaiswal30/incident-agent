@@ -33,14 +33,15 @@ class InvestigationStore {
     }
 
     /** Returns false if this alert is already being investigated. */
-    boolean start(UUID id, Alert alert, String alertKey, Strategy strategy, String model) {
+    boolean start(UUID id, Alert alert, String alertKey, Strategy strategy, String model, boolean needsPermission) {
         try {
             jdbc.sql("""
                     INSERT INTO investigation (id, alert, alert_key, strategy, status, model, prompt_version)
-                    VALUES (:id, CAST(:alert AS jsonb), :key, :strategy, 'RUNNING', :model, :version)
+                    VALUES (:id, CAST(:alert AS jsonb), :key, :strategy, :status, :model, :version)
                     """)
                     .param("id", id).param("alert", json.writeValueAsString(alert)).param("key", alertKey)
-                    .param("strategy", strategy.name()).param("model", model).param("version", Prompts.VERSION)
+                    .param("strategy", strategy.name()).param("model", model)
+                    .param("status", needsPermission ? "WAITING_FOR_PERMISSION" : "RUNNING").param("version", Prompts.VERSION)
                     .update();
             return true;
         } catch (DuplicateKeyException e) {
@@ -79,15 +80,28 @@ class InvestigationStore {
                 .param("calls", outcome.toolCalls()).param("id", id).update();
     }
 
+    /** Permission was given. The clock starts now, so waiting for a person doesn't count as investigation time. */
+    void permitted(UUID id) {
+        jdbc.sql("UPDATE investigation SET status = 'RUNNING', started_at = now() WHERE id = :id").param("id", id).update();
+    }
+
+    void decline(UUID id, String reason) {
+        end(id, "DECLINED", reason);
+    }
+
     void fail(UUID id, String reason) {
-        jdbc.sql("UPDATE investigation SET status = 'FAILED', failure = :reason, finished_at = now() WHERE id = :id")
-                .param("reason", storable(reason)).param("id", id).update();
+        end(id, "FAILED", reason);
+    }
+
+    private void end(UUID id, String status, String reason) {
+        jdbc.sql("UPDATE investigation SET status = :status, failure = :reason, finished_at = now() WHERE id = :id")
+                .param("status", status).param("reason", storable(reason)).param("id", id).update();
     }
 
     int failInterrupted() {
         return jdbc.sql("""
                 UPDATE investigation SET status = 'FAILED', failure = 'agent-service restarted', finished_at = now()
-                WHERE status = 'RUNNING'
+                WHERE status IN ('RUNNING', 'WAITING_FOR_PERMISSION')
                 """).update();
     }
 

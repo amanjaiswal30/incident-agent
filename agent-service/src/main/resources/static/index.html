@@ -54,7 +54,9 @@ function showApprovals(all) {
   const pending = all.filter(a => a.status === 'PENDING');
   $('approvals').replaceChildren(...(pending.length ? pending.map(a => {
     const box = el('div', '', 'row');
-    box.append(el('div', `${a.tool} ${a.args}`, 'status'));
+    const outside = a.tool === 'use_outside_model', args = JSON.parse(a.args);
+    box.append(el('div', outside ? `Send data outside this machine to ${args.destination}?` : `${a.tool} ${a.args}`, 'status'));
+    if (outside) box.append(el('div', `The investigation would use ${args.model}. The alert and everything it reads go there: logs, metrics, messages with customer IDs, database queries and changes. Nothing has been sent yet. This covers one investigation.`));
     if (a.tool === 'skip_to_dlq') box.append(el('div', "The record goes to the dead-letter topic. Later orders from the same customer are processed without it."));
     const yes = el('button', 'Approve'), no = el('button', 'Reject');
     yes.onclick = () => decide(a, 'approve'); no.onclick = () => decide(a, 'reject');
@@ -68,13 +70,13 @@ async function showDetail() {
   const key = selected + run.status + steps.length;
   if (key === shown) return;   // Keeps opened steps open while nothing changes.
   shown = key;
-  const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || 'Still investigating')];
+  const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || (run.status === 'WAITING_FOR_PERMISSION' ? 'Waiting for your permission above. Nothing has been read or sent.' : 'Still investigating'))];
   parts.push(el('p', `${run.model} · ${run.toolCalls} tool calls · ${run.inputTokens + run.outputTokens} tokens`, 'muted'), el('h2', 'Steps'));
   for (const s of steps) {
     const d = el('details'); d.append(el('summary', `${s.seq}. ${s.evidenceId ? '[' + s.evidenceId + '] ' : ''}${s.kind} ${s.name} · ${s.latencyMs} ms`));
     d.append(el('pre', s.request), el('pre', s.response)); parts.push(d);
   }
-  if (run.finishedAt) parts.splice(3, 0, await feedbackForm(run));
+  if (run.diagnosis) parts.splice(3, 0, await feedbackForm(run));
   $('detail').replaceChildren(...parts);
 }
 async function feedbackForm(run) {

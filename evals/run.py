@@ -10,6 +10,7 @@
 """
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -36,10 +37,33 @@ def start(case: dict, strategy: str, knowledge: bool, lessons: bool = False) -> 
     return stack.request("POST", f"{stack.AGENT}/api/evaluations", body)["investigations"][0]
 
 
+def ask_to_send(runs: int, allowed: bool) -> str:
+    """Empty if the model is on this machine. Otherwise asks, and returns who agreed."""
+    model = stack.request("GET", f"{stack.AGENT}/api/model")
+    if not model["outside"]:
+        return ""
+    print(f"{model['name']} runs at {model['host']}, outside this machine. {runs} investigations would send recorded "
+          "logs, metrics and messages there, and may cost money.")
+    if not allowed:
+        if not sys.stdin.isatty() or input("Send them? [y/N] ").strip().lower() != "y":
+            sys.exit("Nothing was sent. Use --allow-outside to agree without being asked.")
+    return "evaluation, agreed on the command line"
+
+
+def permit(run_id: str, person: str) -> None:
+    """Passes the answer on to the gateway, which holds every investigation that uses an outside model."""
+    def request():
+        return next((a for a in stack.request("GET", f"{stack.GATEWAY}/api/approvals")
+                     if a["investigationId"] == run_id and a["tool"] == "use_outside_model"), None)
+    approval = stack.wait_for("the permission request", request, 60, every=0.5)
+    stack.request("POST", f"{stack.GATEWAY}/api/approvals/{approval['id']}/approve", {"person": person},
+                  {"X-Approver-Token": os.environ.get("APPROVER_TOKEN", "local-demo")})
+
+
 def finish(run_id: str, timeout: float) -> dict:
     def probe():
         run = stack.request("GET", f"{stack.AGENT}/api/investigations/{run_id}")
-        return run["status"] != "RUNNING" and run
+        return run["status"] not in ("RUNNING", "WAITING_FOR_PERMISSION") and run
     return stack.wait_for(f"investigation {run_id}", probe, timeout)
 
 
@@ -90,6 +114,7 @@ def main() -> int:
     parser.add_argument("--no-knowledge", action="store_true")
     parser.add_argument("--timeout", type=float, default=900, help="seconds to wait for one investigation")
     parser.add_argument("--out", type=Path, default=HERE / "results")
+    parser.add_argument("--allow-outside", action="store_true", help="agree to send recorded data to a hosted model")
     parser.add_argument("--lessons", action="store_true")
     parser.add_argument("--learn", action="store_true")
     parser.add_argument("--check", action="store_true")
@@ -108,11 +133,14 @@ def main() -> int:
     try:
         if args.check:
             return check(names)
+        person = ask_to_send(len(names) * len(args.strategies) * args.repeat, args.allow_outside)
         for name in names:
             case = load(name)
             # One case at a time, because the tools server serves one recording at a time.
             stack.request("PUT", f"{stack.TOOLS}/admin/snapshot", case["snapshot"])
             jobs = [(s, start(case, s, not args.no_knowledge, args.lessons)) for s in args.strategies for _ in range(args.repeat)]
+            for _, run_id in jobs if person else []:
+                permit(run_id, person)
             for strategy, run_id in jobs:
                 run = finish(run_id, args.timeout)
                 model, version = run["model"], run["promptVersion"]

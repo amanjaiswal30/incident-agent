@@ -44,7 +44,7 @@ def main() -> int:
 
     def finished():
         return next((r for r in stack.request("GET", f"{stack.AGENT}/api/investigations")
-                     if r["id"] not in before and r["status"] != "RUNNING"), None)
+                     if r["id"] not in before and r["status"] not in ("RUNNING", "WAITING_FOR_PERMISSION")), None)
 
     run = stack.wait_for("Alertmanager to start an investigation", finished, 420)
     assert run["status"] == "DIAGNOSED", f"{run['status']}: {run['failure']} {run['diagnosis']}"

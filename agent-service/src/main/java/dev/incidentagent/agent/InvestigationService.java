@@ -25,16 +25,20 @@ class InvestigationService {
 
     private final Investigator investigator;
     private final InvestigationStore store;
+    private final OutsidePermission permission;
     private final Lessons lessons;
     private final ToolBox gateway;
     private final AgentProperties properties;
     private final JsonMapper json;
     private final ExecutorService workers = Executors.newFixedThreadPool(4);
+    /** Separate, so investigations that wait for a person don't block the ones that can run. */
+    private final ExecutorService waiting = Executors.newCachedThreadPool();
 
-    InvestigationService(Investigator investigator, InvestigationStore store, Lessons lessons, ToolBox gateway,
+    InvestigationService(Investigator investigator, InvestigationStore store, OutsidePermission permission, Lessons lessons, ToolBox gateway,
             AgentProperties properties, JsonMapper json) {
         this.investigator = investigator;
         this.store = store;
+        this.permission = permission;
         this.lessons = lessons;
         this.gateway = gateway;
         this.properties = properties;
@@ -51,9 +55,33 @@ class InvestigationService {
     Optional<UUID> start(Alert alert, String alertKey, Strategy strategy, boolean useKnowledge, boolean useLessons,
             boolean proposeActions) {
         var id = UUID.randomUUID();
-        if (!store.start(id, alert, alertKey, strategy, properties.modelName())) return Optional.empty();
-        workers.submit(() -> run(id, alert, strategy, useKnowledge, useLessons, proposeActions));
+        if (!store.start(id, alert, alertKey, strategy, properties.modelName(), properties.modelOutside())) return Optional.empty();
+        if (properties.modelOutside()) {
+            waiting.submit(() -> askThenRun(id, alert, strategy, useKnowledge, useLessons, proposeActions));
+        } else {
+            workers.submit(() -> run(id, alert, strategy, useKnowledge, useLessons, proposeActions));
+        }
         return Optional.of(id);
+    }
+
+    /** Nothing is read or sent until a person agrees. */
+    private void askThenRun(UUID id, Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons,
+            boolean proposeActions) {
+        try {
+            String refusal = permission.await(id);
+            if (refusal != null) {
+                log.info("Investigation {} did not start: {}", id, refusal);
+                store.decline(id, refusal);
+                return;
+            }
+            workers.submit(() -> {
+                store.permitted(id);
+                run(id, alert, strategy, useKnowledge, useLessons, proposeActions);
+            });
+        } catch (RuntimeException e) {
+            log.error("Investigation {} could not ask for permission", id, e);
+            store.fail(id, "Could not ask for permission: " + e.getMessage());
+        }
     }
 
     private void run(UUID id, Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons,
@@ -91,6 +119,7 @@ class InvestigationService {
 
     @PreDestroy
     void stop() {
+        waiting.shutdownNow();
         workers.shutdownNow();
     }
 }
