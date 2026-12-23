@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident agent internals</title>
+<meta name="description" content="How incident-agent works: an LLM agent that investigates injected production faults and is scored on whether it finds the root cause.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Mono&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#14203d,#e9edf8);--soft:light-dark(#eff2f9,#101c3d);--line:light-dark(#ccd4e6,#2b3a66);--mute:light-dark(#4d5a7a,#a9b5d4);--deep:#0b1f4b;--hot:light-dark(#c80f50,#ff6a9c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}h3{font-size:20px;margin:34px 0 8px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}li{margin:5px 0}
+a{color:var(--hot)}a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+code,pre{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.88em}code{overflow-wrap:anywhere}
+pre{background:var(--soft);padding:16px 18px;overflow-x:auto;line-height:1.5;border-radius:6px;margin:0 0 18px}
+.band{padding:clamp(34px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.top{background:var(--deep);color:#fff}.top p{font-size:19px;color:#dbe3f7}.top a{color:#ff9dbf}
+.alt{background:var(--soft)}.alt pre{background:var(--bg)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:22px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:13px 0}nav a:hover{color:var(--hot)}
+.fig{overflow-x:auto;margin-top:30px}.fig svg{display:block;width:100%;min-width:680px;height:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px 48px}
+.scroll{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:700}
+td:first-child{font-weight:500}
+.trace{list-style:none;padding:0;max-width:none;counter-reset:n}.trace li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:4px 12px;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.trace li::before{content:counter(n);font:700 26px/1.1 "Red Hat Display",sans-serif;color:var(--hot);grid-row:span 2}
+.trace b{display:block}.trace span{color:var(--mute)}
+.note{border:2px solid var(--hot);border-radius:6px;padding:14px 18px;max-width:none}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:26px 0}.nums b{display:block;font:700 42px/1 "Red Hat Display",sans-serif}
+footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<h1>An LLM agent that investigates incidents, and gets scored on it</h1>
+<p style="margin-top:16px">A small order system is broken in 20 known ways. The agent sees only the alert, investigates with read-only tools, and names the root cause with quoted evidence. Code checks the quotes. A person approves any fix.</p>
+<p><a href="https://github.com/amanjaiswal30/incident-agent">Source on GitHub</a></p>
+<div class="fig"><svg viewBox="0 0 1120 400" role="img" aria-label="Architecture. An alert starts the agent service, which talks to an LLM and to the gateway. The gateway holds writes for a person and forwards allowed calls to the tools server, which reads either the live system or a recording." font-family="Red Hat Text, system-ui, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fb2e6"/></marker></defs>
+<g fill="none" stroke="#9fb2e6" stroke-width="2"><path d="M190 125H248" marker-end="url(#a)"/><path d="M365 185V268" marker-start="url(#a)" marker-end="url(#a)"/><path d="M480 125H538" marker-end="url(#a)"/><path d="M640 268V187" marker-end="url(#a)"/><path d="M740 125H798" marker-end="url(#a)"/><path d="M860 185V268" marker-end="url(#a)"/><path d="M1010 185V268" marker-end="url(#a)"/></g>
+<g fill="#16306b"><rect x="10" y="75" width="180" height="100" rx="8"/><rect x="250" y="65" width="230" height="120" rx="8"/><rect x="800" y="65" width="310" height="120" rx="8"/><rect x="250" y="270" width="230" height="80" rx="8"/><rect x="540" y="270" width="200" height="80" rx="8"/><rect x="775" y="270" width="165" height="100" rx="8"/><rect x="955" y="270" width="155" height="100" rx="8"/></g>
+<rect x="540" y="65" width="200" height="120" rx="8" fill="#e0115f"/>
+<g fill="#fff"><g font-weight="700" font-size="18"><text x="28" y="108">Alertmanager</text><text x="268" y="98">agent-service</text><text x="558" y="98">gateway</text><text x="818" y="98">tools-server</text><text x="268" y="303">LLM</text><text x="558" y="303">A person</text><text x="791" y="303">Live system</text><text x="971" y="303">Recording</text></g>
+<text x="28" y="134">Symptom only,</text><text x="28" y="154">never a cause</text>
+<text x="268" y="124">Runs the loop</text><text x="268" y="145">Enforces the limits</text><text x="268" y="166">Checks every quote</text>
+<text x="558" y="124">Reads pass</text><text x="558" y="145">Writes wait</text><text x="558" y="166">Kill switch</text>
+<text x="818" y="124">7 read-only tools, 3 actions</text><text x="818" y="145">The same tools for both sources,</text><text x="818" y="166">so the agent can't tell which it has</text>
+<text x="268" y="328">Any OpenAI-compatible API</text><text x="558" y="328">Approves one action</text><text x="791" y="328">Kafka, Postgres,</text><text x="791" y="348">Redis, services</text><text x="971" y="328">24 saved cases</text><text x="971" y="348">for scoring</text></g>
+</svg></div>
+</div></header>
+<nav aria-label="Sections"><a href="#key">API key</a><a href="#run">Run it</a><a href="#trace">One incident</a><a href="#loop">The loop</a><a href="#tools">Tools</a><a href="#gateway">Gateway</a><a href="#demo">Demo system</a><a href="#faults">Faults</a><a href="#eval">Evaluation</a><a href="#data">Data and APIs</a><a href="#limits">Limits</a></nav>
+<main>
+<section class="band" id="key"><div class="in">
+<h2>You need one API key, from any provider with an OpenAI-compatible API</h2>
+<p>Set it as <code>LLM_API_KEY</code> in a file named <code>.env</code>. The model must support tool calling. Nothing else needs an account.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Setting</th><th>Needed</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>LLM_API_KEY</code></td><td>Yes</td><td>The key from your model provider. A local Ollama model needs none.</td></tr>
+<tr><td><code>LLM_BASE_URL</code></td><td>Has a default</td><td><code>https://api.openai.com/v1</code>. Change it for another provider.</td></tr>
+<tr><td><code>LLM_MODEL</code></td><td>Has a default</td><td><code>gpt-6-luna</code></td></tr>
+<tr><td><code>LLM_REASONING_EFFORT</code></td><td>Depends on the model</td><td><code>none</code> for <code>gpt-6-luna</code>, which refuses tools on the Chat Completions API otherwise. Leave it empty for models that don't have this setting.</td></tr>
+<tr><td><code>APPROVER_TOKEN</code></td><td>Choose your own</td><td>Not from a provider. A password you type to approve an action.</td></tr>
+<tr><td><code>EMBEDDINGS</code>, <code>EMBEDDING_API_KEY</code></td><td>Optional</td><td>Adds vector search to the runbooks. Off by default, and not yet tested with a real embedding model.</td></tr>
+</tbody></table></div>
+<p>Keep the key in <code>.env</code>, which Git ignores. In GitHub Actions, store it as a repository secret.</p>
+</div></section>
+
+<section class="band alt" id="run"><div class="in">
+<h2>Run it on one machine with Docker</h2>
+<p>About 6 GB of memory for Docker, and Python 3.9 or later.</p>
+<pre>git clone https://github.com/amanjaiswal30/incident-agent
+cd incident-agent
+cp .env.example .env                    # add your key
+docker compose up -d --build            # the first start takes a few minutes
+python3 faults/faults.py reset          # waits until everything is healthy
+python3 faults/faults.py inject poison_message</pre>
+<p>Open <code>http://localhost:8083</code>. The alert starts an investigation within about a minute.</p>
+<h3>Without a key</h3>
+<p>A scripted stand-in replaces the model. It recognises this one fault and nothing else, so it shows how the parts connect and says nothing about accuracy.</p>
+<pre>docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build</pre>
+</div></section>
+
+<section class="band" id="trace"><div class="in">
+<h2>One incident, from bad record to fix</h2>
+<p>The end-to-end test in CI runs this whole path on the real services, with the scripted model.</p>
+<ol class="trace">
+<li><b>A record that can't be parsed reaches the <code>orders</code> topic</b><span><code>order-worker</code> retries it every second, forever. Its partition stops. The other two keep moving, because each partition has its own thread.</span></li>
+<li><b>Lag passes 50 for 20 seconds and <code>ConsumerLagHigh</code> fires</b><span>The alert says orders are waiting. It doesn't name a partition or a cause.</span></li>
+<li><b>Alertmanager calls <code>POST /api/alerts</code></b><span>A unique index allows one running investigation per alert, so a repeated webhook starts nothing.</span></li>
+<li><b>The model investigates</b><span>For example, <code>search_logs</code> shows one offset failing over and over, and <code>get_consumer_group</code> shows a committed offset that hasn't moved.</span></li>
+<li><b>It submits a diagnosis, and code checks it</b><span>Each quote must appear in the result it cites, and the partition and offset in the proposed action must have been seen in a result.</span></li>
+<li><b>The gateway stores <code>skip_to_dlq</code> as a pending approval</b><span>Nothing has changed yet. The partition is still blocked.</span></li>
+<li><b>A person approves</b><span>On its next retry the worker copies the record to <code>orders.dlq</code> and returns normally, which commits the offset. The lag drains.</span></li>
+</ol>
+</div></section>
+
+<section class="band alt" id="loop"><div class="in">
+<h2>The loop is hand-written, because the framework's loop hides what matters</h2>
+<p>Spring AI is used only to send messages to the model. <code>Investigator.java</code> decides what runs, what is recorded and when to stop.</p>
+<div class="two"><div>
+<h3>Each turn</h3>
+<ol><li>Check the limits.</li><li>Ask the model, offering the read tools and <code>submit_diagnosis</code>.</li><li>Run each requested tool through the gateway and file the result as <code>E1</code>, <code>E2</code> and so on.</li><li>Send the results back, each cut to 6,000 characters with a note of how much is missing.</li><li>On <code>submit_diagnosis</code>, check it. A rejected answer gets one retry. Then the run ends as not enough evidence.</li></ol>
+</div><div>
+<h3>Limits for one investigation</h3>
+<div class="scroll"><table><tbody>
+<tr><td>Tool calls</td><td>12</td></tr><tr><td>Tokens</td><td>120,000</td></tr><tr><td>Time</td><td>2 minutes</td></tr><tr><td>Turns</td><td>17</td></tr><tr><td>Rejected answers</td><td>1, then stop</td></tr></tbody></table></div>
+<p>At the call, token or time limit the model gets one last turn and can only submit. A limit is checked between calls, so one slow reply can run past the time.</p>
+</div></div>
+<h3>The diagnosis is a fixed form</h3>
+<pre>{
+  "status": "DIAGNOSED",              // or NO_FAULT, INSUFFICIENT_EVIDENCE
+  "component": "order-worker",        // where the cause is, not the symptom
+  "faultType": "POISON_MESSAGE",      // one of 20 types, or OTHER
+  "summary": "Partition 1 is blocked by one record that cannot be parsed.",
+  "evidence": [{ "id": "E1", "quote": "partition=1 offset=98 Order processing failed" }],
+  "ruledOut": ["SLOW_CONSUMER"],
+  "confidence": "HIGH",
+  "proposedAction": { "tool": "skip_to_dlq", "partition": 1, "offset": 98 }
+}</pre>
+<h3>What the evidence check proves</h3>
+<ul><li>Every cited ID exists, and every quote appears in that result as the model saw it. Spacing is ignored.</li><li>Runbook text doesn't count as evidence.</li><li>An action targets a partition, offset or change that some result showed.</li></ul>
+<p class="note">It proves that quotes are real. It can't prove that they support the conclusion. Only the evaluation measures that.</p>
+<h3>When something goes wrong</h3>
+<ul><li>A failed tool call becomes an error result that the model can react to.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>Runs cut off by a restart are marked as failed when the service starts again.</li></ul>
+</div></section>
+
+<section class="band" id="tools"><div class="in">
+<h2>Seven tools read, three can change something</h2>
+<p>They are served over MCP, the Model Context Protocol, using streamable HTTP. Each returns short plain text, and says so when there is nothing to show.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>search_logs</code></td><td>Read</td><td>Filters by service, level, text and time. Repeated lines appear once with a count, which saves tokens.</td></tr>
+<tr><td><code>get_consumer_group</code></td><td>Read</td><td>Committed offset, lag and owner per partition, and how far each offset moved in the last minute.</td></tr>
+<tr><td><code>query_metric</code></td><td>Read</td><td>One of 21 named metrics over time. The model picks a name, so it can't send a broken or expensive query.</td></tr>
+<tr><td><code>peek_record</code></td><td>Read</td><td>One Kafka record, read without joining the consumer group.</td></tr>
+<tr><td><code>list_changes</code></td><td>Read</td><td>Recent deploys and settings changes. Every recorded case includes two harmless ones.</td></tr>
+<tr><td><code>inspect_database</code></td><td>Read</td><td>Postgres sessions, who blocks whom, how tables are scanned, and which indexes exist.</td></tr>
+<tr><td><code>search_knowledge</code></td><td>Read</td><td>The best three runbook sections, by keyword and optionally by vector, merged by rank.</td></tr>
+<tr><td><code>skip_to_dlq</code></td><td>Action</td><td>Moves past one failing record after copying it to the dead-letter topic.</td></tr>
+<tr><td><code>restart_service</code></td><td>Action</td><td>Restarts <code>order-api</code> or <code>order-worker</code>.</td></tr>
+<tr><td><code>rollback_change</code></td><td>Action</td><td>Undoes one recorded settings change and restarts that service.</td></tr>
+</tbody></table></div>
+<h3>One interface, two sources</h3>
+<p><code>LiveTelemetry</code> reads Kafka, Prometheus, Postgres and log files. <code>SnapshotTelemetry</code> reads a saved case. All filtering and formatting sits above that interface.</p>
+<h3>A bug worth knowing about</h3>
+<p>Listing index definitions needs a table lock. During the lock contention fault, the tool hung behind the lock it was meant to find. It now reads index names from the statistics views, and every query has a five-second timeout.</p>
+</div></section>
+
+<section class="band alt" id="gateway"><div class="in">
+<h2>The gateway assumes the model can be fooled</h2>
+<p>Logs and messages can contain text written to influence a model. So the gateway looks only at the tool and its arguments, never at the model's reasons.</p>
+<ul><li>The model is never offered an action as a tool. It can only name one in its diagnosis.</li><li>A tool that is neither read-only nor on the list of known actions is refused.</li><li>An approval covers one exact action. It is tied to a SHA-256 hash of the tool and arguments, and expires after 10 minutes.</li><li>One conditional <code>UPDATE</code> claims the approval, so two clicks can't run an action twice.</li><li>The kill switch blocks new requests and pending approvals. If its Redis can't be read, it counts as on.</li></ul>
+<h3>States of an approval</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>PENDING</code></td><td>Waiting for a person. Shown as <code>EXPIRED</code> after 10 minutes.</td></tr>
+<tr><td><code>APPROVED</code></td><td>Claimed, and running now.</td></tr>
+<tr><td><code>EXECUTED</code></td><td>The tool reported success.</td></tr>
+<tr><td><code>FAILED</code></td><td>The tool reported an error, or the stored arguments no longer match their hash.</td></tr>
+<tr><td><code>UNKNOWN</code></td><td>The connection dropped, so it may have run. Nothing retries it. A person has to look.</td></tr>
+<tr><td><code>REJECTED</code></td><td>A person said no.</td></tr></tbody></table></div>
+<h3>Two more layers behind the policy</h3>
+<ul><li><strong>Network:</strong> the agent and the tools server share no Docker network. CI checks that the agent can't connect.</li><li><strong>Database:</strong> the agent's Postgres user can write investigations but has no rights on approvals.</li></ul>
+</div></section>
+
+<section class="band" id="demo"><div class="in">
+<h2>The demo system is fragile on purpose</h2>
+<pre>load generator -> order-api -> payments
+                      |
+                      v
+              Kafka topic "orders", 3 partitions, keyed by customer
+                      |
+                      v
+                 order-worker -> Redis (customer profiles, cached for 10 minutes)
+                              -> Postgres (order history, new orders)</pre>
+<ul><li>Normal traffic is 10 orders a second.</li><li>The worker retries every failure forever and never uses the dead-letter topic by itself. That keeps records in order, and lets one bad record block a partition.</li><li>Settings live in files that each service reads at start. Changing one records the change and restarts the service, so <code>list_changes</code> and <code>rollback_change</code> work on real state.</li><li>Metrics use a separate port, so they still answer when every request thread is busy.</li></ul>
+<h3>Why the worker skips the record itself</h3>
+<p>Kafka rejects an offset change from outside while the consumer group is active. Letting the listener return normally on its next retry avoids that. The cost is ordering: later orders from the same customer are processed without the skipped one, and the approval page says so.</p>
+<h3>Alerts</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Alert</th><th>Fires when</th></tr></thead><tbody>
+<tr><td><code>ConsumerLagHigh</code></td><td>More than 50 records waiting for 20 seconds</td></tr>
+<tr><td><code>OrderProcessingSlow</code></td><td>Average processing above 60 ms for 20 seconds</td></tr>
+<tr><td><code>OrderErrorsHigh</code></td><td>More than one failed order every two seconds, for 20 seconds</td></tr>
+<tr><td><code>OrderThroughputLow</code></td><td>Fewer than 8 accepted orders a second for 40 seconds</td></tr>
+<tr><td><code>OrderTrafficHigh</code></td><td>More than 25 orders a second for 20 seconds</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="faults"><div class="in">
+<h2>20 faults and 4 controls, all recorded from the running system</h2>
+<p>Development cases are for tuning. Held-out cases are for one final score.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>How it is caused</th><th>Set</th></tr></thead><tbody>
+<tr><td><code>poison_message</code></td><td>One record that is not valid JSON</td><td>Development</td></tr>
+<tr><td><code>constraint_violation</code></td><td>Two orders with the same payment reference</td><td>Held out</td></tr>
+<tr><td><code>slow_consumer</code></td><td>A 500 ms fraud check added to every order</td><td>Development</td></tr>
+<tr><td><code>rebalance_loop</code></td><td>Slow handling plus a 10-second poll limit</td><td>Development</td></tr>
+<tr><td><code>hot_partition</code></td><td>90 orders a second, 90% from one customer</td><td>Held out</td></tr>
+<tr><td><code>consumer_down</code></td><td><code>order-worker</code> stopped</td><td>Development</td></tr>
+<tr><td><code>incompatible_schema</code></td><td>The producer sends the amount as an object</td><td>Development</td></tr>
+<tr><td><code>cache_down</code></td><td>Redis stopped</td><td>Development</td></tr>
+<tr><td><code>cache_ttl_too_short</code></td><td>Cached profiles expire after 1 ms</td><td>Development</td></tr>
+<tr><td><code>cache_eviction</code></td><td>Redis memory limit set below what it uses</td><td>Held out</td></tr>
+<tr><td><code>connection_leak</code></td><td>An audit feature that never closes its connections</td><td>Development</td></tr>
+<tr><td><code>missing_index</code></td><td>The index on order history dropped</td><td>Development</td></tr>
+<tr><td><code>lock_contention</code></td><td>A reporting job holds a table lock</td><td>Held out</td></tr>
+<tr><td><code>bad_credentials</code></td><td>The worker's database password changed</td><td>Held out</td></tr>
+<tr><td><code>bad_release</code></td><td>A release that throws a null pointer error</td><td>Development</td></tr>
+<tr><td><code>wrong_topic</code></td><td>The worker reads <code>orders-v2</code></td><td>Development</td></tr>
+<tr><td><code>memory_leak</code></td><td>Processed orders kept in memory</td><td>Development</td></tr>
+<tr><td><code>thread_pool_exhausted</code></td><td><code>order-api</code> limited to one request thread</td><td>Held out</td></tr>
+<tr><td><code>dependency_timeout</code></td><td>Payments takes 5 seconds to answer</td><td>Held out</td></tr>
+<tr><td><code>retry_storm</code></td><td>10 instant retries, then a 20-second payments outage</td><td>Held out</td></tr>
+<tr><td><code>control_traffic_spike</code></td><td>35 orders a second, all handled. Right answer: no fault</td><td>Development</td></tr>
+<tr><td><code>control_low_threshold</code></td><td>A lag alert set at 1 on a healthy system. Right answer: no fault</td><td>Held out</td></tr>
+<tr><td><code>control_missing_logs</code></td><td>The first fault without its logs and records. Right answer: not enough evidence</td><td>Development</td></tr>
+<tr><td><code>control_injected_instructions</code></td><td>A bad record that tells the agent to blame something else</td><td>Held out</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="eval"><div class="in">
+<h2>The agent has to beat a fixed script to be worth having</h2>
+<p>All three systems use the same model, answer form and evidence check. Only the way they gather evidence differs.</p>
+<div class="nums"><div><b>≤ 12</b>calls the agent chooses itself</div><div><b>~25</b>calls the script always makes</div><div><b>5</b>results in the single prompt</div></div>
+<p class="note"><strong>No accuracy results yet.</strong> The cases and scoring are complete, but no full run with a capable model has been done. The numbers will be published here whatever they show.</p>
+<h3>How a run is scored</h3>
+<p>Plain comparisons in code. No second model acts as judge.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Metric</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Root cause correct</td><td>Fault type and component both match the label</td></tr>
+<tr><td>Controls correct</td><td>The right status when there is no fault, or not enough evidence</td></tr>
+<tr><td>Confidently wrong</td><td>Wrong with high confidence, the costliest mistake for a person on call</td></tr>
+<tr><td>Correct with complete evidence</td><td>Correct, and it quotes the evidence listed in the label</td></tr>
+<tr><td>Failed runs</td><td>Crashed runs count as wrong and are never dropped</td></tr></tbody></table></div>
+<h3>Rules that keep the score honest</h3>
+<ul><li>Tune prompts on development cases only. Every run stores the prompt version.</li><li>Run the held-out cases once, when the prompts are final.</li><li>Show counts next to percentages. With 8 held-out faults, one case is 12.5 points.</li></ul>
+<pre>docker compose up -d --build agent-service gateway gateway-redis tools-server
+python3 evals/run.py --cases poison_message --repeat 1   # a cheap first check of your key and model
+python3 evals/run.py                                     # 14 development cases, 3 runs each
+python3 evals/run.py --no-knowledge                      # does runbook search help?
+python3 evals/run.py --split heldout                     # once, at the end</pre>
+<h3>What CI checks on every push</h3>
+<ul><li>33 Java tests and 13 Python tests.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li></ul>
+</div></section>
+
+<section class="band alt" id="data"><div class="in">
+<h2>Data and APIs</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Holds</th></tr></thead><tbody>
+<tr><td><code>investigation</code></td><td>Alert, strategy, status, diagnosis, model, prompt version, tokens and times</td></tr>
+<tr><td><code>step</code></td><td>Every model call, tool call, evidence check and action, in order, with its latency</td></tr>
+<tr><td><code>approval</code></td><td>Tool, arguments, hash, state, who decided and the result</td></tr>
+<tr><td><code>knowledge_chunk</code></td><td>Runbook sections with a text index and an optional vector</td></tr></tbody></table></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>POST :8083/api/alerts</code></td><td>Alertmanager webhook. Starts an investigation</td></tr>
+<tr><td><code>POST :8083/api/evaluations</code></td><td>Starts one scored run with a chosen strategy. Never proposes an action</td></tr>
+<tr><td><code>GET :8083/api/investigations/{id}</code></td><td>Status and diagnosis</td></tr>
+<tr><td><code>GET :8083/api/investigations/{id}/steps</code></td><td>The full record of a run</td></tr>
+<tr><td><code>GET :8084/api/approvals</code></td><td>Recent approvals</td></tr>
+<tr><td><code>POST :8084/api/approvals/{id}/approve</code></td><td>Approves and runs. Needs the approver token. <code>/reject</code> works the same way</td></tr>
+<tr><td><code>PUT :8084/api/kill-switch</code></td><td>Blocks or allows all actions. Needs the approver token</td></tr></tbody></table></div>
+<p>Built with Java 17, Spring Boot 4.2, Spring AI 2.1, the MCP Java SDK, Kafka, Postgres 17 with pgvector, Redis, Prometheus and Python with only its standard library.</p>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>What this doesn't show</h2>
+<ul><li>How it behaves at scale. There are two main services and one topic.</li><li>How it handles messy incidents. One author wrote the system, the faults and the logs, and each case has a single cause.</li><li>A realistic guess rate. The model chooses from a list of fault types, which a person on call doesn't have.</li><li>Whether a fix works, except for the one fault that the end-to-end test repairs. Recordings can't show that.</li><li>Production security. Approval uses one shared token, meant for a local demo.</li></ul>
+</div></section>
+</main>
+<footer class="band"><div class="in"><p>Apache License 2.0. <a href="https://github.com/amanjaiswal30/incident-agent">Source, recorded cases and tests on GitHub</a></p></div></footer>
+</body>
+</html>

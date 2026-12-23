@@ -19,7 +19,8 @@ jobs:
     env:
       LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'not-set' }}
       LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
-      LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4.1-mini' }}
+      LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-6-luna' }}
+      LLM_REASONING_EFFORT: ${{ vars.LLM_MODEL == '' && 'none' || vars.LLM_REASONING_EFFORT }}
       OLLAMA: ${{ inputs.ollama_model }}
       CASES: ${{ inputs.cases }}
       STRATEGIES: ${{ inputs.strategies }}
@@ -34,7 +35,7 @@ jobs:
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           docker run -d --name ollama -p 11434:11434 -e OLLAMA_CONTEXT_LENGTH=16384 -e OLLAMA_NUM_PARALLEL=1 ollama/ollama
           docker exec ollama ollama pull "$OLLAMA"
-          { echo "LLM_BASE_URL=http://host.docker.internal:11434/v1"; echo "LLM_MODEL=$OLLAMA"; echo "MAX_DURATION=25m"; } >> "$GITHUB_ENV"
+          { echo "LLM_BASE_URL=http://host.docker.internal:11434/v1"; echo "LLM_MODEL=$OLLAMA"; echo "LLM_REASONING_EFFORT="; echo "MAX_DURATION=25m"; } >> "$GITHUB_ENV"
       - run: docker compose up -d --build agent-service gateway gateway-redis tools-server
       - name: Run
         run: |

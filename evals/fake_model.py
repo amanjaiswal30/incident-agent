@@ -39,15 +39,21 @@ def content_of(message: dict) -> str:
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if body.get("reasoning_effort") != "none":
+            # Real models have this rule too, so CI checks that the setting arrives.
+            return self.reply(400, {"error": {"message": "Function tools need reasoning_effort none", "type": "invalid"}})
         name, args = decide(body)
         call = {"id": f"call_{len(body['messages'])}", "type": "function",
                 "function": {"name": name, "arguments": json.dumps(args)}}
-        reply = json.dumps({
+        self.reply(200, {
             "id": "fake", "object": "chat.completion", "created": 0, "model": body.get("model", "fake"),
             "choices": [{"index": 0, "finish_reason": "tool_calls", "logprobs": None,
                          "message": {"role": "assistant", "content": None, "refusal": None, "tool_calls": [call]}}],
-            "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120}}).encode()
-        self.send_response(200)
+            "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120}})
+
+    def reply(self, status: int, content: dict) -> None:
+        reply = json.dumps(content).encode()
+        self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(reply)))
         self.end_headers()

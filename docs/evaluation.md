@@ -31,7 +31,7 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 
 ## With GitHub Actions
 
-Set the secret `LLM_API_KEY` and the variables `LLM_BASE_URL` and `LLM_MODEL`, then start the **Evaluate** workflow. It
+Set the secret `LLM_API_KEY` and the variables `LLM_BASE_URL`, `LLM_MODEL` and, if the model needs it, `LLM_REASONING_EFFORT`, then start the **Evaluate** workflow. It
 can also run a small local model for free, which is slow and useful only for checking that everything connects.
 
 ## Recording again

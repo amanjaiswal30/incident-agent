@@ -202,7 +202,8 @@ services:
       GATEWAY_URL: http://gateway:8084
       LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
       LLM_API_KEY: ${LLM_API_KEY:-not-set}
-      LLM_MODEL: ${LLM_MODEL:-gpt-4.1-mini}
+      LLM_MODEL: ${LLM_MODEL:-gpt-6-luna}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
       MAX_DURATION: ${MAX_DURATION:-2m}
     extra_hosts: ["host.docker.internal:host-gateway"]
     ports: ["127.0.0.1:8083:8083"]

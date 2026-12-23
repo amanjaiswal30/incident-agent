@@ -148,9 +148,13 @@ class InvestigatorTest {
     }
 
     private Investigator.Outcome run(Strategy strategy) {
-        var limits = new AgentProperties("unused", "scripted", 3, 1_000_000, Duration.ofMinutes(1), 6_000);
+        var limits = limits();
         return new Investigator(model, tools, limits, JsonMapper.builder().build())
                 .investigate("run-1", ALERT, strategy, true, (kind, name, id, request, response, ms) -> steps.add(kind));
+    }
+
+    private static AgentProperties limits() {
+        return new AgentProperties("unused", "scripted", "", 3, 1_000_000, Duration.ofMinutes(1), 6_000);
     }
 
     private static class FakeTools implements ToolBox {
@@ -181,7 +185,7 @@ class InvestigatorTest {
         private List<Message> seen = List.of();
 
         ScriptedModel() {
-            super(null);
+            super(null, limits());
         }
 
         ScriptedModel calls(String tool, String args) {

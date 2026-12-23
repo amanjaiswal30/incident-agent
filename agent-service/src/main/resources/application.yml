@@ -16,7 +16,7 @@ spring:
       api-key: ${LLM_API_KEY:not-set}
       timeout: 300s
       chat:
-        model: ${LLM_MODEL:gpt-4.1-mini}
+        model: ${LLM_MODEL:gpt-6-luna}
     model:
       chat: openai
       embedding: none
@@ -28,7 +28,8 @@ spring:
         transcription: none
 agent:
   gateway-url: ${GATEWAY_URL:http://localhost:8084}
-  model-name: ${LLM_MODEL:gpt-4.1-mini}
+  model-name: ${LLM_MODEL:gpt-6-luna}
+  reasoning-effort: ${LLM_REASONING_EFFORT:}
   max-tool-calls: 12
   max-tokens: ${MAX_TOKENS:120000}
   max-duration: ${MAX_DURATION:2m}

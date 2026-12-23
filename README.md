@@ -14,7 +14,7 @@ Every answer is scored against the known one.
 You need Docker with about 6 GB of memory, Python 3.9 or later, and an API key for any OpenAI-compatible model.
 
 ```
-cp .env.example .env                              # add your key and model
+cp .env.example .env                              # add your key
 docker compose up -d --build                      # the first start takes a few minutes
 python3 faults/faults.py reset                    # waits until everything is healthy
 python3 faults/faults.py inject poison_message
@@ -45,7 +45,7 @@ stand-in that only knows this one fault.
 
 It may also answer "no fault" or "not enough evidence", and the evaluation rewards that when it is right.
 
-[docs/design.md](docs/design.md) explains the decisions, the trade-offs and the known limits.
+[docs/index.html](docs/index.html) is the full technical page, ready for GitHub Pages. [docs/design.md](docs/design.md) explains the decisions, the trade-offs and the known limits.
 
 ## Measure it
 
