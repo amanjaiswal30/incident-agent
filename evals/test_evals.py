@@ -4,6 +4,7 @@ from pathlib import Path
 
 import fake_model
 import run  # noqa: F401  (adds the faults folder to the path)
+import stack
 from catalog import FAULTS
 from scoring import score, summarize, table
 
@@ -77,6 +78,18 @@ class CatalogTest(unittest.TestCase):
             path = Path(run.HERE, "cases", fault.name, "alert.json")
             if path.exists() and fault.fault_type:
                 self.assertNotIn(fault.fault_type.lower(), path.read_text().lower())
+
+
+class ResetTest(unittest.TestCase):
+    HEADER = "\nGROUP          TOPIC   PARTITION  NEW-OFFSET\n"
+
+    def test_a_refusal_is_not_a_reset(self):
+        refused = "Error: Assignments can only be reset if the group 'order-worker' is inactive, but the current state is Stable.\n"
+        self.assertEqual(stack.reset_rows(refused + self.HEADER), 0)
+
+    def test_counts_the_partitions_that_were_reset(self):
+        rows = "".join(f"order-worker   orders  {p}          90\n" for p in range(3))
+        self.assertEqual(stack.reset_rows(self.HEADER + rows), 3)
 
 
 class FakeModelTest(unittest.TestCase):

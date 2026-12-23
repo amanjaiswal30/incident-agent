@@ -64,7 +64,7 @@ def brief(reason) -> str:
         return f"HTTP {reason.code}"
     if isinstance(reason, OSError):
         return "not answering yet"
-    return " ".join(str(reason).split())[:160]
+    return " ".join(str(reason).split())[:260]
 
 
 def sql(statement: str) -> str:
@@ -125,6 +125,9 @@ def health_problems() -> list:
         problems.append("Kafka metrics are not complete yet")
     elif max(lags.values()) >= 20:
         problems.append(f"order-worker is {max(lags.values()):.0f} orders behind")
+        error = worker_error()
+        if error:
+            problems.append(f"it is failing at {error}")
     if accepted <= 8:
         problems.append(f"order-api accepts {accepted:.1f} orders a second, 10 are expected")
     if pending:
@@ -168,6 +171,33 @@ def responds(url: str) -> bool:
     return True
 
 
+def skip_backlog() -> bool:
+    """Moves every partition to its end. Kafka refuses until it has noticed that the worker is gone, up to 45 seconds."""
+    output = compose("exec", "-T", "kafka", f"{KAFKA}/kafka-consumer-groups.sh", "--bootstrap-server", "kafka:9092",
+                     "--group", GROUP, "--topic", TOPIC, "--reset-offsets", "--to-latest", "--execute", check=False)
+    # A refusal prints the table's header too, so only rows prove that something was reset.
+    if reset_rows(output) < 3:
+        reason = next((line for line in output.splitlines() if "Error" in line), "no answer yet")
+        raise StackError(reason)
+    return True
+
+
+def reset_rows(output: str) -> int:
+    return sum(1 for line in output.splitlines() if line.split()[:2] == [GROUP, TOPIC])
+
+
+def worker_error() -> str:
+    """The worker's latest error, to explain a backlog that doesn't shrink."""
+    for line in reversed(compose("logs", "--no-log-prefix", "--since", "30s", "order-worker", check=False).splitlines()):
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(entry, dict) and entry.get("level") == "ERROR":
+            return f"partition {entry.get('partition')} offset {entry.get('offset')}: {entry.get('message', '')[:110]}"
+    return ""
+
+
 def reset() -> None:
     """Undoes every fault, whichever one was active."""
     say("Checking that the services are up")
@@ -188,8 +218,6 @@ def reset() -> None:
     # Kafka accepts an outside offset change only while the group is inactive, so the worker stops first.
     compose("stop", "order-worker")
     try:
-        wait_for("the offset reset", lambda: "NEW-OFFSET" in compose(
-            "exec", "-T", "kafka", f"{KAFKA}/kafka-consumer-groups.sh", "--bootstrap-server", "kafka:9092",
-            "--group", GROUP, "--topic", TOPIC, "--reset-offsets", "--to-latest", "--execute", check=False), 90)
+        wait_for("Kafka to accept the reset", skip_backlog, 120)
     finally:
         compose("start", "order-worker")

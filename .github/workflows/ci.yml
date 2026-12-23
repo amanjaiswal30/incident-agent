@@ -29,6 +29,13 @@ jobs:
       - run: python3 evals/end_to_end.py
       - name: Every recorded case contains its own evidence
         run: if ls evals/cases/*/snapshot.json >/dev/null 2>&1; then python3 evals/run.py --split all --check; fi
+      - name: Reset works after the worker was killed in the middle of a fault
+        run: |
+          python3 faults/faults.py inject poison_message
+          sleep 30
+          docker compose kill order-worker
+          docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --group order-worker --topic orders --reset-offsets --to-latest --execute || true
+          python3 faults/faults.py reset
       - name: Claude and Gemini formats
         run: python3 evals/check_providers.py
       - if: failure()
