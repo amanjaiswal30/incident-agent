@@ -41,7 +41,7 @@ public class AgentApplication {
     /** The page itself is open. Everything it shows needs the token, and so does starting an investigation. */
     @Bean
     Filter apiAccess(AgentProperties properties) {
-        return new BearerTokenFilter(properties.apiToken(), Set.of("", "/", "/index.html", "/style.css", "/app.js", "/analytics.js", UiSettings.PATH)::contains);
+        return new BearerTokenFilter(properties.apiToken(), Set.of("", "/", "/index.html", "/style.css", "/app.js", "/analytics.js", "/report.js", UiSettings.PATH)::contains);
     }
 
     @Bean

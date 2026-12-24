@@ -45,9 +45,11 @@ class InvestigationController {
     private final Teams teams;
     private final SourceStore sources;
     private final Analytics analytics;
+    private final Reports reports;
 
     InvestigationController(InvestigationService service, InvestigationStore store, Lessons lessons,
-            AgentProperties properties, Teams teams, SourceStore sources, Analytics analytics) {
+            AgentProperties properties, Teams teams, SourceStore sources, Analytics analytics, Reports reports) {
+        this.reports = reports;
         this.analytics = analytics;
         this.sources = sources;
         this.teams = teams;
@@ -134,6 +136,16 @@ class InvestigationController {
         } catch (DateTimeException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown time zone");
         }
+    }
+
+    @GetMapping("/evaluations")
+    List<Map<String, Object>> reports() {
+        return reports.latest();
+    }
+
+    @GetMapping("/evaluations/{id}")
+    List<Map<String, Object>> report(@PathVariable String id) {
+        return reports.runs(id);
     }
 
     /** From evals/run.py and faults/faults.py, which know the right answer. */

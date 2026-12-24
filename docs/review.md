@@ -43,6 +43,16 @@ often a capable model is right, and access uses shared tokens instead of user ac
 - A hosted model could take 15 minutes for one reply. The limit is now 60 seconds, with two more tries.
 - The result version was a name someone had to remember to change. It now contains a checksum of the settings that influence a result.
 
+## Found by using it
+
+| Finding | Fix |
+| --- | --- |
+| The free model ran in Docker without a limit. It took the CPU from the demo, which made an alert fire, which started another investigation | It runs in Ollama on the machine itself, where it can use the GPU |
+| Ollama gives most laptops room for 4,096 tokens and silently drops the beginning, which is where the rules and the alert are | `infra/ollama.py` makes a variant with 32,768 |
+| Approvals were a row of buttons without reasons, so people would simply click yes | Each shows the reason, the proof, what was ruled out and what it costs |
+| Trying it always meant the same fault, so a right answer proved nothing | Random faults, and a comparison with what was broken |
+| Whether data may leave was only ever a person's click | `outside: never` forbids it |
+
 ## The largest limit was not a bug
 
 The topic, metrics, components, fault types and the description of the system were written in Java, so the agent could only ever

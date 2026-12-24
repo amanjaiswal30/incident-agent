@@ -30,6 +30,17 @@ An alert without a runbook gets three general checks instead.
 - **Log text now also arrives in the opening message**, not only as a tool result. The prompt still says it is data, and actions
   still need a person.
 
+## The model has to say why
+
+Every tool form gets a required field `why`: what the results show so far, and what this call should settle. The loop removes it before the
+tool runs and shows it to the person.
+
+- **Why a form field?** Models often leave out a comment that a prompt asks for, and rarely leave out a required field.
+- **Why at all?** An approval is only worth something if a person can judge it. A row of buttons without reasons trains people to click yes.
+- **What it doesn't do:** it is the model's own account, not proof of how it decided. Proof is the quote that code has checked, which is why the
+  page marks those differently.
+- **The cost** is a few dozen output tokens for each call. Whether it changes the accuracy has not been measured.
+
 [Tokens and cost](cost.md) covers this, caching, and why the history isn't summarized.
 
 ## Fault types are a closed list
@@ -71,6 +82,9 @@ There are three ways data could go outside, and all ask first:
 "Inside" means localhost, the Docker network and `host.docker.internal`. Company networks count as outside. Embedding models
 must be inside, because every search would otherwise send text out.
 
+**A click is not a data policy.** The person on call can't judge at night what may leave the company. `outside: never` in `config/gateway.yml` takes the
+choice away: the gateway refuses, and no approval changes that. [Production](production.md#which-model-may-see-company-data) compares the options.
+
 **What this doesn't cover:** the rule is in the code, not in a firewall. The language model can't get around it, because it
 can only produce text. A developer who adds an HTTP call could. For production, block outgoing traffic at the network too.
 Downloading images is a normal `docker compose` step, and the local model comes with `infra/ollama.py`. A person starts both.
@@ -100,6 +114,14 @@ lease, so a dead worker's run is found and tried again. Waiting for a person is 
 - **Why not Kafka or Redis?** The rows exist anyway, for the history. A second system would have to be kept in step with them.
 - **A retry starts from the beginning.** That repeats model calls, but reading is harmless, and half a conversation is hard to resume.
 - **An action can't run twice because of it.** The gateway recognises the same request from the same investigation.
+
+## Analytics inside the agent
+
+The numbers come from SQL on the tables that exist anyway. A service of its own would need a copy of the data and a way to keep it current, and
+would answer no question better. It becomes worth it when other systems need the data, when it must be kept longer than the retention time, or
+when queries slow the investigations down. Prometheus covers live monitoring already.
+
+Live incidents and evaluations are counted apart. An evaluation repeats the same cases on purpose, so mixing them would make every average meaningless.
 
 ## One repository, several services
 
