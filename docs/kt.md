@@ -252,8 +252,8 @@ python3 faults/faults.py reset
 
 ### Lab 2: be the agent
 
-1. Run `python3 faults/faults.py reset`, then ask a colleague to inject one development fault without telling you which.
-   `python3 faults/faults.py list` shows them; use only those marked `dev`.
+1. Run `python3 faults/faults.py reset`, then `python3 faults/faults.py inject random`. It breaks something and doesn't say what.
+   At the end, `python3 faults/faults.py answer` tells you, and compares it with what the agent concluded.
 2. Find the cause yourself with Prometheus and the logs:
    `python3 faults/faults.py logs`
 3. Write down each thing you checked and why. That list is what we want the model to do.

@@ -41,19 +41,22 @@ class ToolPolicyTest {
     private final ToolBox toolsServer = mock(ToolBox.class);
     private final KillSwitch killSwitch = mock(KillSwitch.class);
     private final Approvals approvals = mock(Approvals.class);
-    private final GatewayProperties properties = properties();
-    private final ToolPolicy policy = new ToolPolicy(toolsServer, properties, killSwitch, approvals,
-            new Redactor(properties), new SimpleMeterRegistry(), new Teams(true, "orders", List.of("HIGH"),
+    private final GatewayProperties properties = properties(Map.of());
+    private final ToolPolicy policy = policy(properties);
+
+    private ToolPolicy policy(GatewayProperties properties) {
+        return new ToolPolicy(toolsServer, properties, killSwitch, approvals, new Redactor(properties), new SimpleMeterRegistry(), new Teams(true, "orders", List.of("HIGH"),
                     List.of(new Team("orders", List.of(), "inbox", false), new Team("payments", List.of("payments"), "inbox", true)),
                     List.of(new Channel("inbox", Type.INBOX, ""))));
+    }
 
     /** The real config file, so a mistake in it fails here. */
-    private static GatewayProperties properties() {
+    private static GatewayProperties properties(Map<String, Object> changes) {
         try {
             var file = new YamlPropertySourceLoader().load("gateway", new ClassPathResource("defaults/gateway.yml")).get(0);
             var fixed = new MapPropertySource("fixed", Map.of("gateway.tools-url", "unused", "gateway.approver-token", "secret",
                     "gateway.ui-origin", "unused"));
-            return new Binder(ConfigurationPropertySources.from(List.of(file, fixed)))
+            return new Binder(ConfigurationPropertySources.from(List.of(new MapPropertySource("changes", changes), file, fixed)))
                     .bind("gateway", GatewayProperties.class).get();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -67,6 +70,16 @@ class ToolPolicyTest {
 
         assertThat(policy.handle("search_logs", true, true, null, META).text())
                 .isEqualTo("[redacted] paid with [redacted], password=[redacted] key [redacted]");
+    }
+
+    @Test
+    void withNeverNoApprovalCanSendAnythingOutside() {
+        var strict = policy(properties(Map.of("gateway.outside", "never")));
+
+        assertThat(strict.handle("use_outside_model", false, false, Map.of("destination", "api.openai.com"), META).text())
+                .startsWith("REFUSED").contains("nothing may leave");
+        assertThat(strict.handle("a_new_tool", true, false, Map.of(), META).isError()).isTrue();
+        verifyNoInteractions(approvals, toolsServer);
     }
 
     @Test

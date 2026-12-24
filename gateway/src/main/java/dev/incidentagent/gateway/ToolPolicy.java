@@ -42,6 +42,8 @@ class ToolPolicy {
 
     ToolResult handle(String tool, boolean readOnly, boolean inside, Map<String, Object> arguments, Map<String, Object> meta) {
         var args = arguments == null ? Map.<String, Object>of() : arguments;
+        boolean leaves = tool.equals(OutsideModel.NAME) || readOnly && !inside;
+        if (leaves && properties.outside() == GatewayProperties.Outside.NEVER) return refuse(tool, "config/gateway.yml says that nothing may leave this machine");
         if (tool.equals(OutsideModel.NAME) || properties.writeTools().contains(tool)) return requestApproval(tool, args, meta);
         if (!readOnly) return refuse(tool, "it is not on the list of allowed tools");
         if (!inside) return requestApproval(tool, args, meta);

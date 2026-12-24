@@ -37,6 +37,14 @@ Merging log lines could hide the difference between one bad record and many. So 
 how many different offsets it covers. A blocked database session is never folded into the idle ones. CI checks that every
 recorded case still shows the evidence its label asks for.
 
+## Look at your own numbers
+
+The **Analytics** page on http://localhost:8083 shows cost over time, cost per investigation, how the input grows with each model call, how
+much came from the cache, and which tool returns the most text. `GET /api/analytics?days=7&evaluations=false` returns the same numbers.
+
+They come from the database of the agent. A separate analytics service would only copy them. That is worth it once other systems need the
+data, or once heavy queries slow the agent down.
+
 ## Estimated effect
 
 | | Input tokens per investigation | 1,000 investigations at $0.10 / $0.50 | At $2 / $10 |

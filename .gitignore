@@ -6,5 +6,6 @@ out/
 *.iml
 .vscode/
 .env
+.last-fault.json
 __pycache__/
 .DS_Store

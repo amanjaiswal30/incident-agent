@@ -13,7 +13,7 @@ import java.util.List;
 record Coverage(List<Check> checks, List<String> notAsked) {
 
     /**
-     * @param reason   the runbook question that led to this check; empty if the model chose it
+     * @param reason   the runbook question that led to this check, or what the model said; empty if it said nothing
      * @param answered false if the source didn't respond
      * @param result   the beginning of the answer
      */
@@ -29,6 +29,7 @@ record Coverage(List<Check> checks, List<String> notAsked) {
         for (Step step : steps) {
             switch (step.kind()) {
                 case "RUNBOOK" -> reason = step.request();
+                case "THOUGHT" -> reason = step.response();
                 // Whatever follows a reply of the model was its own choice, until the next runbook step.
                 case "MODEL_CALL" -> reason = "";
                 case "TOOL_CALL" -> {

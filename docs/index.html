@@ -208,6 +208,7 @@ python3 faults/faults.py inject poison_message</pre>
 <p>Logs and messages can contain text written to influence a model. So the gateway looks only at the tool and its arguments, never at the model's reasons.</p>
 <ul><li>The model is never offered an action as a tool. It can only name one in its diagnosis.</li><li>A tool that is neither read-only nor on the list of known actions is refused.</li><li>An approval covers one exact action. It is tied to a SHA-256 hash of the tool and arguments, and expires after 10 minutes.</li><li>One conditional <code>UPDATE</code> claims the approval, so two clicks can't run an action twice.</li><li>The kill switch blocks new requests and pending approvals. It survives restarts, and if the database can't be read it counts as on.</li></ul>
 <h3>Nothing leaves the machine without a person</h3>
+<p>With <code>outside: never</code> in <code>config/gateway.yml</code>, nothing leaves at all, whatever a person approves.</p>
 <p>With a hosted model, everything an investigation reads is sent to a provider. So each investigation waits for permission before it reads or sends anything. A model on this machine needs none. A tool must declare that it stays inside. Without that, the gateway holds it for approval, even if it only reads.</p>
 <p>This rule is in the code, not in a firewall. The model can't get around it, but a developer who adds an HTTP call could.</p>
 <h3>States of an approval</h3>

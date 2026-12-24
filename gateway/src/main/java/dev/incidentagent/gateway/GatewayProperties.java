@@ -20,7 +20,10 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 @ConfigurationProperties(prefix = "gateway", ignoreUnknownFields = false)
 public record GatewayProperties(@NotBlank String toolsUrl, String toolsToken, @NotNull Duration toolsTimeout,
-        String accessToken, @NotBlank String approverToken, @NotBlank String uiOrigin, @NotNull Duration approvalTtl,
+        String accessToken, @NotBlank String approverToken, @NotBlank String uiOrigin, @NotNull Outside outside, @NotNull Duration approvalTtl,
         @NotNull Duration stuckAfter, boolean openReads, @NotEmpty Set<String> writeTools,
         @DefaultValue List<String> redact) {
+
+    /** Whether a person may allow data to leave this machine. */
+    public enum Outside { ASK, NEVER }
 }

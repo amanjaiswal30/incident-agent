@@ -40,6 +40,18 @@ Score the development cases before and after, with the same model. Compare **Roo
 second. Results from different prompt versions are different experiments. The version ends in a
 checksum of the settings in `config/agent.yml` that influence a result, so changing a limit changes it too.
 
+## Practice faults and evaluations
+
+| | `faults.py inject random` and `drill` | `evals/run.py` |
+| --- | --- | --- |
+| Where | The live demo system | Recorded incidents |
+| Shows | That everything works together: alert, tools, model, fix | How accurate the agent is |
+| Repeatable | No. Every run differs a little | Yes. The same data each time, so two versions can be compared |
+| Speed | Several minutes per fault | As fast as the model |
+
+Practice faults come only from the development cases, so nobody tunes the agent on a held-out one by accident. Both store their
+result with the investigation. The **Analytics** page counts them separately, by model and prompt version.
+
 ## Do the runbooks help?
 
 Run the development cases with and without `--no-runbook`. The runbooks were written by the author of the faults, so expect a larger effect

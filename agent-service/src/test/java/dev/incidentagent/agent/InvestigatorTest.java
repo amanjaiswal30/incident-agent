@@ -212,6 +212,17 @@ class InvestigatorTest {
     }
 
     @Test
+    void theReasonIsShownToPeopleAndNotToTheTool() {
+        model.calls("search_logs", "{\"level\":\"ERROR\",\"why\":\"One partition is stuck.\"}").submits(GOOD);
+
+        run(Strategy.AGENT);
+
+        assertThat(steps).containsSubsequence("MODEL_CALL", "THOUGHT", "TOOL_CALL");
+        assertThat(tools.lastArgs).containsExactly(Map.entry("level", "ERROR"));
+        assertThat(model.forms.get(0)).contains("\"required\":[\"why\"]");
+    }
+
+    @Test
     void theModelIsOfferedOnlyToolsThatWork() {
         tools.offersMetrics = true;
         tools.sources = "Prometheus: down, refused";
@@ -397,6 +408,7 @@ class InvestigatorTest {
 
     private static class FakeTools implements ToolBox {
         final List<String> called = new ArrayList<>();
+        Map<String, Object> lastArgs;
         boolean failing;
         boolean unreachable;
         int hiccups;
@@ -420,6 +432,7 @@ class InvestigatorTest {
         public ToolResult call(String tool, Map<String, Object> args, Map<String, Object> meta) {
             if (tool.equals("check_sources") && (checkAnswers || !unreachable)) return new ToolResult(sources, false);
             called.add(tool);
+            lastArgs = args;
             if (failing && called.size() > 3) return new ToolResult("bad input", true);
             if (unreachable) throw new ToolCallException("timeout", null);
             if (down.contains(tool)) return new ToolResult("UNAVAILABLE: " + tool + " did not answer. refused", false);
@@ -431,6 +444,7 @@ class InvestigatorTest {
     private static class ScriptedModel extends ModelClient {
         private final Deque<AssistantMessage> replies = new ArrayDeque<>();
         final List<List<String>> offered = new ArrayList<>();
+        List<String> forms = List.of();
         private List<Message> seen = List.of();
 
         ScriptedModel() {
@@ -464,6 +478,7 @@ class InvestigatorTest {
         @Override
         Reply ask(List<Message> messages, List<ToolSpec> tools) {
             seen = List.copyOf(messages);
+            forms = tools.stream().map(ToolSpec::inputSchema).toList();
             offered.add(tools.stream().map(ToolSpec::name).toList());
             return new Reply(replies.remove(), new Tokens(10, 6, 0, 1));
         }
