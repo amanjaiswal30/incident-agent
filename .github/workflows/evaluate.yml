@@ -31,11 +31,17 @@ jobs:
       REPEAT: ${{ inputs.repeat }}
     steps:
       - uses: actions/checkout@v5
-      - name: Make room for a local model
+      - name: Prepare a local model
         if: env.LLM_API_KEY == '' && env.LLM_BASE_URL == ''
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           echo "MAX_DURATION=25m" >> "$GITHUB_ENV"
+          curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.25 sh
+          sudo systemctl stop ollama
+          # Containers reach the host through Docker's network on Linux, so listening on localhost isn't enough here.
+          OLLAMA_HOST=0.0.0.0 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          timeout 60 sh -c 'until curl -sf http://localhost:11434/api/version; do sleep 1; done'
+          python3 infra/ollama.py
       - run: docker compose up -d --build agent-service gateway tools-server
       - name: Run
         run: |

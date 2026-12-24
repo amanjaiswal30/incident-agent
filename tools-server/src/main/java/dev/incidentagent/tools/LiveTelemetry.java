@@ -263,9 +263,10 @@ class LiveTelemetry implements Telemetry {
                        left(regexp_replace(query, '\\s+', ' ', 'g'), 160) AS query
                 FROM pg_stat_activity
                 WHERE datname = current_database() AND usename IS NOT NULL
-                  AND usename NOT IN (:hidden) AND pid <> pg_backend_pid()
+                  AND usename NOT IN (:hidden) AND coalesce(application_name, '') NOT IN (:hiddenApplications) AND pid <> pg_backend_pid()
                 ORDER BY (state = 'idle'), seconds DESC LIMIT :limit
-                """).param("hidden", properties.database().hiddenUsers()).param("limit", properties.database().maxSessions()).query((row, n) -> new Session(row.getInt("pid"), row.getString("application"),
+                """).param("hidden", properties.database().hiddenUsers()).param("hiddenApplications", properties.database().hiddenApplications())
+                .param("limit", properties.database().maxSessions()).query((row, n) -> new Session(row.getInt("pid"), row.getString("application"),
                 row.getString("username"), row.getString("state"), row.getString("waiting_on"),
                 row.getLong("seconds"), row.getString("blocked_by"), row.getString("query"))).list();
         var tables = jdbc.sql("""

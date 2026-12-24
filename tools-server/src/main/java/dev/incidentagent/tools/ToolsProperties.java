@@ -37,8 +37,9 @@ public record ToolsProperties(String accessToken, boolean adminEnabled, @Valid @
     public record Logs(@Positive int tailBytes, @Positive int maxKinds, @Positive int maxLineLength) {
     }
 
-    /** @param hiddenUsers database users whose sessions aren't shown */
-    public record DatabaseView(@NotEmpty List<String> tables, @Positive int maxSessions, @NotEmpty List<String> hiddenUsers) {
+    /** @param hiddenUsers and hiddenApplications: whose sessions aren't shown */
+    public record DatabaseView(@NotEmpty List<String> tables, @Positive int maxSessions, @NotEmpty List<String> hiddenUsers,
+            @NotEmpty List<String> hiddenApplications) {
     }
 
     public record Metric(@NotBlank String name, @NotBlank String description, @NotBlank String query) {

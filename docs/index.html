@@ -60,28 +60,29 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <main>
 <section class="band alt" id="need"><div class="in">
 <h2>Before you start</h2>
-<p>No API key is needed. Nor are Kafka, Postgres, Redis or Ollama, because Docker runs them. The memory and disk figures are estimates.</p>
+<p>No API key is needed. Nor are Kafka, Postgres and Redis, because Docker runs them. The memory and disk figures are estimates.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Need</th><th>Version or amount</th><th>Check</th></tr></thead><tbody>
 <tr><td>Git</td><td>Any recent version</td><td><code>git --version</code></td></tr>
 <tr><td>Docker with Compose</td><td>Compose 2.24.4 or later. Docker Desktop includes it</td><td><code>docker compose version</code></td></tr>
 <tr><td>Python</td><td>3.9 or later. No packages to install</td><td><code>python3 --version</code></td></tr>
-<tr><td>Memory for Docker</td><td>About 12 GB with the free model, about 6 GB with an API key</td><td><code>docker info --format "{{.MemTotal}}"</code> (bytes)</td></tr>
-<tr><td>Free disk space</td><td>About 20 GB with the free model</td><td><code>docker system df</code> shows what Docker uses</td></tr>
-<tr><td>Free ports</td><td>8080, 8082 to 8084, 8090, 8091, 9090, 9100, 9101</td><td><code>docker compose up</code> names a port that is taken</td></tr>
+<tr><td>Ollama</td><td>For the free model only. On your machine, not in Docker</td><td><code>ollama --version</code></td></tr>
+<tr><td>Memory for Docker</td><td>About 6 GB, plus 1 GB with the web clients. The free model needs about 5 GB more outside Docker</td><td><code>docker info --format "{{.MemTotal}}"</code> (bytes)</td></tr>
+<tr><td>Free disk space</td><td>About 20 GB, including 3.4 GB for the free model</td><td><code>docker system df</code> shows what Docker uses</td></tr>
+<tr><td>Free ports</td><td>8080, 8082 to 8084, 8090, 8091, 9090, 9093, 9100, 9101; with the web clients also 8086 to 8088</td><td><code>docker compose up</code> names a port that is taken</td></tr>
 <tr><td>Internet</td><td>For the first start: images, libraries and the model</td><td></td></tr>
 <tr><td>JDK</td><td>17 or later. <strong>Only to change the Java code</strong>; running needs none</td><td><code>java -version</code></td></tr>
 </tbody></table></div>
-<ul><li><strong>Docker Desktop:</strong> raise the memory under Settings, Resources. The default is often too low.</li><li><strong>Windows:</strong> use WSL 2 and run the commands inside it.</li><li><strong>Mac:</strong> Docker can't use the Mac's GPU. The free model is faster in Ollama installed on the Mac itself. The <a href="https://github.com/amanjaiswal30/incident-agent#prerequisites">README</a> has the settings.</li></ul>
+<ul><li><strong>Docker Desktop:</strong> raise the memory under Settings, Resources. The default is often too low.</li><li><strong>Windows:</strong> use WSL 2 and run the commands inside it.</li><li><strong>Linux:</strong> start Ollama with <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>, so containers can reach it, and block port 11434 in your firewall.</li></ul>
 </div></section>
 
 <section class="band" id="key"><div class="in">
 <h2>It runs on a free local model until you add a key</h2>
-<p>With no settings at all, Docker Compose starts Ollama with <code>qwen3.5:4b</code> next to the agent. Nothing leaves your machine. Set <code>LLM_API_KEY</code> in a file named <code>.env</code> and the agent uses a hosted model instead. The local one is then not even downloaded.</p>
+<p>With no settings at all, the agent uses <code>qwen3.5:4b</code> in the Ollama on your own machine, where it can use the GPU. <code>python3 infra/ollama.py</code> downloads and prepares it. Nothing leaves your machine. Set <code>LLM_API_KEY</code> in a file named <code>.env</code> and the agent uses a hosted model instead.</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>No key</th><th>With a key</th></tr></thead><tbody>
 <tr><td>Model</td><td><code>qwen3.5:4b</code>, or your <code>LOCAL_MODEL</code></td><td>The provider's default, or your <code>LLM_MODEL</code></td></tr>
 <tr><td>Cost</td><td>Free</td><td>What your provider charges. Shown for each investigation</td></tr>
 <tr><td>Speed</td><td>Minutes per investigation without a GPU</td><td>Usually much faster</td></tr>
-<tr><td>Memory for Docker</td><td>About 12 GB</td><td>About 6 GB</td></tr>
+<tr><td>Memory</td><td>About 6 GB for Docker and 5 GB for the model</td><td>About 6 GB for Docker</td></tr>
 <tr><td>Time limit</td><td>15 minutes</td><td>2 minutes</td></tr>
 </tbody></table></div>
 <h3>All settings are optional</h3>
@@ -89,8 +90,9 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <tr><td><code>LLM_API_KEY</code></td><td>Switches to a hosted model, which then asks before each investigation. OpenAI, Claude, Gemini, Groq and OpenRouter keys are recognised.</td></tr>
 <tr><td><code>LLM_MODEL</code></td><td>Which model. It must support tool calling. OpenAI, Claude, Gemini and Groq have a default.</td></tr>
 <tr><td><code>LLM_PROVIDER</code></td><td>Only if the key isn't recognised: <code>openai</code>, <code>anthropic</code>, <code>gemini</code>, <code>groq</code>, <code>openrouter</code>, <code>mistral</code> or <code>deepseek</code>.</td></tr>
-<tr><td><code>LLM_BASE_URL</code></td><td>Any other service that accepts OpenAI's format, including your own Ollama.</td></tr>
-<tr><td><code>LOCAL_MODEL</code></td><td>Another model from the Ollama library, if your machine can run it.</td></tr>
+<tr><td><code>LLM_BASE_URL</code></td><td>Any other service that accepts OpenAI's format, on your machine or elsewhere.</td></tr>
+<tr><td><code>LOCAL_MODEL</code></td><td>Another model from the Ollama library that can call tools. Run <code>python3 infra/ollama.py</code> after changing it.</td></tr>
+<tr><td><code>LOCAL_LLM_URL</code></td><td>Where the containers find Ollama. The default is <code>http://host.docker.internal:11434/v1</code>.</td></tr>
 <tr><td><code>LLM_REASONING_EFFORT</code></td><td>Set for you: <code>none</code> for the local model and for OpenAI models that accept tools only that way.</td></tr>
 <tr><td><code>LLM_PRICES</code></td><td>Dollars per million tokens: input, cached input, cache write, output. The four default models are listed in <code>config/agent.yml</code>.</td></tr>
 <tr><td><code>APPROVER_TOKEN</code></td><td>A password you choose for approving actions. The default is <code>local-demo</code>.</td></tr>

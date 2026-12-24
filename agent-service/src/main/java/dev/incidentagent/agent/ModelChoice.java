@@ -7,8 +7,7 @@ import java.util.Map;
 
 /**
  * Which model to use. With an API key or a base URL it is a hosted model; with neither it is the free
- * one that Docker Compose starts next to the agent. The same rule is in docker-compose.yml, which
- * leaves the local model out when it isn't needed.
+ * one in the Ollama on this machine, prepared by infra/ollama.py.
  */
 record ModelChoice(boolean local, Provider provider, String baseUrl, String apiKey, String model,
         String reasoningEffort, String maxDuration, String timeout, String destination, String prices) {
@@ -20,7 +19,7 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
         if (key.isEmpty() && url.isEmpty()) {
             // Without "none" a small model spends minutes thinking on a laptop CPU.
             return new ModelChoice(true, Provider.CUSTOM, get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"),
-                    "not-needed", get(env, "LOCAL_MODEL", "qwen3.5:4b"), get(env, "LLM_REASONING_EFFORT", "none"),
+                    "not-needed", withLongContext(get(env, "LOCAL_MODEL", "qwen3.5:4b")), get(env, "LLM_REASONING_EFFORT", "none"),
                     get(env, "MAX_DURATION", ""), get(env, "LLM_TIMEOUT", "15m"), get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"),
                     Prices.FREE);
         }
@@ -45,6 +44,15 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
                 model, get(env, "LLM_REASONING_EFFORT", effort), get(env, "MAX_DURATION", ""), get(env, "LLM_TIMEOUT", "60s"), destination,
                 get(env, "LLM_PRICES", !Destination.isOutside(destination) ? Prices.FREE
                         : url.isEmpty() ? Prices.LISTED : ""));
+    }
+
+    /**
+     * The variant that infra/ollama.py makes. Ollama's default context is often too short for an investigation, it then
+     * drops the beginning without an error, and a request in OpenAI's format can't ask for more.
+     */
+    static String withLongContext(String model) {
+        if (model.endsWith("-32k")) return model;
+        return (model.contains(":") ? model : model + ":latest") + "-32k";
     }
 
     Map<String, Object> properties() {

@@ -8,8 +8,6 @@ services:
       agent:
         # A name with dots counts as outside, which lets CI test the permission step without leaving.
         aliases: [llm.outside.test]
-  ollama:
-    profiles: !override ["not-needed"]
   agent-service:
     environment:
       # check_providers.py changes these to test the Claude and Gemini formats as well.

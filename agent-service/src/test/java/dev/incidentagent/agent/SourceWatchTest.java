@@ -34,8 +34,9 @@ class SourceWatchTest {
     private final SourceStore store = mock(SourceStore.class);
     private final ToolBox gateway = mock(ToolBox.class);
     private final Paging paging = mock(Paging.class);
+    private final LocalModel model = mock(LocalModel.class);
     private final SimpleMeterRegistry metrics = new SimpleMeterRegistry();
-    private final SourceWatch watch = new SourceWatch(store, gateway, paging, TestConfig.with(Map.of()), metrics);
+    private final SourceWatch watch = new SourceWatch(store, gateway, paging, model, TestConfig.with(Map.of()), metrics);
 
     @BeforeEach
     void answers() {
@@ -101,6 +102,18 @@ class SourceWatchTest {
         when(store.up(Unavailable.TOOLS_SERVER)).thenReturn(Optional.of(new Outage(Instant.now().minusSeconds(200), null)));
         watch.check();
         assertThat(message().get("message").toString()).contains("for 3 min", "could not be sent earlier");
+    }
+
+    @Test
+    void aLocalModelThatIsNotRunningIsAnnouncedToo() {
+        when(model.used()).thenReturn(true);
+        when(model.problem()).thenReturn("Ollama doesn't answer");
+        when(store.due(any(), anyString())).thenReturn(List.of(new Due(LocalModel.NAME, "Ollama doesn't answer", Instant.now(), NOTICE)));
+
+        watch.check();
+
+        verify(store).down(LocalModel.NAME, "Ollama doesn't answer");
+        assertThat(message().get("message").toString()).contains("Nothing can be investigated").doesNotContain("DEGRADED");
     }
 
     @Test

@@ -68,6 +68,10 @@ class SourceStore {
                 row.getObject("down_since", OffsetDateTime.class).toInstant(), row.getObject("notice_id", UUID.class))).list();
     }
 
+    void forget(String source) {
+        jdbc.sql("DELETE FROM source_status WHERE source = :source").param("source", source).update();
+    }
+
     void sent(UUID noticeId) {
         jdbc.sql("UPDATE source_status SET notice_sent = true WHERE notice_id = :id").param("id", noticeId).update();
     }

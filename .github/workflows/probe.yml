@@ -1,0 +1,10 @@
+name: Probe
+on: { push: { branches: [own-ollama] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for i in ghcr.io/kafbat/kafka-ui:v1.5.1 sosedoff/pgweb:0.17.0 ghcr.io/joeferner/redis-commander:{1.0.2,v1.0.2,latest}; do echo "$i: $(docker buildx imagetools inspect $i 2>&1 | grep -o 'linux/[a-z0-9]*\|ERROR.*' | sort -u | tr '\n' ' ')"; done
+          docker run -d --name r --network host redis:7.4-alpine; docker run -d --name c --network host -e REDIS_HOSTS=demo:localhost:6379 -e READ_ONLY=true ghcr.io/joeferner/redis-commander:latest; sleep 15
+          for p in connections apiv2/server/info apiv1/server/info; do echo "== $p"; curl -s -i localhost:8081/$p | head -c 700; done

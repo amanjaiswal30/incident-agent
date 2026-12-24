@@ -16,6 +16,7 @@ tools:
     tables: [orders, order_history]
     max-sessions: 25
     hidden-users: [agent, gateway, tools]   # our own connections would only distract
+    hidden-applications: [pgweb]            # the web client
   default-minutes: 10         # how far back a tool looks if the model doesn't say
   max-minutes: 60
   check-timeout: 5s           # how long a source has to answer before it counts as down

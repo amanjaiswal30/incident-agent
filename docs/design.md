@@ -73,7 +73,7 @@ must be inside, because every search would otherwise send text out.
 
 **What this doesn't cover:** the rule is in the code, not in a firewall. The language model can't get around it, because it
 can only produce text. A developer who adds an HTTP call could. For production, block outgoing traffic at the network too.
-Downloading images and the local model is a normal `docker compose` step that a person starts.
+Downloading images is a normal `docker compose` step, and the local model comes with `infra/ollama.py`. A person starts both.
 
 ## Learning from mistakes
 
