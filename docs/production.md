@@ -59,6 +59,7 @@ recognises every secret. **For company data, decide it by policy and not by a cl
 - [ ] `teams.yml` with your teams, and a test page to each channel
 - [ ] A dead man's switch for Alertmanager and the agent. The agent reports a source that is down, but nothing here watches those two
 - [ ] Database backups. The queue, the approvals and the kill switch are in it
+- [ ] Decided which model may see company data, and `outside` set to match
 - [ ] Someone gets an alert when the agent itself fails
 
 ## Watch the agent

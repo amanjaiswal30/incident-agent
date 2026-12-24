@@ -240,7 +240,6 @@ async function refresh() {
   try {
     [runs, approvals] = await Promise.all([get('/api/investigations?evaluations=' + $('kind').value), get(GATEWAY + '/api/approvals')]);
     const needsYou = runs.find(r => pendingFor(r).length);
-    if (!runs.some(r => r.id === selected)) { selected = null; chosen = false; }
     // Follows the newest incident until the person picks one.
     if (!chosen) selected = (needsYou ?? runs[0])?.id ?? null;
     showList(); showSources(await get('/api/sources')); showPages();
@@ -255,10 +254,10 @@ const redraw = () => { shown = ''; refresh(); };
 $('kind').onchange = () => { selected = null; chosen = false; redraw(); };
 function open(name) {
   tab = name;
-  for (const t of ['incidents', 'analytics']) { $(t).hidden = t !== name; t === name ? $('tab-' + t).setAttribute('aria-current', 'page') : $('tab-' + t).removeAttribute('aria-current'); }
-  if (name === 'analytics') showAnalytics(); else redraw();
+  for (const t of ['incidents', 'analytics', 'report']) { $(t).hidden = t !== name; t === name ? $('tab-' + t).setAttribute('aria-current', 'page') : $('tab-' + t).removeAttribute('aria-current'); }
+  if (name === 'analytics') showAnalytics(); else if (name === 'report') showReport(); else redraw();
 }
-for (const t of ['incidents', 'analytics']) $('tab-' + t).onclick = () => open(t);
+for (const t of ['incidents', 'analytics', 'report']) $('tab-' + t).onclick = () => open(t);
 setInterval(() => { const c = $('clock'); if (c) c.textContent = duration((Date.now() - Date.parse(c.dataset.since)) / 1000); }, 1000);
 fetch('/ui-settings').then(r => r.json()).then(async settings => {
   GATEWAY = settings.gatewayUrl; $('access').hidden = !settings.needsToken;

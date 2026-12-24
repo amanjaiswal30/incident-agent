@@ -28,6 +28,16 @@ def main() -> int:
     assert live["totals"]["scoredRight"] == before + 1, live["totals"]
     print("ok: a practice fault is compared with the known answer and counted")
 
+    done = subprocess.run([sys.executable, "evals/run.py", "--cases", "poison_message", "slow_consumer", "--strategies", "AGENT", "--repeat", "1"],
+                          cwd=stack.ROOT, capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout + done.stderr
+    report = stack.request("GET", f"{stack.AGENT}/api/evaluations")[0]
+    rows = stack.request("GET", f"{stack.AGENT}/api/evaluations/{report['id']}")
+    assert report["finished"] == report["settings"]["planned"] == len(rows) == 2, report
+    assert [r["score"]["correct"] for r in rows] == [True, False] and rows[1]["score"]["why"], rows
+    assert rows[1]["score"]["expected"]["faultType"] == "SLOW_CONSUMER", rows[1]
+    print("ok: an evaluation gives a report with the known answer and the reason of each mistake")
+
     case = run.load("poison_message")
     stack.request("PUT", f"{stack.TOOLS}/admin/snapshot", case["snapshot"])
     try:
@@ -42,7 +52,7 @@ def main() -> int:
     assert "why" not in str([s["request"] for s in stack.request("GET", f"{stack.AGENT}/api/investigations/{done['id']}/steps") if s["kind"] == "TOOL_CALL"])
     thoughts = [s["response"] for s in stack.request("GET", f"{stack.AGENT}/api/investigations/{done['id']}/steps") if s["kind"] == "THOUGHT"]
     assert thoughts, "the agent did not say why"
-    for file in ("", "app.js", "analytics.js", "style.css"):
+    for file in ("", "app.js", "analytics.js", "report.js", "style.css"):
         stack.responds(f"{stack.AGENT}/{file}")
     print("ok: the analytics keep live incidents and evaluations apart, and the agent says why it looks")
     return 0

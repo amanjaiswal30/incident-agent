@@ -99,7 +99,7 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <tr><td><code>EMBEDDINGS</code></td><td>Adds vector search to the runbooks, with an embedding model on your own machine. Off by default, and not yet tested with a real one.</td></tr>
 </tbody></table></div>
 <p><strong>Everything else is in <code>config/</code>:</strong> limits, budget, metrics, first checks, redaction and the description of the system. Edit the file and restart the service. A mistyped setting stops it and is named. <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/configuration.md">All settings</a></p>
-<p>Claude and Gemini use their own API formats, and the other providers use OpenAI's. CI tests all three with a stand-in. No hosted provider has been tried with a real key yet.</p>
+<p>Claude and Gemini use their own API formats, and the other providers use OpenAI's. CI tests all three with a stand-in. Only OpenAI has been tried with a real key so far.</p>
 <p>Git ignores <code>.env</code>. In GitHub Actions, store the key as a repository secret.</p>
 </div></section>
 
@@ -107,10 +107,15 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <h2>Run it on one machine with Docker</h2>
 <pre>git clone https://github.com/amanjaiswal30/incident-agent
 cd incident-agent
-docker compose up -d --build            # the first start also downloads the model, 3.4 GB
+python3 infra/ollama.py                 # once, for the free model. Not needed with a key in .env
+docker compose --profile clients up -d --build    # with web clients for Kafka, Postgres and Redis
 python3 faults/faults.py reset          # waits until everything is healthy
 python3 faults/faults.py inject poison_message</pre>
-<p>Open <code>http://localhost:8083</code>. The alert starts an investigation within about a minute. The free model then needs some minutes to finish it.</p>
+<p>Open <code>http://localhost:8083</code>. The alert starts an investigation within about a minute. The page shows each check, the reason for it and what it found, and then asks you to approve the fix. The free model needs some minutes.</p>
+<h3>Practise with random faults</h3>
+<pre>python3 faults/faults.py inject random  # breaks something and doesn't say what
+python3 faults/faults.py answer         # afterwards: what it was, and whether the agent was right
+python3 faults/faults.py drill --runs 5 # five rounds, with a count</pre>
 <h3>Without any model</h3>
 <p>A scripted stand-in replaces the model. It recognises this one fault and nothing else, so it shows how the parts connect and says nothing about accuracy.</p>
 <pre>docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build</pre>
@@ -137,7 +142,7 @@ python3 faults/faults.py inject poison_message</pre>
 <div class="two"><div>
 <p>First the agent runs one step of the runbook and sends its results with the alert: step 1, or the step for the cause that people confirmed most often.</p>
 <h3>Each turn</h3>
-<ol><li>Check the limits.</li><li>Ask the model, offering the read tools and <code>submit_diagnosis</code>.</li><li>Run each requested tool through the gateway and file the result as <code>E1</code>, <code>E2</code> and so on.</li><li>Send the results back, each cut to 6,000 characters with a note of how much is missing.</li><li>On <code>submit_diagnosis</code>, check it. A rejected answer gets one retry. Then the run ends as not enough evidence.</li></ol>
+<ol><li>Check the limits.</li><li>Ask the model, offering the read tools and <code>submit_diagnosis</code>.</li><li>Take the reason out of each tool call and show it to the person who watches.</li><li>Run each requested tool through the gateway and file the result as <code>E1</code>, <code>E2</code> and so on.</li><li>Send the results back, each cut to 6,000 characters with a note of how much is missing.</li><li>On <code>submit_diagnosis</code>, check it. A rejected answer gets one retry. Then the run ends as not enough evidence.</li></ol>
 </div><div>
 <h3>Limits for one investigation</h3>
 <div class="scroll"><table><tbody>
@@ -162,6 +167,8 @@ python3 faults/faults.py inject poison_message</pre>
 <p>Each alert has a runbook in <code>config/runbooks.yml</code>. Code runs the checks of a step, so none is forgotten, and the model decides what they mean. It can't give up while steps are left, and it can't repeat an action that didn't help. <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/runbooks.md">How an incident proceeds</a></p>
 <h3>Paging the owner of the cause</h3>
 <p><code>config/teams.yml</code> says who owns which component. If the cause belongs to another team, the agent asks to page them, with the evidence. Code chooses the team, never the model. One incident pages a team once, and a person approves it unless the file exempts that team.</p>
+<h3>A person can follow every step</h3>
+<p>Each tool has a required field in which the model says what it knows so far and what this call should settle. The page shows it before the result, and marks the lines that the diagnosis later quotes. An approval comes with the reason, the proof, what was ruled out, and what the fix costs. The stated reason is what the model says, which need not be how it really decided.</p>
 <h3>Learning from mistakes</h3>
 <p>On the web page, a person can say what the real cause was. If the agent was wrong, the mistake is stored, and later investigations of the same alert see the most frequent ones. Only people can add lessons, because a model that learned from its own guesses would repeat them. Lessons are advice and can't be quoted as evidence. Whether they raise the score has not been measured yet.</p>
 <h3>When something goes wrong</h3>
@@ -298,17 +305,24 @@ python3 evals/run.py --cases poison_message --repeat 1   # a quick first check
 python3 evals/run.py                                     # 14 development cases, 3 runs each
 python3 evals/run.py --no-knowledge                      # does runbook search help?
 python3 evals/run.py --split heldout                     # once, at the end</pre>
+<h3>The report</h3>
+<p>The page has a report for each evaluation: the result, a comparison with an earlier one, each mistake with the right answer and the agent's reason, and every case with a link to its investigation. It fills in while the evaluation runs and can be saved as a PDF.</p>
+<h3>Practice faults are something else</h3>
+<p><code>faults.py drill</code> breaks the live system at random and compares the answer. It shows that everything works together. Only the recorded cases are the same every time, so only they can tell whether a change helped.</p>
 <h3>What CI checks on every push</h3>
-<ul><li>Unit tests for the loop, evidence check, policy, permissions, lessons and scoring.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li><li>What happens when a worker dies, the budget is used up, the database restarts or a setting is wrong.</li><li>The same path with production settings: tokens, locked-down containers and no admin endpoints.</li><li>Cached tokens and cost are recorded correctly for the OpenAI, Claude and Gemini formats.</li></ul>
+<ul><li>Practice faults, the analytics and the evaluation report.</li><li>A small real model in an Ollama outside Docker, and the web clients.</li><li>Unit tests for the loop, evidence check, policy, permissions, lessons and scoring.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li><li>What happens when a worker dies, the budget is used up, the database restarts or a setting is wrong.</li><li>The same path with production settings: tokens, locked-down containers and no admin endpoints.</li><li>Cached tokens and cost are recorded correctly for the OpenAI, Claude and Gemini formats.</li></ul>
 </div></section>
 
 <section class="band" id="data"><div class="in">
 <h2>Data and APIs</h2>
+<h3>Analytics</h3>
+<p>Cost over time, cost per investigation, input tokens for each model call, the tools that were used and the share of right answers. The numbers come from the tables below, so there is no separate analytics service. Live incidents and evaluations are never added up together.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Holds</th></tr></thead><tbody>
-<tr><td><code>investigation</code></td><td>Alert, strategy, status, diagnosis, model, prompt version, tokens, cost and times</td></tr>
-<tr><td><code>step</code></td><td>Every model call, tool call, evidence check and action, in order, with its latency</td></tr>
+<tr><td><code>investigation</code></td><td>Alert, strategy, status, diagnosis, model, prompt version, tokens, cost, times, and the comparison with a known answer</td></tr>
+<tr><td><code>step</code></td><td>Every model call, stated reason, tool call, evidence check and action, in order, with its latency</td></tr>
 <tr><td><code>lesson</code></td><td>Answers a person checked: what the agent concluded, what it really was, and a note</td></tr>
 <tr><td><code>approval</code></td><td>Tool, arguments, hash, state, who decided and the result</td></tr>
+<tr><td><code>source_status</code></td><td>Whether each source answers, and since when it doesn't</td></tr>
 <tr><td><code>knowledge_chunk</code></td><td>Runbook sections with a text index and an optional vector</td></tr></tbody></table></div>
 <p>The <code>investigation</code> table is also the queue. A run belongs to a worker while it renews its lease. If the worker dies, the run is tried again.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
@@ -317,6 +331,9 @@ python3 evals/run.py --split heldout                     # once, at the end</pre
 <tr><td><code>GET :8083/api/investigations/{id}</code></td><td>Status and diagnosis</td></tr>
 <tr><td><code>GET :8083/api/investigations/{id}/checks</code></td><td>What was looked at, and what didn't answer</td></tr>
 <tr><td><code>GET :8083/api/investigations/{id}/steps</code></td><td>The full record of a run</td></tr>
+<tr><td><code>GET :8083/api/analytics?days=7</code></td><td>Cost, time, tokens, tools and accuracy. <code>evaluations=true</code> for evaluation runs</td></tr>
+<tr><td><code>GET :8083/api/evaluations</code></td><td>All evaluation reports. <code>/{id}</code> has every run of one</td></tr>
+<tr><td><code>GET :8083/api/sources</code></td><td>Which sources answer</td></tr>
 <tr><td><code>GET :8084/api/approvals</code></td><td>Recent approvals</td></tr>
 <tr><td><code>POST :8084/api/approvals/{id}/approve</code></td><td>Approves and runs. Needs the approver token. <code>/reject</code> works the same way</td></tr>
 <tr><td><code>PUT :8084/api/kill-switch</code></td><td>Blocks or allows all actions. Needs the approver token</td></tr></tbody></table></div>

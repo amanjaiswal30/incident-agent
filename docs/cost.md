@@ -67,7 +67,9 @@ measure with your own.
 
 ## See the real numbers
 
-- **One investigation:** the web page shows tokens, the cached share and the cost. Each `MODEL_CALL` step shows its own.
+- **One investigation:** the top of its page shows tokens and cost, and each model call in the story shows its own.
+- **Many of them:** the **Analytics** page, with the cached share and the input of each model call.
+- **Saying why** costs a few dozen output tokens for each check. It is there for people and not for the model.
 - **An evaluation:** the results table has the cached share, the mean cost and the **cost per correct answer**. Wrong runs cost
   money too, so they count towards it. It is the number to compare models with: a cheap model that is often wrong can cost more.
 

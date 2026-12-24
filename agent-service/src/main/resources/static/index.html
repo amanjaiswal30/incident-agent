@@ -12,6 +12,7 @@
   <nav aria-label="Pages">
     <button id="tab-incidents" aria-current="page">Incidents</button>
     <button id="tab-analytics">Analytics</button>
+    <button id="tab-report">Evaluation report</button>
   </nav>
   <div class="who">
     <label>Your name <input id="person" autocomplete="name" size="12"></label>
@@ -30,9 +31,11 @@
   </aside>
   <main id="detail"></main>
 </div>
-<main id="analytics" hidden></main>
+<main id="analytics" class="page" hidden></main>
+<main id="report" class="page" hidden></main>
 <div id="tip" role="tooltip" hidden></div>
 <script src="app.js"></script>
 <script src="analytics.js"></script>
+<script src="report.js"></script>
 </body>
 </html>

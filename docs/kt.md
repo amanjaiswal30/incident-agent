@@ -116,7 +116,7 @@ flowchart LR
 
 | Service | Port | Owns | Must never |
 | --- | --- | --- | --- |
-| `agent-service` | 8083 | The loop, limits, evidence check, web page | Reach the tools server directly |
+| `agent-service` | 8083 | The loop, limits, evidence check, analytics, web page | Reach the tools server directly |
 | `gateway` | 8084 | Policy, approvals, kill switch | Trust the model's reasons |
 | `tools-server` | 8082 | Reading telemetry, running actions | Be reachable by the agent |
 | `order-api` | 8080 | Accepts orders, calls payments, publishes to Kafka | |
@@ -147,7 +147,7 @@ sequenceDiagram
   T-->>S: results, sent with the alert
   loop until a diagnosis or a limit
     S->>M: conversation and tool list
-    M-->>S: call search_logs
+    M-->>S: call search_logs, and say why
     S->>G: search_logs
     G->>T: search_logs (read, so it passes)
     T-->>S: result, filed as E3
@@ -172,6 +172,7 @@ sequenceDiagram
 | 5 | [`ModelChoice`](../agent-service/src/main/java/dev/incidentagent/agent/ModelChoice.java) and [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/ModelClient.java) | Free or hosted model, and the only class that talks to it. `ask()` marks what Claude should cache |
 | 6 | [`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/EvidenceCheck.java) | `problems()` returns every reason to reject an answer |
 | 6b | [`Runbook`](../agent-service/src/main/java/dev/incidentagent/agent/Runbook.java), [`FollowUps`](../agent-service/src/main/java/dev/incidentagent/agent/FollowUps.java) and [`Paging`](../agent-service/src/main/java/dev/incidentagent/agent/Paging.java) | Which step comes first, whether a fix helped, and who hears about it |
+| 6c | [`Analytics`](../agent-service/src/main/java/dev/incidentagent/agent/Analytics.java), [`Reports`](../agent-service/src/main/java/dev/incidentagent/agent/Reports.java) and [`static/`](../agent-service/src/main/resources/static) | Numbers over many runs, the evaluation report, and the web page: `app.js` tells the story of one incident |
 | 7 | [`ToolPolicy`](../gateway/src/main/java/dev/incidentagent/gateway/ToolPolicy.java) | `handle()`: read, action or refuse |
 | 8 | [`Approvals`](../gateway/src/main/java/dev/incidentagent/gateway/Approvals.java) | `approve()` and the conditional `UPDATE` in `decide()` |
 | 9 | [`ReadTools`](../tools-server/src/main/java/dev/incidentagent/tools/ReadTools.java) | How raw data becomes short text for a model |
@@ -188,6 +189,8 @@ sequenceDiagram
 - Results are cut to 6,000 characters **before** they are filed as evidence. The model can only quote what it saw.
 - At a limit, the model is told to submit, but **the tool list stays the same**. The list is the start of every request, so
   changing it would make the whole cache useless. Only a model that ignores the message loses the other tools.
+- Every tool form gets a required field `why`. `Investigator` removes it before the tool runs, and stores it as a `THOUGHT`. It is what
+  the model **says** its reason is. That helps a person to follow and to object, but it proves nothing.
 - `Tokens.input` includes the cached tokens. Never add them again.
 - A failed call becomes a result that starts with `ERROR:`. It does not end the run. `UNAVAILABLE:` means that the source
   itself is down: it was asked twice, isn't asked again, and rules out "no fault".
@@ -217,13 +220,30 @@ sequenceDiagram
 
 | Table | One row is | Useful columns |
 | --- | --- | --- |
-| `investigation` | One run | `status`, `diagnosis`, `failure`, `model`, `prompt_version`, `input_tokens` (includes the two cache columns), `cost_usd` |
+| `investigation` | One run | `status`, `diagnosis`, `failure`, `model`, `prompt_version`, `input_tokens` (includes the two cache columns), `cost_usd`, `degraded`, `follow_up`, `score` |
 | `step` | One thing that happened in a run | `seq`, `kind`, `name`, `evidence_id`, `request`, `response`, `latency_ms` |
 | `lesson` | One answer a person checked | `concluded`, `actual`, `correct`, `note` |
 | `approval` | One requested action, or permission to use an outside model | `tool`, `args`, `status`, `decided_by`, `result` |
+| `source_status` | One source, such as Prometheus | `down_since`, `reason`, `checked_at` |
+| `kill_switch` | The only row | `is_on`, `changed_by` |
 | `knowledge_chunk` | One runbook section | `title`, `content` |
 
-`kind` is `MODEL_CALL`, `TOOL_CALL`, `EVIDENCE_CHECK`, `ACTION` or `LESSONS`.
+`kind` is one of these, in the order you usually meet them:
+
+| Kind | Meaning |
+| --- | --- |
+| `SOURCE_CHECK` | Do all sources answer? Always the first step |
+| `EARLIER_ROUNDS`, `KNOWN_INCIDENTS`, `LESSONS` | What the model is told from the past |
+| `RUNBOOK` | A runbook step begins |
+| `TOOL_CALL` | One result, with an evidence ID |
+| `MODEL_CALL` | One reply of the model, with its tokens and time |
+| `THOUGHT` | Why the model makes the next call, in its own words |
+| `EVIDENCE_CHECK` | Code accepted the diagnosis or sent it back |
+| `ACTION`, `PAGE` | A fix or a message was requested |
+| `FOLLOW_UP` | What became of the fix |
+| `RESTARTED` | The service stopped in the middle, and the run began again |
+
+`score` holds the comparison with a known answer, from an evaluation or a practice fault. It is empty for a real incident.
 
 ---
 
@@ -245,10 +265,12 @@ python3 faults/faults.py reset
 1. Run `python3 faults/faults.py inject poison_message`.
 2. Open http://localhost:9090, graph `kafka_consumergroup_lag`, and find the partition that climbs. Or open the consumer group `order-worker` in Kafka UI, http://localhost:8088, after
    `docker compose --profile clients up -d`.
-3. Open http://localhost:8083 and read the steps of the investigation. Which result does the evidence come from?
-4. Enter your name and the token `local-demo`, then approve. Watch the lag.
+3. Open http://localhost:8083 and follow the story of the investigation. Which results are marked as proof, and where
+   exactly are the quotes?
+4. Read the approval before you click: the reason, the proof, what was ruled out and what the fix costs. Would you have agreed?
+   Then enter your name and the token `local-demo`, and approve. Watch the lag.
 
-**Discuss:** the approval page warns about later orders from the same customer. Why?
+**Discuss:** the approval warns about later orders from the same customer. Why?
 
 ### Lab 2: be the agent
 
@@ -275,7 +297,7 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
 1. Run `unset COMPOSE_FILE`. For the free model `qwen3.5:4b`, start Ollama and run `python3 infra/ollama.py`. To use a hosted
    one, run `cp .env.example .env` and set `LLM_API_KEY`. Never commit that file.
 2. Run `docker compose up -d --build`, reset, and inject a development fault such as `slow_consumer`.
-3. Read every step. Did it test a second explanation, or stop at the first one that fitted?
+3. Follow the story and read what the agent says before each check. Did it test a second explanation, or stop at the first one that fitted?
 4. With a hosted model, look at the cached share in the `MODEL_CALL` steps. Why is it lowest in the first one?
 
 ### Lab 5: teach it
@@ -285,6 +307,16 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
    the runbook may begin with another step.
 3. **Discuss:** you just taught it something false. How would you notice, and how would you undo it?
    Correcting the same investigation again replaces the lesson.
+
+### Lab 6: find out how good it is
+
+1. Run `python3 faults/faults.py drill --runs 3`. It breaks something at random, waits for the agent and compares. With a hosted model, keep
+   the page open, because it asks you in every round.
+2. Run `python3 evals/run.py --strategies AGENT --repeat 1` and open **Evaluation report**. Start with **What went wrong**.
+3. Pick one mistake and choose **See how it got there**. At which step did it take the wrong turn?
+4. Change one thing in `config/agent.yml` or `config/runbooks.yml`, restart `agent-service`, run the same evaluation again and compare
+   the two reports. **Discuss:** is the difference larger than one or two cases?
+5. Open **Analytics**. What would you shorten first to lower the cost?
 
 ## 8. How to change things
 
@@ -339,6 +371,18 @@ Be stricter here. An action that is missing from any of these places is refused 
 2. Score the development cases before and after. Change one thing at a time.
 3. Don't describe a specific test case in the prompt. The score would rise and the agent would be no better.
 
+### Change the web page
+
+The page is three scripts and one style sheet without a build step, in [`static/`](../agent-service/src/main/resources/static). Rebuild `agent-service`
+after a change. A new file must be listed in `AgentApplication.apiAccess`, or production settings block it.
+
+**Insert everything as text**, with `el()` or `textContent`, and never as HTML. Logs and Kafka records are written by strangers.
+
+### Add a number to the analytics
+
+Add a query to [`Analytics`](../agent-service/src/main/java/dev/incidentagent/agent/Analytics.java) that starts from `run`, so the period and the choice between live
+and evaluation apply to it. Then show it in `analytics.js`, with a table behind each chart.
+
 ### Add a database column
 
 Put it in [`upgrade.sql`](../infra/postgres/upgrade.sql) with `IF NOT EXISTS`, not in `init.sql`. The first runs at every start, so
@@ -370,7 +414,8 @@ python3 evals/run.py --cases poison_message --repeat 1     # cheap first check
 python3 evals/run.py                                       # development cases, 3 runs each
 ```
 
-Results go to `evals/results`, and every wrong answer is printed with its reason. When you read a table:
+The result is on the page under **Evaluation report**, and as a file in `evals/results`. Choose the earlier run under **Compare with** to see
+which cases became better or worse. When you read it:
 
 - **Look at counts, not only percentages.** Moving one or two cases may be chance. Models answer differently each time.
 - **Read "confidently wrong" first.** A wrong answer that sounds sure costs an on-call person more than no answer.
@@ -380,7 +425,7 @@ Results go to `evals/results`, and every wrong answer is printed with its reason
 
 ## 10. When an investigation goes wrong
 
-Start with the steps on http://localhost:8083, or query them:
+Start with the story on http://localhost:8083. **Every step in full** at its end has the raw requests and answers. Or query them:
 
 ```
 docker compose exec postgres psql -U demo -d demo -c \
@@ -399,6 +444,10 @@ docker compose exec postgres psql -U demo -d demo -c \
 | Everything is slow while the model works | It runs on the CPU | `ollama ps` shows CPU or GPU. Choose a smaller model or a hosted one |
 | Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |
 | `agent-service` keeps restarting with "Set LLM_..." | A setting is missing or the key isn't recognised | The message names the setting. `docker compose logs agent-service` |
+| `REFUSED` with "nothing may leave this machine" | `outside: never` in `config/gateway.yml` | Use a model inside, or change it to `ask` |
+| The agent never says why | The model ignores required fields | Often a weak model. The investigation still works |
+| `inject random` says something is wrong already | The last fault is still there | `python3 faults/faults.py reset` |
+| No evaluation report | The runs are older than this feature | Run the evaluation again |
 | `WAITING_FOR_PERMISSION` | A hosted model, and nobody has agreed yet | Decide on the web page. After 10 minutes it counts as no |
 | `DECLINED` for a hosted model | Someone said no, or nobody answered | Reset and inject again |
 | The cost shows as unknown | No price is built in for this model | Set `LLM_PRICES` in `.env`, then `docker compose up -d agent-service` |
@@ -432,6 +481,7 @@ docker compose exec postgres psql -U demo -d demo -c \
 ./gradlew build                                   # compile and test all Java
 cd evals && python3 -m unittest test_evals        # scoring and catalogue
 python3 evals/end_to_end.py                       # from the main folder, with the stand-in stack running
+python3 evals/check_drill.py                      # same stack: practice faults, analytics and the evaluation report
 python3 evals/check_resilience.py                 # same stack: dead workers, budget, restarts, bad settings
 ```
 
@@ -445,10 +495,11 @@ python3 evals/check_resilience.py                 # same stack: dead workers, bu
 - [ ] Does it make any call outside this machine? Then a person must be asked first.
 - [ ] Can this change let the model cause an action without a person?
 - [ ] Does text from logs, records or changes stay data, in the prompt and on the web page?
+- [ ] Is every text from outside inserted with `textContent` and never as HTML?
 - [ ] Do the baselines get the same new information as the agent?
 - [ ] Do recordings need to be made again?
 - [ ] Is the start of the request still the same on every call?
-- [ ] Did the prompt change, and `VERSION` with it?
+- [ ] If the prompt or a limit changed: is there an evaluation report from before and after?
 - [ ] Is every failure visible to someone, instead of swallowed?
 
 ## 12. Known gaps and good first tasks
@@ -458,7 +509,6 @@ python3 evals/check_resilience.py                 # same stack: dead workers, bu
 | Run the development cases with a capable model | There are no accuracy numbers yet | Small |
 | Compare real token counts with the estimates in [Tokens and cost](cost.md) | No hosted model has been measured | Small |
 | Use a stronger model only when the first one is unsure | Cheaper than using it always. Needs accuracy numbers first | Medium |
-| Show a warning when an approval stays `APPROVED` for minutes | The process may have died during the action | Small |
 | Test vector search with a real embedding model | It has only run in keyword mode | Medium |
 | Serve one recording per investigation | Cases could then run in parallel | Medium |
 | Replace the shared approver token with user accounts | Needed for anything beyond a local demo | Large |

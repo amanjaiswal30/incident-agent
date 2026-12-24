@@ -1,5 +1,6 @@
 package dev.incidentagent.agent;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import dev.incidentagent.agent.FollowUps.State;
 import dev.incidentagent.agent.Investigator.Outcome;
 import java.math.BigDecimal;
@@ -8,6 +9,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.dao.DuplicateKeyException;
@@ -51,8 +53,17 @@ class InvestigationStore {
             UUID incident, int round) {
     }
 
-    /** @param confidentlyWrong wrong, with high confidence */
-    record Score(@com.fasterxml.jackson.annotation.JsonProperty("case") String name, boolean correct, boolean confidentlyWrong) {
+    /**
+     * All but the first three are only known to evals/run.py.
+     *
+     * @param confidentlyWrong wrong, with high confidence
+     * @param control          a case where naming a fault is wrong
+     * @param expected         the known answer
+     * @param why              what went wrong
+     * @param report           the evaluation this run belongs to: its ID and settings
+     */
+    record Score(@JsonProperty("case") String name, boolean correct, boolean confidentlyWrong, Boolean evidenceComplete,
+            Boolean control, Map<String, Object> expected, String why, Map<String, Object> report) {
     }
 
     record Waiting(UUID id, Instant createdAt) {

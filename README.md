@@ -59,7 +59,15 @@ python3 faults/faults.py answer            # when the agent is done: what was br
 python3 faults/faults.py drill --runs 5    # the same five times in a row, with a count
 ```
 
-The **Analytics** page adds up the results, with cost, time, tokens and the tools that were used.
+## The page
+
+Everything is on http://localhost:8083:
+
+| Tab | Shows |
+| --- | --- |
+| **Incidents** | One investigation as a story while it happens: what the agent looked at, why, what it found, and which result became proof. Approvals carry the reason, the proof, what was ruled out and what the fix will do |
+| **Analytics** | Cost, time, tokens for each model call, the tools that were used, and how often the cause was right |
+| **Evaluation report** | One run of `evals/run.py` in detail: every case, every mistake with its reason, and a comparison with an earlier run |
 
 **The free model shows how the agent works, not how good it can be.** In one quick check on 4 cases it found the right
 cause in 1, and took about 7 minutes per investigation on a 2-core machine.
@@ -93,8 +101,8 @@ anything longer. An investigation is longer, so the agent would lose its rules a
 | Mistral, DeepSeek | none | `LLM_PROVIDER` and `LLM_MODEL` |
 | Anything else that accepts OpenAI's format | none | `LLM_BASE_URL` and `LLM_MODEL` |
 
-`LLM_MODEL` overrides any default. Set `LLM_PRICES` with it to see what each investigation costs. The model must be able to call tools. Ollama is then not used. CI tests all three API formats with a stand-in; no hosted provider has been tried
-with a real key yet.
+`LLM_MODEL` overrides any default. Set `LLM_PRICES` with it to see what each investigation costs. The model must be able to call tools. Ollama is then not used. CI tests all three API formats with a stand-in; only OpenAI
+has been tried with a real key so far.
 
 **Only want to see the parts work?** `docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build` uses a scripted
 stand-in that only knows this one fault.
@@ -109,7 +117,7 @@ docker compose --profile clients up -d
 
 | What | Where | Look at |
 | --- | --- | --- |
-| The agent | http://localhost:8083 | Investigations, approvals and pages |
+| The agent | http://localhost:8083 | Incidents, analytics and evaluation reports |
 | Kafka | http://localhost:8088 | Topic `orders`, consumer group `order-worker`, and `orders.dlq` after a skip |
 | Postgres | http://localhost:8086 | Tables `orders`, `investigation`, `step` and `approval` |
 | Redis | http://localhost:8087 | Customer profiles |
@@ -135,12 +143,14 @@ The Kafka, Postgres and Redis clients can only read. They need no login, so they
 2. The agent follows the runbook for that alert step by step. If people confirmed a cause for this alert before, the step for
    that cause runs first. The model reads each result and can look closer with other tools.
 3. It submits a diagnosis that quotes its evidence. Code checks that each quote exists in a real tool result.
+   The page shows each of these steps as it happens, with the reason the model gave for it.
 4. If it proposes an action, the gateway holds it until a person approves that exact action. Then the agent checks whether
    the alert really cleared. If not, it tries again, knows what was tried, and asks again.
 5. If the cause belongs to another team, it asks to page that team, with the evidence.
 
 **Nothing leaves your machine without asking.** The free model runs locally. With a hosted model, each investigation waits
-until you allow it, because its logs, metrics and messages are sent to the provider.
+until you allow it, because its logs, metrics and messages are sent to the provider. With `outside: never` in
+[`config/gateway.yml`](config/gateway.yml), nothing leaves at all, whatever anyone approves.
 
 **You tune it without changing code.** Limits, budget, metrics, first checks and the description of the system are in
 [`config/`](config). A changed file takes a restart, not a build. See [Configuration](docs/configuration.md).
@@ -181,13 +191,14 @@ If `SCRIPT` wins, an agent isn't worth its cost here. That would be a result too
 
 ```
 docker compose up -d --build agent-service gateway tools-server
+python3 evals/run.py --strategies AGENT --repeat 1  # a first number: 14 cases, once each
 python3 evals/run.py                              # 14 development cases, 3 runs each
 python3 evals/run.py --no-knowledge               # does runbook search help?
 python3 evals/run.py --no-runbook                 # do the runbooks help?
 python3 evals/run.py --split heldout              # 10 held-out cases: once, when the prompts are final
 ```
 
-[docs/evaluation.md](docs/evaluation.md) covers the metrics, the rules for the held-out set and how to record cases.
+The result appears on the page under **Evaluation report** and fills in while it runs. [docs/evaluation.md](docs/evaluation.md) covers the metrics, the rules for the held-out set and how to record cases.
 
 ## Layout
 
@@ -195,10 +206,10 @@ python3 evals/run.py --split heldout              # 10 held-out cases: once, whe
 | --- | --- |
 | `config` | Settings: limits, budget, metrics, redaction and the description of the system |
 | `demo-system` | The services that break: `order-api`, `order-worker`, a payment stub and a load generator |
-| `faults` | How to cause each fault, and its known answer |
+| `faults` | How to cause each fault, its known answer, and practice with random ones |
 | `tools-server` | MCP server with seven read-only tools for the model, and four actions |
 | `gateway` | MCP proxy with policy, approvals and a kill switch |
-| `agent-service` | The investigation loop, evidence check, API and web page |
+| `agent-service` | The investigation loop, evidence check, analytics, reports, API and web page |
 | `evals` | Recorded cases, runner, scoring and the end-to-end test |
 | `knowledge` | Runbooks for the search tool |
 

@@ -30,15 +30,27 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 ## Rules
 
 1. Tune prompts on the development cases only.
-2. Change `Prompts.VERSION` with every prompt change. It is stored with each run.
+2. The version changes by itself with every prompt or setting that matters, and is stored with each run.
 3. Run the held-out cases once, when the prompts are final, and publish that number whatever it is.
 4. After changing prompts because of a held-out result, those cases are development cases. Record new ones.
 
 ## Did a cost change hurt accuracy?
 
-Score the development cases before and after, with the same model. Compare **Root cause correct** first and **Cost per correct answer**
+Score the development cases before and after, with the same model, and choose the first run under **Compare with** in the report. Compare **Root cause correct** first and **Cost per correct answer**
 second. Results from different prompt versions are different experiments. The version ends in a
 checksum of the settings in `config/agent.yml` that influence a result, so changing a limit changes it too.
+
+## Read the report
+
+`evals/run.py` prints a table and saves it under `evals/results/`. The same result is on http://localhost:8083 under **Evaluation report**, with
+more detail, and it fills in while the evaluation runs:
+
+1. **The result**, and how much one single case changes it.
+2. **Compared with an earlier report:** which cases became better or worse. This is the answer to "did my change help?".
+3. **What went wrong:** the right answer, what the agent said and why, with a link to the whole investigation.
+4. **Every case**, with each run.
+
+**Print or save as PDF** makes a copy to share. Read the mistakes before the percentage. They show what to improve.
 
 ## Practice faults and evaluations
 

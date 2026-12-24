@@ -26,9 +26,9 @@ flowchart TD
 | Step | Asks? |
 | --- | --- |
 | Reading logs, metrics, records or the database | No. Nothing changes |
-| Every action, each time, in every round | **Yes** |
+| Every action, each time, in every round | **Yes**, with the reason, the proof, what was ruled out and what the action costs |
 | Paging a team | **Yes**, unless [`teams.yml`](../config/teams.yml) says `approval: false` for that team |
-| Sending data to a hosted model | **Yes**, once per round |
+| Sending data to a hosted model | **Yes**, once per round. Never possible with `outside: never` in `config/gateway.yml` |
 
 ## Runbooks
 
@@ -65,9 +65,9 @@ The runbooks in [`knowledge/`](../knowledge) are different: general advice the m
 | Change history | `list_changes` | Recent deploys and settings |
 | Runbook articles | `search_knowledge` | General advice, never evidence |
 
-The web page shows them for each investigation under **What was checked**: the source, the question, why it was asked and the start of the
-answer. It fills in while the investigation runs, and it names the sources that were not looked at. The same list is at
-`GET /api/investigations/{id}/checks`. **Steps** below it has every full answer.
+The web page tells each investigation as a story while it runs: the runbook question, what the agent looked at, what it found, and why the model
+wants to look further. Results that the diagnosis quotes are marked as proof, with the quoted lines highlighted. **Every step in full** at the end has
+the raw requests and answers. `GET /api/investigations/{id}/checks` returns the list of checks, with the sources that were not looked at.
 
 ## When something doesn't answer
 

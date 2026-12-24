@@ -143,7 +143,11 @@ def main() -> int:
         if args.check:
             return check(names)
         teams = stack.request("GET", f"{stack.AGENT}/api/teams")
+        report = {"id": datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"), "planned": len(names) * len(args.strategies) * args.repeat,
+                  "split": "selected" if args.cases else args.split, "repeat": args.repeat, "runbook": not args.no_runbook,
+                  "knowledge": not args.no_knowledge, "lessons": args.lessons}
         person = ask_to_send(len(names) * len(args.strategies) * args.repeat, args.allow_outside)
+        print(f"The report fills in while this runs: {stack.AGENT}, Evaluation report", flush=True)
         for name in names:
             case = load(name)
             # One case at a time, because the tools server serves one recording at a time.
@@ -163,10 +167,13 @@ def main() -> int:
                              "toolCalls": run["toolCalls"], "tokens": run["inputTokens"] + run["outputTokens"],
                              "inputTokens": run["inputTokens"], "cachedTokens": run["cacheReadTokens"], "cost": run["costUsd"],
                              "seconds": seconds(run), "id": run_id})
-                stack.request("PUT", f"{stack.AGENT}/api/investigations/{run_id}/score",
-                              {"case": name, "correct": rows[-1]["correct"], "confidentlyWrong": rows[-1]["confidentlyWrong"]})
                 if not rows[-1]["correct"]:
                     rows[-1]["why"] = explain(run)
+                stack.request("PUT", f"{stack.AGENT}/api/investigations/{run_id}/score",
+                              {**{k: rows[-1].get(k) for k in ("case", "correct", "confidentlyWrong", "evidenceComplete", "why")},
+                               "control": name.startswith("control_"), "report": report,
+                               "expected": {k: case["label"][k] for k in ("status", "faultType", "components")}})
+                if not rows[-1]["correct"]:
                     if args.learn and case["label"]["status"] != "INSUFFICIENT_EVIDENCE":
                         teach(run_id, case["label"])
                     print(f"  {name} {strategy} wrong: {rows[-1]['why']}"[:900], flush=True)
