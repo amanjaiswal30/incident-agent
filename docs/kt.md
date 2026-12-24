@@ -397,6 +397,7 @@ docker compose exec postgres psql -U demo -d demo -c \
 | What you see | Likely cause | What to do |
 | --- | --- | --- |
 | It takes many minutes | The free model on a CPU | Normal. Give Docker more CPUs, use a machine with a GPU, or set a key |
+| An investigation blames an earlier fault | Its errors are still in the logs of the last minutes | `python3 faults/faults.py reset` between faults. It also empties the logs |
 | `faults.py reset` keeps waiting | It prints what it waits for every 10 seconds | `python3 faults/faults.py status`, then `docker compose ps -a` |
 | `agent-service` doesn't start at first | It waits for the model download | `docker compose logs -f ollama` |
 | Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |

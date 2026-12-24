@@ -169,6 +169,7 @@ def main() -> int:
     check_budget()
     check_stuck_action()
     check_metrics()
+    stack.clear_logs()
     check_prometheus_down()
     check_tools_server_down()
     check_config_file()

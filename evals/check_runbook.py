@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Checks runbook steps, further rounds and paging on the live system. Needs the stack with infra/compose.fake-model.yml.
-
-Run it at least 10 minutes after any other fault: the stand-in model takes old error lines for new ones.
-"""
+"""Checks runbook steps, further rounds and paging on the live system. Needs the stack with infra/compose.fake-model.yml."""
 import json
 import os
 import sys

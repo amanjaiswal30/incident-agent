@@ -198,6 +198,11 @@ def worker_error() -> str:
     return ""
 
 
+def clear_logs() -> None:
+    """Error lines of an earlier fault would look like a part of the next one. payments runs as root, so it may."""
+    compose("exec", "-T", "payments", "sh", "-c", 'for f in /runtime/logs/*.jsonl; do : > "$f"; done')
+
+
 def reset() -> None:
     """Undoes every fault, whichever one was active."""
     say("Checking that the services are up")
@@ -219,5 +224,6 @@ def reset() -> None:
     compose("stop", "order-worker")
     try:
         wait_for("Kafka to accept the reset", skip_backlog, 120)
+        clear_logs()
     finally:
         compose("start", "order-worker")
