@@ -87,10 +87,12 @@ stand-in that only knows this one fault.
 ```
 
 1. An alert that names only a symptom starts an investigation.
-2. The agent runs three checks that nearly every incident needs: error logs, consumer group and recent changes. The model
-   then forms hypotheses and chooses what else to read: logs, metrics, records, database, runbooks.
+2. The agent follows the runbook for that alert step by step. If people confirmed a cause for this alert before, the step for
+   that cause runs first. The model reads each result and can look closer with other tools.
 3. It submits a diagnosis that quotes its evidence. Code checks that each quote exists in a real tool result.
-4. If it proposes an action, the gateway holds it until a person approves that exact action.
+4. If it proposes an action, the gateway holds it until a person approves that exact action. Then the agent checks whether
+   the alert really cleared. If not, it tries again, knows what was tried, and asks again.
+5. If the cause belongs to another team, it asks to page that team, with the evidence.
 
 **Nothing leaves your machine without asking.** The free model runs locally. With a hosted model, each investigation waits
 until you allow it, because its logs, metrics and messages are sent to the provider.
@@ -114,6 +116,7 @@ It may also answer "no fault" or "not enough evidence", and the evaluation rewar
 | [Technical page](docs/index.html) | The full technical reference. GitHub shows its source; open it in a browser, or publish it with GitHub Pages |
 | [Design](docs/design.md) | Decisions, trade-offs and known limits |
 | [Tokens and cost](docs/cost.md) | Where the tokens go, what reduces them, and what was left out |
+| [Runbooks and paging](docs/runbooks.md) | How an investigation proceeds, checking fixes, and who is paged |
 | [Configuration](docs/configuration.md) | Every setting, and how to use the agent on another system |
 | [Production](docs/production.md) | Secure settings, monitoring and what happens when something stops |
 | [Code review](docs/review.md) | What was found, what was fixed and what is still open |
@@ -125,7 +128,7 @@ The agent is compared with two simpler systems that use the same model, output f
 
 | System | How it gathers evidence |
 | --- | --- |
-| `AGENT` | Three fixed checks, then the model chooses each tool call |
+| `AGENT` | Follows the runbook, and the model decides when to look closer or stop |
 | `SCRIPT` | The same 25 or so tool calls every time, then one conclusion |
 | `SINGLE_PROMPT` | Five fixed results, then one conclusion |
 
@@ -135,6 +138,7 @@ If `SCRIPT` wins, an agent isn't worth its cost here. That would be a result too
 docker compose up -d --build agent-service gateway tools-server
 python3 evals/run.py                              # 14 development cases, 3 runs each
 python3 evals/run.py --no-knowledge               # does runbook search help?
+python3 evals/run.py --no-runbook                 # do the runbooks help?
 python3 evals/run.py --split heldout              # 10 held-out cases: once, when the prompts are final
 ```
 
@@ -147,7 +151,7 @@ python3 evals/run.py --split heldout              # 10 held-out cases: once, whe
 | `config` | Settings: limits, budget, metrics, redaction and the description of the system |
 | `demo-system` | The services that break: `order-api`, `order-worker`, a payment stub and a load generator |
 | `faults` | How to cause each fault, and its known answer |
-| `tools-server` | MCP server with seven read-only tools and three actions |
+| `tools-server` | MCP server with seven read-only tools for the model, and four actions |
 | `gateway` | MCP proxy with policy, approvals and a kill switch |
 | `agent-service` | The investigation loop, evidence check, API and web page |
 | `evals` | Recorded cases, runner, scoring and the end-to-end test |

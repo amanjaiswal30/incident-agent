@@ -121,10 +121,11 @@ python3 faults/faults.py inject poison_message</pre>
 <li><b>A record that can't be parsed reaches the <code>orders</code> topic</b><span><code>order-worker</code> retries it every second, forever. Its partition stops. The other two keep moving, because each partition has its own thread.</span></li>
 <li><b>Lag passes 50 for 20 seconds and <code>ConsumerLagHigh</code> fires</b><span>The alert says orders are waiting. It doesn't name a partition or a cause.</span></li>
 <li><b>Alertmanager calls <code>POST /api/alerts</code></b><span>A unique index allows one running investigation per alert, so a repeated webhook starts nothing.</span></li>
-<li><b>The agent runs three first checks, then the model investigates</b><span>Here the first checks already show it: <code>search_logs</code> has one offset failing over and over, and <code>get_consumer_group</code> has a committed offset that hasn't moved.</span></li>
+<li><b>The agent runs the first step of the runbook, and the model reads it</b><span>Here the first step already shows it: <code>search_logs</code> has one offset failing over and over, and <code>get_consumer_group</code> has a committed offset that hasn't moved.</span></li>
 <li><b>It submits a diagnosis, and code checks it</b><span>Each quote must appear in the result it cites, and the partition and offset in the proposed action must have been seen in a result.</span></li>
 <li><b>The gateway stores <code>skip_to_dlq</code> as a pending approval</b><span>Nothing has changed yet. The partition is still blocked.</span></li>
 <li><b>A person approves</b><span>On its next retry the worker copies the record to <code>orders.dlq</code> and returns normally, which commits the offset. The lag drains.</span></li>
+<li><b>The agent checks that it helped</b><span>It watches the alert. Clear for 30 seconds means resolved. Still firing after 3 minutes starts a new round that knows what was tried and asks again.</span></li>
 </ol>
 </div></section>
 
@@ -132,13 +133,13 @@ python3 faults/faults.py inject poison_message</pre>
 <h2>The loop is hand-written, because the framework's loop hides what matters</h2>
 <p>Spring AI is used only to send messages to the model. <code>Investigator.java</code> decides what runs, what is recorded and when to stop.</p>
 <div class="two"><div>
-<p>First the agent reads the error logs, the consumer group and recent changes, and sends them with the alert.</p>
+<p>First the agent runs one step of the runbook and sends its results with the alert: step 1, or the step for the cause that people confirmed most often.</p>
 <h3>Each turn</h3>
 <ol><li>Check the limits.</li><li>Ask the model, offering the read tools and <code>submit_diagnosis</code>.</li><li>Run each requested tool through the gateway and file the result as <code>E1</code>, <code>E2</code> and so on.</li><li>Send the results back, each cut to 6,000 characters with a note of how much is missing.</li><li>On <code>submit_diagnosis</code>, check it. A rejected answer gets one retry. Then the run ends as not enough evidence.</li></ol>
 </div><div>
 <h3>Limits for one investigation</h3>
 <div class="scroll"><table><tbody>
-<tr><td>Tool calls</td><td>12</td></tr><tr><td>Tokens</td><td>120,000</td></tr><tr><td>Time</td><td>2 minutes, or 15 with the local model</td></tr><tr><td>Turns</td><td>17</td></tr><tr><td>Rejected answers</td><td>1, then stop</td></tr></tbody></table></div>
+<tr><td>Tool calls</td><td>15</td></tr><tr><td>Tokens</td><td>120,000</td></tr><tr><td>Time</td><td>2 minutes, or 15 with the local model</td></tr><tr><td>Turns</td><td>20</td></tr><tr><td>Rejected answers</td><td>1, then stop</td></tr></tbody></table></div>
 <p>At the call, token or time limit the model is told to submit, and no other tool runs. If it doesn't, it gets one more turn with nothing else to choose. A limit is checked between calls, so one slow reply can run past the time.</p>
 </div></div>
 <h3>The diagnosis is a fixed form</h3>
@@ -155,6 +156,10 @@ python3 faults/faults.py inject poison_message</pre>
 <h3>What the evidence check proves</h3>
 <ul><li>Every cited ID exists, and every quote appears in that result as the model saw it. Spacing is ignored.</li><li>Runbook text doesn't count as evidence.</li><li>An action targets a partition, offset or change that some result showed.</li></ul>
 <p class="note">It proves that quotes are real. It can't prove that they support the conclusion. Only the evaluation measures that.</p>
+<h3>Runbooks</h3>
+<p>Each alert has a runbook in <code>config/runbooks.yml</code>. Code runs the checks of a step, so none is forgotten, and the model decides what they mean. It can't give up while steps are left, and it can't repeat an action that didn't help. <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/runbooks.md">How an incident proceeds</a></p>
+<h3>Paging the owner of the cause</h3>
+<p><code>config/teams.yml</code> says who owns which component. If the cause belongs to another team, the agent asks to page them, with the evidence. Code chooses the team, never the model. One incident pages a team once, and a person approves it unless the file exempts that team.</p>
 <h3>Learning from mistakes</h3>
 <p>On the web page, a person can say what the real cause was. If the agent was wrong, the mistake is stored, and later investigations of the same alert see the most frequent ones. Only people can add lessons, because a model that learned from its own guesses would repeat them. Lessons are advice and can't be quoted as evidence. Whether they raise the score has not been measured yet.</p>
 <h3>When something goes wrong</h3>
@@ -164,18 +169,18 @@ python3 faults/faults.py inject poison_message</pre>
 <section class="band" id="cost"><div class="in">
 <h2>Most of the bill is the same text, sent again and again</h2>
 <p>A model remembers nothing between calls, so each one repeats the instructions, the tool list and every earlier result. Four things keep that cheap.</p>
-<ul><li><b>Prompt caching.</b> Providers charge less for the start of a request they have just seen. OpenAI and Gemini do this by themselves. Claude does it only for marked parts, so the agent marks them.</li><li><b>A start that never changes.</b> The tool list stays the same even at a limit, because one change there loses the whole cache.</li><li><b>Three first checks in one step.</b> That saves three model calls.</li><li><b>Short results.</b> Similar log lines and identical idle database sessions are merged and counted.</li></ul>
+<ul><li><b>Prompt caching.</b> Providers charge less for the start of a request they have just seen. OpenAI and Gemini do this by themselves. Claude does it only for marked parts, so the agent marks them.</li><li><b>A start that never changes.</b> The tool list stays the same even at a limit, because one change there loses the whole cache.</li><li><b>Whole steps at once.</b> The checks of a runbook step need no model call each.</li><li><b>Short results.</b> Similar log lines and identical idle database sessions are merged and counted.</li></ul>
 <div class="scroll"><table class="stack"><thead><tr><th>Estimate</th><th>Input tokens per investigation</th><th>1,000 investigations, at $0.10 / $0.50 per million</th></tr></thead><tbody>
 <tr><td>Before, no caching</td><td>18,400</td><td>$2.20</td></tr>
 <tr><td>Before, with caching</td><td>18,400</td><td>$0.94</td></tr>
 <tr><td>Now, with caching</td><td>10,600</td><td>$0.72</td></tr></tbody></table></div>
-<p class="note">Estimated by replaying the 24 recordings, not taken from a bill. The effect on accuracy hasn't been measured yet.</p>
+<p class="note">Estimated by replaying the 24 recordings before runbooks were added, not taken from a bill. The effect on accuracy hasn't been measured yet.</p>
 <h3>Why the history isn't summarized</h3>
-<p>Summaries, or context compaction, pay off in long conversations. Investigations stop at 12 tool calls. In the same estimate a summary made each one about 20% more expensive: it needs an extra call, breaks the cache, and loses the exact text that the diagnosis has to quote. The full reasoning is in <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/cost.md"><code>docs/cost.md</code></a>.</p>
+<p>Summaries, or context compaction, pay off in long conversations. Investigations stop at 15 tool calls. In the same estimate a summary made each one about 20% more expensive: it needs an extra call, breaks the cache, and loses the exact text that the diagnosis has to quote. The full reasoning is in <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/cost.md"><code>docs/cost.md</code></a>.</p>
 </div></section>
 
 <section class="band alt" id="tools"><div class="in">
-<h2>Seven tools read, three can change something</h2>
+<h2>Seven tools read, four act</h2>
 <p>They are served over MCP, the Model Context Protocol, using streamable HTTP. Each returns short plain text, and says so when there is nothing to show.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>Type</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>search_logs</code></td><td>Read</td><td>Filters by service, level, text and time. Lines that differ only in numbers or IDs appear once with a count, which saves tokens.</td></tr>
@@ -188,6 +193,7 @@ python3 faults/faults.py inject poison_message</pre>
 <tr><td><code>skip_to_dlq</code></td><td>Action</td><td>Moves past one failing record after copying it to the dead-letter topic.</td></tr>
 <tr><td><code>restart_service</code></td><td>Action</td><td>Restarts <code>order-api</code> or <code>order-worker</code>.</td></tr>
 <tr><td><code>rollback_change</code></td><td>Action</td><td>Undoes one recorded settings change and restarts that service.</td></tr>
+<tr><td><code>page_team</code></td><td>Action</td><td>Sends a page to one team. Called by code, never offered to the model.</td></tr>
 </tbody></table></div>
 <h3>One interface, two sources</h3>
 <p><code>LiveTelemetry</code> reads Kafka, Prometheus, Postgres and log files. <code>SnapshotTelemetry</code> reads a saved case. All filtering and formatting sits above that interface.</p>
@@ -270,7 +276,7 @@ python3 faults/faults.py inject poison_message</pre>
 <section class="band alt" id="eval"><div class="in">
 <h2>The agent has to beat a fixed script to be worth having</h2>
 <p>All three systems use the same model, answer form and evidence check. Only the way they gather evidence differs.</p>
-<div class="nums"><div><b>≤ 12</b>calls by the agent: 3 fixed, the rest its own choice</div><div><b>~25</b>calls the script always makes</div><div><b>5</b>results in the single prompt</div></div>
+<div class="nums"><div><b>≤ 15</b>calls by the agent: runbook steps and its own choices</div><div><b>~25</b>calls the script always makes</div><div><b>5</b>results in the single prompt</div></div>
 <p class="note"><strong>No accuracy results yet.</strong> The cases and scoring are complete, but no full run with a capable model has been done. The numbers will be published here whatever they show.</p>
 <h3>How a run is scored</h3>
 <p>Plain comparisons in code. No second model acts as judge.</p>
@@ -279,6 +285,7 @@ python3 faults/faults.py inject poison_message</pre>
 <tr><td>Controls correct</td><td>The right status when there is no fault, or not enough evidence</td></tr>
 <tr><td>Confidently wrong</td><td>Wrong with high confidence, the costliest mistake for a person on call</td></tr>
 <tr><td>Correct with complete evidence</td><td>Correct, and it quotes the evidence listed in the label</td></tr>
+<tr><td>Right team</td><td>The team that would be paged owns the cause</td></tr>
 <tr><td>Failed runs</td><td>Crashed runs count as wrong and are never dropped</td></tr>
 <tr><td>Cost per correct answer</td><td>The cost of all runs, wrong ones included, divided by the correct ones</td></tr></tbody></table></div>
 <h3>Rules that keep the score honest</h3>

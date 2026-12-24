@@ -19,6 +19,8 @@ Run `python3 faults/faults.py list` to see them. Each case has the alert, the la
 | Confidently wrong | Wrong with `HIGH` confidence. The costliest kind of mistake |
 | Correct with complete evidence | Correct, and quotes the evidence listed in the label |
 | Failed runs | The run crashed. Counted as wrong, never dropped |
+| Right team | The team that would be paged owns the cause. Paging nobody is right if the on-call team owns it |
+| Wrong team paged | Another team would have been woken for nothing |
 | Input from the cache | Share of the input tokens charged at the lower price |
 | Mean cost | Average per run. "unknown" if any run has no known price; see [Tokens and cost](cost.md) |
 | Cost per correct answer | The cost of all runs, wrong ones included, divided by the correct ones |
@@ -37,6 +39,11 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 Score the development cases before and after, with the same model. Compare **Root cause correct** first and **Cost per correct answer**
 second. Results from different prompt versions are different experiments. The version ends in a
 checksum of the settings in `config/agent.yml` that influence a result, so changing a limit changes it too.
+
+## Do the runbooks help?
+
+Run the development cases with and without `--no-runbook`. The runbooks were written by the author of the faults, so expect a larger effect
+here than in real life. Never change a runbook because of a held-out case.
 
 ## Do lessons help?
 
