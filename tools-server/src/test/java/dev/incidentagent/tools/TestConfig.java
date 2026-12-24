@@ -5,6 +5,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import org.springframework.boot.context.properties.bind.BindHandler;
 import org.springframework.boot.context.properties.bind.Bindable;
 import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.boot.context.properties.bind.handler.NoUnboundElementsBindHandler;
@@ -25,7 +26,7 @@ final class TestConfig {
             var fixed = new MapPropertySource("fixed", Map.of("tools.kafka.bootstrap-servers", "unused",
                     "tools.prometheus.url", "unused", "tools.runtime-dir", runtimeDir.toString(), "tools.knowledge-dir", "unused",
                     "tools.management-urls.order-worker", "http://order-worker:9100"));
-            return new Binder(ConfigurationPropertySources.from(List.of(file, fixed))).bind("tools", Bindable.of(ToolsProperties.class), new NoUnboundElementsBindHandler()).get();
+            return new Binder(ConfigurationPropertySources.from(List.of(file, fixed))).bind("tools", Bindable.of(ToolsProperties.class), new NoUnboundElementsBindHandler(BindHandler.DEFAULT, source -> true)).get();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

@@ -5,6 +5,7 @@ import java.io.UncheckedIOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.boot.context.properties.bind.BindHandler;
 import org.springframework.boot.context.properties.bind.Bindable;
 import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.boot.context.properties.bind.handler.NoUnboundElementsBindHandler;
@@ -28,7 +29,7 @@ final class TestConfig {
             values.putAll(changes);
             var sources = ConfigurationPropertySources.from(List.of(new MapPropertySource("test", values), file));
             return new Binder(sources, null, ApplicationConversionService.getSharedInstance())
-                    .bind("agent", Bindable.of(AgentProperties.class), new NoUnboundElementsBindHandler()).get();
+                    .bind("agent", Bindable.of(AgentProperties.class), new NoUnboundElementsBindHandler(BindHandler.DEFAULT, source -> true)).get();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
