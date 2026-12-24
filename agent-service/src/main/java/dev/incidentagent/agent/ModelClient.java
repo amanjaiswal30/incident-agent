@@ -43,7 +43,7 @@ class ModelClient {
         }
         // OpenAI and Gemini cache by themselves. Claude does it only when asked, and only up to the marked places:
         // the tools, the system prompt, the opening message and the latest tool result.
-        if (options instanceof AnthropicChatOptions.Builder<?> claude) {
+        if (options instanceof AnthropicChatOptions.Builder claude) {
             claude.cacheOptions(AnthropicCacheOptions.builder().strategy(AnthropicCacheStrategy.CONVERSATION_HISTORY)
                     .cacheToolResults(true).build());
         }
