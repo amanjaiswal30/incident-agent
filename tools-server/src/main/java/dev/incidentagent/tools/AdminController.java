@@ -9,6 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,7 +19,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** For the fault scripts and the evaluation runner. The agent has no network route to this server. */
+/** For the fault scripts and the evaluation runner. Off in production. */
+@ConditionalOnProperty(name = "tools.admin-enabled", havingValue = "true")
 @RestController
 @RequestMapping("/admin")
 class AdminController {
@@ -31,11 +33,13 @@ class AdminController {
     private final TelemetrySwitch telemetry;
     private final ChangeLog changeLog;
     private final ServiceControl control;
+    private final MetricCatalog catalog;
 
-    AdminController(TelemetrySwitch telemetry, ChangeLog changeLog, ServiceControl control) {
+    AdminController(TelemetrySwitch telemetry, ChangeLog changeLog, ServiceControl control, MetricCatalog catalog) {
         this.telemetry = telemetry;
         this.changeLog = changeLog;
         this.control = control;
+        this.catalog = catalog;
     }
 
     /** With a setting: apply it and restart the service. Without one: only record that something happened. */
@@ -64,7 +68,7 @@ class AdminController {
                 logs.addAll(lines.subList(Math.max(0, lines.size() - LOG_LINES_PER_SERVICE), lines.size())));
         logs.sort(java.util.Comparator.comparing(LogLine::time));
         var metrics = new LinkedHashMap<String, List<Telemetry.Series>>();
-        MetricCatalog.all().forEach(metric -> metrics.put(metric.name(), live.metric(metric, since)));
+        catalog.all().forEach(metric -> metrics.put(metric.name(), live.metric(metric, since)));
         var group = live.consumerGroup();
         var records = new ArrayList<Telemetry.TopicRecord>();
         for (var p : group.partitions()) {

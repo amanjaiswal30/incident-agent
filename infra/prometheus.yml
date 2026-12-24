@@ -19,3 +19,6 @@ scrape_configs:
     static_configs: [{ targets: ["kafka-exporter:9308"] }]
   - job_name: redis
     static_configs: [{ targets: ["redis-exporter:9121"] }]
+  - job_name: agent
+    metrics_path: /actuator/prometheus
+    static_configs: [{ targets: ["agent-service:9100", "gateway:9100", "tools-server:9100"] }]

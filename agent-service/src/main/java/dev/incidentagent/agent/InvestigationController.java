@@ -1,11 +1,15 @@
 package dev.incidentagent.agent;
 
+import dev.incidentagent.agent.InvestigationService.QueueFullException;
 import dev.incidentagent.agent.InvestigationStore.Investigation;
+import dev.incidentagent.agent.InvestigationStore.Options;
 import dev.incidentagent.agent.InvestigationStore.Step;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -45,9 +49,10 @@ class InvestigationController {
     @PostMapping("/alerts")
     @ResponseStatus(HttpStatus.ACCEPTED)
     Started alerts(@RequestBody Webhook webhook) {
+        if (webhook.alerts() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "alerts is required");
         return new Started(webhook.alerts().stream()
                 .filter(alert -> !"resolved".equals(alert.status()))
-                .flatMap(alert -> service.start(alert, alert.key(), Strategy.AGENT, true, true, true).stream())
+                .flatMap(alert -> service.start(alert, alert.key(), Strategy.AGENT, new Options(true, true, true)).stream())
                 .toList());
     }
 
@@ -55,8 +60,18 @@ class InvestigationController {
     @PostMapping("/evaluations")
     @ResponseStatus(HttpStatus.ACCEPTED)
     Started evaluate(@RequestBody EvaluationRequest request) {
+        if (!properties.evaluationsEnabled()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Evaluations are turned off");
+        if (request.alert() == null || request.strategy() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "alert and strategy are required");
+        }
         return new Started(service.start(request.alert(), "evaluation-" + UUID.randomUUID(), request.strategy(),
-                request.useKnowledge(), request.useLessons(), false).stream().toList());
+                new Options(request.useKnowledge(), request.useLessons(), false)).stream().toList());
+    }
+
+    /** Alertmanager sends the alert again after a 503, so nothing is lost. */
+    @ExceptionHandler(QueueFullException.class)
+    ResponseEntity<Map<String, String>> queueFull(QueueFullException e) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).header("Retry-After", "60").body(Map.of("message", e.getMessage()));
     }
 
     @GetMapping("/investigations")
@@ -86,15 +101,15 @@ class InvestigationController {
     /** Lets the evaluation runner ask before it sends recorded data to a model elsewhere. */
     @GetMapping("/model")
     Map<String, Object> model() {
-        return Map.of("name", properties.modelName(), "host", properties.modelHost(), "outside", properties.modelOutside());
+        return Map.of("name", properties.model().name(), "host", properties.model().host(), "outside", properties.model().outside());
     }
 
     /** The answers a person can choose from. */
     @GetMapping("/answers")
     Map<String, List<String>> answers() {
         var faultTypes = new java.util.ArrayList<String>(List.of(Lessons.NO_FAULT));
-        for (FaultType type : FaultType.values()) faultTypes.add(type.name());
-        return Map.of("faultTypes", faultTypes, "components", Diagnosis.COMPONENTS);
+        faultTypes.addAll(properties.system().faultNames());
+        return Map.of("faultTypes", faultTypes, "components", properties.system().components());
     }
 
     @GetMapping("/investigations/{id}/steps")

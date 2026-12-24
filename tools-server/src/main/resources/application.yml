@@ -1,12 +1,19 @@
+# How the parts are connected. What the tools show is in config/tools.yml.
 server:
   port: 8082
+  shutdown: graceful
 spring:
   application:
     name: tools-server
+  config:
+    # First the packed defaults, then the files next to the service, which win. Each may have a "-prod" variant.
+    import:
+      - classpath:defaults/tools.yml
+      - optional:file:${CONFIG_DIR:config}/tools.yml
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
-    username: demo
-    password: ${DB_PASSWORD:demo}
+    username: tools
+    password: ${DB_PASSWORD:tools}
     hikari:
       maximum-pool-size: 4
       data-source-properties:
@@ -35,18 +42,37 @@ spring:
         speech: none
         transcription: none
 tools:
-  kafka-bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
-  prometheus-url: ${PROMETHEUS_URL:http://localhost:9090}
+  access-token: ${TOOLS_TOKEN:}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+  prometheus:
+    url: ${PROMETHEUS_URL:http://localhost:9090}
   runtime-dir: ${RUNTIME_DIR:.runtime}
   knowledge-dir: ${KNOWLEDGE_DIR:knowledge}
   management-urls:
     order-api: ${ORDER_API_MANAGEMENT:http://localhost:9100}
     order-worker: ${ORDER_WORKER_MANAGEMENT:http://localhost:9101}
 management:
+  server:
+    # A separate port that only monitoring needs to reach.
+    port: ${MANAGEMENT_PORT:9082}
   endpoints:
     web:
       exposure:
-        include: health
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
 logging:
   level:
     org.apache.kafka: WARN
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+logging:
+  structured:
+    format:
+      console: logstash

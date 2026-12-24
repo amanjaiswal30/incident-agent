@@ -27,7 +27,7 @@ class WriteTools {
         return control.skipRecord(partition, offset);
     }
 
-    @McpTool(name = "restart_service", description = "Restart order-api or order-worker.")
+    @McpTool(name = "restart_service", description = "Restart one service.")
     String restartService(@McpToolParam(description = "Service name") String service) {
         requireLive();
         return control.restart(service);

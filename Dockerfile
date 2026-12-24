@@ -9,6 +9,7 @@ COPY mcp-support mcp-support
 COPY tools-server tools-server
 COPY agent-service agent-service
 COPY gateway gateway
+COPY config config
 RUN ./gradlew --no-daemon -q bootJar
 
 FROM eclipse-temurin:17-jre

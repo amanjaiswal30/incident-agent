@@ -1,8 +1,9 @@
 package dev.incidentagent.agent;
 
+import dev.incidentagent.agent.AgentProperties.Call;
+import dev.incidentagent.agent.AgentProperties.Limits;
 import dev.incidentagent.agent.ModelClient.Reply;
 import dev.incidentagent.agent.ModelClient.ToolSpec;
-import dev.incidentagent.agent.Strategy.Call;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
 import io.modelcontextprotocol.spec.McpSchema.Tool;
@@ -32,27 +33,28 @@ class Investigator {
     }
 
     private static final String SUBMIT = "submit_diagnosis";
-    private static final ToolSpec SUBMIT_TOOL =
-            new ToolSpec(SUBMIT, "Finish the investigation with a conclusion.", Diagnosis.SCHEMA);
-    private static final int MAX_REJECTIONS = 1;
-    private static final int EXTRA_TURNS = 5;
     private static final String NOT_RUN = "Not run: a limit is reached. Call submit_diagnosis.";
 
     private final ModelClient model;
     private final ToolBox tools;
-    private final AgentProperties limits;
+    private final AgentProperties properties;
+    private final Limits limits;
+    private final ToolSpec submitTool;
     private final JsonMapper json;
     private final Clock clock;
 
     @org.springframework.beans.factory.annotation.Autowired
-    Investigator(ModelClient model, ToolBox tools, AgentProperties limits, JsonMapper json) {
-        this(model, tools, limits, json, Clock.systemUTC());
+    Investigator(ModelClient model, ToolBox tools, AgentProperties properties, JsonMapper json) {
+        this(model, tools, properties, json, Clock.systemUTC());
     }
 
-    Investigator(ModelClient model, ToolBox tools, AgentProperties limits, JsonMapper json, Clock clock) {
+    Investigator(ModelClient model, ToolBox tools, AgentProperties properties, JsonMapper json, Clock clock) {
         this.model = model;
         this.tools = tools;
-        this.limits = limits;
+        this.properties = properties;
+        this.limits = properties.limits();
+        this.submitTool = new ToolSpec(SUBMIT, "Finish the investigation with a conclusion.",
+                properties.system().diagnosisSchema());
         this.json = json;
         this.clock = clock;
     }
@@ -71,7 +73,7 @@ class Investigator {
         private final String lessons;
         private final Recorder recorder;
         private final Map<String, Object> meta;
-        private final Instant deadline = clock.instant().plus(limits.maxDuration());
+        private final Instant deadline = clock.instant().plus(properties.maxDuration());
         private final Map<String, EvidenceCheck.Result> results = new LinkedHashMap<>();
         private final List<Message> messages = new ArrayList<>();
         private Tokens tokens = Tokens.NONE;
@@ -89,23 +91,23 @@ class Investigator {
         }
 
         Outcome run() {
-            messages.add(new SystemMessage(Prompts.system(strategy, limits.maxToolCalls())));
+            messages.add(new SystemMessage(Prompts.system(strategy, properties)));
             var opening = new StringBuilder("Alert:\n").append(alert.describe());
             if (!lessons.isEmpty()) {
                 opening.append("\n\nEarlier mistakes on this alert, confirmed by a person:\n").append(lessons);
                 recorder.step("LESSONS", "recall", null, "earlier mistakes on this alert", lessons, 0);
             }
-            for (Call call : strategy.fixedCalls(alert, useKnowledge)) {
+            for (Call call : strategy.fixedCalls(properties.checks(), alert, useKnowledge)) {
                 opening.append("\n\n").append(execute(call.tool(), call.args()));
             }
             messages.add(new UserMessage(opening.toString()));
 
             var readTools = strategy == Strategy.AGENT ? readTools() : List.<ToolSpec>of();
-            var offered = with(readTools, SUBMIT_TOOL);
+            var offered = with(readTools, submitTool);
             boolean reminded = false;
             boolean warned = false;
             // Tool calls that never run don't count towards the tool limit, so turns need a limit of their own.
-            for (int turn = 0; turn < limits.maxToolCalls() + EXTRA_TURNS; turn++) {
+            for (int turn = 0; turn < limits.maxToolCalls() + limits.extraTurns(); turn++) {
                 String limit = strategy == Strategy.AGENT ? limitReached() : null;
                 // The tool list is the start of every request, so changing it makes the provider's cache useless. The
                 // model is therefore told to stop first, and loses the other tools only if it doesn't listen.
@@ -116,7 +118,7 @@ class Investigator {
                             + " limit. Call submit_diagnosis now, using only what you have."));
                 }
 
-                Reply reply = ask(lastChance ? List.of(SUBMIT_TOOL) : offered);
+                Reply reply = ask(lastChance ? List.of(submitTool) : offered);
                 var calls = reply.message().getToolCalls();
                 if (calls.isEmpty()) {
                     if (lastChance || reminded) return inconclusive("The model ended without submitting a diagnosis");
@@ -129,7 +131,7 @@ class Investigator {
                     if (call.name().equals(SUBMIT)) {
                         var diagnosis = accept(call.arguments());
                         if (diagnosis != null) return finish(diagnosis);
-                        if (rejections > MAX_REJECTIONS || lastChance) return inconclusive("Rejected: " + lastProblem);
+                        if (rejections > limits.maxRejections() || lastChance) return inconclusive("Rejected: " + lastProblem);
                         responses.add(new ToolResponse(call.id(), call.name(), "Rejected: " + lastProblem
                                 + ". Correct it, or submit INSUFFICIENT_EVIDENCE."));
                     } else {
@@ -148,7 +150,7 @@ class Investigator {
             tokens = tokens.plus(reply.tokens());
             recorder.used(reply.tokens());
             messages.add(reply.message());
-            recorder.step("MODEL_CALL", limits.modelName(), null,
+            recorder.step("MODEL_CALL", properties.model().name(), null,
                     "%d messages, %d input tokens (%d from the cache), %d output tokens".formatted(messages.size() - 1,
                             reply.tokens().input(), reply.tokens().cacheRead(), reply.tokens().output()),
                     json.writeValueAsString(Map.of(
@@ -200,7 +202,7 @@ class Investigator {
             Diagnosis diagnosis = null;
             try {
                 diagnosis = json.readValue(arguments, Diagnosis.class);
-                lastProblem = String.join("; ", EvidenceCheck.problems(diagnosis, results));
+                lastProblem = String.join("; ", EvidenceCheck.problems(diagnosis, results, properties.system()));
             } catch (JacksonException e) {
                 lastProblem = "the diagnosis does not match the schema: " + e.getOriginalMessage();
             }

@@ -19,6 +19,8 @@ import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * Runbook search. Keyword search always works. With an embedding model configured, results are combined
@@ -36,10 +38,12 @@ class KnowledgeBase {
     private final JdbcClient jdbc;
     private final Path dir;
     private final EmbeddingModel embeddings;
+    private final TransactionTemplate transaction;
 
-    KnowledgeBase(JdbcClient jdbc, ToolsProperties properties, ObjectProvider<EmbeddingModel> embeddings,
+    KnowledgeBase(JdbcClient jdbc, PlatformTransactionManager transactions, ToolsProperties properties, ObjectProvider<EmbeddingModel> embeddings,
             @Value("${spring.ai.openai.base-url}") String embeddingUrl) {
         this.jdbc = jdbc;
+        this.transaction = new TransactionTemplate(transactions);
         this.dir = properties.knowledgeDir();
         var model = embeddings.getIfAvailable();
         if (model != null && Destination.isOutside(embeddingUrl)) {
@@ -52,19 +56,23 @@ class KnowledgeBase {
 
     @EventListener(ApplicationReadyEvent.class)
     void load() {
-        jdbc.sql("DELETE FROM knowledge_chunk").update();
         var chunks = readAll(dir);
-        for (Chunk chunk : chunks) {
-            jdbc.sql("""
-                    INSERT INTO knowledge_chunk (id, source, title, content, embedding)
-                    VALUES (:id, :source, :title, :content, CAST(:embedding AS vector))
-                    """)
-                    .param("id", chunk.id()).param("source", chunk.source())
-                    .param("title", chunk.title()).param("content", chunk.content())
-                    .param("embedding", embeddings == null ? null : embed(chunk.title() + "\n" + chunk.content()),
-                            java.sql.Types.VARCHAR)
-                    .update();
-        }
+        // Two copies can start together. The lock makes one wait, and searches see either the old set or the new one.
+        transaction.executeWithoutResult(status -> {
+            jdbc.sql("SELECT pg_advisory_xact_lock(74001)").query((row, n) -> 0).list();
+            jdbc.sql("DELETE FROM knowledge_chunk").update();
+            for (Chunk chunk : chunks) {
+                jdbc.sql("""
+                        INSERT INTO knowledge_chunk (id, source, title, content, embedding)
+                        VALUES (:id, :source, :title, :content, CAST(:embedding AS vector))
+                        """)
+                        .param("id", chunk.id()).param("source", chunk.source())
+                        .param("title", chunk.title()).param("content", chunk.content())
+                        .param("embedding", embeddings == null ? null : embed(chunk.title() + "\n" + chunk.content()),
+                                java.sql.Types.VARCHAR)
+                        .update();
+            }
+        });
         log.info("Loaded {} runbook sections; vector search is {}", chunks.size(), embeddings == null ? "off" : "on");
     }
 

@@ -9,16 +9,15 @@ import java.util.stream.Collectors;
  * accept OpenAI's format. The key prefixes let a key alone select its provider.
  */
 enum Provider {
-    OPENAI(Format.OPENAI, "https://api.openai.com/v1", "gpt-6-luna", "sk-", "0.10,0.01,0.125,0.50"),
-    ANTHROPIC(Format.ANTHROPIC, "", "claude-haiku-5-5", "sk-ant-", "0.10,0.01,0.125,0.50"),
-    /** The prices from January 2027. */
-    GEMINI(Format.GEMINI, "", "gemini-3.8-flash", "AIza", "1.50,0.15,1.50,7.50"),
-    GROQ(Format.OPENAI, "https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "gsk_", "0.33,0.17,0.33,0.71"),
-    OPENROUTER(Format.OPENAI, "https://openrouter.ai/api/v1", "", "sk-or-", ""),
-    MISTRAL(Format.OPENAI, "https://api.mistral.ai/v1", "", null, ""),
-    DEEPSEEK(Format.OPENAI, "https://api.deepseek.com/v1", "", null, ""),
+    OPENAI(Format.OPENAI, "https://api.openai.com/v1", "gpt-6-luna", "sk-"),
+    ANTHROPIC(Format.ANTHROPIC, "", "claude-haiku-5-5", "sk-ant-"),
+    GEMINI(Format.GEMINI, "", "gemini-3.8-flash", "AIza"),
+    GROQ(Format.OPENAI, "https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "gsk_"),
+    OPENROUTER(Format.OPENAI, "https://openrouter.ai/api/v1", "", "sk-or-"),
+    MISTRAL(Format.OPENAI, "https://api.mistral.ai/v1", "", null),
+    DEEPSEEK(Format.OPENAI, "https://api.deepseek.com/v1", "", null),
     /** Anything else that accepts OpenAI's format. Needs LLM_BASE_URL. */
-    CUSTOM(Format.OPENAI, "", "", null, "");
+    CUSTOM(Format.OPENAI, "", "", null);
 
     enum Format {
         OPENAI("openai"), ANTHROPIC("anthropic"), GEMINI("google-genai");
@@ -36,20 +35,12 @@ enum Provider {
     /** Empty if there is no sensible default. */
     final String defaultModel;
     private final String keyPrefix;
-    /** Prices of the default model, checked in December 2026. See {@link Prices#parse}. */
-    private final String defaultPrices;
 
-    Provider(Format format, String baseUrl, String defaultModel, String keyPrefix, String defaultPrices) {
+    Provider(Format format, String baseUrl, String defaultModel, String keyPrefix) {
         this.format = format;
         this.baseUrl = baseUrl;
         this.defaultModel = defaultModel;
         this.keyPrefix = keyPrefix;
-        this.defaultPrices = defaultPrices;
-    }
-
-    /** Empty for any model whose price isn't built in. A wrong price would be worse than none. */
-    String pricesOf(String model) {
-        return model.equals(defaultModel) ? defaultPrices : "";
     }
 
     static Provider named(String name) {

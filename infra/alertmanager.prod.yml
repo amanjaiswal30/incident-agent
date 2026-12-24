@@ -1,0 +1,15 @@
+# Like alertmanager.yml, but it sends the token that agent-service asks for in production.
+route:
+  receiver: agent
+  group_by: [alertname]
+  group_wait: 5s
+  group_interval: 1m
+  repeat_interval: 4h
+receivers:
+  - name: agent
+    webhook_configs:
+      - url: http://agent-service:8083/api/alerts
+        send_resolved: false
+        http_config:
+          authorization:
+            credentials_file: /run/secrets/agent_api_token

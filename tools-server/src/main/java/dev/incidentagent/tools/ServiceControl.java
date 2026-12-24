@@ -35,9 +35,9 @@ class ServiceControl {
 
     String skipRecord(int partition, long offset) {
         try {
-            return post("order-worker", "skiprecord", "{\"partition\":%d,\"offset\":%d}".formatted(partition, offset));
+            return post(properties.skipService(), "skiprecord", "{\"partition\":%d,\"offset\":%d}".formatted(partition, offset));
         } catch (IOException e) {
-            throw new IllegalStateException("order-worker is not running", e);
+            throw new IllegalStateException(properties.skipService() + " is not running", e);
         }
     }
 

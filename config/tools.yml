@@ -1,0 +1,115 @@
+# Where the tools look and how much they show. Change a value and run: docker compose restart tools-server gateway
+# Addresses come from environment variables; see tools-server/src/main/resources/application.yml.
+tools:
+  kafka:
+    group: order-worker
+    topic: orders
+    timeout: 10s
+  prometheus:
+    step: 15s
+    timeout: 10s
+  logs:
+    tail-bytes: 4000000       # how much of the end of each log file is read
+    max-kinds: 25             # kinds of line in one result
+    max-line-length: 400
+  database:
+    tables: [orders, order_history]
+    max-sessions: 25
+    hidden-users: [agent, gateway, tools]   # our own connections would only distract
+  default-minutes: 10         # how far back a tool looks if the model doesn't say
+  max-minutes: 60
+  max-metric-points: 10
+  max-record-length: 1500
+  knowledge-results: 3
+  # The service that can skip a record. It needs the skiprecord endpoint; see SkipRecordEndpoint in order-worker.
+  skip-service: order-worker
+  # Endpoints under /admin, for fault injection and evaluations.
+  admin-enabled: true
+
+  # Everything query_metric can show. The model picks a name and never writes a query. get_consumer_group uses
+  # committed_offset to tell whether a partition moves.
+  metrics:
+    - name: consumer_lag
+      description: "Records waiting, per partition"
+      query: >-
+        sum by (partition) (kafka_consumergroup_lag{consumergroup="order-worker",topic="orders"})
+    - name: committed_offset
+      description: "Committed offset per partition; a flat line means no progress"
+      query: >-
+        sum by (partition) (kafka_consumergroup_current_offset{consumergroup="order-worker",topic="orders"})
+    - name: records_produced_per_second
+      description: "Records written to the orders topic, per partition"
+      query: >-
+        sum by (partition) (rate(kafka_topic_partition_current_offset{topic="orders"}[30s]))
+    - name: consumer_rebalances
+      description: "Rebalances since order-worker started"
+      query: >-
+        sum(kafka_consumer_coordinator_rebalance_total{job="order-worker"})
+    - name: orders_processed_per_second
+      description: "order-worker attempts by outcome"
+      query: >-
+        sum by (outcome) (rate(order_processing_seconds_count{job="order-worker"}[30s]))
+    - name: order_processing_ms
+      description: "Average time order-worker spends on one order"
+      query: >-
+        1000 * sum(rate(order_processing_seconds_sum{job="order-worker"}[30s])) / sum(rate(order_processing_seconds_count{job="order-worker"}[30s]))
+    - name: api_requests_per_second
+      description: "Requests completed by order-api, by HTTP status"
+      query: >-
+        sum by (status) (rate(http_server_requests_seconds_count{job="order-api",uri="/orders"}[30s]))
+    - name: api_latency_ms
+      description: "Average time order-api takes to answer an order"
+      query: >-
+        1000 * sum(rate(http_server_requests_seconds_sum{job="order-api",uri="/orders"}[30s])) / sum(rate(http_server_requests_seconds_count{job="order-api",uri="/orders"}[30s]))
+    - name: api_threads_busy
+      description: "order-api request threads in use"
+      query: >-
+        sum(tomcat_threads_busy_threads{job="order-api"})
+    - name: api_threads_max
+      description: "order-api request thread limit"
+      query: >-
+        sum(tomcat_threads_config_max_threads{job="order-api"})
+    - name: payment_calls_per_second
+      description: "Calls from order-api to payments, by outcome"
+      query: >-
+        sum by (outcome) (rate(payment_calls_seconds_count[30s]))
+    - name: payment_latency_ms
+      description: "Average time of a call to payments"
+      query: >-
+        1000 * sum(rate(payment_calls_seconds_sum[30s])) / sum(rate(payment_calls_seconds_count[30s]))
+    - name: cache_lookups_per_second
+      description: "Customer profile lookups in Redis, by hit or miss"
+      query: >-
+        sum by (result) (rate(customer_cache_lookups_total[30s]))
+    - name: redis_up
+      description: "1 when Redis answers"
+      query: >-
+        redis_up
+    - name: redis_memory_mb
+      description: "Memory used by Redis"
+      query: >-
+        redis_memory_used_bytes / 1048576
+    - name: redis_memory_limit_mb
+      description: "Redis memory limit; 0 means no limit"
+      query: >-
+        redis_memory_max_bytes / 1048576
+    - name: redis_evictions_per_second
+      description: "Keys Redis removed to stay under its memory limit"
+      query: >-
+        rate(redis_evicted_keys_total[30s])
+    - name: db_connections
+      description: "order-worker connection pool: active, waiting for one, and the maximum"
+      query: >-
+        label_replace(hikaricp_connections_active{job="order-worker"}, "kind", "active", "", "") or label_replace(hikaricp_connections_pending{job="order-worker"}, "kind", "waiting", "", "") or label_replace(hikaricp_connections_max{job="order-worker"}, "kind", "max", "", "")
+    - name: heap_used_percent
+      description: "Java heap in use, by service"
+      query: >-
+        100 * sum by (job) (jvm_memory_used_bytes{area="heap",job=~"order-api|order-worker"}) / sum by (job) (jvm_memory_max_bytes{area="heap",job=~"order-api|order-worker"} > 0)
+    - name: gc_time_percent
+      description: "Share of time spent in garbage collection, by service"
+      query: >-
+        100 * sum by (job) (rate(jvm_gc_pause_seconds_sum{job=~"order-api|order-worker"}[30s]))
+    - name: service_up
+      description: "1 when the service answers its metrics endpoint"
+      query: >-
+        up{job=~"order-api|order-worker|payments"}

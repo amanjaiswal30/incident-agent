@@ -1,22 +1,23 @@
+# How the parts are connected. What the gateway allows is in config/gateway.yml.
 server:
   port: 8084
+  shutdown: graceful
   error:
     include-message: always
 spring:
   application:
     name: gateway
+  config:
+    # First the packed defaults, then the files next to the service, which win. Each may have a "-prod" variant.
+    import:
+      - classpath:defaults/gateway.yml
+      - optional:file:${CONFIG_DIR:config}/gateway.yml
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
-    username: demo
-    password: ${DB_PASSWORD:demo}
+    username: gateway
+    password: ${DB_PASSWORD:gateway}
     hikari:
       maximum-pool-size: 4
-  data:
-    redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      timeout: 1s
-      connect-timeout: 1s
   ai:
     mcp:
       server:
@@ -26,18 +27,28 @@ spring:
         request-timeout: 30s
 gateway:
   tools-url: ${TOOLS_URL:http://localhost:8082}
-  approval-ttl: 10m
+  tools-token: ${TOOLS_TOKEN:}
+  access-token: ${GATEWAY_TOKEN:}
   approver-token: ${APPROVER_TOKEN:local-demo}
   ui-origin: ${UI_ORIGIN:http://localhost:8083}
-  write-tools:
-    - skip_to_dlq
-    - restart_service
-    - rollback_change
 management:
+  server:
+    # A separate port that only monitoring needs to reach.
+    port: ${MANAGEMENT_PORT:9084}
   endpoints:
     web:
       exposure:
-        include: health
-  health:
-    redis:
-      enabled: false
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+logging:
+  structured:
+    format:
+      console: logstash

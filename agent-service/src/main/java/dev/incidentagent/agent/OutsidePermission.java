@@ -2,11 +2,8 @@ package dev.incidentagent.agent;
 
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
-import java.time.Duration;
-import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
@@ -17,47 +14,48 @@ import org.springframework.stereotype.Component;
 class OutsidePermission {
 
     static final String TOOL = "use_outside_model";
-    private static final Duration LIMIT = Duration.ofMinutes(15);
+
+    enum Answer { YES, NOT_YET, NO }
+
+    /** @param reason why not, if the answer is NO */
+    record Decision(Answer answer, String reason) {
+    }
+
+    private static final Decision NOT_YET = new Decision(Answer.NOT_YET, null);
 
     private final ToolBox gateway;
     private final AgentProperties properties;
-    private final Duration interval;
 
-    @Autowired
     OutsidePermission(ToolBox gateway, AgentProperties properties) {
-        this(gateway, properties, Duration.ofSeconds(2));
-    }
-
-    OutsidePermission(ToolBox gateway, AgentProperties properties, Duration interval) {
         this.gateway = gateway;
         this.properties = properties;
-        this.interval = interval;
     }
 
-    /** Waits for the decision. Returns null if permission was given, otherwise the reason it was not. */
-    String await(UUID investigation) {
-        var args = Map.<String, Object>of("destination", properties.modelHost(), "model", properties.modelName());
-        var meta = Map.<String, Object>of("investigationId", investigation.toString());
-        var deadline = Instant.now().plus(LIMIT);
-        while (Instant.now().isBefore(deadline)) {
-            try {
-                // The gateway returns the same request each time, with its current state.
-                var answer = gateway.call(TOOL, args, meta);
-                if (answer.isError()) return answer.text();
-                if (answer.text().startsWith("ALREADY_EXECUTED")) return null;
-                if (answer.text().startsWith("ALREADY_REJECTED")) return "A person declined to use " + properties.modelHost();
-                if (answer.text().startsWith("ALREADY_EXPIRED")) return "Nobody gave permission in time";
-                if (answer.text().startsWith("ALREADY_FAILED")) return "The permission could not be recorded";
-            } catch (ToolCallException e) {
-                // The gateway may be restarting. No answer is never a yes, so keep waiting.
-            }
-            try {
-                Thread.sleep(interval.toMillis());
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return "Stopped while waiting for permission";
-            }
+    /**
+     * Asks once; the gateway returns the same request each time, with its current state. The request names the model
+     * and its address, so a permission is worth nothing after a change to another model.
+     */
+    Decision check(UUID investigation) {
+        String host = properties.model().host();
+        try {
+            var answer = gateway.call(TOOL, Map.of("destination", host, "model", properties.model().name()),
+                    Map.of("investigationId", investigation.toString()));
+            if (answer.isError()) return no(answer.text());
+            String state = answer.text().split(" ", 2)[0];
+            return switch (state) {
+                case "ALREADY_EXECUTED" -> new Decision(Answer.YES, null);
+                case "PENDING_APPROVAL", "ALREADY_APPROVED" -> NOT_YET;
+                case "ALREADY_REJECTED" -> no("A person declined to use " + host);
+                case "ALREADY_EXPIRED" -> no("Nobody gave permission in time");
+                default -> no("The permission could not be recorded: " + state);
+            };
+        } catch (ToolCallException e) {
+            // The gateway may be restarting. No answer is never a yes.
+            return NOT_YET;
         }
-        return "Nobody gave permission in time";
+    }
+
+    private static Decision no(String reason) {
+        return new Decision(Answer.NO, reason);
     }
 }

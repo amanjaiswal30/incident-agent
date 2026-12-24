@@ -18,7 +18,7 @@ interface Telemetry {
 
     ConsumerGroup consumerGroup();
 
-    List<Series> metric(MetricCatalog.Metric metric, Instant since);
+    List<Series> metric(ToolsProperties.Metric metric, Instant since);
 
     Optional<TopicRecord> record(String topic, int partition, long offset);
 

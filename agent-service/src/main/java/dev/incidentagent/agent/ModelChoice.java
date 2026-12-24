@@ -11,7 +11,7 @@ import java.util.Map;
  * leaves the local model out when it isn't needed.
  */
 record ModelChoice(boolean local, Provider provider, String baseUrl, String apiKey, String model,
-        String reasoningEffort, String maxDuration, String destination, String prices) {
+        String reasoningEffort, String maxDuration, String timeout, String destination, String prices) {
 
     static ModelChoice from(Map<String, String> env) {
         String key = get(env, "LLM_API_KEY", "");
@@ -21,7 +21,7 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
             // Without "none" a small model spends minutes thinking on a laptop CPU.
             return new ModelChoice(true, Provider.CUSTOM, get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"),
                     "not-needed", get(env, "LOCAL_MODEL", "qwen3.5:4b"), get(env, "LLM_REASONING_EFFORT", "none"),
-                    get(env, "MAX_DURATION", "15m"), get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"),
+                    get(env, "MAX_DURATION", ""), get(env, "LLM_TIMEOUT", "15m"), get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"),
                     Prices.FREE);
         }
         Provider provider = !name.isEmpty() ? Provider.named(name) : !url.isEmpty() ? Provider.CUSTOM : Provider.ofKey(key);
@@ -42,20 +42,22 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
         // These models accept tools on the Chat Completions API only with reasoning off.
         String effort = provider == Provider.OPENAI && model.startsWith("gpt-6") ? "none" : "";
         return new ModelChoice(false, provider, url.isEmpty() ? provider.baseUrl : url, key.isEmpty() ? "not-needed" : key,
-                model, get(env, "LLM_REASONING_EFFORT", effort), get(env, "MAX_DURATION", "2m"), destination,
-                get(env, "LLM_PRICES", Destination.isOutside(destination)
-                        ? url.isEmpty() ? provider.pricesOf(model) : "" : Prices.FREE));
+                model, get(env, "LLM_REASONING_EFFORT", effort), get(env, "MAX_DURATION", ""), get(env, "LLM_TIMEOUT", "60s"), destination,
+                get(env, "LLM_PRICES", !Destination.isOutside(destination) ? Prices.FREE
+                        : url.isEmpty() ? Prices.LISTED : ""));
     }
 
     Map<String, Object> properties() {
         var properties = new HashMap<String, Object>(Map.of(
                 "spring.ai.model.chat", provider.format.springName,
-                "agent.model-name", model,
-                "agent.reasoning-effort", reasoningEffort,
-                "agent.prices", prices,
-                "agent.max-duration", maxDuration,
-                "agent.model-host", Destination.host(destination),
-                "agent.model-outside", Destination.isOutside(destination)));
+                "agent.model.name", model,
+                "agent.model.local", local,
+                "agent.model.reasoning-effort", reasoningEffort,
+                "agent.model.prices", prices,
+                "agent.model.host", Destination.host(destination),
+                "agent.model.outside", Destination.isOutside(destination)));
+        // Otherwise config/agent.yml decides.
+        if (!maxDuration.isEmpty()) properties.put("agent.limits." + (local ? "local-" : "") + "max-duration", maxDuration);
         String prefix = switch (provider.format) {
             case OPENAI -> "spring.ai.openai";
             case ANTHROPIC -> "spring.ai.anthropic";
@@ -63,6 +65,8 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
         };
         properties.put(prefix + ".api-key", apiKey);
         properties.put(prefix + ".chat.model", model);
+        // Per request. The Gemini client has no such property.
+        if (provider.format != Provider.Format.GEMINI) properties.put(prefix + ".timeout", timeout);
         // The Gemini client has no such property. It reads GOOGLE_GEMINI_BASE_URL itself.
         if (!baseUrl.isEmpty() && provider.format != Provider.Format.GEMINI) properties.put(prefix + ".base-url", baseUrl);
         return properties;

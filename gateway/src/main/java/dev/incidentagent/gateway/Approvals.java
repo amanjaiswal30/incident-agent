@@ -14,8 +14,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
@@ -31,6 +35,7 @@ class Approvals {
             String decidedBy, String result, Instant expiresAt) {
     }
 
+    private static final Logger log = LoggerFactory.getLogger(Approvals.class);
     private static final RowMapper<Approval> ROW = (row, n) -> new Approval(row.getObject("id", UUID.class),
             row.getString("investigation_id"), row.getString("tool"), row.getString("args"), row.getString("args_hash"),
             row.getString("status"), row.getString("decided_by"), row.getString("result"),
@@ -71,7 +76,11 @@ class Approvals {
     Optional<Approval> approve(UUID id, String person) {
         if (killSwitch.isOn()) throw new IllegalStateException("The kill switch is on");
         var claimed = decide(id, person, "APPROVED");
-        if (claimed.isEmpty()) return claimed;
+        if (claimed.isEmpty()) {
+            // Someone may have turned it on in between. The database checks once more while it claims the action.
+            if (killSwitch.isOn()) throw new IllegalStateException("The kill switch is on");
+            return claimed;
+        }
         var approval = claimed.get();
         if (!hash(approval.tool(), approval.args()).equals(approval.argsHash())) {
             return Optional.of(finish(id, "FAILED", "The arguments changed after the request was made"));
@@ -101,12 +110,25 @@ class Approvals {
 
     private Optional<Approval> decide(UUID id, String person, String status) {
         return jdbc.sql("""
-                UPDATE approval SET status = :status, decided_by = :person
-                WHERE id = :id AND status = 'PENDING' AND expires_at > now() RETURNING *
+                UPDATE approval SET status = :status, decided_by = :person, decided_at = now()
+                WHERE id = :id AND status = 'PENDING' AND expires_at > now()
+                  AND (:status <> 'APPROVED' OR NOT (SELECT is_on FROM kill_switch)) RETURNING *
                 """).param("status", status).param("person", person).param("id", id).query(ROW).optional();
     }
 
+    /** The gateway stopped between the approval and the result, so nobody knows whether the action ran. */
+    @Scheduled(fixedDelay = 30, timeUnit = TimeUnit.SECONDS)
+    void markStuck() {
+        int count = jdbc.sql("""
+                UPDATE approval SET status = 'UNKNOWN',
+                    result = 'The gateway stopped while this action ran. Check by hand whether it happened.'
+                WHERE status = 'APPROVED' AND coalesce(decided_at, created_at) < now() - make_interval(secs => :seconds)
+                """).param("seconds", properties.stuckAfter().toSeconds()).update();
+        if (count > 0) log.error("{} approved actions have no result. Check by hand whether they happened", count);
+    }
+
     private Approval finish(UUID id, String status, String result) {
+        log.info("Approval {} ended as {}", id, status);
         return jdbc.sql("UPDATE approval SET status = :status, result = :result WHERE id = :id RETURNING *")
                 .param("status", status).param("result", result).param("id", id).query(ROW).single();
     }

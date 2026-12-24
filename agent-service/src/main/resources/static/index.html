@@ -24,6 +24,7 @@
 <div class="bar">
   <label>Your name <input id="person" autocomplete="name"></label>
   <label>Approver token <input id="token" type="password" autocomplete="off"></label>
+  <label id="access" hidden>Access token <input id="api-token" type="password" autocomplete="off"></label>
   <button id="kill">Kill switch</button>
   <span id="message" role="status"></span>
 </div>
@@ -32,10 +33,17 @@
 <div id="detail"></div>
 <script>
 // Everything from the API is inserted as text, never as HTML: logs and messages are untrusted.
-const GATEWAY = 'http://localhost:8084';
+let GATEWAY = '';
 const $ = id => document.getElementById(id);
 const el = (tag, text, className) => { const e = document.createElement(tag); e.textContent = text ?? ''; if (className) e.className = className; return e; };
-const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+const headers = url => url.startsWith('http') ? ($('token').value ? { 'X-Approver-Token': $('token').value } : {}) : ($('api-token').value ? { Authorization: 'Bearer ' + $('api-token').value } : {});
+const get = async url => {
+  const r = await fetch(url, { headers: headers(url) });
+  if (r.status === 401) throw new Error('enter the access token');
+  if (r.status === 403) throw new Error('enter the approver token to see approvals');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+};
 let answers = null, selected = null, killOn = false, shown = '';
 
 async function send(method, path, body) {
@@ -48,7 +56,7 @@ function decide(approval, verb) {
   if (!$('person').value.trim()) { $('message').textContent = 'Enter your name first'; return; }
   send('POST', `/api/approvals/${approval.id}/${verb}`, { person: $('person').value.trim() });
 }
-$('kill').onclick = () => send('PUT', '/api/kill-switch', { on: !killOn });
+$('kill').onclick = () => send('PUT', '/api/kill-switch', { on: !killOn, person: $('person').value.trim() });
 
 function showApprovals(all) {
   const pending = all.filter(a => a.status === 'PENDING');
@@ -76,7 +84,7 @@ async function showDetail() {
   const key = selected + run.status + steps.length;
   if (key === shown) return;   // Keeps opened steps open while nothing changes.
   shown = key;
-  const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || (run.status === 'WAITING_FOR_PERMISSION' ? 'Waiting for your permission above. Nothing has been read or sent.' : 'Still investigating'))];
+  const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || (run.status === 'WAITING_FOR_PERMISSION' ? 'Waiting for your permission above. Nothing has been read or sent.' : run.status === 'QUEUED' ? 'Waiting for a free worker' : 'Still investigating'))];
   parts.push(el('p', `${run.model} · ${run.toolCalls} tool calls · ${spent(run)}`, 'muted'), el('h2', 'Steps'));
   for (const s of steps) {
     const d = el('details'); d.append(el('summary', `${s.seq}. ${s.evidenceId ? '[' + s.evidenceId + '] ' : ''}${s.kind} ${s.name} · ${s.latencyMs} ms`));
@@ -102,7 +110,7 @@ async function feedbackForm(run) {
   save.onclick = async () => {
     const person = $('person').value.trim();
     if (!person) { said.textContent = 'Enter your name at the top first'; return; }
-    const r = await fetch(`/api/investigations/${run.id}/feedback`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ faultType: fault.value, component: place.value || null, note: note.value, person }) });
+    const r = await fetch(`/api/investigations/${run.id}/feedback`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers('') }, body: JSON.stringify({ faultType: fault.value, component: place.value || null, note: note.value, person }) });
     const body = await r.json();
     said.textContent = !r.ok ? 'Not saved: ' + (body.message || r.status) : body.correct ? 'Saved. The agent was right.' : 'Saved. Later investigations of this alert will see this mistake.';
   };
@@ -125,9 +133,13 @@ async function refresh() {
     showApprovals(await get(GATEWAY + '/api/approvals'));
     killOn = (await get(GATEWAY + '/api/kill-switch')).on;
     $('kill').textContent = killOn ? 'Kill switch is ON: allow actions' : 'Block all actions';
-  } catch (e) { $('message').textContent = 'Not reachable: ' + e.message; }
+  } catch (e) { $('message').textContent = e.message.startsWith('enter') ? 'To continue, ' + e.message : 'Not reachable: ' + e.message; }
 }
-refresh(); setInterval(refresh, 3000);
+fetch('/ui-settings').then(r => r.json()).then(settings => {
+  GATEWAY = settings.gatewayUrl;
+  $('access').hidden = !settings.needsToken;
+  refresh(); setInterval(refresh, 3000);
+}).catch(e => { $('message').textContent = 'Not reachable: ' + e.message; });
 </script>
 </body>
 </html>
