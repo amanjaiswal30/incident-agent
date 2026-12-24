@@ -11,6 +11,7 @@ agent:
     max-result-length: 6000   # characters of one tool result; the rest is cut
     max-rejections: 1         # wrong answers the model may correct
     extra-turns: 5            # replies allowed on top of max-tool-calls
+    tool-retries: 1           # more tries if a source, such as Prometheus, doesn't answer. After that it is skipped
 
   # Waiting investigations are stored in the database, so a restart doesn't lose them.
   queue:

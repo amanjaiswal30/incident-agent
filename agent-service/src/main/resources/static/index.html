@@ -16,6 +16,8 @@
   .muted { opacity: .7; } .status { font-weight: 600; }
   details { border-bottom: 1px solid var(--line); padding: 6px 0; } summary { cursor: pointer; }
   pre { background: var(--soft); padding: 10px; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+  .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; min-width: 90px; }
   .bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 </style>
 </head>
@@ -86,7 +88,7 @@ function showPages(all) {
     return d;
   }) : [el('p', 'No pages yet.', 'muted')]));
 }
-const FOLLOW_UP = { WAITING_FOR_APPROVAL: 'Waiting for your decision above', VERIFYING: 'The action ran. Checking whether the alert clears', RESOLVED: 'Resolved: the alert cleared after the action', NOT_RESOLVED: 'The action did not help', CLEARED_ALONE: 'The alert cleared before the action was approved', REJECTED: 'The action was rejected', EXPIRED: 'Nobody decided in time', FAILED: 'The action could not be run', UNKNOWN: 'It is not known whether the action ran. Check by hand' };
+const FOLLOW_UP = { WAITING_FOR_APPROVAL: 'Waiting for your decision above', VERIFYING: 'The action ran. Checking whether the alert clears', RESOLVED: 'Resolved: the alert cleared after the action', NOT_RESOLVED: 'The action did not help', NOT_VERIFIED: 'Prometheus did not answer, so it is not known whether the action helped. Check by hand', CLEARED_ALONE: 'The alert cleared before the action was approved', REJECTED: 'The action was rejected', EXPIRED: 'Nobody decided in time', FAILED: 'The action could not be run', UNKNOWN: 'It is not known whether the action ran. Check by hand' };
 function spent(run) {
   const tokens = (run.inputTokens + run.outputTokens).toLocaleString() + ' tokens';
   const cached = run.cacheReadTokens ? ` (${Math.round(100 * run.cacheReadTokens / run.inputTokens)}% of the input from the cache)` : '';
@@ -95,19 +97,39 @@ function spent(run) {
 }
 async function showDetail() {
   if (!selected) return;
-  const [run, steps] = await Promise.all([get('/api/investigations/' + selected), get(`/api/investigations/${selected}/steps`)]);
+  const [run, steps, coverage] = await Promise.all(['', '/steps', '/checks'].map(part => get('/api/investigations/' + selected + part)));
   const key = selected + run.status + run.followUp + steps.length;
   if (key === shown) return;   // Keeps opened steps open while nothing changes.
   shown = key;
   const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || (run.status === 'WAITING_FOR_PERMISSION' ? 'Waiting for your permission above. Nothing has been read or sent.' : run.status === 'QUEUED' ? 'Waiting for a free worker' : 'Still investigating'))];
   if (run.followUp) parts.splice(1, 0, el('p', FOLLOW_UP[run.followUp] ?? run.followUp, 'status'));
-  parts.push(el('p', `${run.round > 1 ? 'Round ' + run.round + ' · ' : ''}${run.model} · ${run.toolCalls} tool calls · ${spent(run)}`, 'muted'), el('h2', 'Steps'));
+  if (run.diagnosis?.notChecked?.length) parts.splice(1, 0, el('p', 'No answer from: ' + run.diagnosis.notChecked.join(', ') + '. The conclusion was made without it.', 'status'));
+  parts.push(el('p', `${run.round > 1 ? 'Round ' + run.round + ' · ' : ''}${run.model} · ${run.toolCalls} tool calls · ${spent(run)}`, 'muted'), el('h2', 'What was checked'), checksTable(coverage), el('h2', 'Steps'));
   for (const s of steps) {
     const d = el('details'); d.append(el('summary', `${s.seq}. ${s.evidenceId ? '[' + s.evidenceId + '] ' : ''}${s.kind} ${s.name} · ${s.latencyMs} ms`));
     d.append(el('pre', s.request), el('pre', s.response)); parts.push(d);
   }
-  if (run.diagnosis) parts.splice(parts.findIndex(p => p.textContent === 'Steps'), 0, await feedbackForm(run));
+  if (run.diagnosis) parts.splice(parts.findIndex(p => p.textContent === 'What was checked'), 0, await feedbackForm(run));
   $('detail').replaceChildren(...parts);
+}
+function describeCheck(check) {
+  let args = {};
+  try { args = JSON.parse(check.arguments || '{}'); } catch { /* shown without arguments */ }
+  return [check.tool.replaceAll('_', ' '), ...Object.entries(args).map(([name, value]) => `${name} ${value}`)].join(', ');
+}
+function checksTable({ checks, notAsked }) {
+  const box = el('div');
+  if (!checks.length) { box.append(el('p', 'Nothing yet.', 'muted')); return box; }
+  const scroll = el('div', '', 'scroll'), table = el('table'), head = el('tr');
+  head.append(...['Source', 'Check', 'Why', 'Answer'].map(t => el('th', t))); table.append(head);
+  for (const c of checks) {
+    const row = el('tr');
+    row.append(el('td', c.source), el('td', describeCheck(c)), el('td', c.reason || 'The model chose it'), el('td', c.answered ? `[${c.evidenceId}] ${c.result}` : 'NO ANSWER. ' + c.result.replace('UNAVAILABLE: ', ''), c.answered ? '' : 'status'));
+    table.append(row);
+  }
+  scroll.append(table); box.append(scroll);
+  if (notAsked.length) box.append(el('p', 'Not looked at: ' + notAsked.join(', '), 'muted'));
+  return box;
 }
 async function feedbackForm(run) {
   answers ??= await get('/api/answers');

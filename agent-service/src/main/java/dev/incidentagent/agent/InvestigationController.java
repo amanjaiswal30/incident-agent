@@ -124,6 +124,12 @@ class InvestigationController {
         return Map.of("faultTypes", faultTypes, "components", properties.system().components());
     }
 
+    /** What was looked at, and what couldn't be. */
+    @GetMapping("/investigations/{id}/checks")
+    Coverage checks(@PathVariable UUID id) {
+        return Coverage.of(store.steps(id));
+    }
+
     @GetMapping("/investigations/{id}/steps")
     List<Step> steps(@PathVariable UUID id) {
         return store.steps(id);

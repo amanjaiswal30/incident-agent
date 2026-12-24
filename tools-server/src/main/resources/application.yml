@@ -18,6 +18,8 @@ spring:
     password: ${DB_PASSWORD:tools}
     hikari:
       maximum-pool-size: 4
+      # Shorter than the gateway waits for an answer, so a missing database is reported and not just late.
+      connection-timeout: 5000
       data-source-properties:
         # Never hang behind the lock that is being investigated.
         options: -c statement_timeout=5000

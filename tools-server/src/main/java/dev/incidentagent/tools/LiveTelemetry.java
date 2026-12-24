@@ -61,7 +61,7 @@ class LiveTelemetry implements Telemetry {
     @Override
     public List<LogLine> logs(Instant since) {
         Path dir = properties.runtimeDir().resolve("logs");
-        if (!Files.isDirectory(dir)) return List.of();
+        if (!Files.isDirectory(dir)) throw new IllegalStateException("The log folder is missing");
         var lines = new ArrayList<LogLine>();
         try (var files = Files.newDirectoryStream(dir, "*.jsonl")) {
             for (Path file : files) {
@@ -216,6 +216,8 @@ class LiveTelemetry implements Telemetry {
         // No group ID, so reading here never affects order-worker.
         try (var consumer = new KafkaConsumer<>(config, new StringDeserializer(), new StringDeserializer())) {
             var target = new TopicPartition(topic, partition);
+            // Asking for a partition that doesn't exist would wait for the time limit and look like an outage.
+            if (partition < 0 || partition >= consumer.partitionsFor(topic, Duration.ofSeconds(5)).size()) return Optional.empty();
             long end = consumer.endOffsets(List.of(target), Duration.ofSeconds(5)).getOrDefault(target, 0L);
             if (offset < 0 || offset >= end) return Optional.empty();
             consumer.assign(List.of(target));

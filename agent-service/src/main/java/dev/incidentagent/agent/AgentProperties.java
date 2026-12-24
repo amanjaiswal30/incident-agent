@@ -57,7 +57,7 @@ public record AgentProperties(@NotBlank String gatewayUrl, String gatewayToken, 
 
     public record Limits(@Positive int maxToolCalls, @Positive int maxTokens, @NotNull Duration maxDuration,
             @NotNull Duration localMaxDuration, @Positive int maxResultLength, @PositiveOrZero int maxRejections,
-            @Positive int extraTurns) {
+            @Positive int extraTurns, @PositiveOrZero int toolRetries) {
     }
 
     public record Queue(@Positive int workers, @Positive int maxWaiting, @Positive int maxAttempts,

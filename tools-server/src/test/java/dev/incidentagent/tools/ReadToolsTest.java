@@ -1,7 +1,9 @@
 package dev.incidentagent.tools;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import dev.incidentagent.tools.KnowledgeBase.Chunk;
 import dev.incidentagent.tools.Telemetry.ConsumerGroup;
@@ -68,6 +70,31 @@ class ReadToolsTest {
     @Test
     void logTextCannotNotifyAWholeSlackChannel() {
         assertThat(Pager.slackText("<!channel> a & b")).isEqualTo("&lt;!channel&gt; a &amp; b");
+    }
+
+    @Test
+    void aSourceThatDoesNotAnswerIsNotTheSameAsNothingFound() {
+        var broken = mock(LiveTelemetry.class);
+        when(broken.now()).thenReturn(NOW);
+        when(broken.logs(any())).thenThrow(new IllegalStateException("The log folder is missing"));
+        when(broken.metric(any(), any())).thenThrow(new IllegalStateException("refused"));
+        when(broken.database()).thenThrow(new IllegalStateException("refused"));
+        when(broken.consumerGroup()).thenReturn(snapshot.consumerGroup());
+        var properties = TestConfig.properties(Path.of("unused"));
+        var tools = new ReadTools(new TelemetrySwitch(broken), mock(KnowledgeBase.class), new MetricCatalog(properties), properties);
+
+        assertThat(tools.searchLogs(null, null, null, null)).startsWith("UNAVAILABLE: The log source did not answer. The log folder is missing");
+        assertThat(tools.queryMetric("redis_up", null)).startsWith("UNAVAILABLE: Prometheus");
+        assertThat(tools.inspectDatabase()).startsWith("UNAVAILABLE: Postgres");
+        // Kafka still answers, so only the column that comes from Prometheus is missing.
+        assertThat(tools.getConsumerGroup()).contains("lag=62", "moved_last_minute=unknown");
+    }
+
+    @Test
+    void noLinesAtAllIsReportedAsSuspicious() {
+        telemetry.use(with(List.of(), List.of()));
+
+        assertThat(tools.searchLogs(null, "ERROR", null, null)).contains("no lines at all", "does not show that there were no errors");
     }
 
     @Test

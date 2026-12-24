@@ -195,7 +195,8 @@ sequenceDiagram
 - At a limit, the model is told to submit, but **the tool list stays the same**. The list is the start of every request, so
   changing it would make the whole cache useless. Only a model that ignores the message loses the other tools.
 - `Tokens.input` includes the cached tokens. Never add them again.
-- A failed tool becomes a result that starts with `ERROR:`. It does not end the run.
+- A failed call becomes a result that starts with `ERROR:`. It does not end the run. `UNAVAILABLE:` means that the source
+  itself is down: it was asked twice, isn't asked again, and rules out "no fault".
 
 **In the gateway**
 
@@ -396,6 +397,7 @@ docker compose exec postgres psql -U demo -d demo -c \
 | What you see | Likely cause | What to do |
 | --- | --- | --- |
 | It takes many minutes | The free model on a CPU | Normal. Give Docker more CPUs, use a machine with a GPU, or set a key |
+| An investigation blames an earlier fault | Its errors are still in the logs of the last minutes | `python3 faults/faults.py reset` between faults. It also empties the logs |
 | `faults.py reset` keeps waiting | It prints what it waits for every 10 seconds | `python3 faults/faults.py status`, then `docker compose ps -a` |
 | `agent-service` doesn't start at first | It waits for the model download | `docker compose logs -f ollama` |
 | Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |
@@ -419,6 +421,7 @@ docker compose exec postgres psql -U demo -d demo -c \
 | HTTP 401 | Production settings are on, or a token is wrong | Enter the access token. See [Production](production.md) |
 | A step named `RESTARTED` | The service stopped during the investigation | Normal. It started again from the beginning |
 | No investigation although the alert fires again | An earlier action for it is waiting or being checked | Decide on it. The alert starts a new one afterwards |
+| "No answer from: ..." above a diagnosis | That source was down | Check it. The conclusion was made without it |
 | `NOT_RESOLVED` | The action ran, but the alert kept firing | Look at the next round. Its first step lists what was tried |
 | A page `FAILED` | The channel has no address or refused it | The approval shows why. See `teams.yml` and `.env` |
 | Actions refused | Kill switch on, or the database is down | See the gateway's log |

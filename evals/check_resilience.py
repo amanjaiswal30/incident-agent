@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks what happens when things go wrong: a dead worker, a full budget, a restart, a changed config file.
+"""Checks what happens when things go wrong: a dead worker, a full budget, a restart, a source that doesn't answer, a
+changed config file.
 
 Needs the stack with infra/compose.fake-model.yml.
 """
@@ -103,6 +104,54 @@ def check_metrics() -> None:
     print("ok: Prometheus collects the agent's own metrics")
 
 
+def alert_run() -> dict:
+    """A real alert, not an evaluation, so that the on-call team is told as well."""
+    alert = {"status": "firing", "labels": {"alertname": "OrderThroughputLow", "check": str(uuid.uuid4())}, "annotations": {}}
+    run_id = stack.request("POST", f"{stack.AGENT}/api/alerts", {"alerts": [alert]})["investigations"][0]
+    return run.finish(run_id, 180)
+
+
+def on_call_message(run_id: str) -> str:
+    return next(json.loads(a["args"])["message"] for a in stack.request("GET", f"{stack.GATEWAY}/api/approvals")
+                if a["investigationId"] == run_id and a["tool"] == "page_team")
+
+
+def check_prometheus_down() -> None:
+    stack.compose("stop", "prometheus")
+    try:
+        result = alert_run()
+        checks = stack.request("GET", f"{stack.AGENT}/api/investigations/{result['id']}/checks")
+        verifying = insert("RUNNING", 2)
+        run.finish(verifying, 90)
+        stack.sql(f"""UPDATE investigation SET follow_up = 'VERIFYING', follow_up_at = now() - interval '1 hour', alert_key = id::text,
+                      diagnosis = '{{"status": "DIAGNOSED", "proposedAction": {{"tool": "restart_service", "service": "order-api"}}}}'
+                      WHERE id = '{verifying}'""")
+        stack.wait_for("the fix check to end", lambda: find(verifying)["followUp"] == "NOT_VERIFIED", 90)
+    finally:
+        stack.compose("start", "prometheus")
+    assert result["status"] == "INSUFFICIENT_EVIDENCE" and result["diagnosis"]["notChecked"] == ["Prometheus"], result
+    asked = [c["source"] for c in checks["checks"]]
+    answered = {c["source"]: c["answered"] for c in checks["checks"]}
+    assert asked.count("Prometheus") == 1, "a source that is down must be asked only once per investigation"
+    assert not answered["Prometheus"] and answered["Logs"] and answered["Change history"], answered
+    assert "Could not check, no answer: Prometheus" in on_call_message(result["id"])
+    print("ok: without Prometheus it uses the other sources, says what is missing and tells the on-call team")
+    print("ok: without Prometheus, checking a fix ends as not verified instead of waiting forever")
+
+
+def check_tools_server_down() -> None:
+    stack.compose("stop", "tools-server")
+    try:
+        result = alert_run()
+    finally:
+        stack.compose("start", "tools-server")
+    assert result["status"] == "INSUFFICIENT_EVIDENCE" and result["inputTokens"] == 0 and "No tool answered" in result["failure"], result
+    stack.wait_for("the tools server", lambda: stack.responds(f"{stack.TOOLS}/actuator/health"), 120)
+    again = alert_run()
+    assert again["diagnosis"]["notChecked"] == [], again
+    print("ok: without any tool no model is called, and after the restart everything works again")
+
+
 def check_bad_requests() -> None:
     for path, body in (("alerts", {}), ("evaluations", {"strategy": "AGENT"})):
         try:
@@ -120,6 +169,9 @@ def main() -> int:
     check_budget()
     check_stuck_action()
     check_metrics()
+    stack.clear_logs()
+    check_prometheus_down()
+    check_tools_server_down()
     check_config_file()
     check_kill_switch_survives()
     return 0
