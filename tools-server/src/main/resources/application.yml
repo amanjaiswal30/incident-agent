@@ -10,6 +10,8 @@ spring:
     import:
       - classpath:defaults/tools.yml
       - optional:file:${CONFIG_DIR:config}/tools.yml
+      - classpath:defaults/teams.yml
+      - optional:file:${CONFIG_DIR:config}/teams.yml
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
     username: tools

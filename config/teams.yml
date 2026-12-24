@@ -1,0 +1,31 @@
+# Who owns what, and how to reach them. Used by the agent, the gateway and the tools server.
+# Change it and run: docker compose restart tools-server gateway agent-service
+#
+# When the agent finds the cause, it looks up who owns that component. If that isn't the on-call team, which the alert
+# has reached already, it asks to page the owner. This lookup is code. The model never chooses who is paged.
+paging:
+  enabled: true
+  # The team that gets the alerts. It is paged when the agent can't find the cause or its fixes don't help.
+  on-call: orders-team
+  # Another team is paged only if the diagnosis has one of these confidence levels.
+  confidence: [HIGH]
+
+  teams:
+    - name: orders-team
+      owns: [order-api, order-worker, clients]
+      channel: inbox
+      approval: false         # false: sent without asking a person. Do this only where a wrong page does no harm
+    - name: payments-team
+      owns: [payments]
+      channel: inbox
+    - name: platform-team
+      owns: [kafka, redis, postgres]
+      channel: inbox
+
+  channels:
+    # Shown on the web page. Nothing leaves this machine.
+    - { name: inbox, type: inbox }
+    # A Slack channel. Put the address in .env and never here: whoever has it can post to the channel.
+    # - { name: slack-payments, type: slack, url: "${SLACK_WEBHOOK_URL:}" }
+    # Any other tool: receives {"team", "title", "message"} as JSON.
+    # - { name: pager, type: webhook, url: "${PAGE_WEBHOOK_URL:}" }

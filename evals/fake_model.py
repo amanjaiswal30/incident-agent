@@ -3,14 +3,16 @@
 It also reports made-up cached tokens, so CI can follow them from the reply to the web page. For Claude it does that only
 if the request marks what to cache, which is what the real API needs.
 
-It speaks enough of the OpenAI, Claude and Gemini APIs to drive one investigation with fixed rules. It recognises the
-poison message fault and nothing else, so its scores mean nothing.
+It speaks enough of the OpenAI, Claude and Gemini APIs to drive one investigation with fixed rules. It recognises a
+poison message and a slow payments service and nothing else, so its scores mean nothing.
 """
 import json
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 STUCK = re.compile(r"partition=(\d+) offset=(\d+) (Order processing failed: InvalidOrderException[^\n\[]{0,60})")
+
+SLOW_PAYMENTS = re.compile(r"payments did not answer within \d+ ms")
 
 
 def decide(body: dict) -> tuple:
@@ -22,6 +24,14 @@ def decide(body: dict) -> tuple:
             return tool, args
     text = "\n".join(content_of(m) for m in messages if m["role"] in ("tool", "user"))
     found = STUCK.search(text)
+    slow = SLOW_PAYMENTS.search(text)
+    if not found and not slow and "run_step" in offered and "Every step has been run" not in text:
+        return "run_step", {}
+    if not found and slow:
+        return "submit_diagnosis", {
+            "status": "DIAGNOSED", "component": "payments", "faultType": "DEPENDENCY_TIMEOUT",
+            "summary": "payments answers too slowly, so orders fail.", "confidence": "HIGH",
+            "evidence": [{"id": re.findall(r"\[(E\d+)\]", text[:slow.start()])[-1], "quote": slow[0]}]}
     if not found:
         return "submit_diagnosis", {"status": "INSUFFICIENT_EVIDENCE", "summary": "No rule matches", "evidence": [],
                                     "confidence": "LOW"}

@@ -3,6 +3,7 @@ package dev.incidentagent.agent;
 import dev.incidentagent.mcp.BearerTokenFilter;
 import dev.incidentagent.mcp.RemoteTools;
 import dev.incidentagent.mcp.Secrets;
+import dev.incidentagent.mcp.Teams;
 import dev.incidentagent.mcp.ToolBox;
 import jakarta.servlet.Filter;
 import java.util.Map;
@@ -12,12 +13,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.MapPropertySource;
 
 @SpringBootApplication
 @ConfigurationPropertiesScan
+@EnableConfigurationProperties(Teams.class)
 public class AgentApplication {
 
     public static void main(String[] args) {

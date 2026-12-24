@@ -27,12 +27,12 @@ def expect_status(code: int, method: str, url: str, body: dict, headers: dict) -
     raise AssertionError(f"expected HTTP {code}, but the call succeeded")
 
 
-def lessons_shown(alert: dict) -> list:
+def lessons_shown(alert: dict, kind: str = "LESSONS") -> list:
     body = {"alert": alert, "strategy": "AGENT", "useKnowledge": True, "useLessons": True}
     run_id = stack.request("POST", f"{stack.AGENT}/api/evaluations", body)["investigations"][0]
     url = f"{stack.AGENT}/api/investigations/{run_id}"
     stack.wait_for("the next investigation", lambda: stack.request("GET", url)["finishedAt"], 120)
-    return [s["response"] for s in stack.request("GET", url + "/steps") if s["kind"] == "LESSONS"]
+    return [s["response"] for s in stack.request("GET", url + "/steps") if s["kind"] == kind]
 
 
 def main() -> int:
@@ -81,11 +81,18 @@ def main() -> int:
     assert "broken" in stack.consume("orders.dlq"), "the bad record should be in the dead-letter topic"
     step("lag is gone and the record is in the dead-letter topic")
 
+    url = f"{stack.AGENT}/api/investigations/{run['id']}"
+    stack.wait_for("the agent to see that the alert cleared", lambda: stack.request("GET", url)["followUp"] == "RESOLVED", 200)
+    step("the agent checked that the alert cleared and stayed clear")
+
     feedback = f"{stack.AGENT}/api/investigations/{run['id']}/feedback"
     real = {"faultType": "BAD_RELEASE", "component": "order-api", "note": "e2e-note", "person": "end-to-end test"}
     expect_status(400, "POST", feedback, {**real, "faultType": "GREMLINS"}, {})
     assert stack.request("POST", feedback, {**real, "faultType": "POISON_MESSAGE", "component": "order-worker"})["correct"]
     assert lessons_shown(run["alert"]) == [], "a right answer is not a mistake"
+    known = lessons_shown(run["alert"], "KNOWN_INCIDENTS")
+    assert "POISON_MESSAGE in order-worker" in known[0] and "Fixed by skip_to_dlq" in known[0], known
+    step("the next investigation is told the confirmed cause and what fixed it")
     assert not stack.request("POST", feedback, real)["correct"]
     shown = lessons_shown(run["alert"])
     assert len(shown) == 1 and "but it was BAD_RELEASE in order-api" in shown[0] and "e2e-note" in shown[0], shown

@@ -4,6 +4,7 @@ import dev.incidentagent.agent.InvestigationService.QueueFullException;
 import dev.incidentagent.agent.InvestigationStore.Investigation;
 import dev.incidentagent.agent.InvestigationStore.Options;
 import dev.incidentagent.agent.InvestigationStore.Step;
+import dev.incidentagent.mcp.Teams;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -29,16 +30,19 @@ class InvestigationController {
     record Started(List<UUID> investigations) {
     }
 
-    record EvaluationRequest(Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons) {
+    record EvaluationRequest(Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons,
+            Boolean useRunbook) {
     }
 
     private final InvestigationService service;
     private final InvestigationStore store;
     private final Lessons lessons;
     private final AgentProperties properties;
+    private final Teams teams;
 
     InvestigationController(InvestigationService service, InvestigationStore store, Lessons lessons,
-            AgentProperties properties) {
+            AgentProperties properties, Teams teams) {
+        this.teams = teams;
         this.service = service;
         this.store = store;
         this.lessons = lessons;
@@ -52,7 +56,7 @@ class InvestigationController {
         if (webhook.alerts() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "alerts is required");
         return new Started(webhook.alerts().stream()
                 .filter(alert -> !"resolved".equals(alert.status()))
-                .flatMap(alert -> service.start(alert, alert.key(), Strategy.AGENT, new Options(true, true, true)).stream())
+                .flatMap(alert -> service.start(alert, alert.key(), Strategy.AGENT, new Options(true, true, true, true)).stream())
                 .toList());
     }
 
@@ -65,7 +69,7 @@ class InvestigationController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "alert and strategy are required");
         }
         return new Started(service.start(request.alert(), "evaluation-" + UUID.randomUUID(), request.strategy(),
-                new Options(request.useKnowledge(), request.useLessons(), false)).stream().toList());
+                new Options(request.useKnowledge(), request.useLessons(), false, request.useRunbook())).stream().toList());
     }
 
     /** Alertmanager sends the alert again after a 503, so nothing is lost. */
@@ -102,6 +106,14 @@ class InvestigationController {
     @GetMapping("/model")
     Map<String, Object> model() {
         return Map.of("name", properties.model().name(), "host", properties.model().host(), "outside", properties.model().outside());
+    }
+
+    /** Who owns which component. The evaluation compares it with the team that would have been paged. */
+    @GetMapping("/teams")
+    Map<String, Object> teams() {
+        var owners = new java.util.TreeMap<String, String>();
+        teams.teams().forEach(team -> team.owns().forEach(component -> owners.put(component, team.name())));
+        return Map.of("onCall", teams.onCall(), "owners", owners);
     }
 
     /** The answers a person can choose from. */

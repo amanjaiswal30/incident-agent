@@ -45,7 +45,8 @@ subprojects {
         dependencies { "implementation"("org.springframework.boot:spring-boot-starter-validation") }
         tasks.named<ProcessResources>("processResources") {
             from(rootProject.file("config")) {
-                include("$configName.yml", "$configName-*.yml")
+                include("$configName.yml", "$configName-*.yml", "teams.yml")
+                if (configName == "agent") include("runbooks.yml")
                 into("defaults")
             }
         }

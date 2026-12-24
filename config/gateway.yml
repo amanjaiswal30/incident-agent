@@ -2,7 +2,8 @@
 gateway:
   # Tools that change something. Each call waits for a person. A tool that is neither listed here nor marked
   # read-only by the tools server is refused.
-  write-tools: [skip_to_dlq, restart_service, rollback_change]
+  # page_team waits too, except for teams with "approval: false" in teams.yml.
+  write-tools: [skip_to_dlq, restart_service, rollback_change, page_team]
   approval-ttl: 10m           # an undecided request expires after this
   stuck-after: 2m             # an action without a result after this long is shown as UNKNOWN
   tools-timeout: 25s

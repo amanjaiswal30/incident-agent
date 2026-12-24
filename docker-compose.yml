@@ -206,6 +206,9 @@ services:
       ORDER_WORKER_MANAGEMENT: http://order-worker:9100
       RUNTIME_DIR: /runtime
       KNOWLEDGE_DIR: /knowledge
+      # For channels in config/teams.yml. Only this service sends pages, so only it knows the addresses.
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      PAGE_WEBHOOK_URL: ${PAGE_WEBHOOK_URL:-}
       EMBEDDINGS: ${EMBEDDINGS:-none}
       EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-http://host.docker.internal:11434/v1}
       EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-not-set}

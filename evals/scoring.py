@@ -22,6 +22,14 @@ def score(label: dict, run: dict) -> dict:
     }
 
 
+def team_score(label: dict, paged, teams: dict) -> dict:
+    """`paged` is the other team that would have been paged, or None. The on-call team has the alert already."""
+    owners = {teams["owners"].get(c) for c in label["components"]} if label["status"] == "DIAGNOSED" else {teams["onCall"]}
+    right = {None if owner == teams["onCall"] else owner for owner in owners}
+    paged = None if paged == teams["onCall"] else paged
+    return {"rightTeam": paged in right, "wrongTeamPaged": paged is not None and paged not in right}
+
+
 def percentile(values: list, share: float) -> float:
     ordered = sorted(values)
     return ordered[min(len(ordered) - 1, int(share * len(ordered)))]
@@ -58,6 +66,8 @@ def summarize(rows: list) -> dict:
         "Controls correct": count(controls, "correct"),
         "Confidently wrong": count(rows, "confidentlyWrong"),
         "Correct with complete evidence": count(faults, "evidenceComplete"),
+        "Right team": count(rows, "rightTeam"),
+        "Wrong team paged": count(rows, "wrongTeamPaged"),
         "Failed runs": count(rows, "failed"),
         "Median tool calls": f"{statistics.median(r['toolCalls'] for r in rows):.0f}",
         "Median tokens": f"{statistics.median(r['tokens'] for r in rows):.0f}",

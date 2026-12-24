@@ -38,6 +38,8 @@ jobs:
           python3 faults/faults.py reset
       - name: Claude and Gemini formats
         run: python3 evals/check_providers.py
+      - name: Runbook steps, further rounds and paging
+        run: python3 evals/check_runbook.py
       - name: What happens when things go wrong
         run: python3 evals/check_resilience.py
       - if: failure()

@@ -24,10 +24,11 @@ final class TestConfig {
     static AgentProperties with(Map<String, Object> changes) {
         try {
             var file = new YamlPropertySourceLoader().load("agent", new ClassPathResource("defaults/agent.yml")).get(0);
+            var runbooks = new YamlPropertySourceLoader().load("runbooks", new ClassPathResource("defaults/runbooks.yml")).get(0);
             var values = new HashMap<String, Object>(Map.of("agent.gateway-url", "unused", "agent.public-gateway-url", "unused",
                     "agent.model.name", "scripted", "agent.model.host", "api.example.com"));
             values.putAll(changes);
-            var sources = ConfigurationPropertySources.from(List.of(new MapPropertySource("test", values), file));
+            var sources = ConfigurationPropertySources.from(List.of(new MapPropertySource("test", values), file, runbooks));
             return new Binder(sources, null, ApplicationConversionService.getSharedInstance())
                     .bind("agent", Bindable.of(AgentProperties.class), new NoUnboundElementsBindHandler(BindHandler.DEFAULT, source -> true)).get();
         } catch (IOException e) {

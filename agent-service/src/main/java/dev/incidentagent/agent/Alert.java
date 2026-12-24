@@ -12,6 +12,10 @@ public record Alert(String status, Map<String, String> labels, Map<String, Strin
         annotations = annotations == null ? Map.of() : annotations;
     }
 
+    String name() {
+        return labels.getOrDefault("alertname", "unknown");
+    }
+
     String key() {
         return fingerprint == null || fingerprint.isBlank() ? new TreeMap<>(labels).toString() : fingerprint;
     }

@@ -11,9 +11,14 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import org.springframework.ai.chat.messages.AssistantMessage.ToolCall;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
@@ -33,6 +38,12 @@ class Investigator {
     }
 
     private static final String SUBMIT = "submit_diagnosis";
+    private static final String RUN_STEP = "run_step";
+    private static final ToolSpec RUN_STEP_TOOL = new ToolSpec(RUN_STEP, "Run the checks of one runbook step.", """
+            {"type": "object", "properties": {"step": {"type": "integer",
+              "description": "Step number. Leave it out for the next step that hasn't been run"}}}""");
+    /** For the agent itself, after an action. An investigation knows that the alert is firing. */
+    private static final String CHECK_ALERT = FollowUps.CHECK_ALERT;
     private static final String NOT_RUN = "Not run: a limit is reached. Call submit_diagnosis.";
 
     private final ModelClient model;
@@ -59,9 +70,9 @@ class Investigator {
         this.clock = clock;
     }
 
-    Outcome investigate(String id, Alert alert, Strategy strategy, boolean useKnowledge, String lessons,
+    Outcome investigate(String id, Alert alert, Strategy strategy, boolean useKnowledge, Briefing briefing,
             Recorder recorder) {
-        return new Run(id, alert, strategy, useKnowledge, lessons, recorder).run();
+        return new Run(id, alert, strategy, useKnowledge, briefing, recorder).run();
     }
 
     /** The state of one investigation. */
@@ -70,7 +81,12 @@ class Investigator {
         private final Alert alert;
         private final Strategy strategy;
         private final boolean useKnowledge;
-        private final String lessons;
+        private final Briefing briefing;
+        /** Null if there is none, or if this strategy doesn't use it. */
+        private final Runbook runbook;
+        private final Set<Integer> stepsRun = new TreeSet<>();
+        /** Evidence ID of each check, so a check that two steps share runs once. */
+        private final Map<Call, String> checksRun = new HashMap<>();
         private final Recorder recorder;
         private final Map<String, Object> meta;
         private final Instant deadline = clock.instant().plus(properties.maxDuration());
@@ -81,29 +97,34 @@ class Investigator {
         private int rejections;
         private String lastProblem;
 
-        Run(String id, Alert alert, Strategy strategy, boolean useKnowledge, String lessons, Recorder recorder) {
+        Run(String id, Alert alert, Strategy strategy, boolean useKnowledge, Briefing briefing, Recorder recorder) {
             this.alert = alert;
             this.strategy = strategy;
             this.useKnowledge = useKnowledge;
-            this.lessons = lessons;
+            this.briefing = briefing;
+            this.runbook = strategy == Strategy.AGENT ? briefing.runbook() : null;
             this.recorder = recorder;
             this.meta = Map.of("investigationId", id);
         }
 
         Outcome run() {
-            messages.add(new SystemMessage(Prompts.system(strategy, properties)));
+            messages.add(new SystemMessage(Prompts.system(strategy, runbook != null, properties)));
             var opening = new StringBuilder("Alert:\n").append(alert.describe());
-            if (!lessons.isEmpty()) {
-                opening.append("\n\nEarlier mistakes on this alert, confirmed by a person:\n").append(lessons);
-                recorder.step("LESSONS", "recall", null, "earlier mistakes on this alert", lessons, 0);
-            }
-            for (Call call : strategy.fixedCalls(properties.checks(), alert, useKnowledge)) {
-                opening.append("\n\n").append(execute(call.tool(), call.args()));
+            tell(opening, "EARLIER_ROUNDS", "Already tried for this incident, without success:", briefing.describeRounds());
+            tell(opening, "KNOWN_INCIDENTS", "Causes of this alert in the past, confirmed by a person:", briefing.describeKnown());
+            tell(opening, "LESSONS", "Earlier mistakes on this alert, confirmed by a person:", briefing.mistakes());
+            if (runbook != null) {
+                opening.append("\n\n").append(runbook.outline());
+                opening.append("\n\n").append(runStep(runbook.startFor(briefing.known())));
+            } else {
+                for (Call call : strategy.fixedCalls(properties.checks(), alert, useKnowledge)) {
+                    opening.append("\n\n").append(execute(call.tool(), call.args()));
+                }
             }
             messages.add(new UserMessage(opening.toString()));
 
             var readTools = strategy == Strategy.AGENT ? readTools() : List.<ToolSpec>of();
-            var offered = with(readTools, submitTool);
+            var offered = with(runbook == null ? readTools : with(readTools, RUN_STEP_TOOL), submitTool);
             boolean reminded = false;
             boolean warned = false;
             // Tool calls that never run don't count towards the tool limit, so turns need a limit of their own.
@@ -133,7 +154,7 @@ class Investigator {
                         if (diagnosis != null) return finish(diagnosis);
                         if (rejections > limits.maxRejections() || lastChance) return inconclusive("Rejected: " + lastProblem);
                         responses.add(new ToolResponse(call.id(), call.name(), "Rejected: " + lastProblem
-                                + ". Correct it, or submit INSUFFICIENT_EVIDENCE."));
+                                + ". Correct it" + (stepsLeft().isEmpty() ? ", or submit INSUFFICIENT_EVIDENCE." : ".")));
                     } else {
                         responses.add(new ToolResponse(call.id(), call.name(), warned ? NOT_RUN : answer(call, readTools)));
                     }
@@ -142,6 +163,54 @@ class Investigator {
                 messages.add(ToolResponseMessage.builder().responses(responses).build());
             }
             return inconclusive("The model did not submit a diagnosis within its limits");
+        }
+
+        private void tell(StringBuilder opening, String kind, String title, String text) {
+            if (text.isEmpty()) return;
+            opening.append("\n\n").append(title).append("\n").append(text);
+            recorder.step(kind, "recall", null, title, text, 0);
+        }
+
+        /** Steps that haven't been run, counted from 0. */
+        private List<Integer> stepsLeft() {
+            if (runbook == null) return List.of();
+            return IntStream.range(0, runbook.steps().size()).boxed().filter(step -> !stepsRun.contains(step)).toList();
+        }
+
+        /** Runs the checks of a step without asking: they only read. */
+        private String runStep(int index) {
+            var step = runbook.steps().get(index);
+            stepsRun.add(index);
+            recorder.step("RUNBOOK", "step " + (index + 1), null, step.name(), step.lookFor().strip(), 0);
+            var text = new StringBuilder("Runbook step %d: %s\nHow to read it: %s".formatted(index + 1, step.name(), step.lookFor().strip()));
+            if (!step.action().isEmpty()) text.append("\nUsual action: ").append(step.action());
+            for (Call check : step.checks()) {
+                text.append("\n\n");
+                String earlier = checksRun.get(check);
+                if (earlier != null) {
+                    text.append("%s %s was run before, see [%s].".formatted(check.tool(), json.writeValueAsString(check.args()), earlier));
+                } else if (toolCalls >= limits.maxToolCalls()) {
+                    text.append(check.tool()).append(": ").append(NOT_RUN);
+                } else {
+                    checksRun.put(check, "E" + (results.size() + 1));
+                    text.append(execute(check.tool(), check.args()));
+                }
+            }
+            return text.append(stepsLeft().isEmpty() ? "\n\nEvery step has been run."
+                    : "\n\nSteps left: " + stepNumbers()).toString();
+        }
+
+        private String stepNumbers() {
+            return stepsLeft().stream().map(step -> String.valueOf(step + 1)).collect(Collectors.joining(", "));
+        }
+
+        private String nextStep(Map<String, Object> args) {
+            if (stepsLeft().isEmpty()) return "Every step has been run.";
+            int index = stepsLeft().get(0);
+            if (args.get("step") instanceof Number number) index = number.intValue() - 1;
+            if (index < 0 || index >= runbook.steps().size()) return "There is no such step. Steps left: " + stepNumbers();
+            if (stepsRun.contains(index)) return "Step %d has been run already. Steps left: %s".formatted(index + 1, stepNumbers());
+            return runStep(index);
         }
 
         private Reply ask(List<ToolSpec> offered) {
@@ -161,14 +230,16 @@ class Investigator {
         }
 
         private String answer(ToolCall call, List<ToolSpec> offered) {
-            if (offered.stream().noneMatch(tool -> tool.name().equals(call.name()))) {
+            boolean step = runbook != null && call.name().equals(RUN_STEP);
+            if (!step && offered.stream().noneMatch(tool -> tool.name().equals(call.name()))) {
                 return "There is no tool named " + call.name() + ".";
             }
             // One reply can ask for several calls at once, so the limit applies here too.
             if (toolCalls >= limits.maxToolCalls()) return NOT_RUN;
             try {
                 String arguments = call.arguments() == null || call.arguments().isBlank() ? "{}" : call.arguments();
-                return execute(call.name(), json.readValue(arguments, new TypeReference<Map<String, Object>>() { }));
+                var args = json.readValue(arguments, new TypeReference<Map<String, Object>>() { });
+                return step ? nextStep(args) : execute(call.name(), args);
             } catch (JacksonException e) {
                 return "The arguments are not valid JSON: " + e.getOriginalMessage();
             }
@@ -203,6 +274,16 @@ class Investigator {
             try {
                 diagnosis = json.readValue(arguments, Diagnosis.class);
                 lastProblem = String.join("; ", EvidenceCheck.problems(diagnosis, results, properties.system()));
+                if (lastProblem.isEmpty() && briefing.alreadyTried(diagnosis.proposedAction())) {
+                    lastProblem = "this exact action was tried in an earlier round and didn't help";
+                }
+                // Not a wrong answer, only too early, so it doesn't count as a rejection. At a limit it is allowed.
+                if (lastProblem.isEmpty() && diagnosis.status() != Diagnosis.Status.DIAGNOSED && !stepsLeft().isEmpty()
+                        && limitReached() == null) {
+                    lastProblem = "these runbook steps have not been run yet: " + stepNumbers();
+                    recorder.step("EVIDENCE_CHECK", SUBMIT, null, arguments, lastProblem, 0);
+                    return null;
+                }
             } catch (JacksonException e) {
                 lastProblem = "the diagnosis does not match the schema: " + e.getOriginalMessage();
             }
@@ -224,6 +305,7 @@ class Investigator {
             return tools.list().stream()
                     .filter(tool -> tool.annotations() != null
                             && Boolean.TRUE.equals(tool.annotations().readOnlyHint()))
+                    .filter(tool -> !tool.name().equals(CHECK_ALERT))
                     .filter(tool -> useKnowledge || !tool.name().equals("search_knowledge"))
                     // A fixed order, because the provider can only reuse a start that is identical.
                     .sorted(Comparator.comparing(Tool::name))
