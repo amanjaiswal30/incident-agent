@@ -92,10 +92,11 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <tr><td><code>LLM_BASE_URL</code></td><td>Any other service that accepts OpenAI's format, including your own Ollama.</td></tr>
 <tr><td><code>LOCAL_MODEL</code></td><td>Another model from the Ollama library, if your machine can run it.</td></tr>
 <tr><td><code>LLM_REASONING_EFFORT</code></td><td>Set for you: <code>none</code> for the local model and for OpenAI models that accept tools only that way.</td></tr>
-<tr><td><code>LLM_PRICES</code></td><td>Dollars per million tokens: input, cached input, cache write, output. Built in for the four default models.</td></tr>
+<tr><td><code>LLM_PRICES</code></td><td>Dollars per million tokens: input, cached input, cache write, output. The four default models are listed in <code>config/agent.yml</code>.</td></tr>
 <tr><td><code>APPROVER_TOKEN</code></td><td>A password you choose for approving actions. The default is <code>local-demo</code>.</td></tr>
 <tr><td><code>EMBEDDINGS</code></td><td>Adds vector search to the runbooks, with an embedding model on your own machine. Off by default, and not yet tested with a real one.</td></tr>
 </tbody></table></div>
+<p><strong>Everything else is in <code>config/</code>:</strong> limits, budget, metrics, first checks, redaction and the description of the system. Edit the file and restart the service. A mistyped setting stops it and is named. <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/configuration.md">All settings</a></p>
 <p>Claude and Gemini use their own API formats, and the other providers use OpenAI's. CI tests all three with a stand-in. No hosted provider has been tried with a real key yet.</p>
 <p>Git ignores <code>.env</code>. In GitHub Actions, store the key as a repository secret.</p>
 </div></section>
@@ -157,7 +158,7 @@ python3 faults/faults.py inject poison_message</pre>
 <h3>Learning from mistakes</h3>
 <p>On the web page, a person can say what the real cause was. If the agent was wrong, the mistake is stored, and later investigations of the same alert see the most frequent ones. Only people can add lessons, because a model that learned from its own guesses would repeat them. Lessons are advice and can't be quoted as evidence. Whether they raise the score has not been measured yet.</p>
 <h3>When something goes wrong</h3>
-<ul><li>A failed tool call becomes an error result that the model can react to.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>Runs cut off by a restart are marked as failed when the service starts again.</li></ul>
+<ul><li>A failed tool call becomes an error result that the model can react to.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>A run cut off by a restart goes back to the queue and is tried again, at most twice.</li></ul>
 </div></section>
 
 <section class="band" id="cost"><div class="in">
@@ -197,7 +198,7 @@ python3 faults/faults.py inject poison_message</pre>
 <section class="band" id="gateway"><div class="in">
 <h2>The gateway assumes the model can be fooled</h2>
 <p>Logs and messages can contain text written to influence a model. So the gateway looks only at the tool and its arguments, never at the model's reasons.</p>
-<ul><li>The model is never offered an action as a tool. It can only name one in its diagnosis.</li><li>A tool that is neither read-only nor on the list of known actions is refused.</li><li>An approval covers one exact action. It is tied to a SHA-256 hash of the tool and arguments, and expires after 10 minutes.</li><li>One conditional <code>UPDATE</code> claims the approval, so two clicks can't run an action twice.</li><li>The kill switch blocks new requests and pending approvals. If its Redis can't be read, it counts as on.</li></ul>
+<ul><li>The model is never offered an action as a tool. It can only name one in its diagnosis.</li><li>A tool that is neither read-only nor on the list of known actions is refused.</li><li>An approval covers one exact action. It is tied to a SHA-256 hash of the tool and arguments, and expires after 10 minutes.</li><li>One conditional <code>UPDATE</code> claims the approval, so two clicks can't run an action twice.</li><li>The kill switch blocks new requests and pending approvals. It survives restarts, and if the database can't be read it counts as on.</li></ul>
 <h3>Nothing leaves the machine without a person</h3>
 <p>With a hosted model, everything an investigation reads is sent to a provider. So each investigation waits for permission before it reads or sends anything. A model on this machine needs none. A tool must declare that it stays inside. Without that, the gateway holds it for approval, even if it only reads.</p>
 <p>This rule is in the code, not in a firewall. The model can't get around it, but a developer who adds an HTTP call could.</p>
@@ -282,13 +283,13 @@ python3 faults/faults.py inject poison_message</pre>
 <tr><td>Cost per correct answer</td><td>The cost of all runs, wrong ones included, divided by the correct ones</td></tr></tbody></table></div>
 <h3>Rules that keep the score honest</h3>
 <ul><li>Tune prompts on development cases only. Every run stores the prompt version.</li><li>Run the held-out cases once, when the prompts are final.</li><li>Show counts next to percentages. With 8 held-out faults, one case is 12.5 points.</li></ul>
-<pre>docker compose up -d --build agent-service gateway gateway-redis tools-server
+<pre>docker compose up -d --build agent-service gateway tools-server
 python3 evals/run.py --cases poison_message --repeat 1   # a quick first check
 python3 evals/run.py                                     # 14 development cases, 3 runs each
 python3 evals/run.py --no-knowledge                      # does runbook search help?
 python3 evals/run.py --split heldout                     # once, at the end</pre>
 <h3>What CI checks on every push</h3>
-<ul><li>Unit tests for the loop, evidence check, policy, permissions, lessons and scoring.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li><li>Cached tokens and cost are recorded correctly for the OpenAI, Claude and Gemini formats.</li></ul>
+<ul><li>Unit tests for the loop, evidence check, policy, permissions, lessons and scoring.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li><li>What happens when a worker dies, the budget is used up, the database restarts or a setting is wrong.</li><li>The same path with production settings: tokens, locked-down containers and no admin endpoints.</li><li>Cached tokens and cost are recorded correctly for the OpenAI, Claude and Gemini formats.</li></ul>
 </div></section>
 
 <section class="band" id="data"><div class="in">
@@ -299,6 +300,7 @@ python3 evals/run.py --split heldout                     # once, at the end</pre
 <tr><td><code>lesson</code></td><td>Answers a person checked: what the agent concluded, what it really was, and a note</td></tr>
 <tr><td><code>approval</code></td><td>Tool, arguments, hash, state, who decided and the result</td></tr>
 <tr><td><code>knowledge_chunk</code></td><td>Runbook sections with a text index and an optional vector</td></tr></tbody></table></div>
+<p>The <code>investigation</code> table is also the queue. A run belongs to a worker while it renews its lease. If the worker dies, the run is tried again.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
 <tr><td><code>POST :8083/api/alerts</code></td><td>Alertmanager webhook. Starts an investigation</td></tr>
 <tr><td><code>POST :8083/api/evaluations</code></td><td>Starts one scored run with a chosen strategy. Never proposes an action</td></tr>
@@ -312,7 +314,7 @@ python3 evals/run.py --split heldout                     # once, at the end</pre
 
 <section class="band alt" id="limits"><div class="in">
 <h2>What this doesn't show</h2>
-<ul><li>How it behaves at scale. There are two main services and one topic.</li><li>How it handles messy incidents. One author wrote the system, the faults and the logs, and each case has a single cause.</li><li>A realistic guess rate. The model chooses from a list of fault types, which a person on call doesn't have.</li><li>Whether a fix works, except for the one fault that the end-to-end test repairs. Recordings can't show that.</li><li>Production security. Approval uses one shared token, meant for a local demo.</li></ul>
+<ul><li>How it behaves at scale. There are two main services and one topic.</li><li>How it handles messy incidents. One author wrote the system, the faults and the logs, and each case has a single cause.</li><li>A realistic guess rate. The model chooses from a list of fault types, which a person on call doesn't have.</li><li>Whether a fix works, except for the one fault that the end-to-end test repairs. Recordings can't show that.</li><li>User accounts. Approvals use one shared token. The <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/review.md">code review</a> lists this and every other open point.</li></ul>
 </div></section>
 </main>
 <footer class="band"><div class="in"><p>Apache License 2.0. <a href="https://github.com/amanjaiswal30/incident-agent">Source, recorded cases and tests on GitHub</a></p></div></footer>
