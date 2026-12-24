@@ -74,7 +74,7 @@ class Paging {
                     .map(evidence -> "- " + evidence.quote()).collect(Collectors.joining("\n")));
         }
         if (diagnosis != null && !diagnosis.notChecked().isEmpty()) {
-            text.append("\nCould not check, no answer: ").append(String.join(", ", diagnosis.notChecked()));
+            text.append("\nDEGRADED investigation. Could not check, no answer: ").append(String.join(", ", diagnosis.notChecked()));
         }
         text.append("\nConfidence: ").append(found ? diagnosis.confidence() : "none").append("\nIncident: ").append(incident);
         String title = alert.labels().getOrDefault("alertname", "Alert") + ": "

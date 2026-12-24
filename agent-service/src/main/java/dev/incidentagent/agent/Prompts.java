@@ -9,7 +9,7 @@ import java.util.HexFormat;
 final class Prompts {
 
     /** Change it when a prompt in this file changes for a reason worth naming. */
-    private static final String NAME = "2026-12-v6";
+    private static final String NAME = "2026-12-v7";
 
     private static final String SYSTEM = """
             You are the on-call engineer for the system below. An alert has fired. Find its root cause.

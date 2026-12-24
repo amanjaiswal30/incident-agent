@@ -76,6 +76,10 @@ class KnowledgeBase {
         log.info("Loaded {} runbook sections; vector search is {}", chunks.size(), embeddings == null ? "off" : "on");
     }
 
+    void check() {
+        jdbc.sql("SELECT EXISTS (SELECT FROM knowledge_chunk)").query(Boolean.class).single();
+    }
+
     List<Chunk> search(String query, int limit) {
         var rankings = new ArrayList<List<Chunk>>();
         rankings.add(jdbc.sql("""

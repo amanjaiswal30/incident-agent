@@ -61,3 +61,17 @@ CREATE INDEX IF NOT EXISTS investigation_incident_idx ON investigation (incident
 -- One incident pages a team once.
 CREATE UNIQUE INDEX IF NOT EXISTS one_page_per_team ON approval (investigation_id, (CAST(args AS json) ->> 'team'))
     WHERE tool = 'page_team';
+
+-- Sources that didn't answer, while the investigation runs and after it. NULL if all of them did.
+ALTER TABLE investigation ADD COLUMN IF NOT EXISTS degraded TEXT;
+-- Whether each source answers, and whether the on-call team was told. SourceWatch.java uses it.
+CREATE TABLE IF NOT EXISTS source_status (
+    source      TEXT PRIMARY KEY,
+    reason      TEXT,
+    -- NULL while it answers.
+    down_since  TIMESTAMPTZ,
+    checked_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    notice_id   UUID,
+    notice_sent BOOLEAN NOT NULL DEFAULT false
+);
+GRANT SELECT, INSERT, UPDATE ON source_status TO agent;

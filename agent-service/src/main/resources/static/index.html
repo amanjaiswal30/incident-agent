@@ -18,6 +18,7 @@
   pre { background: var(--soft); padding: 10px; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
   .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; }
   th, td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; min-width: 90px; }
+  .warning { border: 2px solid #c2410c; border-radius: 6px; padding: 10px 12px; }
   .bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 </style>
 </head>
@@ -30,6 +31,7 @@
   <button id="kill">Kill switch</button>
   <span id="message" role="status"></span>
 </div>
+<p id="sources" role="status"></p>
 <h2>Waiting for approval</h2><div id="approvals"></div>
 <h2>Pages sent</h2><div id="pages"></div>
 <h2>Investigations</h2><div id="list"></div>
@@ -77,6 +79,19 @@ function showApprovals(all) {
     return box;
   }) : [el('p', 'Nothing is waiting.', 'muted')]));
 }
+function showSources(all) {
+  const box = $('sources'), down = all.filter(s => s.downSince);
+  const last = Math.max(0, ...all.map(s => Date.parse(s.checkedAt)));
+  box.className = down.length ? 'warning' : 'muted';
+  const stale = Date.now() - last > 180000;
+  if (stale && all.length) { box.className = 'warning'; box.textContent = `The tools were last checked at ${new Date(last).toLocaleTimeString()}, so it is not known whether they work now.`; return; }
+  if (!all.length) box.textContent = 'The tools have not been checked yet.';
+  else if (down.length) box.replaceChildren(
+    el('div', 'Not working: ' + down.map(s => s.source).join(', '), 'status'),
+    ...down.map(s => el('div', `${s.source}: no answer since ${new Date(s.downSince).toLocaleTimeString()}. ${s.reason ?? ''}`)),
+    el('div', down.some(s => s.source === 'The tools server') ? 'Nothing can be investigated until it works again.' : 'Investigations run without ' + (down.length > 1 ? 'them' : 'it') + ' and are marked as DEGRADED.' + (down.some(s => s.source === 'Prometheus') ? ' No new alert can fire while Prometheus is down.' : '')));
+  else box.textContent = `All ${all.length} tools and sources work. Checked at ${new Date(last).toLocaleTimeString()}.`;
+}
 function showPages(all) {
   const sent = all.filter(a => a.tool === 'page_team' && !['PENDING', 'REJECTED', 'EXPIRED'].includes(a.status)).slice(0, 5);
   const box = $('pages'), key = sent.map(a => a.id + a.status).join();
@@ -98,12 +113,12 @@ function spent(run) {
 async function showDetail() {
   if (!selected) return;
   const [run, steps, coverage] = await Promise.all(['', '/steps', '/checks'].map(part => get('/api/investigations/' + selected + part)));
-  const key = selected + run.status + run.followUp + steps.length;
+  const key = selected + run.status + run.followUp + run.degraded + steps.length;
   if (key === shown) return;   // Keeps opened steps open while nothing changes.
   shown = key;
   const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || (run.status === 'WAITING_FOR_PERMISSION' ? 'Waiting for your permission above. Nothing has been read or sent.' : run.status === 'QUEUED' ? 'Waiting for a free worker' : 'Still investigating'))];
   if (run.followUp) parts.splice(1, 0, el('p', FOLLOW_UP[run.followUp] ?? run.followUp, 'status'));
-  if (run.diagnosis?.notChecked?.length) parts.splice(1, 0, el('p', 'No answer from: ' + run.diagnosis.notChecked.join(', ') + '. The conclusion was made without it.', 'status'));
+  if (run.degraded) parts.splice(0, 0, el('p', `DEGRADED: no answer from ${run.degraded}. ${run.finishedAt ? 'The result was reached without it, so it may be incomplete.' : 'The investigation runs without it, so the result may be incomplete.'}`, 'warning status'));
   parts.push(el('p', `${run.round > 1 ? 'Round ' + run.round + ' · ' : ''}${run.model} · ${run.toolCalls} tool calls · ${spent(run)}`, 'muted'), el('h2', 'What was checked'), checksTable(coverage), el('h2', 'Steps'));
   for (const s of steps) {
     const d = el('details'); d.append(el('summary', `${s.seq}. ${s.evidenceId ? '[' + s.evidenceId + '] ' : ''}${s.kind} ${s.name} · ${s.latencyMs} ms`));
@@ -163,10 +178,11 @@ async function refresh() {
     if (!selected && runs.length) selected = runs[0].id;
     $('list').replaceChildren(...(runs.length ? runs.slice(0, 10).map(r => {
       const b = el('button', '', 'row'); b.setAttribute('aria-current', r.id === selected);
-      b.append(el('span', `${r.status}${r.round > 1 ? ' round ' + r.round : ''}${r.followUp ? ', ' + r.followUp : ''} `.replaceAll('_', ' '), 'status'), el('span', `${r.diagnosis?.faultType ?? ''} ${r.alert.annotations.summary ?? r.alert.labels.alertname ?? ''}`), el('div', new Date(r.startedAt).toLocaleString(), 'muted'));
+      b.append(el('span', `${r.status}${r.round > 1 ? ' round ' + r.round : ''}${r.followUp ? ', ' + r.followUp : ''}${r.degraded ? ', DEGRADED' : ''} `.replaceAll('_', ' '), 'status'), el('span', `${r.diagnosis?.faultType ?? ''} ${r.alert.annotations.summary ?? r.alert.labels.alertname ?? ''}`), el('div', new Date(r.startedAt).toLocaleString(), 'muted'));
       b.onclick = () => { selected = r.id; refresh(); };
       return b;
     }) : [el('p', 'No investigations yet.', 'muted')]));
+    showSources(await get('/api/sources'));
     await showDetail();
     const approvals = await get(GATEWAY + '/api/approvals');
     showApprovals(approvals); showPages(approvals);

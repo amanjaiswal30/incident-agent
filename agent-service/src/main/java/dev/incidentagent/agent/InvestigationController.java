@@ -39,9 +39,11 @@ class InvestigationController {
     private final Lessons lessons;
     private final AgentProperties properties;
     private final Teams teams;
+    private final SourceStore sources;
 
     InvestigationController(InvestigationService service, InvestigationStore store, Lessons lessons,
-            AgentProperties properties, Teams teams) {
+            AgentProperties properties, Teams teams, SourceStore sources) {
+        this.sources = sources;
         this.teams = teams;
         this.service = service;
         this.store = store;
@@ -114,6 +116,12 @@ class InvestigationController {
         var owners = new java.util.TreeMap<String, String>();
         teams.teams().forEach(team -> team.owns().forEach(component -> owners.put(component, team.name())));
         return Map.of("onCall", teams.onCall(), "owners", owners);
+    }
+
+    /** Which sources answer, and since when the others don't. */
+    @GetMapping("/sources")
+    List<SourceStore.State> sources() {
+        return sources.all();
     }
 
     /** The answers a person can choose from. */

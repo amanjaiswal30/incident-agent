@@ -27,7 +27,8 @@ import org.springframework.validation.annotation.Validated;
 public record AgentProperties(@NotBlank String gatewayUrl, String gatewayToken, @NotNull Duration gatewayTimeout,
         @NotBlank String publicGatewayUrl, String apiToken, @Valid @NotNull Model model, @Valid @NotNull Limits limits,
         @Valid @NotNull Queue queue, @NotNull @PositiveOrZero BigDecimal dailyBudgetUsd, @NotNull Duration repeatAfter,
-        @Valid @NotNull Permission permission, @Valid @NotNull FollowUp followUp, @Positive int maxLessons, @NotNull Duration retention,
+        @Valid @NotNull Permission permission, @Valid @NotNull FollowUp followUp,
+        @Valid @NotNull SourceChecks sourceChecks, @Positive int maxLessons, @NotNull Duration retention,
         boolean evaluationsEnabled, @DefaultValue @Valid List<Price> prices, @Valid @NotNull Checks checks,
         @Valid @NotNull SystemProfile system,
         @DefaultValue @Valid List<Runbook> runbooks) {
@@ -76,6 +77,10 @@ public record AgentProperties(@NotBlank String gatewayUrl, String gatewayToken, 
      */
     public record FollowUp(@NotNull Duration poll, @NotNull Duration stableFor, @NotNull Duration verifyFor,
             @Positive int maxRounds) {
+    }
+
+    /** @param notifyAfter how long a source is down before the on-call team is told */
+    public record SourceChecks(@NotNull Duration every, @NotNull Duration notifyAfter) {
     }
 
     /** US dollars per million tokens. */
