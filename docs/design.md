@@ -40,7 +40,8 @@ cost is realism: a real on-call engineer doesn't get a list of possible answers,
   claimed by a single conditional `UPDATE`, so two clicks can't run it twice.
 - **Unclear outcomes stay unclear.** If the connection drops during an action, the status is `UNKNOWN` and nothing is
   retried. A person has to look.
-- **The kill switch fails closed.** If its Redis can't be read, writes are blocked.
+- **The kill switch fails closed.** It is a row in Postgres, because losing it would turn it off. If the
+  database can't be read, writes are blocked.
 - **Networks back this up.** The agent has no route to the tools server, and its database user can't touch approvals.
 
 ## Nothing leaves the machine without a person
@@ -77,6 +78,33 @@ the next retry it copies the record to `orders.dlq` and returns normally, which 
 is failing at that moment can be skipped. Later orders from the same customer are then processed without it, and the
 approval page says so.
 
+## The queue is a database table
+
+An alert becomes a row, and workers claim rows with `FOR UPDATE SKIP LOCKED`. A run belongs to a worker as long as it renews its
+lease, so a dead worker's run is found and tried again. Waiting for a person is also just a state, so it holds no thread.
+
+- **Why not Kafka or Redis?** The rows exist anyway, for the history. A second system would have to be kept in step with them.
+- **A retry starts from the beginning.** That repeats model calls, but reading is harmless, and half a conversation is hard to resume.
+- **An action can't run twice because of it.** The gateway recognises the same request from the same investigation.
+
+## One repository, several services
+
+`agent-service`, `gateway` and `tools-server` are separate programs with their own image, database role, network rights and settings.
+They are built from one repository as one Gradle multi-project build. **Services are about how things run. Repositories are
+about who changes them.**
+
+| Option | Good when | Here |
+| --- | --- | --- |
+| **One repository, multi-project build** | One team, and changes cross services | **Used.** A new action touches three services and must arrive in one commit |
+| Composite build (`includeBuild`) | Parts have their own repositories or releases, and you want to build them together | It adds a second layer of build files and gives nothing while everything is released together |
+| Several repositories | Teams release at different times | The shared library would need versions and a registry, and one change would need three pull requests |
+
+**When to split:** when another team owns the gateway, or another product wants to use it. It is the best candidate, because it knows
+nothing about investigations. Then publish `mcp-support` as a versioned library, move the gateway out, and use a composite
+build on developer machines to work on both at once. Nothing in the code has to change for that.
+
+`demo-system` is the part that could leave first in practice: it is a test target, not a part of the product.
+
 ## Recordings
 
 The tools read through one interface with two sources, live and recorded. Filtering and formatting sit above it, so
@@ -89,5 +117,5 @@ way twice. They can't show whether a fix works; the end-to-end test covers that 
 - The logs, metrics and faults come from one author. Real incidents are messier and often have several causes.
 - The change log names what changed. That makes some faults easier than in real life, even with two harmless changes
   in every case.
-- The approval page uses one shared token, not user accounts. It is for a local demo.
+- Approvals use one shared token, not user accounts. [The review](review.md) lists this and the other open points.
 - Recorded data is loaded for one case at a time, so cases run one after another.

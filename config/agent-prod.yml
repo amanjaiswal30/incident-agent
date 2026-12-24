@@ -1,0 +1,5 @@
+# Added to agent.yml when SPRING_PROFILES_ACTIVE=prod.
+agent:
+  evaluations-enabled: false
+  # A flapping alert would otherwise start a paid investigation every time it fires.
+  repeat-after: 15m

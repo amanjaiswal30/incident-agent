@@ -1,9 +1,13 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "infra"))
+
 import fake_model
 import run  # noqa: F401  (adds the faults folder to the path)
+import make_secrets
 import stack
 from catalog import FAULTS
 from scoring import score, summarize, table
@@ -93,6 +97,18 @@ class ResetTest(unittest.TestCase):
     def test_counts_the_partitions_that_were_reset(self):
         rows = "".join(f"order-worker   orders  {p}          90\n" for p in range(3))
         self.assertEqual(stack.reset_rows(self.HEADER + rows), 3)
+
+
+class SecretsTest(unittest.TestCase):
+    def test_replaces_published_values_and_keeps_your_own(self):
+        own = "b" * 32
+        text, added = make_secrets.fill(f"LLM_API_KEY=k\nAPPROVER_TOKEN=local-demo\nTOOLS_TOKEN={own}")
+        self.assertIn("APPROVER_TOKEN", added)
+        self.assertNotIn("TOOLS_TOKEN", added)
+        self.assertNotIn("local-demo", text)
+        self.assertIn(f"TOOLS_TOKEN={own}\n", text)
+        self.assertTrue(text.startswith("LLM_API_KEY=k\n"))
+        self.assertEqual(make_secrets.fill(text), (text, []))
 
 
 class FakeModelTest(unittest.TestCase):

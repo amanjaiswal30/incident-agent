@@ -1,10 +1,48 @@
--- Runs at every start, after init.sql has created the tables. New columns go here, so a database that already holds
--- investigations and lessons gets them too. Every statement must be safe to repeat.
+-- Runs at every start, after init.sql has created the first tables, and brings any older database up to date.
+-- Every statement must be safe to repeat. Passwords come from psql variables, so changing one takes a restart.
 SET client_min_messages = warning;
+
+-- One role per service, each with only what it needs.
+SELECT 'CREATE ROLE gateway LOGIN' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'gateway') \gexec
+SELECT 'CREATE ROLE tools LOGIN' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'tools') \gexec
+ALTER ROLE agent PASSWORD :'agent_password';
+ALTER ROLE gateway PASSWORD :'gateway_password';
+ALTER ROLE tools PASSWORD :'tools_password';
 
 ALTER TABLE investigation
     -- Both are part of input_tokens.
     ADD COLUMN IF NOT EXISTS cache_read_tokens  INT NOT NULL DEFAULT 0,
     ADD COLUMN IF NOT EXISTS cache_write_tokens INT NOT NULL DEFAULT 0,
     -- At the prices of that day. NULL if the model's price isn't known.
-    ADD COLUMN IF NOT EXISTS cost_usd           NUMERIC(14, 8);
+    ADD COLUMN IF NOT EXISTS cost_usd           NUMERIC(14, 8),
+    -- The table is also the queue. A run belongs to the copy of agent-service that holds its lease.
+    ADD COLUMN IF NOT EXISTS options            JSONB NOT NULL
+        DEFAULT '{"useKnowledge": true, "useLessons": true, "proposeActions": true}',
+    ADD COLUMN IF NOT EXISTS created_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+    ADD COLUMN IF NOT EXISTS attempts           INT NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS leased_by          TEXT,
+    ADD COLUMN IF NOT EXISTS lease_until        TIMESTAMPTZ;
+-- One open investigation per alert, whatever it is waiting for.
+CREATE UNIQUE INDEX IF NOT EXISTS open_investigation_per_alert ON investigation (alert_key) WHERE finished_at IS NULL;
+DROP INDEX IF EXISTS one_open_investigation_per_alert;
+CREATE INDEX IF NOT EXISTS investigation_open_idx ON investigation (status, created_at) WHERE finished_at IS NULL;
+CREATE INDEX IF NOT EXISTS investigation_started_idx ON investigation (started_at);
+-- For retention.
+GRANT DELETE ON investigation, step TO agent;
+
+ALTER TABLE approval ADD COLUMN IF NOT EXISTS decided_at TIMESTAMPTZ;
+
+-- One row. In the database and not in a cache, because losing it would turn it off.
+CREATE TABLE IF NOT EXISTS kill_switch (
+    id         BOOLEAN PRIMARY KEY DEFAULT true CHECK (id),
+    is_on      BOOLEAN     NOT NULL,
+    changed_by TEXT,
+    changed_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+INSERT INTO kill_switch (is_on) VALUES (false) ON CONFLICT DO NOTHING;
+
+GRANT SELECT, INSERT, UPDATE ON approval TO gateway;
+GRANT SELECT, UPDATE ON kill_switch TO gateway;
+GRANT SELECT, INSERT, DELETE ON knowledge_chunk TO tools;
+-- To see what every session is waiting for. It can't read table contents.
+GRANT pg_monitor TO tools;

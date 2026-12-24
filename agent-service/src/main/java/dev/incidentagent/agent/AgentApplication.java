@@ -1,13 +1,19 @@
 package dev.incidentagent.agent;
 
+import dev.incidentagent.mcp.BearerTokenFilter;
 import dev.incidentagent.mcp.RemoteTools;
+import dev.incidentagent.mcp.Secrets;
 import dev.incidentagent.mcp.ToolBox;
-import java.time.Duration;
+import jakarta.servlet.Filter;
+import java.util.Map;
+import java.util.Set;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.MapPropertySource;
 
 @SpringBootApplication
@@ -26,6 +32,20 @@ public class AgentApplication {
     /** The agent's only route to any tool. It has no address for the tools server itself. */
     @Bean(destroyMethod = "close")
     ToolBox gateway(AgentProperties properties) {
-        return new RemoteTools(properties.gatewayUrl(), Duration.ofSeconds(30));
+        return new RemoteTools(properties.gatewayUrl(), properties.gatewayTimeout(), properties.gatewayToken());
+    }
+
+    /** The page itself is open. Everything it shows needs the token, and so does starting an investigation. */
+    @Bean
+    Filter apiAccess(AgentProperties properties) {
+        return new BearerTokenFilter(properties.apiToken(), Set.of("", "/", "/index.html", UiSettings.PATH)::contains);
+    }
+
+    @Bean
+    @Profile("prod")
+    Object requireStrongSecrets(AgentProperties properties, @Value("${spring.datasource.password}") String database) {
+        Secrets.requireStrong(Map.of("AGENT_API_TOKEN", properties.apiToken(), "GATEWAY_TOKEN", properties.gatewayToken(),
+                "AGENT_DB_PASSWORD", database));
+        return "checked";
     }
 }

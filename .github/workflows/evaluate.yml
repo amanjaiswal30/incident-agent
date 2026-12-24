@@ -36,7 +36,7 @@ jobs:
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           echo "MAX_DURATION=25m" >> "$GITHUB_ENV"
-      - run: docker compose up -d --build agent-service gateway gateway-redis tools-server
+      - run: docker compose up -d --build agent-service gateway tools-server
       - name: Run
         run: |
           python3 -c "import sys; sys.path.insert(0, 'faults'); import stack; stack.wait_for('the agent', lambda: stack.responds(stack.AGENT + '/api/investigations'), 180); stack.wait_for('the gateway', lambda: stack.responds(stack.GATEWAY + '/api/approvals'), 180)"

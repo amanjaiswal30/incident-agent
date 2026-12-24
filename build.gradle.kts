@@ -38,4 +38,16 @@ subprojects {
         testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
     }
     if (!isLibrary) tasks.named<Jar>("jar") { enabled = false }
+
+    // The files in config/ are packed as defaults, so a service also runs without the folder.
+    val configName = mapOf("agent-service" to "agent", "gateway" to "gateway", "tools-server" to "tools")[name]
+    if (configName != null) {
+        dependencies { "implementation"("org.springframework.boot:spring-boot-starter-validation") }
+        tasks.named<ProcessResources>("processResources") {
+            from(rootProject.file("config")) {
+                include("$configName.yml", "$configName-*.yml")
+                into("defaults")
+            }
+        }
+    }
 }

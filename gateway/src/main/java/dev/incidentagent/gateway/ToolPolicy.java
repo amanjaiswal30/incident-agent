@@ -3,6 +3,7 @@ package dev.incidentagent.gateway;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
 import dev.incidentagent.mcp.ToolResult;
+import io.micrometer.core.instrument.MeterRegistry;
 import java.time.Instant;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -22,12 +23,17 @@ class ToolPolicy {
     private final GatewayProperties properties;
     private final KillSwitch killSwitch;
     private final Approvals approvals;
+    private final Redactor redactor;
+    private final MeterRegistry metrics;
 
-    ToolPolicy(ToolBox toolsServer, GatewayProperties properties, KillSwitch killSwitch, Approvals approvals) {
+    ToolPolicy(ToolBox toolsServer, GatewayProperties properties, KillSwitch killSwitch, Approvals approvals,
+            Redactor redactor, MeterRegistry metrics) {
         this.toolsServer = toolsServer;
         this.properties = properties;
         this.killSwitch = killSwitch;
         this.approvals = approvals;
+        this.redactor = redactor;
+        this.metrics = metrics;
     }
 
     ToolResult handle(String tool, boolean readOnly, boolean inside, Map<String, Object> arguments, Map<String, Object> meta) {
@@ -36,8 +42,11 @@ class ToolPolicy {
         if (!readOnly) return refuse(tool, "it is not on the list of allowed tools");
         if (!inside) return requestApproval(tool, args, meta);
         try {
-            return toolsServer.call(tool, args, Map.of());
+            var result = toolsServer.call(tool, args, Map.of());
+            count(tool, result.isError() ? "error" : "ok");
+            return new ToolResult(redactor.clean(result.text()), result.isError());
         } catch (ToolCallException e) {
+            count(tool, "unreachable");
             return new ToolResult(e.getMessage(), true);
         }
     }
@@ -48,6 +57,7 @@ class ToolPolicy {
         if (killSwitch.isOn()) return refuse(tool, "the kill switch is on");
         var approval = approvals.request(investigation.toString(), tool, args);
         log.info("{} needs approval {}", tool, approval.id());
+        count(tool, "held");
         boolean expired = approval.status().equals("PENDING") && approval.expiresAt().isBefore(Instant.now());
         return new ToolResult("%s approvalId=%s expires=%s".formatted(
                 expired ? "ALREADY_EXPIRED"
@@ -55,7 +65,12 @@ class ToolPolicy {
                 approval.id(), approval.expiresAt()), false);
     }
 
-    private static ToolResult refuse(String tool, String reason) {
+    private void count(String tool, String outcome) {
+        metrics.counter("gateway.tool.calls", "tool", tool, "outcome", outcome).increment();
+    }
+
+    private ToolResult refuse(String tool, String reason) {
+        count(tool, "refused");
         log.warn("Refused {}: {}", tool, reason);
         return new ToolResult("REFUSED: " + tool + " was not run because " + reason, true);
     }

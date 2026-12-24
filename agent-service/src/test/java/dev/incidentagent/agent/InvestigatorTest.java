@@ -1,6 +1,7 @@
 package dev.incidentagent.agent;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import dev.incidentagent.agent.Diagnosis.Status;
 import dev.incidentagent.agent.ModelClient.Reply;
@@ -10,7 +11,6 @@ import dev.incidentagent.mcp.ToolCallException;
 import dev.incidentagent.mcp.ToolResult;
 import io.modelcontextprotocol.spec.McpSchema.Tool;
 import io.modelcontextprotocol.spec.McpSchema.ToolAnnotations;
-import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -163,12 +163,40 @@ class InvestigatorTest {
         var results = Map.of("E1", new EvidenceCheck.Result("search_logs", "partition=1 offset=98 Cannot parse"));
         var json = JsonMapper.builder().build();
 
-        assertThat(EvidenceCheck.problems(json.readValue(GOOD, Diagnosis.class), results)).isEmpty();
+        assertThat(EvidenceCheck.problems(json.readValue(GOOD, Diagnosis.class), results, limits().system())).isEmpty();
         assertThat(EvidenceCheck.problems(json.readValue(GOOD.replace("\"offset\":98", "\"offset\":9"),
-                Diagnosis.class), results)).containsExactly("no result shows partition=1 offset=9");
+                Diagnosis.class), results, limits().system())).containsExactly("no result shows partition=1 offset=9");
         var runbook = Map.of("E1", new EvidenceCheck.Result("search_knowledge", "partition=1 offset=98 Cannot parse"));
-        assertThat(EvidenceCheck.problems(json.readValue(GOOD, Diagnosis.class), runbook))
+        assertThat(EvidenceCheck.problems(json.readValue(GOOD, Diagnosis.class), runbook, limits().system()))
                 .containsExactly("E1 is a runbook, which is advice and not evidence");
+    }
+
+    @Test
+    void answersOutsideTheConfiguredListsAreRejected() {
+        var results = Map.of("E1", new EvidenceCheck.Result("search_logs", "partition=1 offset=98 Cannot parse"));
+        var json = JsonMapper.builder().build();
+
+        assertThat(EvidenceCheck.problems(json.readValue(GOOD.replace("order-worker", "fridge").replace("POISON_MESSAGE", "GREMLINS"),
+                Diagnosis.class), results, limits().system()))
+                .containsExactly("component must be one of the listed values", "faultType must be one of the listed values");
+        assertThat(EvidenceCheck.problems(json.readValue(GOOD.replace("\"skip_to_dlq\",\"partition\":1,\"offset\":98",
+                "\"restart_service\",\"service\":\"postgres\""), Diagnosis.class), results, limits().system()))
+                .containsExactly("restart_service needs one of these services: order-api, order-worker");
+    }
+
+    @Test
+    void theStoredVersionChangesWithTheSettingsThatInfluenceTheResult() {
+        String version = Prompts.version(TestConfig.with(Map.of()));
+
+        assertThat(Prompts.version(TestConfig.with(Map.of()))).isEqualTo(version);
+        assertThat(Prompts.version(TestConfig.with(Map.of("agent.limits.max-tool-calls", 5)))).isNotEqualTo(version);
+        assertThat(Prompts.version(TestConfig.with(Map.of("agent.system.description", "Another system")))).isNotEqualTo(version);
+        assertThat(Prompts.version(TestConfig.with(Map.of("agent.queue.workers", 9)))).isEqualTo(version);
+    }
+
+    @Test
+    void aMistypedSettingIsReported() {
+        assertThatThrownBy(() -> TestConfig.with(Map.of("agent.limits.max-tol-calls", 5))).hasStackTraceContaining("max-tol-calls");
     }
 
     private Investigator.Outcome run(Strategy strategy) {
@@ -178,7 +206,7 @@ class InvestigatorTest {
     }
 
     private static AgentProperties limits() {
-        return new AgentProperties("unused", "scripted", "", "", "model", false, 6, 1_000_000, Duration.ofMinutes(1), 6_000);
+        return TestConfig.with(Map.of("agent.limits.max-tool-calls", 6, "agent.limits.max-tokens", 1_000_000));
     }
 
     private static class FakeTools implements ToolBox {

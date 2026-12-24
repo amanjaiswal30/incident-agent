@@ -63,7 +63,7 @@ def permit(run_id: str, person: str) -> None:
 def finish(run_id: str, timeout: float) -> dict:
     def probe():
         run = stack.request("GET", f"{stack.AGENT}/api/investigations/{run_id}")
-        return run["status"] not in ("RUNNING", "WAITING_FOR_PERMISSION") and run
+        return run["finishedAt"] and run
     return stack.wait_for(f"investigation {run_id}", probe, timeout)
 
 

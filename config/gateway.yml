@@ -1,0 +1,18 @@
+# What the gateway allows. Change a value and run: docker compose restart gateway
+gateway:
+  # Tools that change something. Each call waits for a person. A tool that is neither listed here nor marked
+  # read-only by the tools server is refused.
+  write-tools: [skip_to_dlq, restart_service, rollback_change]
+  approval-ttl: 10m           # an undecided request expires after this
+  stuck-after: 2m             # an action without a result after this long is shown as UNKNOWN
+  tools-timeout: 25s
+  open-reads: true            # false: seeing approvals needs the approver token too
+
+  # Removed from every tool result before the agent sees it, and so before any model does. Java regular expressions.
+  # This catches common formats only. It is no reason to log secrets.
+  redact:
+    - '(?i)[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+'                                  # email address
+    - '(?<![\d.])\d{4}([ -]?)\d{4}\1\d{4}\1\d{4}(?!\d)'                                 # card number
+    - '\beyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]+'                                               # JWT
+    - '\b(?:sk-|gsk_|AKIA|AIza|ghp_)[A-Za-z0-9_-]{12,}'                                 # API key
+    - '(?i)(?<=\b(?:password|passwd|secret|token|api[_-]?key)\s?[=:]\s?)[^\s,;"'']+'    # password=..., token: ...

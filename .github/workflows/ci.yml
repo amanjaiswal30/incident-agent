@@ -38,7 +38,27 @@ jobs:
           python3 faults/faults.py reset
       - name: Claude and Gemini formats
         run: python3 evals/check_providers.py
+      - name: What happens when things go wrong
+        run: python3 evals/check_resilience.py
       - if: failure()
         run: |
           docker compose ps -a
-          docker compose logs --tail 80 agent-service gateway tools-server order-worker order-api alertmanager
+          docker compose logs --tail 80 agent-service gateway tools-server postgres-upgrade order-worker order-api alertmanager
+  production:
+    # The same path with production settings: tokens everywhere, locked-down containers, no admin endpoints.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml:infra/compose.prod.yml
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
+          python3 infra/make_secrets.py
+      - run: docker compose up -d --build
+      - run: python3 evals/check_production.py
+      - if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail 80 agent-service gateway tools-server postgres-upgrade alertmanager

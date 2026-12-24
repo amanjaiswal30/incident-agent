@@ -1,0 +1,121 @@
+# How agent-service behaves. Change a value and run: docker compose restart agent-service
+# An unknown or invalid setting stops the service at start and names the problem.
+# Which model to use, and every secret, is set in .env instead.
+agent:
+  # The limits of one investigation. At any of them the model must conclude from what it has.
+  limits:
+    max-tool-calls: 12
+    max-tokens: 120000        # input and output, over the whole investigation
+    max-duration: 2m          # with a hosted model
+    local-max-duration: 15m   # with a model on your own machine
+    max-result-length: 6000   # characters of one tool result; the rest is cut
+    max-rejections: 1         # wrong answers the model may correct
+    extra-turns: 5            # replies allowed on top of max-tool-calls
+
+  # Waiting investigations are stored in the database, so a restart doesn't lose them.
+  queue:
+    workers: 4                # investigations at the same time, per copy of the service
+    max-waiting: 100          # above this, new alerts get HTTP 503 and Alertmanager tries again
+    max-attempts: 2           # tries per investigation if the service dies in the middle
+    lease: 60s                # after this long without a sign of life, another copy takes over
+    poll: 500ms
+    shutdown-wait: 20s        # how long a stopping service lets running investigations finish
+
+  # Money. 0 means no limit. Models without a known price don't count towards it.
+  daily-budget-usd: 10
+  # The same alert is not investigated again this soon after a finished investigation.
+  repeat-after: 0s
+
+  # Waiting for a person to allow a model outside this machine.
+  permission:
+    poll: 2s
+    max-wait: 15m
+
+  max-lessons: 8              # earlier mistakes shown to the model
+  retention: 90d              # older investigations are deleted; 0s keeps everything
+  evaluations-enabled: true
+  gateway-timeout: 30s
+
+  # US dollars per million tokens, checked in December 2026. LLM_PRICES in .env overrides them.
+  prices:
+    - { model: gpt-6-luna, input: 0.10, cached-input: 0.01, cache-write: 0.125, output: 0.50 }
+    - { model: claude-haiku-5-5, input: 0.10, cached-input: 0.01, cache-write: 0.125, output: 0.50 }
+    # The price from January 2027.
+    - { model: gemini-3.8-flash, input: 1.50, cached-input: 0.15, cache-write: 1.50, output: 7.50 }
+    - { model: openai/gpt-oss-120b, input: 0.33, cached-input: 0.17, cache-write: 0.33, output: 0.71 }
+
+  # Results collected before the model is asked. The agent then chooses more; the other two are baselines.
+  checks:
+    agent:
+      - { tool: search_logs, args: { level: ERROR } }
+      - { tool: get_consumer_group }
+      - { tool: list_changes }
+    single-prompt:
+      - { tool: search_logs, args: { level: ERROR } }
+      - { tool: get_consumer_group }
+      - { tool: query_metric, args: { name: consumer_lag } }
+      - { tool: query_metric, args: { name: order_processing_ms } }
+      - { tool: query_metric, args: { name: api_requests_per_second } }
+    script:
+      - { tool: search_logs, args: { level: ERROR } }
+      - { tool: get_consumer_group }
+      - { tool: search_logs, args: { level: WARN } }
+      - { tool: list_changes }
+      - { tool: inspect_database }
+      - { tool: query_metric, args: { name: consumer_lag } }
+      - { tool: query_metric, args: { name: committed_offset } }
+      - { tool: query_metric, args: { name: consumer_rebalances } }
+      - { tool: query_metric, args: { name: records_produced_per_second } }
+      - { tool: query_metric, args: { name: orders_processed_per_second } }
+      - { tool: query_metric, args: { name: order_processing_ms } }
+      - { tool: query_metric, args: { name: api_requests_per_second } }
+      - { tool: query_metric, args: { name: api_latency_ms } }
+      - { tool: query_metric, args: { name: api_threads_busy } }
+      - { tool: query_metric, args: { name: api_threads_max } }
+      - { tool: query_metric, args: { name: payment_calls_per_second } }
+      - { tool: query_metric, args: { name: payment_latency_ms } }
+      - { tool: query_metric, args: { name: cache_lookups_per_second } }
+      - { tool: query_metric, args: { name: redis_up } }
+      - { tool: query_metric, args: { name: redis_memory_mb } }
+      - { tool: query_metric, args: { name: redis_memory_limit_mb } }
+      - { tool: query_metric, args: { name: redis_evictions_per_second } }
+      - { tool: query_metric, args: { name: db_connections } }
+      - { tool: query_metric, args: { name: heap_used_percent } }
+      - { tool: query_metric, args: { name: service_up } }
+
+  # What the model is told about the system it investigates. Replace this part to use the agent on another system.
+  # The safety rules in the prompt are not here on purpose: they are in Prompts.java and need a code review.
+  system:
+    description: |
+      clients -> order-api -> payments (called for every order)
+      order-api -> Kafka topic "orders", 3 partitions, keyed by customer
+      order-worker reads "orders" with one thread per partition. For each order it reads a customer profile
+      from Redis (built from Postgres on a miss), counts earlier orders in Postgres, then saves the order.
+      order-worker retries a failing record forever, which blocks that partition.
+    # Where a cause can be.
+    components: [order-api, order-worker, payments, kafka, redis, postgres, clients]
+    # What restart_service may be proposed for.
+    restartable: [order-api, order-worker]
+    # The answers the model can choose from. A closed list, so results can be scored by comparing values.
+    fault-types:
+      - { name: POISON_MESSAGE, meaning: one record cannot be parsed and blocks its partition }
+      - { name: CONSTRAINT_VIOLATION, meaning: one record parses but breaks a database rule and blocks its partition }
+      - { name: SLOW_CONSUMER, meaning: "processing each record takes too long, without rebalances" }
+      - { name: REBALANCE_LOOP, meaning: the consumer keeps being removed from its group for polling too rarely }
+      - { name: HOT_PARTITION, meaning: one key sends more traffic to a partition than its consumer can handle }
+      - { name: CONSUMER_DOWN, meaning: the consumer process is not running }
+      - { name: INCOMPATIBLE_SCHEMA, meaning: a producer changed the format of all new records }
+      - { name: CACHE_DOWN, meaning: Redis is unavailable }
+      - { name: CACHE_TTL_TOO_SHORT, meaning: cached entries expire almost at once }
+      - { name: CACHE_EVICTION, meaning: Redis removes entries because it is at its memory limit }
+      - { name: CONNECTION_LEAK, meaning: database connections are taken and never returned }
+      - { name: MISSING_INDEX, meaning: a query reads a whole table because an index is gone }
+      - { name: LOCK_CONTENTION, meaning: a transaction holds a lock that others wait for }
+      - { name: BAD_CREDENTIALS, meaning: a service can no longer log in to a dependency }
+      - { name: BAD_RELEASE, meaning: a new release contains a bug }
+      - { name: WRONG_TOPIC, meaning: a consumer reads from the wrong topic }
+      - { name: MEMORY_LEAK, meaning: a service keeps objects until it runs out of heap }
+      - { name: THREAD_POOL_EXHAUSTED, meaning: a service has too few request threads for its traffic }
+      - { name: DEPENDENCY_TIMEOUT, meaning: a dependency answers too slowly }
+      - { name: RETRY_STORM, meaning: retries keep a dependency over its limit after the first problem has passed }
+      - { name: OTHER, meaning: none of these }

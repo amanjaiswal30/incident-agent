@@ -8,7 +8,9 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 import java.util.Properties;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
@@ -18,10 +20,12 @@ import tools.jackson.databind.json.JsonMapper;
 class ChangeLog {
 
     private final Path dir;
+    private final Set<String> services;
     private final JsonMapper json;
 
     ChangeLog(ToolsProperties properties, JsonMapper json) {
         this.dir = properties.runtimeDir().resolve("config");
+        this.services = properties.managementUrls().keySet();
         this.json = json;
     }
 
@@ -39,7 +43,7 @@ class ChangeLog {
     synchronized Change set(String service, String setting, String value, String summary) {
         try {
             Files.createDirectories(dir);
-            Path file = dir.resolve(service + ".properties");
+            Path file = file(service);
             var settings = new Properties();
             if (Files.exists(file)) {
                 try (var in = Files.newBufferedReader(file)) {
@@ -74,7 +78,32 @@ class ChangeLog {
         if (change.setting() == null) {
             throw new IllegalArgumentException("Change " + id + " was made outside this system and can't be undone here");
         }
+        String current = current(change.service(), change.setting());
+        if (!Objects.equals(current, change.newValue())) {
+            throw new IllegalArgumentException("%s was changed again after %s, so undoing it would also undo the newer change"
+                    .formatted(change.setting(), id));
+        }
         return set(change.service(), change.setting(), change.oldValue(), "Rolled back " + id);
+    }
+
+    private String current(String service, String setting) {
+        Path file = file(service);
+        if (!Files.exists(file)) return null;
+        var settings = new Properties();
+        try (var in = Files.newBufferedReader(file)) {
+            settings.load(in);
+            return settings.getProperty(setting);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Only known names become file names, so a name such as "../x" can't point somewhere else. */
+    private Path file(String service) {
+        if (service == null || !services.contains(service)) {
+            throw new IllegalArgumentException("Unknown service " + service + ". Known: " + services);
+        }
+        return dir.resolve(service + ".properties");
     }
 
     synchronized void clear() {

@@ -19,7 +19,8 @@ In a typical investigation that fixed part, about 1,800 tokens, was sent 7 times
 | **Asks for several results at once** | The prompt allows it when the checks don't depend on each other | `Prompts` |
 | **Shortens results** | Log lines that differ only in numbers or IDs become one line with a count. So do identical idle database sessions | `ReadTools` |
 
-Limits on calls, tokens, time and result length were already there. They cap the worst case.
+Limits on calls, tokens, time and result length cap one investigation. `daily-budget-usd` caps all of them together: once it is
+reached, new investigations are declined for the rest of the 24 hours. It counts only models with a known price.
 
 ### Caching differs per provider
 
@@ -59,8 +60,8 @@ measure with your own.
 - **An evaluation:** the results table has the cached share, the mean cost and the **cost per correct answer**. Wrong runs cost
   money too, so they count towards it. It is the number to compare models with: a cheap model that is often wrong can cost more.
 
-Prices for the four default models are built in and were checked in December 2026. Gemini's is the one that starts in January
-2027. For another model, or after a price change, set `LLM_PRICES` in `.env`: four numbers in dollars per million tokens, for
+Prices for the four default models are in [`config/agent.yml`](../config/agent.yml) and were checked in December 2026. Gemini's is the one that starts in January
+2027. For another model, or after a price change, edit that list, or set `LLM_PRICES` in `.env`: four numbers in dollars per million tokens, for
 input, cached input, cache write and output.
 
 ```

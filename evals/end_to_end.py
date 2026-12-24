@@ -31,7 +31,7 @@ def lessons_shown(alert: dict) -> list:
     body = {"alert": alert, "strategy": "AGENT", "useKnowledge": True, "useLessons": True}
     run_id = stack.request("POST", f"{stack.AGENT}/api/evaluations", body)["investigations"][0]
     url = f"{stack.AGENT}/api/investigations/{run_id}"
-    stack.wait_for("the next investigation", lambda: stack.request("GET", url)["status"] != "RUNNING", 120)
+    stack.wait_for("the next investigation", lambda: stack.request("GET", url)["finishedAt"], 120)
     return [s["response"] for s in stack.request("GET", url + "/steps") if s["kind"] == "LESSONS"]
 
 
@@ -44,7 +44,7 @@ def main() -> int:
 
     def finished():
         return next((r for r in stack.request("GET", f"{stack.AGENT}/api/investigations")
-                     if r["id"] not in before and r["status"] not in ("RUNNING", "WAITING_FOR_PERMISSION")), None)
+                     if r["id"] not in before and r["finishedAt"]), None)
 
     run = stack.wait_for("Alertmanager to start an investigation", finished, 420)
     assert run["status"] == "DIAGNOSED", f"{run['status']}: {run['failure']} {run['diagnosis']}"

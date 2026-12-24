@@ -1,0 +1,4 @@
+# Added to tools.yml when SPRING_PROFILES_ACTIVE=prod.
+tools:
+  # Fault injection, recordings and evaluations.
+  admin-enabled: false

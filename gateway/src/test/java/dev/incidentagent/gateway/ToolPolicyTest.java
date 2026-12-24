@@ -12,14 +12,21 @@ import static org.mockito.Mockito.when;
 import dev.incidentagent.gateway.Approvals.Approval;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolResult;
-import java.time.Duration;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
-import org.springframework.data.redis.RedisConnectionFailureException;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.context.properties.source.ConfigurationPropertySources;
+import org.springframework.boot.env.YamlPropertySourceLoader;
+import org.springframework.core.env.MapPropertySource;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.CannotGetJdbcConnectionException;
+import org.springframework.jdbc.core.simple.JdbcClient;
 
 class ToolPolicyTest {
 
@@ -29,8 +36,40 @@ class ToolPolicyTest {
     private final ToolBox toolsServer = mock(ToolBox.class);
     private final KillSwitch killSwitch = mock(KillSwitch.class);
     private final Approvals approvals = mock(Approvals.class);
-    private final ToolPolicy policy = new ToolPolicy(toolsServer,
-            new GatewayProperties("unused", Duration.ofMinutes(10), Set.of("skip_to_dlq"), "secret"), killSwitch, approvals);
+    private final GatewayProperties properties = properties();
+    private final ToolPolicy policy = new ToolPolicy(toolsServer, properties, killSwitch, approvals,
+            new Redactor(properties), new SimpleMeterRegistry());
+
+    /** The real config file, so a mistake in it fails here. */
+    private static GatewayProperties properties() {
+        try {
+            var file = new YamlPropertySourceLoader().load("gateway", new ClassPathResource("defaults/gateway.yml")).get(0);
+            var fixed = new MapPropertySource("fixed", Map.of("gateway.tools-url", "unused", "gateway.approver-token", "secret",
+                    "gateway.ui-origin", "unused"));
+            return new Binder(ConfigurationPropertySources.from(List.of(file, fixed)))
+                    .bind("gateway", GatewayProperties.class).get();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    @Test
+    void personalDataAndSecretsNeverReachTheAgent() {
+        when(toolsServer.call("search_logs", Map.of(), Map.of())).thenReturn(new ToolResult(
+                "asha@example.com paid with 4111 1111 1111 1111, password=hunter2 key sk-abcdefghijklmnop", false));
+
+        assertThat(policy.handle("search_logs", true, true, null, META).text())
+                .isEqualTo("[redacted] paid with [redacted], password=[redacted] key [redacted]");
+    }
+
+    @Test
+    void ordinaryEvidenceIsNotTouched() {
+        String evidence = "partition=1 offset=981234567 password authentication failed for user \"worker\" "
+                + "11111111-2222-3333-4444-555555555555 latest=2.76 2026-12-24T10:00:00Z";
+        when(toolsServer.call("search_logs", Map.of(), Map.of())).thenReturn(new ToolResult(evidence, false));
+
+        assertThat(policy.handle("search_logs", true, true, null, META).text()).isEqualTo(evidence);
+    }
 
     @Test
     void readsPassThrough() {
@@ -78,10 +117,10 @@ class ToolPolicyTest {
 
     @Test
     void unreadableKillSwitchCountsAsOn() {
-        var redis = mock(StringRedisTemplate.class);
-        when(redis.opsForValue()).thenThrow(new RedisConnectionFailureException("down"));
+        var jdbc = mock(JdbcClient.class);
+        when(jdbc.sql(anyString())).thenThrow(new CannotGetJdbcConnectionException("down"));
 
-        assertThat(new KillSwitch(redis).isOn()).isTrue();
+        assertThat(new KillSwitch(jdbc).isOn()).isTrue();
     }
 
     @Test

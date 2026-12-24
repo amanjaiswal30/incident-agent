@@ -86,6 +86,6 @@ class ModelChoiceTest {
     }
 
     private static boolean outside(Map<String, String> env) {
-        return (boolean) ModelChoice.from(env).properties().get("agent.model-outside");
+        return (boolean) ModelChoice.from(env).properties().get("agent.model.outside");
     }
 }

@@ -12,6 +12,7 @@ import dev.incidentagent.tools.Telemetry.Point;
 import dev.incidentagent.tools.Telemetry.Series;
 import dev.incidentagent.tools.Telemetry.Snapshot;
 import dev.incidentagent.tools.Telemetry.TopicRecord;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +32,8 @@ class ReadToolsTest {
             List.of(new TopicRecord("orders", 1, 98, NOW, "customer-1", "{broken")),
             List.of(), new Database(List.of(), List.of(), List.of()));
     private final TelemetrySwitch telemetry = new TelemetrySwitch(mock(LiveTelemetry.class));
-    private final ReadTools tools = new ReadTools(telemetry, mock(KnowledgeBase.class));
+    private final ReadTools tools = new ReadTools(telemetry, mock(KnowledgeBase.class),
+            new MetricCatalog(TestConfig.properties(Path.of("unused"))), TestConfig.properties(Path.of("unused")));
 
     ReadToolsTest() {
         telemetry.use(snapshot);

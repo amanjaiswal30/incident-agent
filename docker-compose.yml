@@ -4,10 +4,29 @@ name: incident-agent
 #
 # Networks enforce who can reach what. The agent shares a network with the gateway but not with the
 # tools server, so it can't get around the approval step.
+#
+# How the agent, the gateway and the tools behave is set in config/. For production see infra/compose.prod.yml.
 
 x-java: &java
   init: true
   restart: unless-stopped
+
+# The three services of the agent itself. Each reports its health on a port that isn't published.
+x-agent-java: &agent-java
+  init: true
+  restart: unless-stopped
+  # Longer than queue.shutdown-wait, so running investigations can finish.
+  stop_grace_period: 40s
+  healthcheck:
+    test:
+      - CMD
+      - bash
+      - -c
+      - exec 3<>/dev/tcp/127.0.0.1/9100 && printf 'GET /actuator/health/readiness HTTP/1.0\r\n\r\n' >&3 && grep -q '"UP"' <&3
+    interval: 5s
+    timeout: 5s
+    start_period: 60s
+    retries: 12
 
 services:
   # --- the system that breaks ---
@@ -45,7 +64,7 @@ services:
     environment:
       POSTGRES_DB: demo
       POSTGRES_USER: demo
-      POSTGRES_PASSWORD: demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo}
     volumes:
       - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
       # Named, so past investigations and lessons survive "docker compose down". "down -v" deletes them.
@@ -58,10 +77,19 @@ services:
       retries: 60
 
   postgres-upgrade:
-    # Adds columns that are newer than an existing database, then exits.
+    # Brings the tables, roles and passwords up to date, then exits.
     image: pgvector/pgvector:pg17
-    environment: { PGPASSWORD: demo }
-    command: ["psql", "-h", "postgres", "-U", "demo", "-d", "demo", "-v", "ON_ERROR_STOP=1", "-f", "/upgrade.sql"]
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-demo}
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:-agent}
+      GATEWAY_DB_PASSWORD: ${GATEWAY_DB_PASSWORD:-gateway}
+      TOOLS_DB_PASSWORD: ${TOOLS_DB_PASSWORD:-tools}
+    command:
+      - sh
+      - -c
+      - >-
+        psql -h postgres -U demo -d demo -v ON_ERROR_STOP=1 -v agent_password="$$AGENT_DB_PASSWORD"
+        -v gateway_password="$$GATEWAY_DB_PASSWORD" -v tools_password="$$TOOLS_DB_PASSWORD" -f /upgrade.sql
     volumes: ["./infra/postgres/upgrade.sql:/upgrade.sql:ro"]
     networks: [agent]
     depends_on:
@@ -152,7 +180,8 @@ services:
       - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./infra/alerts.yml:/etc/prometheus/alerts.yml:ro
     ports: ["127.0.0.1:9090:9090"]
-    networks: [demo]
+    # Also on the agent's network, to collect its metrics.
+    networks: [demo, agent]
 
   alertmanager:
     image: prom/alertmanager:v0.28.1
@@ -161,12 +190,16 @@ services:
 
   # --- the agent ---
   tools-server:
-    <<: *java
+    <<: *agent-java
     build:
       context: .
       args: { SERVICE: tools-server }
     environment:
+      MANAGEMENT_PORT: 9100
+      TOOLS_TOKEN: ${TOOLS_TOKEN:-}
+      CONFIG_DIR: /config
       DB_URL: jdbc:postgresql://postgres:5432/demo
+      DB_PASSWORD: ${TOOLS_DB_PASSWORD:-tools}
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       PROMETHEUS_URL: http://prometheus:9090
       ORDER_API_MANAGEMENT: http://order-api:9100
@@ -178,33 +211,34 @@ services:
       EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-not-set}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
     extra_hosts: ["host.docker.internal:host-gateway"]
-    volumes: ["runtime:/runtime", "./knowledge:/knowledge:ro"]
+    volumes: ["runtime:/runtime", "./knowledge:/knowledge:ro", "./config:/config:ro"]
     ports: ["127.0.0.1:8082:8082"]
     networks: [demo, tools]
     depends_on:
-      postgres: { condition: service_healthy }
+      postgres-upgrade: { condition: service_completed_successfully }
       runtime-init: { condition: service_completed_successfully }
 
-  gateway-redis:
-    # Separate from the demo's Redis, which faults take down on purpose.
-    image: redis:7.4-alpine
-    networks: [gateway-only]
-
   gateway:
-    <<: *java
+    <<: *agent-java
     build:
       context: .
       args: { SERVICE: gateway }
     environment:
+      MANAGEMENT_PORT: 9100
+      TOOLS_TOKEN: ${TOOLS_TOKEN:-}
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:-}
+      UI_ORIGIN: ${UI_ORIGIN:-http://localhost:8083}
+      CONFIG_DIR: /config
       DB_URL: jdbc:postgresql://postgres:5432/demo
-      REDIS_HOST: gateway-redis
+      DB_PASSWORD: ${GATEWAY_DB_PASSWORD:-gateway}
       TOOLS_URL: http://tools-server:8082
       APPROVER_TOKEN: ${APPROVER_TOKEN:-local-demo}
+    volumes: ["./config:/config:ro"]
     ports: ["127.0.0.1:8084:8084"]
-    networks: [agent, tools, gateway-only]
+    networks: [agent, tools]
     depends_on:
-      postgres: { condition: service_healthy }
-      tools-server: { condition: service_started }
+      postgres-upgrade: { condition: service_completed_successfully }
+      tools-server: { condition: service_healthy }
 
   ollama:
     # The free default model. Left out when LLM_API_KEY or LLM_BASE_URL is set, because the profile name
@@ -234,12 +268,18 @@ services:
       retries: 3
 
   agent-service:
-    <<: *java
+    <<: *agent-java
     build:
       context: .
       args: { SERVICE: agent-service }
     environment:
+      MANAGEMENT_PORT: 9100
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:-}
+      AGENT_API_TOKEN: ${AGENT_API_TOKEN:-}
+      PUBLIC_GATEWAY_URL: ${PUBLIC_GATEWAY_URL:-http://localhost:8084}
+      CONFIG_DIR: /config
       DB_URL: jdbc:postgresql://postgres:5432/demo
+      DB_PASSWORD: ${AGENT_DB_PASSWORD:-agent}
       GATEWAY_URL: http://gateway:8084
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_PROVIDER: ${LLM_PROVIDER:-}
@@ -249,8 +289,10 @@ services:
       LOCAL_LLM_URL: http://ollama:11434/v1
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
       LLM_PRICES: ${LLM_PRICES:-}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-}
       MAX_DURATION: ${MAX_DURATION:-}
     extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["./config:/config:ro"]
     ports: ["127.0.0.1:8083:8083"]
     networks: [agent]
     depends_on:
@@ -261,7 +303,6 @@ networks:
   demo:
   agent:
   tools:
-  gateway-only:
 
 volumes:
   runtime:

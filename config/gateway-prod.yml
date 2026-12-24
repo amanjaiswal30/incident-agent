@@ -1,0 +1,3 @@
+# Added to gateway.yml when SPRING_PROFILES_ACTIVE=prod.
+gateway:
+  open-reads: false

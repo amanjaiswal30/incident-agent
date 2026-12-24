@@ -7,9 +7,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import dev.incidentagent.agent.Lessons.Feedback;
 import dev.incidentagent.agent.Lessons.Lesson;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class LessonsTest {
+
+    private static final SystemProfile SYSTEM = TestConfig.with(Map.of()).system();
 
     @Test
     void describesAMistakeAndHowToAvoidIt() {
@@ -23,11 +26,11 @@ class LessonsTest {
 
     @Test
     void acceptsOnlyKnownAnswersFromANamedPerson() {
-        assertThatCode(() -> Lessons.check(new Feedback("NO_FAULT", null, null, "Asha"))).doesNotThrowAnyException();
-        assertThatThrownBy(() -> Lessons.check(new Feedback("GREMLINS", "redis", "", "Asha"))).hasMessageContaining("faultType");
-        assertThatThrownBy(() -> Lessons.check(new Feedback("CACHE_DOWN", "fridge", "", "Asha"))).hasMessageContaining("component");
-        assertThatThrownBy(() -> Lessons.check(new Feedback("CACHE_DOWN", "redis", "", " "))).hasMessageContaining("person");
-        assertThatThrownBy(() -> Lessons.check(new Feedback("CACHE_DOWN", "redis", "x".repeat(401), "Asha")))
+        assertThatCode(() -> Lessons.check(new Feedback("NO_FAULT", null, null, "Asha"), SYSTEM)).doesNotThrowAnyException();
+        assertThatThrownBy(() -> Lessons.check(new Feedback("GREMLINS", "redis", "", "Asha"), SYSTEM)).hasMessageContaining("faultType");
+        assertThatThrownBy(() -> Lessons.check(new Feedback("CACHE_DOWN", "fridge", "", "Asha"), SYSTEM)).hasMessageContaining("component");
+        assertThatThrownBy(() -> Lessons.check(new Feedback("CACHE_DOWN", "redis", "", " "), SYSTEM)).hasMessageContaining("person");
+        assertThatThrownBy(() -> Lessons.check(new Feedback("CACHE_DOWN", "redis", "x".repeat(401), "Asha"), SYSTEM))
                 .hasMessageContaining("400");
     }
 }

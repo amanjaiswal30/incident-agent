@@ -3,6 +3,7 @@ package dev.incidentagent.agent;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.metadata.DefaultUsage;
@@ -25,13 +26,26 @@ class PricesTest {
     }
 
     @Test
-    void builtInPricesApplyOnlyToTheModelTheyBelongTo() {
-        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "sk-ant-x")).prices()).startsWith("0.10");
-        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "sk-ant-x", "LLM_MODEL", "other")).prices()).isEmpty();
-        assertThat(ModelChoice.from(Map.of("LLM_API_KEY", "sk-ant-x", "LLM_MODEL", "other", "LLM_PRICES", "1,1,1,1")).prices())
-                .isEqualTo("1,1,1,1");
-        assertThat(ModelChoice.from(Map.of()).prices()).isEqualTo(Prices.FREE);
-        for (Provider provider : Provider.values()) Prices.parse(provider.pricesOf(provider.defaultModel));
+    void listedPricesApplyOnlyToTheModelTheyBelongTo() {
+        assertThat(priceFor(Map.of("LLM_API_KEY", "sk-ant-x"))).isNotNull();
+        assertThat(priceFor(Map.of("LLM_API_KEY", "sk-ant-x", "LLM_MODEL", "other"))).isNull();
+        assertThat(priceFor(Map.of("LLM_API_KEY", "x", "LLM_BASE_URL", "https://example.com/v1", "LLM_MODEL", "gpt-6-luna"))).isNull();
+        assertThat(priceFor(Map.of("LLM_API_KEY", "sk-ant-x", "LLM_MODEL", "other", "LLM_PRICES", "1,1,1,1")).output())
+                .isEqualByComparingTo("1");
+        assertThat(priceFor(Map.of()).output()).isZero();
+    }
+
+    @Test
+    void everyDefaultModelHasAListedPrice() {
+        for (String key : new String[] {"sk-x", "sk-ant-x", "AIzax", "gsk_x"}) {
+            assertThat(priceFor(Map.of("LLM_API_KEY", key))).as(key).isNotNull();
+        }
+    }
+
+    private static Prices priceFor(Map<String, String> env) {
+        var settings = new HashMap<>(ModelChoice.from(env).properties());
+        settings.keySet().removeIf(name -> !name.startsWith("agent."));
+        return Prices.of(TestConfig.with(settings));
     }
 
     @Test

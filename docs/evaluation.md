@@ -35,8 +35,8 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 ## Did a cost change hurt accuracy?
 
 Score the development cases before and after, with the same model. Compare **Root cause correct** first and **Cost per correct answer**
-second. Results from different prompt versions are different experiments: `2026-12-v3` added the first checks, so don't mix it
-with `v2`.
+second. Results from different prompt versions are different experiments. The version ends in a
+checksum of the settings in `config/agent.yml` that influence a result, so changing a limit changes it too.
 
 ## Do lessons help?
 

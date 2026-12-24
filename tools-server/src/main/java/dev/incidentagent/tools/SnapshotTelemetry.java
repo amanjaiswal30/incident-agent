@@ -29,7 +29,7 @@ class SnapshotTelemetry implements Telemetry {
     }
 
     @Override
-    public List<Series> metric(MetricCatalog.Metric metric, Instant since) {
+    public List<Series> metric(ToolsProperties.Metric metric, Instant since) {
         return snapshot.metrics().getOrDefault(metric.name(), List.of()).stream()
                 .map(series -> new Series(series.labels(),
                         series.points().stream().filter(point -> !point.time().isBefore(since)).toList()))

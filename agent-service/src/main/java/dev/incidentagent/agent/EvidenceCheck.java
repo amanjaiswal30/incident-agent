@@ -3,7 +3,6 @@ package dev.incidentagent.agent;
 import dev.incidentagent.agent.Diagnosis.Action;
 import dev.incidentagent.agent.Diagnosis.Status;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -22,7 +21,7 @@ final class EvidenceCheck {
     }
 
     /** Returns the problems found, empty if there are none. */
-    static List<String> problems(Diagnosis diagnosis, Map<String, Result> results) {
+    static List<String> problems(Diagnosis diagnosis, Map<String, Result> results, SystemProfile system) {
         var problems = new ArrayList<String>();
         if (diagnosis.status() == null) return List.of("status is missing");
         if (diagnosis.status() == Status.INSUFFICIENT_EVIDENCE) return List.of();
@@ -42,17 +41,20 @@ final class EvidenceCheck {
             }
         }
         if (diagnosis.status() == Status.DIAGNOSED) {
-            if (diagnosis.component() == null) problems.add("component is missing");
-            if (Arrays.stream(FaultType.values()).noneMatch(type -> type.name().equals(diagnosis.faultType()))) {
+            if (!system.components().contains(String.valueOf(diagnosis.component()))) {
+                problems.add("component must be one of the listed values");
+            }
+            if (!system.faultNames().contains(String.valueOf(diagnosis.faultType()))) {
                 problems.add("faultType must be one of the listed values");
             }
         }
-        if (diagnosis.proposedAction() != null) checkAction(diagnosis.proposedAction(), results, problems);
+        if (diagnosis.proposedAction() != null) checkAction(diagnosis.proposedAction(), results, system, problems);
         return problems;
     }
 
     /** The target of an action must have been seen in a result, so the model can't invent an offset. */
-    private static void checkAction(Action action, Map<String, Result> results, List<String> problems) {
+    private static void checkAction(Action action, Map<String, Result> results, SystemProfile system,
+            List<String> problems) {
         String tool = action.tool() == null ? "" : action.tool();
         switch (tool) {
             case "skip_to_dlq" -> {
@@ -63,8 +65,8 @@ final class EvidenceCheck {
                 }
             }
             case "restart_service" -> {
-                if (!List.of("order-api", "order-worker").contains(String.valueOf(action.service()))) {
-                    problems.add("restart_service needs service order-api or order-worker");
+                if (!system.restartable().contains(String.valueOf(action.service()))) {
+                    problems.add("restart_service needs one of these services: " + String.join(", ", system.restartable()));
                 }
             }
             case "rollback_change" -> {

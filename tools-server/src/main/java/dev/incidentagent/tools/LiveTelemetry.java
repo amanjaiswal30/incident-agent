@@ -1,5 +1,6 @@
 package dev.incidentagent.tools;
 
+import jakarta.annotation.PreDestroy;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.io.UncheckedIOException;
@@ -38,11 +39,6 @@ import tools.jackson.databind.json.JsonMapper;
 @Component
 class LiveTelemetry implements Telemetry {
 
-    static final String GROUP = "order-worker";
-    static final String TOPIC = "orders";
-    private static final int PARTITIONS = 3;
-    private static final int LOG_TAIL_BYTES = 4_000_000;
-
     private final ToolsProperties properties;
     private final JdbcClient jdbc;
     private final JsonMapper json;
@@ -80,9 +76,9 @@ class LiveTelemetry implements Telemetry {
         return lines;
     }
 
-    private static String tail(Path file) throws IOException {
+    private String tail(Path file) throws IOException {
         try (var in = new RandomAccessFile(file.toFile(), "r")) {
-            long start = Math.max(0, in.length() - LOG_TAIL_BYTES);
+            long start = Math.max(0, in.length() - properties.logs().tailBytes());
             in.seek(start);
             var bytes = new byte[(int) (in.length() - start)];
             in.readFully(bytes);
@@ -108,25 +104,30 @@ class LiveTelemetry implements Telemetry {
 
     @Override
     public ConsumerGroup consumerGroup() {
-        var ends = new HashMap<TopicPartition, OffsetSpec>();
-        for (int p = 0; p < PARTITIONS; p++) ends.put(new TopicPartition(TOPIC, p), OffsetSpec.latest());
+        String name = properties.kafka().group();
+        String topic = properties.kafka().topic();
+        long millis = properties.kafka().timeout().toMillis();
         try {
-            var committed = admin().listConsumerGroupOffsets(GROUP).partitionsToOffsetAndMetadata()
-                    .get(10, TimeUnit.SECONDS);
-            var latest = admin().listOffsets(ends).all().get(10, TimeUnit.SECONDS);
-            var group = admin().describeConsumerGroups(List.of(GROUP)).describedGroups().get(GROUP)
-                    .get(10, TimeUnit.SECONDS);
+            int count = admin().describeTopics(List.of(topic)).allTopicNames().get(millis, TimeUnit.MILLISECONDS)
+                    .get(topic).partitions().size();
+            var ends = new HashMap<TopicPartition, OffsetSpec>();
+            for (int p = 0; p < count; p++) ends.put(new TopicPartition(topic, p), OffsetSpec.latest());
+            var committed = admin().listConsumerGroupOffsets(name).partitionsToOffsetAndMetadata()
+                    .get(millis, TimeUnit.MILLISECONDS);
+            var latest = admin().listOffsets(ends).all().get(millis, TimeUnit.MILLISECONDS);
+            var group = admin().describeConsumerGroups(List.of(name)).describedGroups().get(name)
+                    .get(millis, TimeUnit.MILLISECONDS);
             var owners = new HashMap<TopicPartition, String>();
             group.members().forEach(member -> member.assignment().topicPartitions()
                     .forEach(partition -> owners.put(partition, member.clientId())));
             var partitions = new ArrayList<PartitionState>();
-            for (int p = 0; p < PARTITIONS; p++) {
-                var partition = new TopicPartition(TOPIC, p);
+            for (int p = 0; p < count; p++) {
+                var partition = new TopicPartition(topic, p);
                 var offset = committed.get(partition);
-                partitions.add(new PartitionState(TOPIC, p, offset == null ? null : offset.offset(),
+                partitions.add(new PartitionState(topic, p, offset == null ? null : offset.offset(),
                         latest.get(partition).offset(), owners.get(partition)));
             }
-            return new ConsumerGroup(GROUP, group.groupState().toString(), partitions);
+            return new ConsumerGroup(name, group.groupState().toString(), partitions);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Interrupted", e);
@@ -135,21 +136,26 @@ class LiveTelemetry implements Telemetry {
         }
     }
 
+    @PreDestroy
+    synchronized void close() {
+        if (admin != null) admin.close(Duration.ofSeconds(2));
+    }
+
     private synchronized Admin admin() {
         if (admin == null) {
-            admin = Admin.create(Map.of("bootstrap.servers", properties.kafkaBootstrapServers()));
+            admin = Admin.create(Map.of("bootstrap.servers", properties.kafka().bootstrapServers()));
         }
         return admin;
     }
 
     @Override
-    public List<Series> metric(MetricCatalog.Metric metric, Instant since) {
+    public List<Series> metric(ToolsProperties.Metric metric, Instant since) {
         Instant end = now();
-        String url = "%s/api/v1/query_range?query=%s&start=%d&end=%d&step=15".formatted(
-                properties.prometheusUrl(), URLEncoder.encode(metric.query(), StandardCharsets.UTF_8),
-                since.getEpochSecond(), end.getEpochSecond());
+        String url = "%s/api/v1/query_range?query=%s&start=%d&end=%d&step=%d".formatted(
+                properties.prometheus().url(), URLEncoder.encode(metric.query(), StandardCharsets.UTF_8),
+                since.getEpochSecond(), end.getEpochSecond(), Math.max(1, properties.prometheus().step().toSeconds()));
         try {
-            var request = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(10)).build();
+            var request = HttpRequest.newBuilder(URI.create(url)).timeout(properties.prometheus().timeout()).build();
             var body = json.readTree(http.send(request, BodyHandlers.ofString()).body());
             if (!"success".equals(body.path("status").asString(""))) {
                 throw new IllegalStateException("Prometheus rejected the query: " + body.path("error").asString(""));
@@ -183,7 +189,7 @@ class LiveTelemetry implements Telemetry {
     @Override
     public Optional<TopicRecord> record(String topic, int partition, long offset) {
         var config = Map.<String, Object>of(
-                ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, properties.kafkaBootstrapServers(),
+                ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, properties.kafka().bootstrapServers(),
                 ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 1,
                 ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "none",
                 ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
@@ -217,21 +223,21 @@ class LiveTelemetry implements Telemetry {
                        left(regexp_replace(query, '\\s+', ' ', 'g'), 160) AS query
                 FROM pg_stat_activity
                 WHERE datname = current_database() AND usename IS NOT NULL
-                  AND (usename = 'worker' OR application_name NOT IN ('PostgreSQL JDBC Driver', ''))
-                ORDER BY (state = 'idle'), seconds DESC LIMIT 25
-                """).query((row, n) -> new Session(row.getInt("pid"), row.getString("application"),
+                  AND usename NOT IN (:hidden) AND pid <> pg_backend_pid()
+                ORDER BY (state = 'idle'), seconds DESC LIMIT :limit
+                """).param("hidden", properties.database().hiddenUsers()).param("limit", properties.database().maxSessions()).query((row, n) -> new Session(row.getInt("pid"), row.getString("application"),
                 row.getString("username"), row.getString("state"), row.getString("waiting_on"),
                 row.getLong("seconds"), row.getString("blocked_by"), row.getString("query"))).list();
         var tables = jdbc.sql("""
                 SELECT relname, seq_scan, seq_tup_read, coalesce(idx_scan, 0) AS idx_scan, n_live_tup
-                FROM pg_stat_user_tables WHERE relname IN ('orders', 'order_history') ORDER BY relname
-                """).query((row, n) -> new TableUse(row.getString(1), row.getLong(2), row.getLong(3),
+                FROM pg_stat_user_tables WHERE relname IN (:tables) ORDER BY relname
+                """).param("tables", properties.database().tables()).query((row, n) -> new TableUse(row.getString(1), row.getLong(2), row.getLong(3),
                 row.getLong(4), row.getLong(5))).list();
         // Index definitions need a table lock, so this would hang while someone else holds one. Names do not.
         var indexes = jdbc.sql("""
                 SELECT relname || ': ' || indexrelname FROM pg_stat_user_indexes
-                WHERE relname IN ('orders', 'order_history') ORDER BY 1
-                """).query(String.class).list();
+                WHERE relname IN (:tables) ORDER BY 1
+                """).param("tables", properties.database().tables()).query(String.class).list();
         return new Database(sessions, tables, indexes);
     }
 }

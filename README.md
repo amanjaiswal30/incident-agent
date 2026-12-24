@@ -95,6 +95,9 @@ stand-in that only knows this one fault.
 **Nothing leaves your machine without asking.** The free model runs locally. With a hosted model, each investigation waits
 until you allow it, because its logs, metrics and messages are sent to the provider.
 
+**You tune it without changing code.** Limits, budget, metrics, first checks and the description of the system are in
+[`config/`](config). A changed file takes a restart, not a build. See [Configuration](docs/configuration.md).
+
 **It learns from corrected mistakes.** Tell it the real cause on the web page, and later investigations of the same alert
 are shown that mistake. The model itself doesn't change; it gets better advice.
 
@@ -111,6 +114,9 @@ It may also answer "no fault" or "not enough evidence", and the evaluation rewar
 | [Technical page](docs/index.html) | The full technical reference. GitHub shows its source; open it in a browser, or publish it with GitHub Pages |
 | [Design](docs/design.md) | Decisions, trade-offs and known limits |
 | [Tokens and cost](docs/cost.md) | Where the tokens go, what reduces them, and what was left out |
+| [Configuration](docs/configuration.md) | Every setting, and how to use the agent on another system |
+| [Production](docs/production.md) | Secure settings, monitoring and what happens when something stops |
+| [Code review](docs/review.md) | What was found, what was fixed and what is still open |
 | [Evaluation](docs/evaluation.md) | Metrics, rules for the held-out set, recording cases |
 
 ## Measure it
@@ -126,7 +132,7 @@ The agent is compared with two simpler systems that use the same model, output f
 If `SCRIPT` wins, an agent isn't worth its cost here. That would be a result too.
 
 ```
-docker compose up -d --build agent-service gateway gateway-redis tools-server
+docker compose up -d --build agent-service gateway tools-server
 python3 evals/run.py                              # 14 development cases, 3 runs each
 python3 evals/run.py --no-knowledge               # does runbook search help?
 python3 evals/run.py --split heldout              # 10 held-out cases: once, when the prompts are final
@@ -138,6 +144,7 @@ python3 evals/run.py --split heldout              # 10 held-out cases: once, whe
 
 | Folder | What it is |
 | --- | --- |
+| `config` | Settings: limits, budget, metrics, redaction and the description of the system |
 | `demo-system` | The services that break: `order-api`, `order-worker`, a payment stub and a load generator |
 | `faults` | How to cause each fault, and its known answer |
 | `tools-server` | MCP server with seven read-only tools and three actions |
@@ -156,7 +163,7 @@ Python (standard library only).
 cd evals && python3 -m unittest test_evals
 ```
 
-CI also starts the whole stack with the scripted model and checks the full path: fault, alert, diagnosis, refused
+CI also starts the whole stack with the scripted model, once with demo settings and once with production settings, and checks the full path: fault, alert, diagnosis, refused
 approval, kill switch, approval, fix. It then checks that every recorded case contains its own evidence.
 
 ## License

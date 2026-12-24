@@ -31,7 +31,7 @@ class ModelClient {
 
     ModelClient(ChatModel model, AgentProperties properties) {
         this.model = model;
-        this.reasoningEffort = properties.reasoningEffort();
+        this.reasoningEffort = properties.model().reasoningEffort();
     }
 
     Reply ask(List<Message> messages, List<ToolSpec> tools) {

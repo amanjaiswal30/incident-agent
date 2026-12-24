@@ -1,7 +1,6 @@
 package dev.incidentagent.agent;
 
 import dev.incidentagent.agent.InvestigationStore.Investigation;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -18,7 +17,6 @@ class Lessons {
 
     static final String NO_FAULT = "NO_FAULT";
     static final int MAX_NOTE_LENGTH = 400;
-    private static final int MAX_LESSONS = 8;
 
     /**
      * @param faultType the real cause, or NO_FAULT
@@ -35,14 +33,16 @@ class Lessons {
     }
 
     private final JdbcClient jdbc;
+    private final AgentProperties properties;
 
-    Lessons(JdbcClient jdbc) {
+    Lessons(JdbcClient jdbc, AgentProperties properties) {
         this.jdbc = jdbc;
+        this.properties = properties;
     }
 
     /** Correcting the same investigation again replaces the earlier answer. */
     Saved save(Investigation run, Feedback feedback) {
-        check(feedback);
+        check(feedback, properties.system());
         String actual = answer(feedback.faultType(), feedback.component());
         String concluded = concluded(run);
         boolean correct = concluded.equals(actual);
@@ -66,7 +66,7 @@ class Lessons {
                        coalesce((array_agg(note ORDER BY created_at DESC) FILTER (WHERE note <> ''))[1], '') AS note
                 FROM lesson WHERE alert_name = :alert AND NOT correct
                 GROUP BY concluded, actual ORDER BY times DESC, max(created_at) DESC LIMIT :limit
-                """).param("alert", alertName(alert)).param("limit", MAX_LESSONS).query(Lesson.class).list());
+                """).param("alert", alertName(alert)).param("limit", properties.maxLessons()).query(Lesson.class).list());
     }
 
     static String describe(List<Lesson> lessons) {
@@ -76,12 +76,12 @@ class Lessons {
                 .collect(Collectors.joining("\n"));
     }
 
-    static void check(Feedback feedback) {
+    static void check(Feedback feedback, SystemProfile system) {
         boolean known = NO_FAULT.equals(feedback.faultType())
-                || Arrays.stream(FaultType.values()).anyMatch(type -> type.name().equals(feedback.faultType()));
+                || system.faultNames().contains(String.valueOf(feedback.faultType()));
         if (!known) throw new IllegalArgumentException("faultType must be one of the listed values");
-        if (!NO_FAULT.equals(feedback.faultType()) && !Diagnosis.COMPONENTS.contains(String.valueOf(feedback.component()))) {
-            throw new IllegalArgumentException("component must be one of " + Diagnosis.COMPONENTS);
+        if (!NO_FAULT.equals(feedback.faultType()) && !system.components().contains(String.valueOf(feedback.component()))) {
+            throw new IllegalArgumentException("component must be one of " + system.components());
         }
         if (feedback.person() == null || feedback.person().isBlank()) {
             throw new IllegalArgumentException("person is required");

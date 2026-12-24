@@ -2,24 +2,44 @@ package dev.incidentagent.agent;
 
 import dev.incidentagent.agent.Diagnosis.Action;
 import dev.incidentagent.agent.Diagnosis.Status;
+import dev.incidentagent.agent.InvestigationStore.Job;
+import dev.incidentagent.agent.InvestigationStore.Options;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
+import io.micrometer.core.instrument.Gauge;
+import io.micrometer.core.instrument.MeterRegistry;
 import jakarta.annotation.PreDestroy;
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
 
+/**
+ * Takes investigations from the queue and runs them. The queue is a database table, so a restart loses nothing and
+ * several copies of this service can share the work. A copy owns a run as long as it renews its lease.
+ */
 @Service
 class InvestigationService {
+
+    /** Too much is waiting already. The caller should try again later. */
+    static class QueueFullException extends RuntimeException {
+        QueueFullException(int waiting) {
+            super(waiting + " investigations are waiting already");
+        }
+    }
 
     private static final Logger log = LoggerFactory.getLogger(InvestigationService.class);
 
@@ -30,14 +50,18 @@ class InvestigationService {
     private final ToolBox gateway;
     private final AgentProperties properties;
     private final JsonMapper json;
+    private final MeterRegistry metrics;
     /** Null if the model's price isn't known. */
     private final Prices prices;
-    private final ExecutorService workers = Executors.newFixedThreadPool(4);
-    /** Separate, so investigations that wait for a person don't block the ones that can run. */
-    private final ExecutorService waiting = Executors.newCachedThreadPool();
+    private final String version;
+    private final String self = "agent-" + UUID.randomUUID();
+    private final ExecutorService workers;
+    /** One thread per task, so a slow gateway can't delay the lease. */
+    private final ScheduledExecutorService timer = Executors.newScheduledThreadPool(3);
+    private volatile boolean stopping;
 
-    InvestigationService(Investigator investigator, InvestigationStore store, OutsidePermission permission, Lessons lessons, ToolBox gateway,
-            AgentProperties properties, JsonMapper json) {
+    InvestigationService(Investigator investigator, InvestigationStore store, OutsidePermission permission,
+            Lessons lessons, ToolBox gateway, AgentProperties properties, JsonMapper json, MeterRegistry metrics) {
         this.investigator = investigator;
         this.store = store;
         this.permission = permission;
@@ -45,75 +69,164 @@ class InvestigationService {
         this.gateway = gateway;
         this.properties = properties;
         this.json = json;
-        this.prices = Prices.parse(properties.prices());
+        this.metrics = metrics;
+        this.prices = Prices.of(properties);
+        this.version = Prompts.version(properties);
+        this.workers = Executors.newFixedThreadPool(properties.queue().workers());
+        Gauge.builder("investigation.waiting", store, InvestigationStore::waiting).register(metrics);
     }
 
     @EventListener(ApplicationReadyEvent.class)
-    void failInterruptedRuns() {
-        int count = store.failInterrupted();
-        if (count > 0) log.warn("Marked {} interrupted investigations as failed", count);
+    void begin() {
+        var queue = properties.queue();
+        for (int i = 0; i < queue.workers(); i++) workers.submit(this::work);
+        repeat("lease renewal", queue.lease().dividedBy(4), () -> {
+            store.renew(self, queue.lease());
+            int recovered = store.recover(queue.maxAttempts());
+            if (recovered > 0) log.warn("{} investigations lost their worker and were queued again or ended", recovered);
+        });
+        repeat("permission check", properties.permission().poll(), this::checkPermissions);
+        repeat("cleanup", Duration.ofHours(1), () -> {
+            if (!properties.retention().isZero()) store.deleteOlderThan(properties.retention());
+        });
     }
 
-    /** Starts in the background. Empty if the same alert is already being investigated. */
-    Optional<UUID> start(Alert alert, String alertKey, Strategy strategy, boolean useKnowledge, boolean useLessons,
-            boolean proposeActions) {
+    private void repeat(String name, Duration every, Runnable task) {
+        timer.scheduleWithFixedDelay(() -> {
+            try {
+                task.run();
+            } catch (RuntimeException e) { // An exception would cancel every later run.
+                log.error("The {} failed and will be tried again", name, e);
+            }
+        }, 0, every.toMillis(), TimeUnit.MILLISECONDS);
+    }
+
+    /** Puts an investigation in the queue. Empty if this alert is being investigated or was a moment ago. */
+    Optional<UUID> start(Alert alert, String alertKey, Strategy strategy, Options options) {
+        int waiting = store.waiting();
+        if (waiting >= properties.queue().maxWaiting()) throw new QueueFullException(waiting);
         var id = UUID.randomUUID();
-        if (!store.start(id, alert, alertKey, strategy, properties.modelName(), properties.modelOutside())) return Optional.empty();
-        if (properties.modelOutside()) {
-            waiting.submit(() -> askThenRun(id, alert, strategy, useKnowledge, useLessons, proposeActions));
-        } else {
-            workers.submit(() -> run(id, alert, strategy, useKnowledge, useLessons, proposeActions));
-        }
-        return Optional.of(id);
+        boolean added = store.enqueue(id, alert, alertKey, strategy, properties.model().name(), version, options,
+                properties.repeatAfter());
+        return added ? Optional.of(id) : Optional.empty();
     }
 
-    /** Nothing is read or sent until a person agrees. */
-    private void askThenRun(UUID id, Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons,
-            boolean proposeActions) {
-        try {
-            String refusal = permission.await(id);
-            if (refusal != null) {
-                log.info("Investigation {} did not start: {}", id, refusal);
-                store.decline(id, refusal);
+    private void work() {
+        while (!stopping) {
+            try {
+                var job = store.claim(self, properties.queue().lease());
+                if (job.isPresent()) handle(job.get());
+                else Thread.sleep(properties.queue().poll().toMillis());
+            } catch (InterruptedException e) {
+                return;
+            } catch (RuntimeException e) {
+                log.error("The queue can't be read. Trying again in 5 seconds", e);
+                try {
+                    Thread.sleep(5_000);
+                } catch (InterruptedException interrupted) {
+                    return;
+                }
+            }
+        }
+    }
+
+    private void handle(Job job) {
+        try (var id = MDC.putCloseable("investigation", job.id().toString())) {
+            if (overBudget()) {
+                store.decline(job.id(), "The daily budget of $" + properties.dailyBudgetUsd().toPlainString() + " is used up");
+                count(job, "DECLINED");
                 return;
             }
-            workers.submit(() -> {
-                store.permitted(id);
-                run(id, alert, strategy, useKnowledge, useLessons, proposeActions);
-            });
-        } catch (RuntimeException e) {
-            log.error("Investigation {} could not ask for permission", id, e);
-            store.fail(id, "Could not ask for permission: " + e.getMessage());
+            // Asked again for every attempt: after a restart the service may use another model.
+            if (properties.model().outside()) {
+                var decision = permission.check(job.id());
+                if (decision.answer() == OutsidePermission.Answer.NOT_YET) {
+                    store.awaitPermission(job.id(), self);
+                    return;
+                }
+                if (decision.answer() == OutsidePermission.Answer.NO) {
+                    store.decline(job.id(), decision.reason());
+                    count(job, "DECLINED");
+                    return;
+                }
+            }
+            run(job);
         }
     }
 
-    private void run(UUID id, Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons,
-            boolean proposeActions) {
-        var seq = new AtomicInteger();
+    private boolean overBudget() {
+        BigDecimal limit = properties.dailyBudgetUsd();
+        return limit.signum() > 0 && store.spentSince(Duration.ofDays(1)).compareTo(limit) >= 0;
+    }
+
+    /** No thread waits for a person. Each waiting investigation is looked at again and again until there is an answer. */
+    private void checkPermissions() {
+        for (var waiting : store.waitingForPermission()) {
+            var decision = permission.check(waiting.id());
+            switch (decision.answer()) {
+                case YES -> store.permitted(waiting.id());
+                case NO -> store.decline(waiting.id(), decision.reason());
+                case NOT_YET -> {
+                    if (waiting.createdAt().plus(properties.permission().maxWait()).isBefore(Instant.now())) {
+                        store.decline(waiting.id(), "Nobody gave permission in time");
+                    }
+                }
+            }
+        }
+    }
+
+    private void run(Job job) {
+        var id = job.id();
+        long start = System.nanoTime();
         var recorder = new Recorder() {
             @Override
             public void step(String kind, String name, String evidence, String request, String response, long latency) {
-                store.addStep(id, seq.incrementAndGet(), kind, name, evidence, request, response, latency);
+                store.addStep(id, kind, name, evidence, request, response, latency);
+                if (kind.equals("MODEL_CALL") || kind.equals("TOOL_CALL")) {
+                    metrics.timer("investigation.step", "kind", kind, "name", name).record(latency, TimeUnit.MILLISECONDS);
+                }
             }
 
             @Override
             public void used(Tokens tokens) {
-                store.addUsage(id, tokens, prices == null ? null : prices.cost(tokens));
+                BigDecimal cost = prices == null ? null : prices.cost(tokens);
+                store.addUsage(id, tokens, cost);
+                metrics.counter("investigation.tokens", "type", "input").increment(tokens.input());
+                metrics.counter("investigation.tokens", "type", "cached").increment(tokens.cacheRead());
+                metrics.counter("investigation.tokens", "type", "output").increment(tokens.output());
+                if (cost != null) metrics.counter("investigation.cost.usd").increment(cost.doubleValue());
             }
         };
+        String status;
         try {
-            var outcome = investigator.investigate(id.toString(), alert, strategy, useKnowledge,
-                    useLessons ? lessons.recall(alert) : "", recorder);
+            if (job.attempt() > 1) {
+                recorder.step("RESTARTED", "attempt " + job.attempt(), null, "", "The service stopped during the last attempt", 0);
+            }
+            var outcome = investigator.investigate(id.toString(), job.alert(), job.strategy(), job.options().useKnowledge(),
+                    job.options().useLessons() ? lessons.recall(job.alert()) : "", recorder);
+            status = outcome.diagnosis().status().name();
             var action = outcome.diagnosis().proposedAction();
-            if (proposeActions && action != null && outcome.diagnosis().status() == Status.DIAGNOSED) {
+            if (job.options().proposeActions() && action != null && outcome.diagnosis().status() == Status.DIAGNOSED) {
                 propose(id, action, recorder);
             }
-            store.finish(id, outcome);
-            log.info("Investigation {} finished: {} {}", id, outcome.diagnosis().status(), outcome.diagnosis().faultType());
+            if (!store.finish(id, self, outcome)) {
+                log.warn("Another copy took over this investigation, so this result is dropped");
+                return;
+            }
+            log.info("Investigation finished: {} {}", status, outcome.diagnosis().faultType());
         } catch (Exception e) {
-            log.error("Investigation {} failed", id, e);
-            store.fail(id, e.getClass().getSimpleName() + ": " + e.getMessage());
+            if (stopping) return; // stop() puts it back in the queue.
+            log.error("Investigation failed", e);
+            status = "FAILED";
+            store.fail(id, self, e.getClass().getSimpleName() + ": " + e.getMessage());
         }
+        count(job, status);
+        metrics.timer("investigation.duration", "strategy", job.strategy().name(), "status", status)
+                .record(System.nanoTime() - start, TimeUnit.NANOSECONDS);
+    }
+
+    private void count(Job job, String status) {
+        metrics.counter("investigation.finished", "strategy", job.strategy().name(), "status", status).increment();
     }
 
     /** Sends the action to the gateway, which holds it until a person approves. A failure here keeps the diagnosis. */
@@ -129,9 +242,17 @@ class InvestigationService {
                 (System.nanoTime() - start) / 1_000_000);
     }
 
+    /** Lets running investigations finish for a while, then hands the rest to the next copy. */
     @PreDestroy
-    void stop() {
-        waiting.shutdownNow();
-        workers.shutdownNow();
+    void stop() throws InterruptedException {
+        stopping = true;
+        workers.shutdown();
+        if (!workers.awaitTermination(properties.queue().shutdownWait().toMillis(), TimeUnit.MILLISECONDS)) {
+            workers.shutdownNow();
+            workers.awaitTermination(2, TimeUnit.SECONDS);
+        }
+        timer.shutdownNow();
+        int released = store.release(self);
+        if (released > 0) log.info("{} unfinished investigations went back to the queue", released);
     }
 }

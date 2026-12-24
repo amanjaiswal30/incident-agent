@@ -5,10 +5,20 @@ import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.List;
 
-/** US dollars per million tokens. Providers change these, so LLM_PRICES overrides the built-in ones. */
+/** US dollars per million tokens. */
 record Prices(BigDecimal input, BigDecimal cacheRead, BigDecimal cacheWrite, BigDecimal output) {
 
     static final String FREE = "0,0,0,0";
+    /** Use the list in config/agent.yml. */
+    static final String LISTED = "listed";
+
+    /** Null if the price of this model isn't known. A wrong price would be worse than none. */
+    static Prices of(AgentProperties properties) {
+        var model = properties.model();
+        if (!LISTED.equals(model.prices())) return parse(model.prices());
+        return properties.prices().stream().filter(price -> price.model().equals(model.name())).findFirst()
+                .map(price -> new Prices(price.input(), price.cachedInput(), price.cacheWrite(), price.output())).orElse(null);
+    }
 
     /** Four numbers: input, cached input, cache write, output. Null if the text is empty: the price isn't known. */
     static Prices parse(String text) {

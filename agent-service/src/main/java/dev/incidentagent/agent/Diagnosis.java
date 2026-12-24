@@ -40,9 +40,7 @@ public record Diagnosis(Status status, String component, String faultType, Strin
         return new Diagnosis(Status.INSUFFICIENT_EVIDENCE, null, null, reason, null, null, "LOW", null);
     }
 
-    static final List<String> COMPONENTS =
-            List.of("order-api", "order-worker", "payments", "kafka", "redis", "postgres", "clients");
-
+    /** Filled in by {@link SystemProfile#diagnosisSchema()}. */
     static final String SCHEMA = """
             {
               "type": "object",
@@ -70,9 +68,5 @@ public record Diagnosis(Status status, String component, String faultType, Strin
               },
               "required": ["status", "summary", "evidence", "confidence"]
             }
-            """.formatted(quoted(COMPONENTS), quoted(List.of(FaultType.values())));
-
-    private static String quoted(List<?> values) {
-        return values.stream().map(value -> "\"" + value + "\"").collect(java.util.stream.Collectors.joining(", "));
-    }
+            """;
 }

@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Checks what happens when things go wrong: a dead worker, a full budget, a restart, a changed config file.
+
+Needs the stack with infra/compose.fake-model.yml.
+"""
+import json
+import sys
+import urllib.error
+import uuid
+from pathlib import Path
+
+import run
+import stack
+
+ALERT = {"status": "firing", "labels": {"alertname": "ResilienceCheck"}, "annotations": {}}
+
+
+def insert(status: str, attempts: int) -> str:
+    """A run whose worker died: marked as running, with a lease that is over."""
+    run_id = str(uuid.uuid4())
+    stack.sql(f"""INSERT INTO investigation (id, alert, alert_key, strategy, status, model, prompt_version, attempts,
+                  leased_by, lease_until, options) VALUES ('{run_id}', '{json.dumps(ALERT)}', '{run_id}', 'AGENT', '{status}', 'm',
+                  'v', {attempts}, 'a-dead-copy', now() - interval '1 minute',
+                  '{{"useKnowledge": true, "useLessons": false, "proposeActions": false}}')""")
+    return run_id
+
+
+def find(run_id: str) -> dict:
+    return stack.request("GET", f"{stack.AGENT}/api/investigations/{run_id}")
+
+
+def check_lost_worker() -> None:
+    again = run.finish(insert("RUNNING", 1), 90)
+    assert again["status"] not in ("FAILED", "RUNNING"), again
+    steps = stack.request("GET", f"{stack.AGENT}/api/investigations/{again['id']}/steps")
+    assert steps[0]["kind"] == "RESTARTED", steps[0]
+    given_up = run.finish(insert("RUNNING", 2), 90)
+    assert given_up["status"] == "FAILED" and "every attempt" in given_up["failure"], given_up
+    print("ok: a run whose worker died is tried again, and ends after the last attempt")
+
+
+def check_budget() -> None:
+    expensive = insert("RUNNING", 2)
+    run.finish(expensive, 90)
+    stack.sql(f"UPDATE investigation SET cost_usd = 1000 WHERE id = '{expensive}'")
+    declined = run.finish(run.start({"alert": ALERT}, "AGENT", True), 60)
+    assert declined["status"] == "DECLINED" and "budget" in declined["failure"] and declined["inputTokens"] == 0, declined
+    stack.sql(f"UPDATE investigation SET cost_usd = 0 WHERE id = '{expensive}'")
+    assert run.finish(run.start({"alert": ALERT}, "AGENT", True), 60)["status"] != "DECLINED"
+    print("ok: over the daily budget nothing is started, and no model is called")
+
+
+def check_kill_switch_survives() -> None:
+    token = {"X-Approver-Token": "local-demo"}
+    switch = f"{stack.GATEWAY}/api/kill-switch"
+    stack.request("PUT", switch, {"on": True, "person": "test"}, token)
+    stack.compose("restart", "postgres", "gateway")
+    try:
+        stack.wait_for("the gateway", lambda: stack.request("GET", switch) is not None, 120)
+        assert stack.request("GET", switch)["on"] is True, "the kill switch turned itself off"
+    finally:
+        stack.request("PUT", switch, {"on": False, "person": "test"}, token)
+    print("ok: the kill switch stays on when the gateway and the database restart")
+
+
+def check_stuck_action() -> None:
+    run_id = str(uuid.uuid4())
+    stack.sql(f"""INSERT INTO approval (id, investigation_id, tool, args, args_hash, status, expires_at, decided_at)
+                  VALUES ('{run_id}', '{run_id}', 'restart_service', '{{}}', 'x', 'APPROVED', now(), now() - interval '1 hour')""")
+    stack.wait_for("the stuck action", lambda: stack.sql(f"SELECT status FROM approval WHERE id = '{run_id}'").strip() == "UNKNOWN", 60)
+    print("ok: an approved action without a result is reported as unknown")
+
+
+def check_config_file() -> None:
+    """A changed value is used after a restart, and a mistyped name stops the service with a clear message."""
+    file = Path(stack.ROOT) / "config" / "agent.yml"
+    original = file.read_text()
+    try:
+        file.write_text(original.replace("max-tool-calls: 12", "max-tool-calls: 3"))
+        restart_agent()
+        limited = run.finish(run.start({"alert": ALERT}, "AGENT", True), 60)
+        assert limited["toolCalls"] == 3, limited
+        version = limited["promptVersion"]
+        file.write_text(original.replace("max-tool-calls: 12", "max-tol-calls: 12"))
+        stack.compose("restart", "agent-service")
+        stack.wait_for("the error message", lambda: "max-tol-calls" in stack.compose(
+            "logs", "--since", "60s", "agent-service"), 90)
+    finally:
+        file.write_text(original)
+        restart_agent()
+    assert run.finish(run.start({"alert": ALERT}, "AGENT", True), 60)["promptVersion"] != version
+    print("ok: a changed config file is used after a restart, and a mistyped setting is named")
+
+
+def restart_agent() -> None:
+    stack.compose("restart", "agent-service")
+    stack.wait_for("the agent", lambda: stack.request("GET", f"{stack.AGENT}/api/model"), 120)
+
+
+def check_metrics() -> None:
+    stack.wait_for("the agent's metrics in Prometheus",
+                   lambda: stack.query("sum(investigation_finished_total)") and stack.query("sum(gateway_tool_calls_total)"), 60)
+    print("ok: Prometheus collects the agent's own metrics")
+
+
+def check_bad_requests() -> None:
+    for path, body in (("alerts", {}), ("evaluations", {"strategy": "AGENT"})):
+        try:
+            stack.request("POST", f"{stack.AGENT}/api/{path}", body)
+        except urllib.error.HTTPError as error:
+            assert error.code == 400, f"{path}: HTTP {error.code}"
+        else:
+            raise AssertionError(f"{path} accepted {body}")
+    print("ok: incomplete requests are refused, not crashed on")
+
+
+def main() -> int:
+    check_bad_requests()
+    check_lost_worker()
+    check_budget()
+    check_stuck_action()
+    check_metrics()
+    check_config_file()
+    check_kill_switch_survives()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
