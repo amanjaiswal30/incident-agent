@@ -33,7 +33,7 @@ class PagingTest {
     void withoutStrongEvidenceNobodyElseIsWoken() {
         assertThat(paging.decide(diagnosis("payments", "MEDIUM")).team()).isEqualTo("orders-team");
         assertThat(paging.decide(Diagnosis.inconclusive("nothing fits")).team()).isEqualTo("orders-team");
-        assertThat(paging.decide(new Diagnosis(Status.NO_FAULT, null, null, "busy", null, null, "HIGH", null)).team()).isNull();
+        assertThat(paging.decide(new Diagnosis(Status.NO_FAULT, null, null, "busy", null, null, "HIGH", null, null)).team()).isNull();
     }
 
     @Test
@@ -54,6 +54,30 @@ class PagingTest {
     }
 
     @Test
+    void theMessageSaysWhatCouldNotBeChecked() {
+        var diagnosis = Diagnosis.inconclusive("nothing fits").withNotChecked(List.of("Prometheus"));
+
+        assertThat(Paging.message(UUID.randomUUID(), new Alert("firing", null, null, null, null), diagnosis, paging.decide(diagnosis)))
+                .hasEntrySatisfying("message", text -> assertThat(text.toString()).contains("Could not check, no answer: Prometheus"));
+    }
+
+    @Test
+    void theListOfChecksShowsReasonsAndOutages() {
+        var coverage = Coverage.of(List.of(step("RUNBOOK", "step 1", "Is it slow?", "look"),
+                step("TOOL_CALL", "query_metric", "{}", "UNAVAILABLE: Prometheus did not answer. refused"),
+                step("MODEL_CALL", "m", "", ""), step("TOOL_CALL", "search_logs", "{}", "2 kinds of line")));
+
+        assertThat(coverage.checks()).extracting(Coverage.Check::source).containsExactly("Prometheus", "Logs");
+        assertThat(coverage.checks()).extracting(Coverage.Check::answered).containsExactly(false, true);
+        assertThat(coverage.checks()).extracting(Coverage.Check::reason).containsExactly("Is it slow?", "");
+        assertThat(coverage.notAsked()).containsExactly("Kafka", "Change history", "Postgres", "Runbook articles");
+    }
+
+    private static InvestigationStore.Step step(String kind, String name, String request, String response) {
+        return new InvestigationStore.Step(1, kind, name, "E1", request, response, 1, null);
+    }
+
+    @Test
     void onlyAClearAnswerEndsTheWaiting() {
         assertThat(FollowUps.state("PENDING_APPROVAL approvalId=x")).isNull();
         assertThat(FollowUps.state("ALREADY_APPROVED approvalId=x")).isNull();
@@ -63,7 +87,7 @@ class PagingTest {
 
     private static Diagnosis diagnosis(String component, String confidence) {
         return new Diagnosis(Status.DIAGNOSED, component, "DEPENDENCY_TIMEOUT", "It is slow.",
-                List.of(new Evidence("E1", "did not answer within 2000 ms")), null, confidence, null);
+                List.of(new Evidence("E1", "did not answer within 2000 ms")), null, confidence, null, null);
     }
 
     static Teams teams() {

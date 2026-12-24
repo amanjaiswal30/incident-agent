@@ -1,5 +1,6 @@
 package dev.incidentagent.tools;
 
+import dev.incidentagent.mcp.Unavailable;
 import dev.incidentagent.tools.Telemetry.LogLine;
 import dev.incidentagent.tools.Telemetry.Point;
 import dev.incidentagent.tools.Telemetry.Series;
@@ -15,6 +16,8 @@ import java.util.Objects;
 import java.util.TreeMap;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpTool.McpAnnotations;
 import org.springframework.ai.mcp.annotation.McpToolParam;
@@ -24,6 +27,7 @@ import org.springframework.stereotype.Component;
 @Component
 class ReadTools {
 
+    private static final Logger log = LoggerFactory.getLogger(ReadTools.class);
     private static final Pattern VARIABLE = Pattern.compile("[0-9a-f]{8}-[0-9a-f-]{27}|\\d+");
 
     private final TelemetrySwitch telemetry;
@@ -55,7 +59,16 @@ class ReadTools {
         record Group(String service, String level, String pattern, Integer partition) {
         }
         var groups = new LinkedHashMap<Group, List<LogLine>>();
-        var lines = source.logs(source.now().minus(Duration.ofMinutes(window)));
+        List<LogLine> lines;
+        try {
+            lines = source.logs(source.now().minus(Duration.ofMinutes(window)));
+        } catch (RuntimeException e) {
+            return unavailable("The log source", e);
+        }
+        if (lines.isEmpty()) {
+            return "The log source has no lines at all for the last %d minutes, from any service. This does not show that there were no errors."
+                    .formatted(window);
+        }
         for (int i = lines.size() - 1; i >= 0; i--) {
             LogLine line = lines.get(i);
             if (isSet(service) && !line.service().equalsIgnoreCase(service.trim())) continue;
@@ -96,12 +109,22 @@ class ReadTools {
                     owner of each partition, and how far each committed offset moved in the last minute.""")
     String getConsumerGroup() {
         var source = telemetry.current();
-        var group = source.consumerGroup();
+        Telemetry.ConsumerGroup group;
+        try {
+            group = source.consumerGroup();
+        } catch (RuntimeException e) {
+            return unavailable("Kafka", e);
+        }
         var moved = new TreeMap<String, Double>();
-        var offsets = metrics.find(MetricCatalog.COMMITTED_OFFSET);
-        for (Series series : offsets == null ? List.<Series>of() : source.metric(offsets, source.now().minusSeconds(60))) {
-            var points = series.points();
-            moved.put(series.labels().get("partition"), points.get(points.size() - 1).value() - points.get(0).value());
+        try {
+            var offsets = metrics.find(MetricCatalog.COMMITTED_OFFSET);
+            for (Series series : offsets == null ? List.<Series>of() : source.metric(offsets, source.now().minusSeconds(60))) {
+                var points = series.points();
+                moved.put(series.labels().get("partition"), points.get(points.size() - 1).value() - points.get(0).value());
+            }
+        } catch (RuntimeException e) {
+            // Prometheus only adds the last column. Without it, "unknown" is shown there.
+            log.warn("No progress per partition: {}", e.getMessage());
         }
         var out = new StringBuilder("group=%s state=%s\n".formatted(group.groupId(), group.state()));
         for (var p : group.partitions()) {
@@ -120,7 +143,12 @@ class ReadTools {
         if (metric == null) return "Unknown metric '" + name + "'. Available:\n" + metrics.describe();
         var source = telemetry.current();
         int window = clampMinutes(minutes);
-        var series = source.metric(metric, source.now().minus(Duration.ofMinutes(window)));
+        List<Series> series;
+        try {
+            series = source.metric(metric, source.now().minus(Duration.ofMinutes(window)));
+        } catch (RuntimeException e) {
+            return unavailable("Prometheus", e);
+        }
         if (series.isEmpty()) return "No data for %s in the last %d minutes.".formatted(metric.name(), window);
         return metric.name() + " (" + metric.description() + ")\n" + series.stream()
                 .sorted((a, b) -> label(a).compareTo(label(b)))
@@ -135,7 +163,13 @@ class ReadTools {
     String peekRecord(
             @McpToolParam(description = "Partition number") int partition,
             @McpToolParam(description = "Offset of the record") long offset) {
-        return telemetry.current().record(limits.kafka().topic(), partition, offset)
+        java.util.Optional<Telemetry.TopicRecord> found;
+        try {
+            found = telemetry.current().record(limits.kafka().topic(), partition, offset);
+        } catch (RuntimeException e) {
+            return unavailable("Kafka", e);
+        }
+        return found
                 .map(r -> "partition=%d offset=%d time=%s key=%s\nvalue=%s\n".formatted(r.partition(), r.offset(),
                         clock(r.time()), r.key(), shorten(r.value(), limits.maxRecordLength())))
                 .orElse("No record available at partition=%d offset=%d.".formatted(partition, offset));
@@ -145,7 +179,12 @@ class ReadTools {
             openWorldHint = false),
             description = "List recent deploys and configuration changes, newest first. Most changes are harmless.")
     String listChanges() {
-        var changes = new ArrayList<>(telemetry.current().changes());
+        List<Telemetry.Change> changes;
+        try {
+            changes = new ArrayList<>(telemetry.current().changes());
+        } catch (RuntimeException e) {
+            return unavailable("The change history", e);
+        }
         if (changes.isEmpty()) return "No recorded changes.";
         java.util.Collections.reverse(changes);
         return changes.stream().map(c -> "%s id=%s service=%s %s%s".formatted(clock(c.time()), c.id(), c.service(),
@@ -159,7 +198,12 @@ class ReadTools {
             openWorldHint = false),
             description = "Show Postgres sessions (identical idle ones as one line, with the longest time), what each one is waiting for, how tables are read, and which indexes exist.")
     String inspectDatabase() {
-        var db = telemetry.current().database();
+        Telemetry.Database db;
+        try {
+            db = telemetry.current().database();
+        } catch (RuntimeException e) {
+            return unavailable("Postgres", e);
+        }
         var out = new StringBuilder("sessions:\n");
         // A pool keeps many identical idle connections. One line with a count says as much as ten.
         var idle = new LinkedHashMap<Session, List<Session>>();
@@ -189,7 +233,12 @@ class ReadTools {
             description = "Search the runbooks for how to tell similar problems apart. General advice, not evidence.")
     String searchKnowledge(@McpToolParam(description = "Symptoms or question, in a few words") String query) {
         if (!isSet(query)) return "Give a few words to search for.";
-        var found = knowledge.search(query, limits.knowledgeResults());
+        List<KnowledgeBase.Chunk> found;
+        try {
+            found = knowledge.search(query, limits.knowledgeResults());
+        } catch (RuntimeException e) {
+            return unavailable("The runbook search", e);
+        }
         if (found.isEmpty()) return "No runbook section matches.";
         return found.stream().map(c -> "[%s] %s\n%s".formatted(c.source(), c.title(), c.content()))
                 .collect(Collectors.joining("\n\n"));
@@ -201,6 +250,12 @@ class ReadTools {
     String checkAlert(@McpToolParam(description = "Alert name") String alert) {
         return "alert=%s state=%s".formatted(alert, telemetry.current().firing(alert)
                 .map(firing -> firing ? "firing" : "clear").orElse("unknown"));
+    }
+
+    private static String unavailable(String source, RuntimeException e) {
+        log.warn("{} did not answer", source, e);
+        String reason = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage().lines().findFirst().orElse("");
+        return Unavailable.answer(source, shorten(reason, 200));
     }
 
     private static String describe(Session s, long seconds) {

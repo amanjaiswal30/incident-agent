@@ -4,9 +4,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** What an investigation concludes. The model fills this in by calling the submit_diagnosis tool. */
+/**
+ * What an investigation concludes. The model fills this in by calling the submit_diagnosis tool.
+ *
+ * @param notChecked sources that didn't answer. Set by code; anything the model writes here is replaced
+ */
 public record Diagnosis(Status status, String component, String faultType, String summary, List<Evidence> evidence,
-        List<String> ruledOut, String confidence, Action proposedAction) {
+        List<String> ruledOut, String confidence, Action proposedAction, List<String> notChecked) {
 
     public enum Status { DIAGNOSED, NO_FAULT, INSUFFICIENT_EVIDENCE }
 
@@ -34,10 +38,15 @@ public record Diagnosis(Status status, String component, String faultType, Strin
     public Diagnosis {
         evidence = evidence == null ? List.of() : evidence;
         ruledOut = ruledOut == null ? List.of() : ruledOut;
+        notChecked = notChecked == null ? List.of() : notChecked;
+    }
+
+    Diagnosis withNotChecked(List<String> sources) {
+        return new Diagnosis(status, component, faultType, summary, evidence, ruledOut, confidence, proposedAction, sources);
     }
 
     static Diagnosis inconclusive(String reason) {
-        return new Diagnosis(Status.INSUFFICIENT_EVIDENCE, null, null, reason, null, null, "LOW", null);
+        return new Diagnosis(Status.INSUFFICIENT_EVIDENCE, null, null, reason, null, null, "LOW", null, null);
     }
 
     /** Filled in by {@link SystemProfile#diagnosisSchema()}. */

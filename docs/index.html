@@ -163,7 +163,7 @@ python3 faults/faults.py inject poison_message</pre>
 <h3>Learning from mistakes</h3>
 <p>On the web page, a person can say what the real cause was. If the agent was wrong, the mistake is stored, and later investigations of the same alert see the most frequent ones. Only people can add lessons, because a model that learned from its own guesses would repeat them. Lessons are advice and can't be quoted as evidence. Whether they raise the score has not been measured yet.</p>
 <h3>When something goes wrong</h3>
-<ul><li>A failed tool call becomes an error result that the model can react to.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>A run cut off by a restart goes back to the queue and is tried again, at most twice.</li></ul>
+<ul><li>A source that doesn't answer is asked once more, then skipped and named. "No fault" is refused while a source is down, and an outage can't be quoted as evidence.</li><li>If no tool answers, no model is called.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>A run cut off by a restart goes back to the queue and is tried again, at most twice.</li></ul>
 </div></section>
 
 <section class="band" id="cost"><div class="in">
@@ -312,6 +312,7 @@ python3 evals/run.py --split heldout                     # once, at the end</pre
 <tr><td><code>POST :8083/api/alerts</code></td><td>Alertmanager webhook. Starts an investigation</td></tr>
 <tr><td><code>POST :8083/api/evaluations</code></td><td>Starts one scored run with a chosen strategy. Never proposes an action</td></tr>
 <tr><td><code>GET :8083/api/investigations/{id}</code></td><td>Status and diagnosis</td></tr>
+<tr><td><code>GET :8083/api/investigations/{id}/checks</code></td><td>What was looked at, and what didn't answer</td></tr>
 <tr><td><code>GET :8083/api/investigations/{id}/steps</code></td><td>The full record of a run</td></tr>
 <tr><td><code>GET :8084/api/approvals</code></td><td>Recent approvals</td></tr>
 <tr><td><code>POST :8084/api/approvals/{id}/approve</code></td><td>Approves and runs. Needs the approver token. <code>/reject</code> works the same way</td></tr>

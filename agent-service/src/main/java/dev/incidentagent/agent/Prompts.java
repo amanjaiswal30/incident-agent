@@ -9,7 +9,7 @@ import java.util.HexFormat;
 final class Prompts {
 
     /** Change it when a prompt in this file changes for a reason worth naming. */
-    private static final String NAME = "2026-12-v5";
+    private static final String NAME = "2026-12-v6";
 
     private static final String SYSTEM = """
             You are the on-call engineer for the system below. An alert has fired. Find its root cause.
@@ -27,6 +27,8 @@ final class Prompts {
               different cause.
             - A recent change is only a suspect. Blame it only if other evidence connects it to the symptom.
             - If the system is healthy, submit NO_FAULT.
+            - A result that starts with UNAVAILABLE says nothing about the system, good or bad. Use other sources. Don't use
+              HIGH confidence if a source that could show another cause did not answer.
             - If the results do not separate the likely causes, submit INSUFFICIENT_EVIDENCE. That is better than a guess.
             - Use HIGH confidence only when you have ruled out the closest alternatives.
             - Propose an action only if it fixes the cause. skip_to_dlq is only for a single bad record.

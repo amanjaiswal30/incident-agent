@@ -6,6 +6,7 @@ import dev.incidentagent.agent.ModelClient.Reply;
 import dev.incidentagent.agent.ModelClient.ToolSpec;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
+import dev.incidentagent.mcp.Unavailable;
 import io.modelcontextprotocol.spec.McpSchema.Tool;
 import java.time.Clock;
 import java.time.Instant;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -87,6 +89,9 @@ class Investigator {
         private final Set<Integer> stepsRun = new TreeSet<>();
         /** Evidence ID of each check, so a check that two steps share runs once. */
         private final Map<Call, String> checksRun = new HashMap<>();
+        /** Sources that didn't answer, in the order they were noticed. */
+        private final Set<String> down = new LinkedHashSet<>();
+        private boolean everythingDown;
         private final Recorder recorder;
         private final Map<String, Object> meta;
         private final Instant deadline = clock.instant().plus(properties.maxDuration());
@@ -122,6 +127,8 @@ class Investigator {
                 }
             }
             messages.add(new UserMessage(opening.toString()));
+            // Without any tool a model could only guess, and that would cost money.
+            if (everythingDown) return inconclusive("No tool answered, so nothing could be checked");
 
             var readTools = strategy == Strategy.AGENT ? readTools() : List.<ToolSpec>of();
             var offered = with(runbook == null ? readTools : with(readTools, RUN_STEP_TOOL), submitTool);
@@ -192,8 +199,9 @@ class Investigator {
                 } else if (toolCalls >= limits.maxToolCalls()) {
                     text.append(check.tool()).append(": ").append(NOT_RUN);
                 } else {
-                    checksRun.put(check, "E" + (results.size() + 1));
+                    String id = "E" + (results.size() + 1);
                     text.append(execute(check.tool(), check.args()));
+                    if (!down.contains(Source.of(check.tool()))) checksRun.put(check, id);
                 }
             }
             return text.append(stepsLeft().isEmpty() ? "\n\nEvery step has been run."
@@ -245,17 +253,33 @@ class Investigator {
             }
         }
 
+        private String ask(String tool, Map<String, Object> args) {
+            try {
+                var result = tools.call(tool, args, meta);
+                return (result.isError() && !Unavailable.is(result.text()) ? "ERROR: " : "") + result.text();
+            } catch (ToolCallException e) {
+                return Unavailable.answer(Unavailable.TOOLS_SERVER, "Neither did the gateway. " + e.getMessage());
+            }
+        }
+
         /** Runs a read tool and files the result under a new evidence ID. */
         private String execute(String tool, Map<String, Object> args) {
+            String source = Source.of(tool);
+            if (everythingDown || down.contains(source)) {
+                down.add(source);
+                return "%s was not asked again, because %s did not answer before.".formatted(tool, everythingDown ? "the tools server" : source);
+            }
             toolCalls++;
             String evidenceId = "E" + (results.size() + 1);
             long start = System.nanoTime();
-            String text;
-            try {
-                var result = tools.call(tool, args, meta);
-                text = (result.isError() ? "ERROR: " : "") + result.text();
-            } catch (ToolCallException e) {
-                text = "ERROR: the tool did not answer. " + e.getMessage();
+            String text = ask(tool, args);
+            // Reading twice does no harm, and many failures last only a moment.
+            for (int i = 0; i < limits.toolRetries() && Unavailable.is(text) && clock.instant().isBefore(deadline); i++) {
+                text = ask(tool, args);
+            }
+            if (Unavailable.is(text)) {
+                down.add(source);
+                everythingDown |= Unavailable.isEverything(text);
             }
             if (text.length() > limits.maxResultLength()) {
                 text = text.substring(0, limits.maxResultLength())
@@ -276,6 +300,9 @@ class Investigator {
                 lastProblem = String.join("; ", EvidenceCheck.problems(diagnosis, results, properties.system()));
                 if (lastProblem.isEmpty() && briefing.alreadyTried(diagnosis.proposedAction())) {
                     lastProblem = "this exact action was tried in an earlier round and didn't help";
+                }
+                if (lastProblem.isEmpty() && diagnosis.status() == Diagnosis.Status.NO_FAULT && !down.isEmpty()) {
+                    lastProblem = "NO_FAULT is not possible, because these did not answer: " + String.join(", ", down);
                 }
                 // Not a wrong answer, only too early, so it doesn't count as a rejection. At a limit it is allowed.
                 if (lastProblem.isEmpty() && diagnosis.status() != Diagnosis.Status.DIAGNOSED && !stepsLeft().isEmpty()
@@ -315,11 +342,11 @@ class Investigator {
         }
 
         private Outcome finish(Diagnosis diagnosis) {
-            return new Outcome(diagnosis, null, tokens, toolCalls);
+            return new Outcome(diagnosis.withNotChecked(List.copyOf(down)), null, tokens, toolCalls);
         }
 
         private Outcome inconclusive(String reason) {
-            return new Outcome(Diagnosis.inconclusive(reason), reason, tokens, toolCalls);
+            return new Outcome(Diagnosis.inconclusive(reason).withNotChecked(List.copyOf(down)), reason, tokens, toolCalls);
         }
     }
 

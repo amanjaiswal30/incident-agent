@@ -2,6 +2,7 @@ package dev.incidentagent.agent;
 
 import dev.incidentagent.agent.Diagnosis.Action;
 import dev.incidentagent.agent.Diagnosis.Status;
+import dev.incidentagent.mcp.Unavailable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -34,6 +35,8 @@ final class EvidenceCheck {
                 problems.add("there is no result with ID " + evidence.id());
             } else if (result.tool().equals("search_knowledge")) {
                 problems.add(evidence.id() + " is a runbook, which is advice and not evidence");
+            } else if (Unavailable.is(result.text())) {
+                problems.add(evidence.id() + " is not evidence, because the source did not answer");
             } else if (quote.length() < MIN_QUOTE_LENGTH) {
                 problems.add("the quote from " + evidence.id() + " is too short");
             } else if (!normalize(result.text()).contains(quote)) {

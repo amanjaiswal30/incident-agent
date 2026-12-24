@@ -4,6 +4,7 @@ import dev.incidentagent.mcp.Teams;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
 import dev.incidentagent.mcp.ToolResult;
+import dev.incidentagent.mcp.Unavailable;
 import io.micrometer.core.instrument.MeterRegistry;
 import java.time.Instant;
 import java.util.Map;
@@ -50,7 +51,7 @@ class ToolPolicy {
             return new ToolResult(redactor.clean(result.text()), result.isError());
         } catch (ToolCallException e) {
             count(tool, "unreachable");
-            return new ToolResult(e.getMessage(), true);
+            return new ToolResult(Unavailable.answer(Unavailable.TOOLS_SERVER, e.getMessage()), true);
         }
     }
 

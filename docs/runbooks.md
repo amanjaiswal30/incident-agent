@@ -54,6 +54,46 @@ It may conclude early if one cause is clear, because running more checks would o
 
 The runbooks in [`knowledge/`](../knowledge) are different: general advice the model can search.
 
+## What it looks at
+
+| Source | Tool | Answers |
+| --- | --- | --- |
+| Logs | `search_logs` | Which errors, in which service, since when |
+| Kafka | `get_consumer_group`, `peek_record` | Is a partition stuck, who owns it, what is in one record |
+| Prometheus | `query_metric` | One of 21 metrics over time |
+| Postgres | `inspect_database` | Sessions, locks, table scans, indexes |
+| Change history | `list_changes` | Recent deploys and settings |
+| Runbook articles | `search_knowledge` | General advice, never evidence |
+
+The web page shows them for each investigation under **What was checked**: the source, the question, why it was asked and the start of the
+answer. It fills in while the investigation runs, and it names the sources that were not looked at. The same list is at
+`GET /api/investigations/{id}/checks`. **Steps** below it has every full answer.
+
+## When something doesn't answer
+
+**"Nothing was found" and "nobody could look" are different answers.** A source that is down never counts as a healthy one.
+
+| What fails | What happens |
+| --- | --- |
+| A short hiccup | The agent asks once more and carries on |
+| One source, such as Prometheus | It is skipped for the rest of this investigation. The other sources are used |
+| A source that the conclusion needed | The answer is "not enough evidence", and the on-call team is told what couldn't be checked |
+| Every tool | No model is called, because it could only guess. The on-call request is recorded, but it can't be delivered while the tools server is down |
+| Prometheus, while a fix is being checked | After 6 minutes the state is `NOT_VERIFIED`, and the on-call team is told. No other action is proposed |
+| The log folder has no lines at all | The model is told that this doesn't prove there were no errors |
+
+Three rules are enforced in code:
+
+- **"No fault" is refused** while a source is down.
+- **An error message can't be quoted as evidence.**
+- **The missing sources are written down** with the diagnosis, on the web page and in every page. The model can't change that list.
+
+It can still find a cause without a source, if the others prove it. A bad record is visible in the logs and in Kafka without Prometheus.
+
+**The blind spot: if Prometheus is down, no alert fires at all**, so no investigation starts. The agent can't notice that. The usual answer is a
+"dead man's switch": an alert that always fires, sent to a service outside this system that raises the alarm when it stops arriving. Set that up
+before you rely on the agent.
+
 ## "Have we seen this before?"
 
 When a person answers **Was this right?** on the web page, the cause is stored for that alert. The next time:
@@ -76,6 +116,7 @@ After an approved action the agent watches the alert in Prometheus. The state is
 | `VERIFYING` | The action ran, and the alert is being watched |
 | `RESOLVED` | The alert cleared and stayed clear |
 | `NOT_RESOLVED` | It kept firing. A new round starts, at most 3 per incident |
+| `NOT_VERIFIED` | Prometheus didn't answer, so nobody knows. Check by hand |
 | `CLEARED_ALONE` | The alert cleared before anyone approved |
 | `REJECTED`, `EXPIRED`, `FAILED`, `UNKNOWN` | The agent stops, and a person takes over |
 

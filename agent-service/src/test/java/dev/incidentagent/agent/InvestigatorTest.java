@@ -128,7 +128,63 @@ class InvestigatorTest {
         model.calls("search_logs", "{}").submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
 
         assertThat(run(Strategy.AGENT).diagnosis().status()).isEqualTo(Status.INSUFFICIENT_EVIDENCE);
-        assertThat(model.lastToolResponses().get(0)).contains("ERROR: the tool did not answer");
+        assertThat(model.lastToolResponses().get(0)).contains("ERROR: bad input");
+    }
+
+    @Test
+    void aShortHiccupIsOvercomeByASecondTry() {
+        tools.hiccups = 1;
+        model.submits(GOOD);
+
+        var outcome = run(Strategy.AGENT);
+
+        assertThat(outcome.diagnosis().status()).isEqualTo(Status.DIAGNOSED);
+        assertThat(outcome.diagnosis().notChecked()).isEmpty();
+        assertThat(tools.called).startsWith("search_logs", "search_logs");
+    }
+
+    @Test
+    void aSourceThatIsDownIsSkippedAndNamed() {
+        briefing = withRunbook(List.of(), List.of());
+        tools.down = java.util.Set.of("query_metric");
+        for (int i = 0; i < 4; i++) model.calls("run_step", "{}");
+        model.submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
+
+        var outcome = run(Strategy.AGENT, 20);
+
+        // Two tries for the first metric, none for the five that follow.
+        assertThat(tools.called.stream().filter("query_metric"::equals)).hasSize(2);
+        assertThat(outcome.diagnosis().notChecked()).containsExactly("Prometheus");
+        assertThat(model.lastToolResponses().get(0)).contains("was not asked again");
+    }
+
+    @Test
+    void itCannotCallTheSystemHealthyWhileASourceIsDown() {
+        tools.down = java.util.Set.of("list_changes");
+        String healthy = GOOD.replace("DIAGNOSED", "NO_FAULT").replaceAll(",\\s*\"proposedAction.*", "}");
+        model.submits(healthy).submits(healthy);
+
+        assertThat(run(Strategy.AGENT).problem()).contains("NO_FAULT is not possible", "Change history");
+    }
+
+    @Test
+    void anOutageCannotBeQuotedAsEvidence() {
+        var results = Map.of("E1", new EvidenceCheck.Result("query_metric", "UNAVAILABLE: Prometheus did not answer. refused"));
+        var diagnosis = JsonMapper.builder().build().readValue(GOOD.replace("partition=1 offset=98 Cannot parse",
+                "Prometheus did not answer").replaceAll(",\\s*\"proposedAction.*", "}"), Diagnosis.class);
+
+        assertThat(EvidenceCheck.problems(diagnosis, results, limits().system()))
+                .containsExactly("E1 is not evidence, because the source did not answer");
+    }
+
+    @Test
+    void withoutAnyToolTheModelIsNotEvenAsked() {
+        tools.unreachable = true;
+
+        var outcome = run(Strategy.AGENT);
+
+        assertThat(outcome.problem()).contains("No tool answered");
+        assertThat(outcome.tokens()).isEqualTo(Tokens.NONE);
     }
 
     @Test
@@ -307,6 +363,9 @@ class InvestigatorTest {
     private static class FakeTools implements ToolBox {
         final List<String> called = new ArrayList<>();
         boolean failing;
+        boolean unreachable;
+        int hiccups;
+        java.util.Set<String> down = java.util.Set.of();
 
         @Override
         public List<Tool> list() {
@@ -321,7 +380,10 @@ class InvestigatorTest {
         @Override
         public ToolResult call(String tool, Map<String, Object> args, Map<String, Object> meta) {
             called.add(tool);
-            if (failing) throw new ToolCallException("timeout", null);
+            if (failing && called.size() > 3) return new ToolResult("bad input", true);
+            if (unreachable) throw new ToolCallException("timeout", null);
+            if (down.contains(tool)) return new ToolResult("UNAVAILABLE: " + tool + " did not answer. refused", false);
+            if (hiccups-- > 0) return new ToolResult("UNAVAILABLE: " + tool + " did not answer. refused", false);
             return new ToolResult("12:00:00 ERROR order-worker partition=1 offset=98 Cannot parse", false);
         }
     }

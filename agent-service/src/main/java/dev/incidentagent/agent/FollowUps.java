@@ -4,6 +4,7 @@ import dev.incidentagent.agent.AgentProperties.FollowUp;
 import dev.incidentagent.agent.InvestigationStore.Open;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
+import dev.incidentagent.mcp.ToolResult;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
@@ -20,7 +21,7 @@ import org.springframework.stereotype.Component;
 class FollowUps {
 
     /** Stored with the investigation. The first two are open, the others are final. */
-    enum State { WAITING_FOR_APPROVAL, VERIFYING, RESOLVED, NOT_RESOLVED, CLEARED_ALONE, REJECTED, EXPIRED, FAILED, UNKNOWN }
+    enum State { WAITING_FOR_APPROVAL, VERIFYING, RESOLVED, NOT_RESOLVED, NOT_VERIFIED, CLEARED_ALONE, REJECTED, EXPIRED, FAILED, UNKNOWN }
 
     private static final Logger log = LoggerFactory.getLogger(FollowUps.class);
     static final String CHECK_ALERT = "check_alert";
@@ -57,7 +58,15 @@ class FollowUps {
             }
         }
         Boolean firing = firing(open.alert());
-        if (firing == null) return;
+        if (firing == null) {
+            // Waiting forever would hide that nobody knows. An unanswered question is no reason for another action either.
+            if (open.state() == State.VERIFYING && passed(open.since(), settings.verifyFor().multipliedBy(2))) {
+                store.followUp(open.id(), State.NOT_VERIFIED);
+                store.addStep(open.id(), "FOLLOW_UP", State.NOT_VERIFIED.name(), null, CHECK_ALERT, explain(State.NOT_VERIFIED), 0);
+                page(open, "A fix was approved and ran, but Prometheus doesn't answer, so the agent can't tell whether it helped.");
+            }
+            return;
+        }
         // One quiet moment proves little, for example while a service restarts.
         var clearSince = firing ? null : open.clearSince() == null ? Instant.now() : open.clearSince();
         store.clearSince(open.id(), clearSince);
@@ -77,7 +86,11 @@ class FollowUps {
             return;
         }
         store.followUp(open.id(), State.NOT_RESOLVED);
-        var page = paging.onCall("%d fixes were approved and none of them helped. The agent has stopped.".formatted(open.round()));
+        page(open, "%d fixes were approved and none of them helped. The agent has stopped.".formatted(open.round()));
+    }
+
+    private void page(Open open, String reason) {
+        var page = paging.onCall(reason);
         if (page.team() != null) {
             paging.send(open.incident(), open.alert(), open.diagnosis(), page, (kind, name, evidence, request, response, ms) ->
                     store.addStep(open.id(), kind, name, evidence, request, response, ms));
@@ -104,7 +117,12 @@ class FollowUps {
 
     /** Null if it can't be told. */
     private Boolean firing(Alert alert) {
-        var answer = gateway.call(CHECK_ALERT, Map.of("alert", alert.name()), Map.of());
+        ToolResult answer;
+        try {
+            answer = gateway.call(CHECK_ALERT, Map.of("alert", alert.name()), Map.of());
+        } catch (ToolCallException e) {
+            return null;
+        }
         if (answer.isError()) return null;
         return answer.text().contains("state=firing") ? Boolean.TRUE : answer.text().contains("state=clear") ? Boolean.FALSE : null;
     }
@@ -114,6 +132,7 @@ class FollowUps {
             case VERIFYING -> "The action ran. Checking whether the alert clears.";
             case RESOLVED -> "The alert cleared after the action and stayed clear.";
             case NOT_RESOLVED -> "The alert is still firing " + settings.verifyFor().toMinutes() + " minutes after the action.";
+            case NOT_VERIFIED -> "Prometheus did not answer, so it is not known whether the action helped. Check by hand.";
             case CLEARED_ALONE -> "The alert cleared before anyone approved the action.";
             case REJECTED -> "A person rejected the action. The agent doesn't propose another one.";
             case EXPIRED -> "Nobody decided in time.";
