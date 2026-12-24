@@ -198,6 +198,32 @@ def worker_error() -> str:
     return ""
 
 
+def log_line(line: str, errors_only: bool = False) -> str:
+    """One JSON log line as text. Empty if it isn't one, or isn't wanted."""
+    try:
+        entry = json.loads(line)
+        level = entry["level"]
+        if errors_only and level not in ("ERROR", "WARN"):
+            return ""
+        place = f" partition={entry['partition']} offset={entry['offset']}" if entry.get("partition") else ""
+        return f"{entry['@timestamp'][11:19]} {level:5} {entry.get('service', '?'):12}{place} {entry['message'][:300]}"
+    except (ValueError, KeyError, TypeError):
+        return ""
+
+
+def follow_logs(errors_only: bool) -> None:
+    say("Times are in UTC. Stop with Ctrl+C.")
+    command = ["docker", "compose", "exec", "-T", "payments", "sh", "-c", "tail -n 20 -F /runtime/logs/*.jsonl"]
+    with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) as tail:
+        try:
+            for line in tail.stdout:
+                text = log_line(line, errors_only)
+                if text:
+                    say(text)
+        finally:
+            tail.terminate()
+
+
 def clear_logs() -> None:
     """Error lines of an earlier fault would look like a part of the next one. payments runs as root, so it may."""
     compose("exec", "-T", "payments", "sh", "-c", 'for f in /runtime/logs/*.jsonl; do : > "$f"; done')

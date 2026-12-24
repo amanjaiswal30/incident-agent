@@ -186,6 +186,7 @@ services:
   alertmanager:
     image: prom/alertmanager:v0.28.1
     volumes: ["./infra/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["127.0.0.1:9093:9093"]
     networks: [demo, agent]
 
   # --- the agent ---
@@ -243,33 +244,6 @@ services:
       postgres-upgrade: { condition: service_completed_successfully }
       tools-server: { condition: service_healthy }
 
-  ollama:
-    # The free default model. Left out when LLM_API_KEY or LLM_BASE_URL is set, because the profile name
-    # is then not empty. The first start downloads the model, about 3.4 GB; later starts reuse it.
-    image: ollama/ollama:0.40.25
-    profiles: ["${LLM_API_KEY:+hosted}${LLM_BASE_URL:+hosted}"]
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        ollama serve &
-        until ollama list >/dev/null 2>&1; do sleep 1; done
-        ollama show "$$LOCAL_MODEL" >/dev/null 2>&1 || ollama pull "$$LOCAL_MODEL" || exit 1
-        touch /tmp/ready
-        wait
-    environment:
-      LOCAL_MODEL: ${LOCAL_MODEL:-qwen3.5:4b}
-      # Ollama silently drops the start of a conversation that doesn't fit.
-      OLLAMA_CONTEXT_LENGTH: 32768
-      OLLAMA_NUM_PARALLEL: 1
-      OLLAMA_KEEP_ALIVE: 30m
-    volumes: ["ollama:/root/.ollama"]
-    networks: [agent]
-    healthcheck:
-      test: ["CMD", "test", "-f", "/tmp/ready"]
-      interval: 5s
-      start_period: 60m
-      retries: 3
-
   agent-service:
     <<: *agent-java
     build:
@@ -289,7 +263,8 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_MODEL: ${LLM_MODEL:-}
       LOCAL_MODEL: ${LOCAL_MODEL:-}
-      LOCAL_LLM_URL: http://ollama:11434/v1
+      # The Ollama on your own machine. It isn't in Docker, because Docker can't use the GPU of a Mac.
+      LOCAL_LLM_URL: ${LOCAL_LLM_URL:-http://host.docker.internal:11434/v1}
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
       LLM_PRICES: ${LLM_PRICES:-}
       LLM_TIMEOUT: ${LLM_TIMEOUT:-}
@@ -300,7 +275,44 @@ services:
     networks: [agent]
     depends_on:
       postgres-upgrade: { condition: service_completed_successfully }
-      ollama: { condition: service_healthy, required: false }
+
+  # --- web clients, to look inside. Only with: docker compose --profile clients up -d ---
+  # They can only read, so the state of the system always comes from the services, a fault or an approved action.
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.5.1
+    profiles: [clients]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: demo
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_READONLY: "true"
+      JAVA_OPTS: -Xmx256m
+    ports: ["127.0.0.1:8088:8080"]
+    networks: [demo]
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  postgres-ui:
+    image: sosedoff/pgweb:0.17.0
+    profiles: [clients]
+    command: ["--readonly", "--no-ssh"]
+    environment:
+      # The name lets inspect_database leave this session out.
+      PGWEB_DATABASE_URL: postgres://demo:${POSTGRES_PASSWORD:-demo}@postgres:5432/demo?sslmode=disable&application_name=pgweb
+    ports: ["127.0.0.1:8086:8081"]
+    networks: [demo]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  redis-ui:
+    image: ghcr.io/joeferner/redis-commander:1.0.2
+    profiles: [clients]
+    environment:
+      REDIS_HOSTS: demo:redis:6379
+      READ_ONLY: "true"
+    ports: ["127.0.0.1:8087:8081"]
+    networks: [demo]
+    depends_on:
+      redis: { condition: service_healthy }
 
 networks:
   demo:
@@ -310,4 +322,3 @@ networks:
 volumes:
   runtime:
   postgres:
-  ollama:

@@ -51,6 +51,7 @@ services:
       DB_PASSWORD: ${AGENT_DB_PASSWORD:?run python3 infra/make_secrets.py}
 
   alertmanager:
+    ports: !reset []
     volumes: !override ["./infra/alertmanager.prod.yml:/etc/alertmanager/alertmanager.yml:ro"]
     secrets: [agent_api_token]
 

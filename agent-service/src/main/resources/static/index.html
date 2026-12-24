@@ -89,7 +89,7 @@ function showSources(all) {
   else if (down.length) box.replaceChildren(
     el('div', 'Not working: ' + down.map(s => s.source).join(', '), 'status'),
     ...down.map(s => el('div', `${s.source}: no answer since ${new Date(s.downSince).toLocaleTimeString()}. ${s.reason ?? ''}`)),
-    el('div', down.some(s => s.source === 'The tools server') ? 'Nothing can be investigated until it works again.' : 'Investigations run without ' + (down.length > 1 ? 'them' : 'it') + ' and are marked as DEGRADED.' + (down.some(s => s.source === 'Prometheus') ? ' No new alert can fire while Prometheus is down.' : '')));
+    el('div', down.some(s => ['The tools server', 'The model'].includes(s.source)) ? 'Nothing can be investigated until it works again.' : 'Investigations run without ' + (down.length > 1 ? 'them' : 'it') + ' and are marked as DEGRADED.' + (down.some(s => s.source === 'Prometheus') ? ' No new alert can fire while Prometheus is down.' : '')));
   else box.textContent = `All ${all.length} tools and sources work. Checked at ${new Date(last).toLocaleTimeString()}.`;
 }
 function showPages(all) {

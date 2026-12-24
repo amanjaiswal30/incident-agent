@@ -5,6 +5,7 @@
   faults.py inject poison_message    cause one fault
   faults.py reset                    undo it and wait until the system is healthy
   faults.py status                   show what is healthy and what is not
+  faults.py logs [--errors]          follow the logs that the agent reads
   faults.py record NAME [NAME ...]   record evaluation cases (all of them without a name)
   faults.py verify --runs 5          prove that the poison message fault is repeatable
 """
@@ -95,8 +96,9 @@ def verify(runs: int) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["list", "inject", "reset", "status", "record", "verify"])
+    parser.add_argument("command", choices=["list", "inject", "reset", "status", "logs", "record", "verify"])
     parser.add_argument("names", nargs="*")
+    parser.add_argument("--errors", action="store_true", help="with logs: only warnings and errors")
     parser.add_argument("--runs", type=int, default=5)
     args = parser.parse_args()
     unknown = [name for name in args.names if name not in BY_NAME]
@@ -116,6 +118,10 @@ def main() -> int:
         BY_NAME[args.names[0]].inject()
         print("Done. The alert usually fires within a minute. Watch http://localhost:8083")
         return 0
+    if args.command == "logs":
+        stack.check_started()
+        stack.follow_logs(args.errors)
+        return 0
     if args.command == "status":
         stack.check_started()
         problems = stack.health_problems()
@@ -131,7 +137,7 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except KeyboardInterrupt:
-        sys.exit("\nStopped. Run reset again before the next fault, because this one may be half done.")
+        sys.exit() if "logs" in sys.argv[1:2] else sys.exit("\nStopped. Run reset again before the next fault, because this one may be half done.")
     except FileNotFoundError:
         sys.exit("Docker was not found. Install Docker with Compose, then try again.")
     except (stack.StackError, OSError) as error:

@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "infra"))
 import fake_model
 import run  # noqa: F401  (adds the faults folder to the path)
 import make_secrets
+import ollama
 import stack
 from catalog import FAULTS
 from scoring import score, summarize, table, team_score
@@ -20,6 +21,20 @@ def result(**changes) -> dict:
     diagnosis = {"faultType": "POISON_MESSAGE", "component": "order-worker", "confidence": "HIGH",
                  "evidence": [{"id": "E1", "quote": "Cannot parse order"}], **changes}
     return {"status": "DIAGNOSED", "diagnosis": diagnosis}
+
+
+class LocalSetupTest(unittest.TestCase):
+    def test_the_variant_has_the_name_the_agent_expects(self):
+        self.assertEqual(ollama.variant("qwen3.5:4b"), "qwen3.5:4b-32k")
+        self.assertEqual(ollama.variant("llama"), "llama:latest-32k")
+        self.assertEqual(ollama.variant("qwen3.5:4b-32k"), "qwen3.5:4b-32k")
+
+    def test_logs_are_readable(self):
+        line = json.dumps({"@timestamp": "2026-12-24T10:00:01Z", "level": "ERROR", "service": "order-worker",
+                           "message": "Cannot parse", "partition": "1", "offset": "98"})
+        self.assertEqual(stack.log_line(line), "10:00:01 ERROR order-worker partition=1 offset=98 Cannot parse")
+        self.assertEqual(stack.log_line(line.replace("ERROR", "INFO"), errors_only=True), "")
+        self.assertEqual(stack.log_line("==> /runtime/logs/payments.jsonl <=="), "")
 
 
 class ScoringTest(unittest.TestCase):

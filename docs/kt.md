@@ -23,26 +23,20 @@ one incident through the code, add a fault, a metric or a tool, and find out why
 | Git | Any recent version | `git --version` |
 | Docker with Compose | Compose 2.24.4 or later. Docker Desktop includes it | `docker compose version` |
 | Python | 3.9 or later. No packages to install | `python3 --version` |
-| Memory for Docker | About 12 GB with the free model, about 6 GB with an API key | `docker info --format "{{.MemTotal}}"` (bytes) |
-| Free disk space | About 20 GB with the free model | `docker system df` shows what Docker uses |
-| Free ports | 8080, 8082 to 8084, 8090, 8091, 9090, 9100, 9101 | `docker compose up` names a port that is taken |
+| Ollama | For the free model only. From [ollama.com](https://ollama.com/download), on your machine and not in Docker | `ollama --version` |
+| Memory for Docker | About 6 GB, plus 1 GB with the web clients. The free model needs about 5 GB more outside Docker | `docker info --format "{{.MemTotal}}"` (bytes) |
+| Free disk space | About 20 GB, including 3.4 GB for the free model | `docker system df` shows what Docker uses |
+| Free ports | 8080, 8082 to 8084, 8090, 8091, 9090, 9093, 9100, 9101; with the web clients also 8086 to 8088 | `docker compose up` names a port that is taken |
 | Internet | For the first start: images, libraries and the model |  |
 | JDK | 17 or later. **Only to change the Java code**; running needs none | `java -version` |
 
-**Not needed:** an API key, Kafka, Postgres, Redis or Ollama on your machine. Docker runs all of them. The memory and disk
+**Not needed:** an API key, or Kafka, Postgres and Redis on your machine. Docker runs those three. The memory and disk
 figures are estimates.
 
 - **Docker Desktop:** raise the memory under Settings > Resources. The default is often too low.
 - **Windows:** use WSL 2 and run the commands inside it.
-- **Mac:** Docker can't use the Mac's GPU. The free model is faster in Ollama installed on the Mac itself. Run
-  `ollama pull qwen3.5:4b`, then put these lines in `.env`:
-
-```
-LLM_BASE_URL=http://host.docker.internal:11434/v1
-LLM_MODEL=qwen3.5:4b
-LLM_REASONING_EFFORT=none
-MAX_DURATION=15m
-```
+- **Linux:** Ollama listens only on `localhost`, which containers can't reach. Start it with `OLLAMA_HOST=0.0.0.0 ollama serve`, and
+  let your firewall block port 11434 from other machines, because Ollama has no password.
 
 ### Before session 3
 
@@ -249,7 +243,8 @@ python3 faults/faults.py reset
 ### Lab 1: break it and fix it
 
 1. Run `python3 faults/faults.py inject poison_message`.
-2. Open http://localhost:9090, graph `kafka_consumergroup_lag`, and find the partition that climbs.
+2. Open http://localhost:9090, graph `kafka_consumergroup_lag`, and find the partition that climbs. Or open the consumer group `order-worker` in Kafka UI, http://localhost:8088, after
+   `docker compose --profile clients up -d`.
 3. Open http://localhost:8083 and read the steps of the investigation. Which result does the evidence come from?
 4. Enter your name and the token `local-demo`, then approve. Watch the lag.
 
@@ -260,7 +255,7 @@ python3 faults/faults.py reset
 1. Run `python3 faults/faults.py reset`, then ask a colleague to inject one development fault without telling you which.
    `python3 faults/faults.py list` shows them; use only those marked `dev`.
 2. Find the cause yourself with Prometheus and the logs:
-   `docker compose logs --since 5m order-worker order-api payments`
+   `python3 faults/faults.py logs`
 3. Write down each thing you checked and why. That list is what we want the model to do.
 
 The stand-in will answer "not enough evidence" for anything but the poison message. That is expected.
@@ -277,7 +272,7 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
 
 ### Lab 4: use a real model
 
-1. Run `unset COMPOSE_FILE`. With no key, the next step downloads and starts the free model `qwen3.5:4b`. To use a hosted
+1. Run `unset COMPOSE_FILE`. For the free model `qwen3.5:4b`, start Ollama and run `python3 infra/ollama.py`. To use a hosted
    one, run `cp .env.example .env` and set `LLM_API_KEY`. Never commit that file.
 2. Run `docker compose up -d --build`, reset, and inject a development fault such as `slow_consumer`.
 3. Read every step. Did it test a second explanation, or stop at the first one that fitted?
@@ -396,10 +391,12 @@ docker compose exec postgres psql -U demo -d demo -c \
 
 | What you see | Likely cause | What to do |
 | --- | --- | --- |
-| It takes many minutes | The free model on a CPU | Normal. Give Docker more CPUs, use a machine with a GPU, or set a key |
+| It takes many minutes | The free model on a CPU | Normal. Use a machine with a GPU, or set a key |
 | An investigation blames an earlier fault | Its errors are still in the logs of the last minutes | `python3 faults/faults.py reset` between faults. It also empties the logs |
 | `faults.py reset` keeps waiting | It prints what it waits for every 10 seconds | `python3 faults/faults.py status`, then `docker compose ps -a` |
-| `agent-service` doesn't start at first | It waits for the model download | `docker compose logs -f ollama` |
+| "Ollama doesn't answer" | It isn't running, or on Linux it listens only on `localhost` | Start it, then `python3 infra/ollama.py`. See [Prerequisites](#prerequisites) |
+| "... is missing. Run: python3 infra/ollama.py" | The model wasn't prepared, or `LOCAL_MODEL` changed | Run that command |
+| Everything is slow while the model works | It runs on the CPU | `ollama ps` shows CPU or GPU. Choose a smaller model or a hosted one |
 | Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |
 | `agent-service` keeps restarting with "Set LLM_..." | A setting is missing or the key isn't recognised | The message names the setting. `docker compose logs agent-service` |
 | `WAITING_FOR_PERMISSION` | A hosted model, and nobody has agreed yet | Decide on the web page. After 10 minutes it counts as no |

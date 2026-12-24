@@ -13,8 +13,14 @@ class ModelChoiceTest {
         var choice = ModelChoice.from(Map.of("LLM_API_KEY", "", "LLM_BASE_URL", " ", "LLM_MODEL", "gpt-6-luna"));
 
         assertThat(choice.local()).isTrue();
-        assertThat(choice.model()).isEqualTo("qwen3.5:4b");
+        assertThat(choice.model()).isEqualTo("qwen3.5:4b-32k");
         assertThat(choice.baseUrl()).contains("11434");
+    }
+
+    @Test
+    void theLocalModelIsAlwaysTheOneWithRoomForAnInvestigation() {
+        assertThat(ModelChoice.withLongContext("llama")).isEqualTo("llama:latest-32k");
+        assertThat(ModelChoice.withLongContext("qwen3.5:4b-32k")).isEqualTo("qwen3.5:4b-32k");
     }
 
     @Test

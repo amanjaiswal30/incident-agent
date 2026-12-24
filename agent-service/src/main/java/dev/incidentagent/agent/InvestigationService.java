@@ -53,6 +53,7 @@ class InvestigationService {
     private final Paging paging;
     private final FollowUps followUps;
     private final SourceWatch sources;
+    private final LocalModel model;
     private final AgentProperties properties;
     private final JsonMapper json;
     private final MeterRegistry metrics;
@@ -66,7 +67,7 @@ class InvestigationService {
     private volatile boolean stopping;
 
     InvestigationService(Investigator investigator, InvestigationStore store, OutsidePermission permission,
-            Lessons lessons, ToolBox gateway, Paging paging, FollowUps followUps, SourceWatch sources, AgentProperties properties, JsonMapper json, MeterRegistry metrics) {
+            Lessons lessons, ToolBox gateway, Paging paging, FollowUps followUps, SourceWatch sources, LocalModel model, AgentProperties properties, JsonMapper json, MeterRegistry metrics) {
         this.investigator = investigator;
         this.store = store;
         this.permission = permission;
@@ -75,6 +76,7 @@ class InvestigationService {
         this.paging = paging;
         this.followUps = followUps;
         this.sources = sources;
+        this.model = model;
         this.properties = properties;
         this.json = json;
         this.metrics = metrics;
@@ -159,6 +161,13 @@ class InvestigationService {
                     count(job, "DECLINED");
                     return;
                 }
+            }
+            String problem = model.problem();
+            if (problem != null) {
+                log.warn("Investigation not started: {}", problem);
+                store.fail(job.id(), self, problem);
+                count(job, "FAILED");
+                return;
             }
             run(job);
         }

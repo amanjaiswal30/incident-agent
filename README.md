@@ -16,35 +16,31 @@ Every answer is scored against the known one.
 | Git | Any recent version | `git --version` |
 | Docker with Compose | Compose 2.24.4 or later. Docker Desktop includes it | `docker compose version` |
 | Python | 3.9 or later. No packages to install | `python3 --version` |
-| Memory for Docker | About 12 GB with the free model, about 6 GB with an API key | `docker info --format "{{.MemTotal}}"` (bytes) |
-| Free disk space | About 20 GB with the free model | `docker system df` shows what Docker uses |
-| Free ports | 8080, 8082 to 8084, 8090, 8091, 9090, 9100, 9101 | `docker compose up` names a port that is taken |
+| Ollama | For the free model only. From [ollama.com](https://ollama.com/download), on your machine and not in Docker | `ollama --version` |
+| Memory for Docker | About 6 GB, plus 1 GB with the web clients. The free model needs about 5 GB more outside Docker | `docker info --format "{{.MemTotal}}"` (bytes) |
+| Free disk space | About 20 GB, including 3.4 GB for the free model | `docker system df` shows what Docker uses |
+| Free ports | 8080, 8082 to 8084, 8090, 8091, 9090, 9093, 9100, 9101; with the web clients also 8086 to 8088 | `docker compose up` names a port that is taken |
 | Internet | For the first start: images, libraries and the model |  |
 | JDK | 17 or later. **Only to change the Java code**; running needs none | `java -version` |
 
-**Not needed:** an API key, Kafka, Postgres, Redis or Ollama on your machine. Docker runs all of them. The memory and disk
+**Not needed:** an API key, or Kafka, Postgres and Redis on your machine. Docker runs those three. The memory and disk
 figures are estimates.
 
 - **Docker Desktop:** raise the memory under Settings > Resources. The default is often too low.
 - **Windows:** use WSL 2 and run the commands inside it.
-- **Mac:** Docker can't use the Mac's GPU. The free model is faster in Ollama installed on the Mac itself. Run
-  `ollama pull qwen3.5:4b`, then put these lines in `.env`:
-
-```
-LLM_BASE_URL=http://host.docker.internal:11434/v1
-LLM_MODEL=qwen3.5:4b
-LLM_REASONING_EFFORT=none
-MAX_DURATION=15m
-```
+- **Linux:** Ollama listens only on `localhost`, which containers can't reach. Start it with `OLLAMA_HOST=0.0.0.0 ollama serve`, and
+  let your firewall block port 11434 from other machines, because Ollama has no password.
 
 ## Try it
 
-**No API key needed:** by default a free model, `qwen3.5:4b`, runs on your own machine.
+**No API key needed:** by default a free model, `qwen3.5:4b`, runs in [Ollama](https://ollama.com/download) on your own machine. Install Ollama and start
+it first.
 
 ```
 git clone https://github.com/amanjaiswal30/incident-agent
 cd incident-agent
-docker compose up -d --build                      # the first start also downloads the model, 3.4 GB
+python3 infra/ollama.py                           # once: downloads the model, 3.4 GB, and prepares it
+docker compose --profile clients up -d --build    # with the web clients; without "--profile clients" it needs less memory
 python3 faults/faults.py reset                    # waits until everything is healthy
 python3 faults/faults.py inject poison_message
 ```
@@ -54,6 +50,22 @@ approve the proposed fix with the approver token `local-demo`. The lag drops bac
 
 **The free model shows how the agent works, not how good it can be.** In one quick check on 4 cases it found the right
 cause in 1, and took about 7 minutes per investigation on a 2-core machine.
+
+### Choose another model
+
+| You want | Put in `.env` | Then |
+| --- | --- | --- |
+| The free default | Nothing | `python3 infra/ollama.py` once |
+| Another Ollama model | `LOCAL_MODEL=qwen3.5:9b`, for example | `python3 infra/ollama.py`, which checks that it can call tools |
+| Ollama on another address | `LOCAL_LLM_URL=http://host.docker.internal:11435/v1`, for example | `OLLAMA_URL=http://localhost:11435 python3 infra/ollama.py` |
+| A hosted model | `LLM_API_KEY=` and your key | Nothing. The key takes priority over Ollama |
+| Any other server with OpenAI's format | `LLM_BASE_URL` and `LLM_MODEL` | Nothing |
+
+After each change: `docker compose up -d agent-service`.
+
+**Why a script and not only `ollama pull`?** Ollama gives a model room for only 4,096 tokens on most laptops, and silently drops the beginning of
+anything longer. An investigation is longer, so the agent would lose its rules and the alert. The script makes a variant with 32,768 tokens, named
+`qwen3.5:4b-32k`. It shares its files with the original, so it takes no extra space.
 
 **Want it faster or better?** Use a hosted model from any provider. Run `cp .env.example .env`, paste your key into
 `LLM_API_KEY`, and start again. The key selects the provider:
@@ -68,12 +80,32 @@ cause in 1, and took about 7 minutes per investigation on a 2-core machine.
 | Mistral, DeepSeek | none | `LLM_PROVIDER` and `LLM_MODEL` |
 | Anything else that accepts OpenAI's format | none | `LLM_BASE_URL` and `LLM_MODEL` |
 
-`LLM_MODEL` overrides any default. Set `LLM_PRICES` with it to see what each investigation costs. The model must be able to call tools. The local model is then neither downloaded nor
-started, and Docker needs about 6 GB. CI tests all three API formats with a stand-in; no hosted provider has been tried
+`LLM_MODEL` overrides any default. Set `LLM_PRICES` with it to see what each investigation costs. The model must be able to call tools. Ollama is then not used. CI tests all three API formats with a stand-in; no hosted provider has been tried
 with a real key yet.
 
 **Only want to see the parts work?** `docker compose -f docker-compose.yml -f infra/compose.fake-model.yml up -d --build` uses a scripted
 stand-in that only knows this one fault.
+
+## Look inside
+
+Start the web clients once:
+
+```
+docker compose --profile clients up -d
+```
+
+| What | Where | Look at |
+| --- | --- | --- |
+| The agent | http://localhost:8083 | Investigations, approvals and pages |
+| Kafka | http://localhost:8088 | Topic `orders`, consumer group `order-worker`, and `orders.dlq` after a skip |
+| Postgres | http://localhost:8086 | Tables `orders`, `investigation`, `step` and `approval` |
+| Redis | http://localhost:8087 | Customer profiles |
+| Prometheus | http://localhost:9090 | Metrics. http://localhost:9090/alerts shows the alerts |
+| Alertmanager | http://localhost:9093 | Alerts that were sent to the agent |
+| Logs | `python3 faults/faults.py logs --errors` | What the agent's `search_logs` reads. Leave out `--errors` to see everything |
+
+The Kafka, Postgres and Redis clients can only read. They need no login, so they listen only on your own machine. To always start them, put
+`COMPOSE_PROFILES=clients` in `.env`.
 
 ## How it works
 

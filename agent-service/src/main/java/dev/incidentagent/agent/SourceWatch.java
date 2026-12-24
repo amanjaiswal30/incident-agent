@@ -35,18 +35,28 @@ class SourceWatch {
     private final ToolBox gateway;
     private final Paging paging;
     private final SourceChecks settings;
+    private final LocalModel model;
     private final MeterRegistry metrics;
     private final Map<String, Boolean> answers = new ConcurrentHashMap<>();
 
-    SourceWatch(SourceStore store, ToolBox gateway, Paging paging, AgentProperties properties, MeterRegistry metrics) {
+    SourceWatch(SourceStore store, ToolBox gateway, Paging paging, LocalModel model, AgentProperties properties, MeterRegistry metrics) {
         this.store = store;
         this.gateway = gateway;
         this.paging = paging;
+        this.model = model;
         this.settings = properties.sourceChecks();
         this.metrics = metrics;
     }
 
     void check() {
+        if (model.used()) {
+            String problem = model.problem();
+            show(LocalModel.NAME, problem == null);
+            if (problem == null) up(LocalModel.NAME);
+            else store.down(LocalModel.NAME, problem);
+        } else {
+            store.forget(LocalModel.NAME); // The setting may have changed while it was down.
+        }
         update(SourceReport.ask(gateway), settings.notifyAfter());
     }
 
@@ -78,7 +88,8 @@ class SourceWatch {
         store.due(notifyAfter, Unavailable.TOOLS_SERVER).stream().collect(Collectors.groupingBy(Due::noticeId)).forEach((id, sources) -> {
             String names = sources.stream().map(Due::source).collect(Collectors.joining(", "));
             String text = sources.stream().map(due -> "%s has not answered since %s. %s".formatted(due.source(), clock(due.since()), due.reason()))
-                    .collect(Collectors.joining("\n")) + "\n\nInvestigations run without " + (sources.size() > 1 ? "them" : "it") + " and are marked as DEGRADED."
+                    .collect(Collectors.joining("\n")) + (names.contains(LocalModel.NAME) ? "\n\nNothing can be investigated until the model works again."
+                    : "\n\nInvestigations run without " + (sources.size() > 1 ? "them" : "it") + " and are marked as DEGRADED.")
                     + (names.contains(SourceNames.PROMETHEUS) ? "\nNo alert can fire while Prometheus is down, so new problems stay unnoticed." : "");
             if (tell(id, "Not working: " + names, text)) store.sent(id);
         });

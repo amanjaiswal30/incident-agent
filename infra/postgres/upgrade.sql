@@ -74,4 +74,4 @@ CREATE TABLE IF NOT EXISTS source_status (
     notice_id   UUID,
     notice_sent BOOLEAN NOT NULL DEFAULT false
 );
-GRANT SELECT, INSERT, UPDATE ON source_status TO agent;
+GRANT SELECT, INSERT, UPDATE, DELETE ON source_status TO agent;

@@ -46,6 +46,38 @@ jobs:
         run: |
           docker compose ps -a
           docker compose logs --tail 80 agent-service gateway tools-server postgres-upgrade order-worker order-api alertmanager
+  local-model:
+    # A small real model in an Ollama outside Docker, and the web clients.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: The clients also run on ARM, like the chips in current Macs
+        run: |
+          for image in $(docker compose --profile clients config --images | grep -E 'kafka-ui|pgweb|redis-commander'); do
+            docker buildx imagetools inspect "$image" | grep -q linux/arm64 && echo "ok: $image" || { echo "no ARM: $image"; exit 1; }
+          done
+      - run: docker compose --profile clients up -d --build
+      - run: python3 evals/check_clients.py
+      - name: Without Ollama
+        run: python3 evals/check_local_model.py --stopped
+      - name: With Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.25 sh
+          sudo systemctl stop ollama
+          # Containers reach the host through Docker's network on Linux, so listening on localhost isn't enough here.
+          OLLAMA_HOST=0.0.0.0 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          timeout 60 sh -c 'until curl -sf http://localhost:11434/api/version; do sleep 1; done'
+          echo "LOCAL_MODEL=qwen3:0.6b" > .env
+          python3 infra/ollama.py
+          docker compose up -d agent-service
+          python3 evals/check_local_model.py
+      - if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail 60 agent-service kafka-ui postgres-ui redis-ui
+          tail -40 /tmp/ollama.log
   production:
     # The same path with production settings: tokens everywhere, locked-down containers, no admin endpoints.
     needs: build
