@@ -213,6 +213,7 @@ class InvestigatorTest {
 
     @Test
     void theModelIsOfferedOnlyToolsThatWork() {
+        tools.offersMetrics = true;
         tools.sources = "Prometheus: down, refused";
         model.submits(GOOD);
 
@@ -403,10 +404,11 @@ class InvestigatorTest {
         String sources = "Logs: ok\nPrometheus: ok";
         /** The tools server goes away after the check at the start. */
         boolean checkAnswers;
+        boolean offersMetrics;
 
         @Override
         public List<Tool> list() {
-            return List.of(tool("search_logs", true), tool("check_sources", true), tool("query_metric", true), tool("skip_to_dlq", false));
+            return offersMetrics ? List.of(tool("query_metric", true), tool("search_logs", true)) : List.of(tool("search_logs", true), tool("check_sources", true), tool("skip_to_dlq", false));
         }
 
         private static Tool tool(String name, boolean readOnly) {

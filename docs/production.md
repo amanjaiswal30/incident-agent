@@ -60,6 +60,8 @@ Prometheus collects these from port 9100 of each service:
 | `investigation_finished_total{status}` | A rise of `FAILED` or `INSUFFICIENT_EVIDENCE` |
 | `investigation_cost_usd_total` | Spending faster than expected |
 | `investigation_duration_seconds` | Slower than the time limit allows |
+| `source_up{source}` | 0: the agent can't use that source |
+| `investigation_degraded_total` | Investigations that ended without one of their sources |
 | `gateway_tool_calls_total{outcome}` | `unreachable` or `refused` |
 
 Examples to adapt:
