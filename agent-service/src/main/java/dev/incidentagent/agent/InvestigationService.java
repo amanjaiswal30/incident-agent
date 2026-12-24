@@ -30,6 +30,8 @@ class InvestigationService {
     private final ToolBox gateway;
     private final AgentProperties properties;
     private final JsonMapper json;
+    /** Null if the model's price isn't known. */
+    private final Prices prices;
     private final ExecutorService workers = Executors.newFixedThreadPool(4);
     /** Separate, so investigations that wait for a person don't block the ones that can run. */
     private final ExecutorService waiting = Executors.newCachedThreadPool();
@@ -43,6 +45,7 @@ class InvestigationService {
         this.gateway = gateway;
         this.properties = properties;
         this.json = json;
+        this.prices = Prices.parse(properties.prices());
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -87,8 +90,17 @@ class InvestigationService {
     private void run(UUID id, Alert alert, Strategy strategy, boolean useKnowledge, boolean useLessons,
             boolean proposeActions) {
         var seq = new AtomicInteger();
-        Recorder recorder = (kind, name, evidence, request, response, latency) ->
+        var recorder = new Recorder() {
+            @Override
+            public void step(String kind, String name, String evidence, String request, String response, long latency) {
                 store.addStep(id, seq.incrementAndGet(), kind, name, evidence, request, response, latency);
+            }
+
+            @Override
+            public void used(Tokens tokens) {
+                store.addUsage(id, tokens, prices == null ? null : prices.cost(tokens));
+            }
+        };
         try {
             var outcome = investigator.investigate(id.toString(), alert, strategy, useKnowledge,
                     useLessons ? lessons.recall(alert) : "", recorder);

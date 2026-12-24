@@ -57,6 +57,16 @@ services:
       interval: 3s
       retries: 60
 
+  postgres-upgrade:
+    # Adds columns that are newer than an existing database, then exits.
+    image: pgvector/pgvector:pg17
+    environment: { PGPASSWORD: demo }
+    command: ["psql", "-h", "postgres", "-U", "demo", "-d", "demo", "-v", "ON_ERROR_STOP=1", "-f", "/upgrade.sql"]
+    volumes: ["./infra/postgres/upgrade.sql:/upgrade.sql:ro"]
+    networks: [agent]
+    depends_on:
+      postgres: { condition: service_healthy }
+
   redis:
     image: redis:7.4-alpine
     networks: [demo]
@@ -238,12 +248,13 @@ services:
       LOCAL_MODEL: ${LOCAL_MODEL:-}
       LOCAL_LLM_URL: http://ollama:11434/v1
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      LLM_PRICES: ${LLM_PRICES:-}
       MAX_DURATION: ${MAX_DURATION:-}
     extra_hosts: ["host.docker.internal:host-gateway"]
     ports: ["127.0.0.1:8083:8083"]
     networks: [agent]
     depends_on:
-      postgres: { condition: service_healthy }
+      postgres-upgrade: { condition: service_completed_successfully }
       ollama: { condition: service_healthy, required: false }
 
 networks:

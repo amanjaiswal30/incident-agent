@@ -43,9 +43,10 @@ class InvestigatorTest {
         var outcome = run(Strategy.AGENT);
 
         assertThat(outcome.diagnosis().faultType()).isEqualTo("POISON_MESSAGE");
-        assertThat(outcome.toolCalls()).isEqualTo(1);
-        assertThat(outcome.inputTokens()).isEqualTo(20);
-        assertThat(steps).containsExactly("MODEL_CALL", "TOOL_CALL", "MODEL_CALL", "EVIDENCE_CHECK");
+        assertThat(outcome.toolCalls()).isEqualTo(4);
+        assertThat(outcome.tokens()).isEqualTo(new Tokens(20, 12, 0, 2));
+        assertThat(tools.called).startsWith("search_logs", "get_consumer_group", "list_changes");
+        assertThat(steps).containsExactly("TOOL_CALL", "TOOL_CALL", "TOOL_CALL", "MODEL_CALL", "TOOL_CALL", "MODEL_CALL", "EVIDENCE_CHECK");
     }
 
     @Test
@@ -78,14 +79,25 @@ class InvestigatorTest {
     }
 
     @Test
-    void stopsAtTheToolCallLimitAndOffersOnlySubmit() {
+    void atTheLimitItIsToldToStopWithTheSameToolsSoTheCacheStillWorks() {
         for (int i = 0; i < 3; i++) model.calls("search_logs", "{}");
         model.submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
 
         var outcome = run(Strategy.AGENT);
 
-        assertThat(outcome.toolCalls()).isEqualTo(3);
-        assertThat(model.offered.get(model.offered.size() - 1)).containsExactly("submit_diagnosis");
+        assertThat(outcome.toolCalls()).isEqualTo(6);
+        assertThat(model.offered).hasSize(4).containsOnly(List.of("search_logs", "submit_diagnosis"));
+    }
+
+    @Test
+    void aModelThatIgnoresTheLimitRunsNothingAndIsLeftWithOnlySubmit() {
+        for (int i = 0; i < 4; i++) model.calls("search_logs", "{}");
+        model.submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
+
+        assertThat(run(Strategy.AGENT).toolCalls()).isEqualTo(6);
+        assertThat(tools.called).hasSize(6);
+        assertThat(model.lastToolResponses().get(0)).startsWith("Not run");
+        assertThat(model.offered.get(4)).containsExactly("submit_diagnosis");
     }
 
     @Test
@@ -94,7 +106,7 @@ class InvestigatorTest {
                 .mapToObj(i -> new ToolCall("c" + i, "function", "search_logs", "{}")).toList());
         model.submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
 
-        assertThat(run(Strategy.AGENT).toolCalls()).isEqualTo(3);
+        assertThat(run(Strategy.AGENT).toolCalls()).isEqualTo(6);
         // Every call still gets an answer, which model APIs require.
         assertThat(model.lastToolResponses()).hasSize(9);
     }
@@ -107,7 +119,7 @@ class InvestigatorTest {
         run(Strategy.AGENT);
 
         assertThat(model.offered.get(0)).doesNotContain("skip_to_dlq");
-        assertThat(tools.called).isEmpty();
+        assertThat(tools.called).doesNotContain("skip_to_dlq");
     }
 
     @Test
@@ -166,7 +178,7 @@ class InvestigatorTest {
     }
 
     private static AgentProperties limits() {
-        return new AgentProperties("unused", "scripted", "", "model", false, 3, 1_000_000, Duration.ofMinutes(1), 6_000);
+        return new AgentProperties("unused", "scripted", "", "", "model", false, 6, 1_000_000, Duration.ofMinutes(1), 6_000);
     }
 
     private static class FakeTools implements ToolBox {
@@ -228,7 +240,7 @@ class InvestigatorTest {
         Reply ask(List<Message> messages, List<ToolSpec> tools) {
             seen = List.copyOf(messages);
             offered.add(tools.stream().map(ToolSpec::name).toList());
-            return new Reply(replies.remove(), 10, 1);
+            return new Reply(replies.remove(), new Tokens(10, 6, 0, 1));
         }
     }
 }

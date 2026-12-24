@@ -1,6 +1,7 @@
 package dev.incidentagent.agent;
 
 import dev.incidentagent.agent.Investigator.Outcome;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -16,8 +17,8 @@ import tools.jackson.databind.json.JsonMapper;
 class InvestigationStore {
 
     record Investigation(UUID id, Alert alert, String strategy, String status, Diagnosis diagnosis, String failure,
-            String model, String promptVersion, int inputTokens, int outputTokens, int toolCalls, Instant startedAt,
-            Instant finishedAt) {
+            String model, String promptVersion, int inputTokens, int cacheReadTokens,
+            int cacheWriteTokens, int outputTokens, BigDecimal costUsd, int toolCalls, Instant startedAt, Instant finishedAt) {
     }
 
     record Step(int seq, String kind, String name, String evidenceId, String request, String response, int latencyMs,
@@ -67,16 +68,27 @@ class InvestigationStore {
         return text == null ? null : text.replace("\u0000", "");
     }
 
+    /** Adds one model call. The cost is null if the price isn't known, and stays null for the whole run. */
+    void addUsage(UUID id, Tokens tokens, BigDecimal cost) {
+        jdbc.sql("""
+                UPDATE investigation SET input_tokens = input_tokens + :input, output_tokens = output_tokens + :output,
+                    cache_read_tokens = cache_read_tokens + :read, cache_write_tokens = cache_write_tokens + :write,
+                    cost_usd = coalesce(cost_usd, 0) + CAST(:cost AS numeric)
+                WHERE id = :id
+                """)
+                .param("input", tokens.input()).param("output", tokens.output()).param("read", tokens.cacheRead())
+                .param("write", tokens.cacheWrite()).param("cost", cost, java.sql.Types.NUMERIC).param("id", id).update();
+    }
+
     void finish(UUID id, Outcome outcome) {
         jdbc.sql("""
                 UPDATE investigation SET status = :status, diagnosis = CAST(:diagnosis AS jsonb), failure = :failure,
-                    input_tokens = :input, output_tokens = :output, tool_calls = :calls, finished_at = now()
+                    tool_calls = :calls, finished_at = now()
                 WHERE id = :id
                 """)
                 .param("status", outcome.diagnosis().status().name())
                 .param("diagnosis", storable(json.writeValueAsString(outcome.diagnosis())))
                 .param("failure", outcome.problem(), java.sql.Types.VARCHAR)
-                .param("input", outcome.inputTokens()).param("output", outcome.outputTokens())
                 .param("calls", outcome.toolCalls()).param("id", id).update();
     }
 
@@ -129,7 +141,8 @@ class InvestigationStore {
                     row.getString("strategy"), row.getString("status"),
                     diagnosis == null ? null : json.readValue(diagnosis, Diagnosis.class), row.getString("failure"),
                     row.getString("model"), row.getString("prompt_version"), row.getInt("input_tokens"),
-                    row.getInt("output_tokens"), row.getInt("tool_calls"),
+                    row.getInt("cache_read_tokens"), row.getInt("cache_write_tokens"), row.getInt("output_tokens"),
+                    row.getBigDecimal("cost_usd"), row.getInt("tool_calls"),
                     row.getObject("started_at", OffsetDateTime.class).toInstant(),
                     finished == null ? null : finished.toInstant());
         };

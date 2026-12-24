@@ -11,7 +11,7 @@ import java.util.Map;
  * leaves the local model out when it isn't needed.
  */
 record ModelChoice(boolean local, Provider provider, String baseUrl, String apiKey, String model,
-        String reasoningEffort, String maxDuration, String destination) {
+        String reasoningEffort, String maxDuration, String destination, String prices) {
 
     static ModelChoice from(Map<String, String> env) {
         String key = get(env, "LLM_API_KEY", "");
@@ -21,7 +21,8 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
             // Without "none" a small model spends minutes thinking on a laptop CPU.
             return new ModelChoice(true, Provider.CUSTOM, get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"),
                     "not-needed", get(env, "LOCAL_MODEL", "qwen3.5:4b"), get(env, "LLM_REASONING_EFFORT", "none"),
-                    get(env, "MAX_DURATION", "15m"), get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"));
+                    get(env, "MAX_DURATION", "15m"), get(env, "LOCAL_LLM_URL", "http://localhost:11434/v1"),
+                    Prices.FREE);
         }
         Provider provider = !name.isEmpty() ? Provider.named(name) : !url.isEmpty() ? Provider.CUSTOM : Provider.ofKey(key);
         if (provider == Provider.CUSTOM && url.isEmpty()) {
@@ -41,7 +42,9 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
         // These models accept tools on the Chat Completions API only with reasoning off.
         String effort = provider == Provider.OPENAI && model.startsWith("gpt-6") ? "none" : "";
         return new ModelChoice(false, provider, url.isEmpty() ? provider.baseUrl : url, key.isEmpty() ? "not-needed" : key,
-                model, get(env, "LLM_REASONING_EFFORT", effort), get(env, "MAX_DURATION", "2m"), destination);
+                model, get(env, "LLM_REASONING_EFFORT", effort), get(env, "MAX_DURATION", "2m"), destination,
+                get(env, "LLM_PRICES", Destination.isOutside(destination)
+                        ? url.isEmpty() ? provider.pricesOf(model) : "" : Prices.FREE));
     }
 
     Map<String, Object> properties() {
@@ -49,6 +52,7 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
                 "spring.ai.model.chat", provider.format.springName,
                 "agent.model-name", model,
                 "agent.reasoning-effort", reasoningEffort,
+                "agent.prices", prices,
                 "agent.max-duration", maxDuration,
                 "agent.model-host", Destination.host(destination),
                 "agent.model-outside", Destination.isOutside(destination)));

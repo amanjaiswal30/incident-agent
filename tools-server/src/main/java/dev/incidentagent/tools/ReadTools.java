@@ -3,6 +3,7 @@ package dev.incidentagent.tools;
 import dev.incidentagent.tools.Telemetry.LogLine;
 import dev.incidentagent.tools.Telemetry.Point;
 import dev.incidentagent.tools.Telemetry.Series;
+import dev.incidentagent.tools.Telemetry.Session;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -10,7 +11,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpTool.McpAnnotations;
@@ -22,6 +25,7 @@ import org.springframework.stereotype.Component;
 class ReadTools {
 
     static final int MAX_LOG_GROUPS = 25;
+    private static final Pattern VARIABLE = Pattern.compile("[0-9a-f]{8}-[0-9a-f-]{27}|\\d+");
     private static final int MAX_MINUTES = 60;
     private static final int MAX_VALUE_LENGTH = 1_500;
 
@@ -36,7 +40,8 @@ class ReadTools {
     @McpTool(name = "search_logs", annotations = @McpAnnotations(readOnlyHint = true, destructiveHint = false,
             openWorldHint = false),
             description = """
-                    Search service logs, newest first. Repeated lines are shown once with a count. \
+                    Search service logs, newest first. Lines that differ only in numbers or IDs are shown once with \
+                    a count; use contains to see one of them. \
                     Services: order-api, order-worker, payments. All filters are optional.""")
     String searchLogs(
             @McpToolParam(required = false, description = "Only this service") String service,
@@ -45,9 +50,11 @@ class ReadTools {
             @McpToolParam(required = false, description = "How far back to look, 1-60. Default 10") Integer minutes) {
         var source = telemetry.current();
         int window = clampMinutes(minutes);
-        record Group(String service, String level, String message, Integer partition, Long offset) {
+        // Lines that differ only in numbers and IDs count as one kind. The partition stays separate, and the number of
+        // offsets is shown, because one bad record and many bad records are different faults.
+        record Group(String service, String level, String pattern, Integer partition) {
         }
-        var groups = new LinkedHashMap<Group, List<Instant>>();
+        var groups = new LinkedHashMap<Group, List<LogLine>>();
         var lines = source.logs(source.now().minus(Duration.ofMinutes(window)));
         for (int i = lines.size() - 1; i >= 0; i--) {
             LogLine line = lines.get(i);
@@ -55,22 +62,27 @@ class ReadTools {
             if (isSet(level) && !line.level().equalsIgnoreCase(level.trim())) continue;
             if (isSet(contains) && !line.message().toLowerCase(Locale.ROOT)
                     .contains(contains.trim().toLowerCase(Locale.ROOT))) continue;
-            groups.computeIfAbsent(new Group(line.service(), line.level(), line.message(), line.partition(),
-                    line.offset()), key -> new ArrayList<>()).add(line.time());
+            groups.computeIfAbsent(new Group(line.service(), line.level(),
+                    VARIABLE.matcher(line.message()).replaceAll("#"), line.partition()), key -> new ArrayList<>()).add(line);
         }
         if (groups.isEmpty()) {
             return "No matching log lines in the last %d minutes (%d lines before filtering).".formatted(window, lines.size());
         }
-        var out = new StringBuilder("%d distinct lines in the last %d minutes%s:\n".formatted(groups.size(), window,
+        var out = new StringBuilder("%d kinds of line in the last %d minutes%s:\n".formatted(groups.size(), window,
                 groups.size() > MAX_LOG_GROUPS ? ", newest " + MAX_LOG_GROUPS + " shown" : ""));
-        groups.entrySet().stream().limit(MAX_LOG_GROUPS).forEach(entry -> {
-            var g = entry.getKey();
-            var times = entry.getValue();
-            out.append("%s %s %s".formatted(clock(times.get(0)), g.level(), g.service()));
-            if (g.partition() != null) out.append(" partition=%d offset=%d".formatted(g.partition(), g.offset()));
-            out.append(" ").append(shorten(g.message(), 400));
-            if (times.size() > 1) {
-                out.append(" [repeated %d times since %s]".formatted(times.size(), clock(times.get(times.size() - 1))));
+        groups.values().stream().limit(MAX_LOG_GROUPS).forEach(group -> {
+            LogLine newest = group.get(0);
+            out.append("%s %s %s".formatted(clock(newest.time()), newest.level(), newest.service()));
+            if (newest.partition() != null) {
+                out.append(" partition=%d offset=%d".formatted(newest.partition(), newest.offset()));
+            }
+            out.append(" ").append(shorten(newest.message(), 400));
+            if (group.size() > 1) {
+                boolean same = group.stream().map(LogLine::message).distinct().count() == 1;
+                long offsets = group.stream().map(LogLine::offset).filter(Objects::nonNull).distinct().count();
+                out.append(" [%s %d times since %s%s]".formatted(same ? "repeated" : "with other numbers or IDs,",
+                        group.size(), clock(group.get(group.size() - 1).time()),
+                        offsets > 1 ? ", at " + offsets + " different offsets" : ""));
             }
             out.append("\n");
         });
@@ -154,15 +166,22 @@ class ReadTools {
 
     @McpTool(name = "inspect_database", annotations = @McpAnnotations(readOnlyHint = true, destructiveHint = false,
             openWorldHint = false),
-            description = "Show Postgres sessions, what each one is waiting for, how tables are read, and which indexes exist.")
+            description = "Show Postgres sessions (identical idle ones as one line, with the longest time), what each one is waiting for, how tables are read, and which indexes exist.")
     String inspectDatabase() {
         var db = telemetry.current().database();
         var out = new StringBuilder("sessions:\n");
+        // A pool keeps many identical idle connections. One line with a count says as much as ten.
+        var idle = new LinkedHashMap<Session, List<Session>>();
         for (var s : db.sessions()) {
-            out.append("pid=%d user=%s app=%s state=%s waiting_on=%s seconds=%d blocked_by=%s query=%s\n".formatted(
-                    s.pid(), s.user(), s.application(), s.state(), s.waitingOn(), s.seconds(),
-                    s.blockedBy().isEmpty() ? "none" : s.blockedBy(), s.query()));
+            if (s.state() != null && s.state().equals("idle") && s.blockedBy().isEmpty()) {
+                idle.computeIfAbsent(new Session(0, s.application(), s.user(), s.state(), s.waitingOn(), 0, "", s.query()),
+                        key -> new ArrayList<>()).add(s);
+            } else {
+                out.append("pid=%d ".formatted(s.pid())).append(describe(s, s.seconds()));
+            }
         }
+        idle.forEach((kind, sessions) -> out.append("sessions=%d ".formatted(sessions.size()))
+                .append(describe(kind, sessions.stream().mapToLong(Session::seconds).max().orElse(0))));
         if (db.sessions().isEmpty()) out.append("none\n");
         out.append("tables (counts since the database started):\n");
         for (var t : db.tables()) {
@@ -183,6 +202,11 @@ class ReadTools {
         if (found.isEmpty()) return "No runbook section matches.";
         return found.stream().map(c -> "[%s] %s\n%s".formatted(c.source(), c.title(), c.content()))
                 .collect(Collectors.joining("\n\n"));
+    }
+
+    private static String describe(Session s, long seconds) {
+        return "user=%s app=%s state=%s waiting_on=%s seconds=%d blocked_by=%s query=%s\n".formatted(s.user(),
+                s.application(), s.state(), s.waitingOn(), seconds, s.blockedBy().isEmpty() ? "none" : s.blockedBy(), s.query());
     }
 
     /** At most ten evenly spaced values, always including the latest. */

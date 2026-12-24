@@ -59,7 +59,12 @@ def main() -> int:
             if fault != case["label"]["faultType"] or not result["inputTokens"]:
                 print(f"{provider}: FAILED {result['status']} {result['failure']} {result['diagnosis']}")
                 return 1
-            print(f"{provider}: ok, {result['toolCalls']} tool calls")
+            calls = result["inputTokens"] // 100
+            expected = {"anthropic": (60 * (calls - 1), 90 + 30 * (calls - 1)), "gemini": (60 * calls, 0)}[provider]
+            assert (result["cacheReadTokens"], result["cacheWriteTokens"]) == expected, f"{provider} cache: {result}"
+            assert result["costUsd"] > 0, result
+            print(f"{provider}: ok, {result['toolCalls']} tool calls, {result['cacheReadTokens']} of "
+                  f"{result['inputTokens']} input tokens from the cache")
         check_permission(case)
     finally:
         stack.request("DELETE", f"{stack.TOOLS}/admin/snapshot")

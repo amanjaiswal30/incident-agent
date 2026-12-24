@@ -5,9 +5,11 @@ import dev.incidentagent.agent.ModelClient.ToolSpec;
 import dev.incidentagent.agent.Strategy.Call;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
+import io.modelcontextprotocol.spec.McpSchema.Tool;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +28,7 @@ import tools.jackson.databind.json.JsonMapper;
 @Component
 class Investigator {
 
-    record Outcome(Diagnosis diagnosis, String problem, int inputTokens, int outputTokens, int toolCalls) {
+    record Outcome(Diagnosis diagnosis, String problem, Tokens tokens, int toolCalls) {
     }
 
     private static final String SUBMIT = "submit_diagnosis";
@@ -34,6 +36,7 @@ class Investigator {
             new ToolSpec(SUBMIT, "Finish the investigation with a conclusion.", Diagnosis.SCHEMA);
     private static final int MAX_REJECTIONS = 1;
     private static final int EXTRA_TURNS = 5;
+    private static final String NOT_RUN = "Not run: a limit is reached. Call submit_diagnosis.";
 
     private final ModelClient model;
     private final ToolBox tools;
@@ -71,8 +74,7 @@ class Investigator {
         private final Instant deadline = clock.instant().plus(limits.maxDuration());
         private final Map<String, EvidenceCheck.Result> results = new LinkedHashMap<>();
         private final List<Message> messages = new ArrayList<>();
-        private int inputTokens;
-        private int outputTokens;
+        private Tokens tokens = Tokens.NONE;
         private int toolCalls;
         private int rejections;
         private String lastProblem;
@@ -99,15 +101,22 @@ class Investigator {
             messages.add(new UserMessage(opening.toString()));
 
             var readTools = strategy == Strategy.AGENT ? readTools() : List.<ToolSpec>of();
+            var offered = with(readTools, SUBMIT_TOOL);
             boolean reminded = false;
+            boolean warned = false;
             // Tool calls that never run don't count towards the tool limit, so turns need a limit of their own.
             for (int turn = 0; turn < limits.maxToolCalls() + EXTRA_TURNS; turn++) {
                 String limit = strategy == Strategy.AGENT ? limitReached() : null;
-                boolean lastChance = limit != null;
-                if (lastChance) messages.add(new UserMessage("You have reached the " + limit
-                        + " limit. Call submit_diagnosis now, using only what you have."));
+                // The tool list is the start of every request, so changing it makes the provider's cache useless. The
+                // model is therefore told to stop first, and loses the other tools only if it doesn't listen.
+                boolean lastChance = warned;
+                if (limit != null && !warned) {
+                    warned = true;
+                    messages.add(new UserMessage("You have reached the " + limit
+                            + " limit. Call submit_diagnosis now, using only what you have."));
+                }
 
-                Reply reply = ask(lastChance ? List.of(SUBMIT_TOOL) : with(readTools, SUBMIT_TOOL));
+                Reply reply = ask(lastChance ? List.of(SUBMIT_TOOL) : offered);
                 var calls = reply.message().getToolCalls();
                 if (calls.isEmpty()) {
                     if (lastChance || reminded) return inconclusive("The model ended without submitting a diagnosis");
@@ -124,7 +133,7 @@ class Investigator {
                         responses.add(new ToolResponse(call.id(), call.name(), "Rejected: " + lastProblem
                                 + ". Correct it, or submit INSUFFICIENT_EVIDENCE."));
                     } else {
-                        responses.add(new ToolResponse(call.id(), call.name(), answer(call, readTools)));
+                        responses.add(new ToolResponse(call.id(), call.name(), warned ? NOT_RUN : answer(call, readTools)));
                     }
                 }
                 if (lastChance) break;
@@ -136,11 +145,12 @@ class Investigator {
         private Reply ask(List<ToolSpec> offered) {
             long start = System.nanoTime();
             Reply reply = model.ask(messages, offered);
-            inputTokens += reply.inputTokens();
-            outputTokens += reply.outputTokens();
+            tokens = tokens.plus(reply.tokens());
+            recorder.used(reply.tokens());
             messages.add(reply.message());
             recorder.step("MODEL_CALL", limits.modelName(), null,
-                    "%d messages, %d input tokens".formatted(messages.size() - 1, reply.inputTokens()),
+                    "%d messages, %d input tokens (%d from the cache), %d output tokens".formatted(messages.size() - 1,
+                            reply.tokens().input(), reply.tokens().cacheRead(), reply.tokens().output()),
                     json.writeValueAsString(Map.of(
                             "text", reply.message().getText() == null ? "" : reply.message().getText(),
                             "toolCalls", reply.message().getToolCalls())),
@@ -153,7 +163,7 @@ class Investigator {
                 return "There is no tool named " + call.name() + ".";
             }
             // One reply can ask for several calls at once, so the limit applies here too.
-            if (toolCalls >= limits.maxToolCalls()) return "Not run: the tool call limit is reached.";
+            if (toolCalls >= limits.maxToolCalls()) return NOT_RUN;
             try {
                 String arguments = call.arguments() == null || call.arguments().isBlank() ? "{}" : call.arguments();
                 return execute(call.name(), json.readValue(arguments, new TypeReference<Map<String, Object>>() { }));
@@ -203,7 +213,7 @@ class Investigator {
 
         private String limitReached() {
             if (toolCalls >= limits.maxToolCalls()) return "tool call";
-            if (inputTokens + outputTokens >= limits.maxTokens()) return "token";
+            if (tokens.total() >= limits.maxTokens()) return "token";
             if (clock.instant().isAfter(deadline)) return "time";
             return null;
         }
@@ -213,17 +223,19 @@ class Investigator {
                     .filter(tool -> tool.annotations() != null
                             && Boolean.TRUE.equals(tool.annotations().readOnlyHint()))
                     .filter(tool -> useKnowledge || !tool.name().equals("search_knowledge"))
+                    // A fixed order, because the provider can only reuse a start that is identical.
+                    .sorted(Comparator.comparing(Tool::name))
                     .map(tool -> new ToolSpec(tool.name(), tool.description(),
                             json.writeValueAsString(tool.inputSchema())))
                     .toList();
         }
 
         private Outcome finish(Diagnosis diagnosis) {
-            return new Outcome(diagnosis, null, inputTokens, outputTokens, toolCalls);
+            return new Outcome(diagnosis, null, tokens, toolCalls);
         }
 
         private Outcome inconclusive(String reason) {
-            return new Outcome(Diagnosis.inconclusive(reason), reason, inputTokens, outputTokens, toolCalls);
+            return new Outcome(Diagnosis.inconclusive(reason), reason, tokens, toolCalls);
         }
     }
 

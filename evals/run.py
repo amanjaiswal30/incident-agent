@@ -150,6 +150,7 @@ def main() -> int:
                              "faultType": diagnosis.get("faultType"), "component": diagnosis.get("component"),
                              "confidence": diagnosis.get("confidence"), "failure": run["failure"],
                              "toolCalls": run["toolCalls"], "tokens": run["inputTokens"] + run["outputTokens"],
+                             "inputTokens": run["inputTokens"], "cachedTokens": run["cacheReadTokens"], "cost": run["costUsd"],
                              "seconds": seconds(run), "id": run_id})
                 if not rows[-1]["correct"]:
                     rows[-1]["why"] = explain(run)

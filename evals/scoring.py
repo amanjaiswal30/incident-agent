@@ -27,6 +27,23 @@ def percentile(values: list, share: float) -> float:
     return ordered[min(len(ordered) - 1, int(share * len(ordered)))]
 
 
+def dollars(value) -> str:
+    return "unknown" if value is None else f"${value:.5f}"
+
+
+def costs(rows: list) -> dict:
+    """What the runs cost. A wrong run costs money too, so it counts towards the price of a correct answer."""
+    known = [r["cost"] for r in rows if r["cost"] is not None]
+    total = sum(known) if len(known) == len(rows) else None
+    correct = sum(r["correct"] for r in rows)
+    sent = sum(r["inputTokens"] for r in rows)
+    return {
+        "Input from the cache": f"{100 * sum(r['cachedTokens'] for r in rows) / sent:.0f}%" if sent else "-",
+        "Mean cost": dollars(None if total is None else total / len(rows)),
+        "Cost per correct answer": "no correct answers" if not correct else dollars(None if total is None else total / correct),
+    }
+
+
 def summarize(rows: list) -> dict:
     """One line of the results table. `rows` are the runs of one strategy."""
     controls = [r for r in rows if r["case"].startswith("control_")]
@@ -44,6 +61,7 @@ def summarize(rows: list) -> dict:
         "Failed runs": count(rows, "failed"),
         "Median tool calls": f"{statistics.median(r['toolCalls'] for r in rows):.0f}",
         "Median tokens": f"{statistics.median(r['tokens'] for r in rows):.0f}",
+        **costs(rows),
         "Median / p95 seconds": f"{statistics.median(r['seconds'] for r in rows):.0f} / "
                                 f"{percentile([r['seconds'] for r in rows], 0.95):.0f}",
     }

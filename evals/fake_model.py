@@ -1,5 +1,8 @@
 """A stand-in for a language model, used only to test the plumbing in CI.
 
+It also reports made-up cached tokens, so CI can follow them from the reply to the web page. For Claude it does that only
+if the request marks what to cache, which is what the real API needs.
+
 It speaks enough of the OpenAI, Claude and Gemini APIs to drive one investigation with fixed rules. It recognises the
 poison message fault and nothing else, so its scores mean nothing.
 """
@@ -56,7 +59,17 @@ def claude(body: dict) -> tuple:
     name, args = decide({"messages": messages, "tools": tools})
     return 200, {"id": "msg_fake", "type": "message", "role": "assistant", "model": body["model"],
                  "content": [{"type": "tool_use", "id": f"toolu_{len(messages)}", "name": name, "input": args}],
-                 "stop_reason": "tool_use", "stop_sequence": None, "usage": {"input_tokens": 100, "output_tokens": 20}}
+                 "stop_reason": "tool_use", "stop_sequence": None, "usage": claude_usage(body)}
+
+
+def claude_usage(body: dict) -> dict:
+    """The first call fills the cache. Later ones read it, but only if the newest message is marked too."""
+    marked = all('"cache_control"' in json.dumps(part) for part in (body["tools"], body.get("system"), body["messages"][-1]))
+    if not marked:
+        return {"input_tokens": 100, "output_tokens": 20}
+    if len(body["messages"]) == 1:
+        return {"input_tokens": 10, "cache_creation_input_tokens": 90, "cache_read_input_tokens": 0, "output_tokens": 20}
+    return {"input_tokens": 10, "cache_creation_input_tokens": 30, "cache_read_input_tokens": 60, "output_tokens": 20}
 
 
 def gemini(body: dict) -> tuple:
@@ -74,7 +87,7 @@ def gemini(body: dict) -> tuple:
     name, args = decide({"messages": messages, "tools": tools})
     return 200, {"candidates": [{"index": 0, "finishReason": "STOP", "content": {"role": "model", "parts": [
         {"functionCall": {"name": name, "args": args}, "thoughtSignature": "ZmFrZQ=="}]}}],
-        "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 20, "totalTokenCount": 120}}
+        "usageMetadata": {"promptTokenCount": 100, "cachedContentTokenCount": 60, "candidatesTokenCount": 20, "totalTokenCount": 120}}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -101,7 +114,8 @@ class Handler(BaseHTTPRequestHandler):
             "id": "fake", "object": "chat.completion", "created": 0, "model": body.get("model", "fake"),
             "choices": [{"index": 0, "finish_reason": "tool_calls", "logprobs": None,
                          "message": {"role": "assistant", "content": None, "refusal": None, "tool_calls": [call]}}],
-            "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120}})
+            "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120,
+                      "prompt_tokens_details": {"cached_tokens": 60, "cache_write_tokens": 30}}})
 
     def reply(self, status: int, content: dict) -> None:
         reply = json.dumps(content).encode()

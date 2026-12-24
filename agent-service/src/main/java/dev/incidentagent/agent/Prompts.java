@@ -3,7 +3,7 @@ package dev.incidentagent.agent;
 final class Prompts {
 
     /** Stored with every run. Change it whenever a prompt changes, so results stay comparable. */
-    static final String VERSION = "2026-12-v2";
+    static final String VERSION = "2026-12-v3";
 
     private static final String SYSTEM = """
             You are the on-call engineer for a small order system. An alert has fired. Find its root cause.
@@ -33,10 +33,11 @@ final class Prompts {
             """;
 
     private static final String INVESTIGATE = """
-            Work in steps. Decide which causes could explain the alert, then call the tool that best separates them.
-            Read each result before choosing the next call. Every result starts with an ID such as [E1].
+            The first three results are included with the alert. Every result starts with an ID such as [E1].
+            Work in steps. Decide which causes could explain what you see, then call the tool that best separates them.
+            If you need several results whatever they say, ask for them in one reply. Otherwise read one before the next.
             When one cause is clearly supported and the closest alternatives are ruled out, call submit_diagnosis.
-            You have at most %d tool calls.""";
+            You have at most %d tool calls, including the first three.""";
 
     private static final String CONCLUDE = """
             The results you need have already been collected and are included with the alert. Each starts with an ID

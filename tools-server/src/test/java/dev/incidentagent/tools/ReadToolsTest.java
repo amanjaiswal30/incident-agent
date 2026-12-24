@@ -40,7 +40,27 @@ class ReadToolsTest {
     @Test
     void groupsRepeatedLogLines() {
         assertThat(tools.searchLogs(null, "error", null, null))
-                .contains("1 distinct lines", "partition=1 offset=98 Cannot parse [repeated 2 times since 10:09:30]");
+                .contains("1 kinds of line", "partition=1 offset=98 Cannot parse [repeated 2 times since 10:09:30]");
+    }
+
+    @Test
+    void groupsLinesThatDifferOnlyInNumbersButNotAcrossPartitions() {
+        telemetry.use(with(List.of(
+                new LogLine(NOW.minusSeconds(30), "order-worker", "ERROR", "Bad order 7", 1, 97L),
+                new LogLine(NOW.minusSeconds(20), "order-worker", "ERROR", "Bad order 8", 1, 98L),
+                new LogLine(NOW.minusSeconds(10), "order-worker", "ERROR", "Bad order 9", 2, 5L)), List.of()));
+
+        assertThat(tools.searchLogs(null, null, null, null)).contains("2 kinds of line", "partition=2 offset=5 Bad order 9\n",
+                "partition=1 offset=98 Bad order 8 [with other numbers or IDs, 2 times since 10:09:30, at 2 different offsets]");
+    }
+
+    @Test
+    void foldsIdenticalIdleSessionsButNeverABlockedOne() {
+        telemetry.use(with(List.of(), List.of(session(1, "idle", 5, ""), session(2, "idle", 9, ""),
+                session(3, "active", 40, "7"), session(4, "idle in transaction", 60, ""))));
+
+        assertThat(tools.inspectDatabase()).contains("sessions=2 user=worker app=jdbc state=idle", "seconds=9",
+                "pid=3 user=worker app=jdbc state=active", "blocked_by=7", "pid=4").doesNotContain("pid=1 ", "pid=2 ");
     }
 
     @Test
@@ -76,6 +96,15 @@ class ReadToolsTest {
     void splitsRunbooksIntoSections() {
         assertThat(KnowledgeBase.split("kafka.md", "# Kafka\n\nintro\n\n## One\n\nfirst\n\n## Two\n\nsecond\n"))
                 .extracting(Chunk::title).containsExactly("One", "Two");
+    }
+
+    private Snapshot with(List<LogLine> logs, List<Telemetry.Session> sessions) {
+        return new Snapshot(NOW, logs, snapshot.consumerGroup(), Map.of(), List.of(), List.of(),
+                new Database(sessions, List.of(), List.of()));
+    }
+
+    private static Telemetry.Session session(int pid, String state, long seconds, String blockedBy) {
+        return new Telemetry.Session(pid, "jdbc", "worker", state, "none", seconds, blockedBy, "SELECT 1");
     }
 
     private static Chunk chunk(String id) {

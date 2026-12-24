@@ -51,6 +51,11 @@ def main() -> int:
     assert run["diagnosis"]["faultType"] == "POISON_MESSAGE", run["diagnosis"]
     step(f"alert led to a diagnosis: {run['diagnosis']['summary']}")
 
+    calls = run["inputTokens"] // 100
+    # Per call: 10 fresh tokens at $2, 60 cached at $0.10, 30 written at $2.50 and 20 output at $10 per million.
+    assert abs(run["costUsd"] - calls * 0.000301) < 1e-7 and run["cacheReadTokens"] == 60 * calls, run
+    step(f"the cost is recorded: {calls} model calls, ${run['costUsd']}")
+
     approval = next(a for a in stack.request("GET", f"{stack.GATEWAY}/api/approvals")
                     if a["investigationId"] == run["id"])
     assert approval["status"] == "PENDING", approval

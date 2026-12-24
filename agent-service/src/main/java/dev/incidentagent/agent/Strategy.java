@@ -7,7 +7,7 @@ import java.util.Map;
 /** The three systems the evaluation compares. They differ only in how evidence is gathered. */
 public enum Strategy {
 
-    /** The model chooses every tool call. */
+    /** Three checks that nearly every incident needs, then the model chooses every tool call. */
     AGENT,
     /** Always the same thorough set of tool calls, then one conclusion. */
     SCRIPT,
@@ -18,10 +18,13 @@ public enum Strategy {
     }
 
     List<Call> fixedCalls(Alert alert, boolean useKnowledge) {
-        if (this == AGENT) return List.of();
         var calls = new ArrayList<Call>();
         calls.add(new Call("search_logs", Map.of("level", "ERROR")));
         calls.add(new Call("get_consumer_group", Map.of()));
+        if (this == AGENT) {
+            calls.add(new Call("list_changes", Map.of()));
+            return calls;
+        }
         if (this == SINGLE_PROMPT) {
             for (String metric : List.of("consumer_lag", "order_processing_ms", "api_requests_per_second")) {
                 calls.add(new Call("query_metric", Map.of("name", metric)));
