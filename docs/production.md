@@ -45,6 +45,7 @@ Open http://localhost:8083. The page asks for two values from `.env`:
 - [ ] Outgoing traffic blocked, except to the model provider
 - [ ] `daily-budget-usd` set to what you are willing to lose in a day
 - [ ] `redact` extended with your own kinds of secrets
+- [ ] `teams.yml` with your teams, and a test page to each channel
 - [ ] Database backups. The queue, the approvals and the kill switch are in it
 - [ ] Someone gets an alert when the agent itself fails
 
@@ -76,6 +77,7 @@ Send these to people and not back to the agent.
 | --- | --- |
 | `agent-service` restarts | Running investigations get 20 seconds, then go back to the queue |
 | `agent-service` is killed | Another copy, or the same one, takes over after 60 seconds. After two attempts the run ends as failed |
+| Any service restarts while a fix is being checked | The check goes on afterwards |
 | The gateway dies during an action | The approval becomes `UNKNOWN`. Check by hand; nothing is repeated |
 | Postgres is down | Nothing starts, no action runs, and the kill switch counts as on |
 | The model provider is down | A call is tried three times, then that investigation fails |

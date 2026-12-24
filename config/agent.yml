@@ -4,7 +4,7 @@
 agent:
   # The limits of one investigation. At any of them the model must conclude from what it has.
   limits:
-    max-tool-calls: 12
+    max-tool-calls: 15        # every check of a runbook step counts as one
     max-tokens: 120000        # input and output, over the whole investigation
     max-duration: 2m          # with a hosted model
     local-max-duration: 15m   # with a model on your own machine
@@ -31,7 +31,14 @@ agent:
     poll: 2s
     max-wait: 15m
 
-  max-lessons: 8              # earlier mistakes shown to the model
+  # After a person approved an action: did the alert clear? If not, a new round starts that knows what was tried.
+  follow-up:
+    poll: 5s
+    stable-for: 30s           # the alert must stay clear this long
+    verify-for: 3m            # after this long, the action didn't help
+    max-rounds: 3             # investigations per incident; then the on-call team is paged
+
+  max-lessons: 8              # earlier mistakes and known causes shown to the model
   retention: 90d              # older investigations are deleted; 0s keeps everything
   evaluations-enabled: true
   gateway-timeout: 30s
@@ -44,7 +51,8 @@ agent:
     - { model: gemini-3.8-flash, input: 1.50, cached-input: 0.15, cache-write: 1.50, output: 7.50 }
     - { model: openai/gpt-oss-120b, input: 0.33, cached-input: 0.17, cache-write: 0.33, output: 0.71 }
 
-  # Results collected before the model is asked. The agent then chooses more; the other two are baselines.
+  # Results collected before the model is asked. "agent" is for alerts without a runbook in runbooks.yml; the other two
+  # are baselines.
   checks:
     agent:
       - { tool: search_logs, args: { level: ERROR } }

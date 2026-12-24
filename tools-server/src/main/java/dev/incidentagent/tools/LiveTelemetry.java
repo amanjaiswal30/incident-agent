@@ -155,11 +155,7 @@ class LiveTelemetry implements Telemetry {
                 properties.prometheus().url(), URLEncoder.encode(metric.query(), StandardCharsets.UTF_8),
                 since.getEpochSecond(), end.getEpochSecond(), Math.max(1, properties.prometheus().step().toSeconds()));
         try {
-            var request = HttpRequest.newBuilder(URI.create(url)).timeout(properties.prometheus().timeout()).build();
-            var body = json.readTree(http.send(request, BodyHandlers.ofString()).body());
-            if (!"success".equals(body.path("status").asString(""))) {
-                throw new IllegalStateException("Prometheus rejected the query: " + body.path("error").asString(""));
-            }
+            var body = askPrometheus(url);
             var result = new ArrayList<Series>();
             for (JsonNode series : body.at("/data/result")) {
                 var labels = new HashMap<String, String>();
@@ -180,6 +176,30 @@ class LiveTelemetry implements Telemetry {
             return result;
         } catch (IOException e) {
             throw new UncheckedIOException("Prometheus did not answer", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted", e);
+        }
+    }
+
+    private JsonNode askPrometheus(String url) throws IOException, InterruptedException {
+        var request = HttpRequest.newBuilder(URI.create(url)).timeout(properties.prometheus().timeout()).build();
+        var body = json.readTree(http.send(request, BodyHandlers.ofString()).body());
+        if (!"success".equals(body.path("status").asString(""))) {
+            throw new IllegalStateException("Prometheus rejected the query: " + body.path("error").asString(""));
+        }
+        return body;
+    }
+
+    @Override
+    public Optional<Boolean> firing(String alert) {
+        try {
+            for (JsonNode active : askPrometheus(properties.prometheus().url() + "/api/v1/alerts").at("/data/alerts")) {
+                if (alert.equals(active.at("/labels/alertname").asString(""))) return Optional.of(true);
+            }
+            return Optional.of(false);
+        } catch (IOException e) {
+            return Optional.empty();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Interrupted", e);

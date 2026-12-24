@@ -76,12 +76,12 @@ def check_config_file() -> None:
     file = Path(stack.ROOT) / "config" / "agent.yml"
     original = file.read_text()
     try:
-        file.write_text(original.replace("max-tool-calls: 12", "max-tool-calls: 3"))
+        file.write_text(original.replace("max-tool-calls: 15", "max-tool-calls: 3"))
         restart_agent()
         limited = run.finish(run.start({"alert": ALERT}, "AGENT", True), 60)
         assert limited["toolCalls"] == 3, limited
         version = limited["promptVersion"]
-        file.write_text(original.replace("max-tool-calls: 12", "max-tol-calls: 12"))
+        file.write_text(original.replace("max-tool-calls: 15", "max-tol-calls: 15"))
         stack.compose("restart", "agent-service")
         stack.wait_for("the error message", lambda: "max-tol-calls" in stack.compose(
             "logs", "--since", "60s", "agent-service"), 90)

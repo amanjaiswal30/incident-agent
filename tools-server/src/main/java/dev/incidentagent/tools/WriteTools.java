@@ -11,8 +11,10 @@ class WriteTools {
     private final TelemetrySwitch telemetry;
     private final ServiceControl control;
     private final ChangeLog changeLog;
+    private final Pager pager;
 
-    WriteTools(TelemetrySwitch telemetry, ServiceControl control, ChangeLog changeLog) {
+    WriteTools(TelemetrySwitch telemetry, ServiceControl control, ChangeLog changeLog, Pager pager) {
+        this.pager = pager;
         this.telemetry = telemetry;
         this.control = control;
         this.changeLog = changeLog;
@@ -38,6 +40,13 @@ class WriteTools {
         requireLive();
         var change = changeLog.rollBack(changeId);
         return "Rolled back " + changeId + ". " + control.restart(change.service());
+    }
+
+    @McpTool(name = "page_team", description = "Send a page to one team. config/teams.yml says how each team is reached.")
+    String pageTeam(@McpToolParam(description = "Team name") String team, @McpToolParam(description = "One line") String title,
+            @McpToolParam(description = "Cause and evidence") String message) {
+        requireLive();
+        return pager.send(team, title, message);
     }
 
     private void requireLive() {

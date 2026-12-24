@@ -1,14 +1,17 @@
 package dev.incidentagent.agent;
 
+import dev.incidentagent.agent.Briefing.Known;
+import dev.incidentagent.agent.Diagnosis.Action;
 import dev.incidentagent.agent.InvestigationStore.Investigation;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Remembers mistakes. A person says what the real cause was, and later investigations of the same alert are
- * told about earlier wrong answers. The model itself never changes; it only gets better advice.
+ * Remembers what people said the real cause was. Later investigations of the same alert are told about earlier wrong
+ * answers, and begin with the runbook step for the most frequent confirmed cause. The model itself never changes; it only gets better advice.
  *
  * <p>The model can't write here. If it could store its own conclusions, one wrong guess would teach the next.
  */
@@ -34,8 +37,10 @@ class Lessons {
 
     private final JdbcClient jdbc;
     private final AgentProperties properties;
+    private final JsonMapper json;
 
-    Lessons(JdbcClient jdbc, AgentProperties properties) {
+    Lessons(JdbcClient jdbc, AgentProperties properties, JsonMapper json) {
+        this.json = json;
         this.jdbc = jdbc;
         this.properties = properties;
     }
@@ -52,7 +57,7 @@ class Lessons {
                 ON CONFLICT (investigation_id) DO UPDATE SET actual = excluded.actual, correct = excluded.correct,
                     note = excluded.note, person = excluded.person, created_at = now()
                 """)
-                .param("id", run.id()).param("alert", alertName(run.alert())).param("concluded", concluded)
+                .param("id", run.id()).param("alert", run.alert().name()).param("concluded", concluded)
                 .param("actual", actual).param("correct", correct)
                 .param("note", feedback.note() == null ? "" : feedback.note().trim())
                 .param("person", feedback.person().trim()).update();
@@ -66,7 +71,22 @@ class Lessons {
                        coalesce((array_agg(note ORDER BY created_at DESC) FILTER (WHERE note <> ''))[1], '') AS note
                 FROM lesson WHERE alert_name = :alert AND NOT correct
                 GROUP BY concluded, actual ORDER BY times DESC, max(created_at) DESC LIMIT :limit
-                """).param("alert", alertName(alert)).param("limit", properties.maxLessons()).query(Lesson.class).list());
+                """).param("alert", alert.name()).param("limit", properties.maxLessons()).query(Lesson.class).list());
+    }
+
+    /** Causes that people confirmed or named for this alert, and the action after which it cleared. */
+    List<Known> known(Alert alert) {
+        return jdbc.sql("""
+                SELECT l.actual, count(*) AS times,
+                       coalesce((array_agg(l.note ORDER BY l.created_at DESC) FILTER (WHERE l.note <> ''))[1], '') AS note,
+                       (array_agg(i.diagnosis -> 'proposedAction' ORDER BY l.created_at DESC)
+                           FILTER (WHERE l.correct AND i.follow_up = 'RESOLVED'))[1] AS action
+                FROM lesson l JOIN investigation i ON i.id = l.investigation_id
+                WHERE l.alert_name = :alert AND l.actual <> :none
+                GROUP BY l.actual ORDER BY times DESC, max(l.created_at) DESC LIMIT :limit
+                """).param("alert", alert.name()).param("none", NO_FAULT).param("limit", properties.maxLessons())
+                .query((row, n) -> new Known(row.getString("actual"), row.getString("note"), row.getInt("times"),
+                        row.getString("action") == null ? null : json.readValue(row.getString("action"), Action.class))).list();
     }
 
     static String describe(List<Lesson> lessons) {
@@ -98,9 +118,5 @@ class Lessons {
 
     private static String answer(String faultType, String component) {
         return NO_FAULT.equals(faultType) ? NO_FAULT : faultType + " in " + component;
-    }
-
-    private static String alertName(Alert alert) {
-        return alert.labels().getOrDefault("alertname", "unknown");
     }
 }

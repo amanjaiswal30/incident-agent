@@ -27,9 +27,23 @@ import org.springframework.validation.annotation.Validated;
 public record AgentProperties(@NotBlank String gatewayUrl, String gatewayToken, @NotNull Duration gatewayTimeout,
         @NotBlank String publicGatewayUrl, String apiToken, @Valid @NotNull Model model, @Valid @NotNull Limits limits,
         @Valid @NotNull Queue queue, @NotNull @PositiveOrZero BigDecimal dailyBudgetUsd, @NotNull Duration repeatAfter,
-        @Valid @NotNull Permission permission, @Positive int maxLessons, @NotNull Duration retention,
+        @Valid @NotNull Permission permission, @Valid @NotNull FollowUp followUp, @Positive int maxLessons, @NotNull Duration retention,
         boolean evaluationsEnabled, @DefaultValue @Valid List<Price> prices, @Valid @NotNull Checks checks,
-        @Valid @NotNull SystemProfile system) {
+        @Valid @NotNull SystemProfile system,
+        @DefaultValue @Valid List<Runbook> runbooks) {
+
+    /** A cause that isn't a fault type could never be matched, so a typing mistake stops the service at start. */
+    public AgentProperties {
+        for (Runbook runbook : runbooks) {
+            for (Runbook.Step step : runbook.steps()) {
+                for (String cause : step.causes()) {
+                    if (!system.faultNames().contains(cause)) {
+                        throw new IllegalArgumentException("Runbook %s names the unknown cause %s".formatted(runbook.alert(), cause));
+                    }
+                }
+            }
+        }
+    }
 
     /**
      * @param reasoningEffort sent to the model when set. Some OpenAI models accept tools on the Chat Completions API
@@ -53,6 +67,17 @@ public record AgentProperties(@NotBlank String gatewayUrl, String gatewayToken, 
     public record Permission(@NotNull Duration poll, @NotNull Duration maxWait) {
     }
 
+    /**
+     * After an approved action.
+     *
+     * @param stableFor how long the alert must stay clear
+     * @param verifyFor how long the action has to make it clear
+     * @param maxRounds investigations per incident, the first one included
+     */
+    public record FollowUp(@NotNull Duration poll, @NotNull Duration stableFor, @NotNull Duration verifyFor,
+            @Positive int maxRounds) {
+    }
+
     /** US dollars per million tokens. */
     public record Price(@NotBlank String model, @NotNull @PositiveOrZero BigDecimal input,
             @NotNull @PositiveOrZero BigDecimal cachedInput, @NotNull @PositiveOrZero BigDecimal cacheWrite,
@@ -69,6 +94,11 @@ public record AgentProperties(@NotBlank String gatewayUrl, String gatewayToken, 
         public Call {
             args = args == null ? Map.of() : args;
         }
+    }
+
+    /** Null if this alert has no runbook. */
+    Runbook runbookFor(Alert alert) {
+        return runbooks.stream().filter(runbook -> runbook.alert().equals(alert.name())).findFirst().orElse(null);
     }
 
     Duration maxDuration() {

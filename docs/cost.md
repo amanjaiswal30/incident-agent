@@ -15,7 +15,7 @@ In a typical investigation that fixed part, about 1,800 tokens, was sent 7 times
 | **Measures** | Stores input, cached and output tokens and the cost after every model call, so crashed runs count too | `Tokens`, `Prices`, `InvestigationStore` |
 | **Caches the prompt** | The provider charges less for the start of a request it has just seen | `ModelClient` |
 | **Keeps the start identical** | The tool list has a fixed order and doesn't change at a limit | `Investigator` |
-| **Runs three checks up front** | Error logs, consumer group and recent changes are included with the alert, which saves three calls | `Strategy` |
+| **Runs a whole step at once** | The checks of a runbook step need no model call each. The first step is included with the alert | `Runbook`, `Investigator` |
 | **Asks for several results at once** | The prompt allows it when the checks don't depend on each other | `Prompts` |
 | **Shortens results** | Log lines that differ only in numbers or IDs become one line with a count. So do identical idle database sessions | `ReadTools` |
 
@@ -48,6 +48,9 @@ recorded case still shows the evidence its label asks for.
 Prices are dollars per million input and output tokens. OpenAI cached automatically before this change too, so its starting
 point is the second row. Claude's was the first.
 
+**The estimate was made before runbooks existed.** A step brings two or three results at once, so an incident that is found early
+costs less, and one that needs every step costs more.
+
 **These are estimates, not bills.** They replay the 24 recorded cases with six fixed checks, count one token per 3.6
 characters, and assume that every possible cache hit happens. No hosted model was called. A real model chooses its own checks, so
 measure with your own.
@@ -76,7 +79,7 @@ aren't included.
 Replacing old messages with a summary is called **context compaction**. It helps in long conversations, such as a coding agent
 with hundreds of steps. Here it was tried on the same recordings and made each investigation about 20% more expensive:
 
-- **The history is short.** With at most 12 tool calls, the fixed part is larger, and a summary doesn't shrink it.
+- **The history is short.** With at most 15 tool calls, the fixed part is larger, and a summary doesn't shrink it.
 - **Writing the summary costs a call**, and output tokens cost five times as much as input here.
 - **It breaks the cache.** Everything after the change is charged at the full price again.
 - **It loses evidence.** The diagnosis must quote results exactly, and a summary no longer contains them.

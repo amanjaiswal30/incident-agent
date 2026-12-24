@@ -66,6 +66,16 @@ class ReadToolsTest {
     }
 
     @Test
+    void logTextCannotNotifyAWholeSlackChannel() {
+        assertThat(Pager.slackText("<!channel> a & b")).isEqualTo("&lt;!channel&gt; a &amp; b");
+    }
+
+    @Test
+    void aRecordingCannotTellWhetherAnAlertIsFiring() {
+        assertThat(tools.checkAlert("ConsumerLagHigh")).isEqualTo("alert=ConsumerLagHigh state=unknown");
+    }
+
+    @Test
     void saysWhenNothingMatches() {
         assertThat(tools.searchLogs("payments", "", "null", 5)).startsWith("No matching log lines");
         assertThat(tools.queryMetric("consumer_lag", null)).startsWith("No data");

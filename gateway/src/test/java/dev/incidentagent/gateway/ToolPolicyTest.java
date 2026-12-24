@@ -10,6 +10,10 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import dev.incidentagent.gateway.Approvals.Approval;
+import dev.incidentagent.mcp.Teams;
+import dev.incidentagent.mcp.Teams.Channel;
+import dev.incidentagent.mcp.Teams.Team;
+import dev.incidentagent.mcp.Teams.Type;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolResult;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
@@ -18,6 +22,7 @@ import java.io.UncheckedIOException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.context.properties.bind.Binder;
@@ -38,7 +43,9 @@ class ToolPolicyTest {
     private final Approvals approvals = mock(Approvals.class);
     private final GatewayProperties properties = properties();
     private final ToolPolicy policy = new ToolPolicy(toolsServer, properties, killSwitch, approvals,
-            new Redactor(properties), new SimpleMeterRegistry());
+            new Redactor(properties), new SimpleMeterRegistry(), new Teams(true, "orders", List.of("HIGH"),
+                    List.of(new Team("orders", List.of(), "inbox", false), new Team("payments", List.of("payments"), "inbox", true)),
+                    List.of(new Channel("inbox", Type.INBOX, ""))));
 
     /** The real config file, so a mistake in it fails here. */
     private static GatewayProperties properties() {
@@ -60,6 +67,27 @@ class ToolPolicyTest {
 
         assertThat(policy.handle("search_logs", true, true, null, META).text())
                 .isEqualTo("[redacted] paid with [redacted], password=[redacted] key [redacted]");
+    }
+
+    @Test
+    void aPageWaitsForAPersonUnlessTheFileSaysOtherwise() {
+        var payments = Map.<String, Object>of("team", "payments");
+        when(approvals.request("inv-1", Teams.TOOL, payments)).thenReturn(approval("PENDING", 600));
+        assertThat(policy.handle(Teams.TOOL, false, false, payments, META).text()).startsWith("PENDING_APPROVAL");
+        verify(approvals, never()).approve(any(), any());
+
+        var orders = Map.<String, Object>of("team", "orders");
+        when(approvals.request("inv-1", Teams.TOOL, orders)).thenReturn(approval("PENDING", 600));
+        when(approvals.approve(any(), any())).thenReturn(Optional.of(approval("EXECUTED", 600)));
+        assertThat(policy.handle(Teams.TOOL, false, false, orders, META).text()).startsWith("ALREADY_EXECUTED");
+    }
+
+    @Test
+    void nobodyIsPagedWithTheKillSwitchOnOrOutsideTheFile() {
+        assertThat(policy.handle(Teams.TOOL, false, false, Map.of("team", "everyone"), META).text()).startsWith("REFUSED");
+        when(killSwitch.isOn()).thenReturn(true);
+        assertThat(policy.handle(Teams.TOOL, false, false, Map.of("team", "orders"), META).text()).startsWith("REFUSED");
+        verifyNoInteractions(approvals, toolsServer);
     }
 
     @Test

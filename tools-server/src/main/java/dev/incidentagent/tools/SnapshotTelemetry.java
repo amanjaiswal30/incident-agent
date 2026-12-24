@@ -53,4 +53,9 @@ class SnapshotTelemetry implements Telemetry {
     public Database database() {
         return snapshot.database();
     }
+
+    @Override
+    public Optional<Boolean> firing(String alert) {
+        return Optional.empty();
+    }
 }

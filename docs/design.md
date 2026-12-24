@@ -15,12 +15,18 @@ appears in the result it names, and that an action targets something seen in a r
 evidence supports the conclusion. Only the evaluation measures that. A rejected answer gets one retry, then the run
 ends as "not enough evidence".
 
-## Three checks run before the model is asked
+## Code follows the runbook, the model reads the results
 
-Error logs, the consumer group and recent changes help with nearly every alert. The agent runs them itself and includes them with
-the alert, which saves three model calls. They count towards the 12.
+The steps of a [runbook](runbooks.md) are run by code, so they happen in order and can't be forgotten. The model decides what a
+result means. One step runs before the model is asked, which saves calls, and each check counts towards the limit.
 
-- **The cost is freedom:** the model no longer chooses its first steps, so `AGENT` is a little closer to the baselines.
+- **Why not let the model follow a text?** Models skip steps, and then a missing check is hard to notice.
+- **Why not a script without a model?** Fixed rules can't weigh results against each other. The `SCRIPT` baseline tests whether that matters.
+- **Why isn't a known incident enough?** The same alert has many causes. An earlier one only decides which step comes first.
+
+An alert without a runbook gets three general checks instead.
+
+- **The cost is freedom:** the model doesn't choose its first steps, so `AGENT` is closer to the baselines. `--no-runbook` measures it.
 - **Log text now also arrives in the opening message**, not only as a tool result. The prompt still says it is data, and actions
   still need a person.
 
@@ -44,13 +50,21 @@ cost is realism: a real on-call engineer doesn't get a list of possible answers,
   database can't be read, writes are blocked.
 - **Networks back this up.** The agent has no route to the tools server, and its database user can't touch approvals.
 
+## Fixes are checked, not trusted
+
+After an approved action the agent watches the alert. If it keeps firing, a new round starts with what was tried, and the same
+action is refused. Watching is a state in the database, so it survives restarts and holds no thread. A rejected action ends
+the incident for the agent: a person said no, and proposing alternatives until someone clicks yes would be pressure.
+
 ## Nothing leaves the machine without a person
 
-There are only two ways data could go outside, and both ask first:
+There are three ways data could go outside, and all ask first:
 
 - **A hosted model.** Everything an investigation reads is sent to it. So the agent asks the gateway for permission before
   it reads or sends anything, once per investigation, and the request needs the approver token. No answer within 10
   minutes means no. A model on this machine needs no permission.
+- **A page to another team.** Its text contains evidence. The approval shows all of it. A team can be exempted in `teams.yml`, which is a
+  decision a person makes in a file.
 - **A tool that reaches outside.** None exists today. MCP tools can declare `openWorldHint`, and the gateway holds every tool
   that doesn't say it stays inside. A new tool is therefore held until its author has thought about it.
 

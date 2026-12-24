@@ -29,6 +29,7 @@
   <span id="message" role="status"></span>
 </div>
 <h2>Waiting for approval</h2><div id="approvals"></div>
+<h2>Pages sent</h2><div id="pages"></div>
 <h2>Investigations</h2><div id="list"></div>
 <div id="detail"></div>
 <script>
@@ -62,8 +63,10 @@ function showApprovals(all) {
   const pending = all.filter(a => a.status === 'PENDING');
   $('approvals').replaceChildren(...(pending.length ? pending.map(a => {
     const box = el('div', '', 'row');
-    const outside = a.tool === 'use_outside_model', args = JSON.parse(a.args);
-    box.append(el('div', outside ? `Send data outside this machine to ${args.destination}?` : `${a.tool} ${a.args}`, 'status'));
+    const outside = a.tool === 'use_outside_model', page = a.tool === 'page_team', args = JSON.parse(a.args);
+    box.append(el('div', outside ? `Send data outside this machine to ${args.destination}?` : page ? `Page ${args.team}?` : `${a.tool} ${a.args}`, 'status'));
+    if (page) box.append(el('div', args.title), el('pre', args.message));
+    if (!outside && !page) box.append(el('div', 'After the action runs, the agent checks whether the alert clears.'));
     if (outside) box.append(el('div', `The investigation would use ${args.model}. The alert and everything it reads go there: logs, metrics, messages with customer IDs, database queries and changes. Nothing has been sent yet. This covers one investigation.`));
     if (a.tool === 'skip_to_dlq') box.append(el('div', "The record goes to the dead-letter topic. Later orders from the same customer are processed without it."));
     const yes = el('button', 'Approve'), no = el('button', 'Reject');
@@ -72,6 +75,18 @@ function showApprovals(all) {
     return box;
   }) : [el('p', 'Nothing is waiting.', 'muted')]));
 }
+function showPages(all) {
+  const sent = all.filter(a => a.tool === 'page_team' && !['PENDING', 'REJECTED', 'EXPIRED'].includes(a.status)).slice(0, 5);
+  const box = $('pages'), key = sent.map(a => a.id + a.status).join();
+  if (box.dataset.key === key) return;   // Keeps opened pages open.
+  box.dataset.key = key;
+  box.replaceChildren(...(sent.length ? sent.map(a => {
+    const d = el('details'), args = JSON.parse(a.args);
+    d.append(el('summary', `${args.team}: ${args.title} · ${a.status === 'EXECUTED' ? 'delivered' : a.status}, allowed by ${a.decidedBy}`), el('pre', args.message), el('p', a.result, 'muted'));
+    return d;
+  }) : [el('p', 'No pages yet.', 'muted')]));
+}
+const FOLLOW_UP = { WAITING_FOR_APPROVAL: 'Waiting for your decision above', VERIFYING: 'The action ran. Checking whether the alert clears', RESOLVED: 'Resolved: the alert cleared after the action', NOT_RESOLVED: 'The action did not help', CLEARED_ALONE: 'The alert cleared before the action was approved', REJECTED: 'The action was rejected', EXPIRED: 'Nobody decided in time', FAILED: 'The action could not be run', UNKNOWN: 'It is not known whether the action ran. Check by hand' };
 function spent(run) {
   const tokens = (run.inputTokens + run.outputTokens).toLocaleString() + ' tokens';
   const cached = run.cacheReadTokens ? ` (${Math.round(100 * run.cacheReadTokens / run.inputTokens)}% of the input from the cache)` : '';
@@ -81,16 +96,17 @@ function spent(run) {
 async function showDetail() {
   if (!selected) return;
   const [run, steps] = await Promise.all([get('/api/investigations/' + selected), get(`/api/investigations/${selected}/steps`)]);
-  const key = selected + run.status + steps.length;
+  const key = selected + run.status + run.followUp + steps.length;
   if (key === shown) return;   // Keeps opened steps open while nothing changes.
   shown = key;
   const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || (run.status === 'WAITING_FOR_PERMISSION' ? 'Waiting for your permission above. Nothing has been read or sent.' : run.status === 'QUEUED' ? 'Waiting for a free worker' : 'Still investigating'))];
-  parts.push(el('p', `${run.model} · ${run.toolCalls} tool calls · ${spent(run)}`, 'muted'), el('h2', 'Steps'));
+  if (run.followUp) parts.splice(1, 0, el('p', FOLLOW_UP[run.followUp] ?? run.followUp, 'status'));
+  parts.push(el('p', `${run.round > 1 ? 'Round ' + run.round + ' · ' : ''}${run.model} · ${run.toolCalls} tool calls · ${spent(run)}`, 'muted'), el('h2', 'Steps'));
   for (const s of steps) {
     const d = el('details'); d.append(el('summary', `${s.seq}. ${s.evidenceId ? '[' + s.evidenceId + '] ' : ''}${s.kind} ${s.name} · ${s.latencyMs} ms`));
     d.append(el('pre', s.request), el('pre', s.response)); parts.push(d);
   }
-  if (run.diagnosis) parts.splice(3, 0, await feedbackForm(run));
+  if (run.diagnosis) parts.splice(parts.findIndex(p => p.textContent === 'Steps'), 0, await feedbackForm(run));
   $('detail').replaceChildren(...parts);
 }
 async function feedbackForm(run) {
@@ -125,12 +141,13 @@ async function refresh() {
     if (!selected && runs.length) selected = runs[0].id;
     $('list').replaceChildren(...(runs.length ? runs.slice(0, 10).map(r => {
       const b = el('button', '', 'row'); b.setAttribute('aria-current', r.id === selected);
-      b.append(el('span', r.status + ' ', 'status'), el('span', `${r.diagnosis?.faultType ?? ''} ${r.alert.annotations.summary ?? r.alert.labels.alertname ?? ''}`), el('div', new Date(r.startedAt).toLocaleString(), 'muted'));
+      b.append(el('span', `${r.status}${r.round > 1 ? ' round ' + r.round : ''}${r.followUp ? ', ' + r.followUp : ''} `.replaceAll('_', ' '), 'status'), el('span', `${r.diagnosis?.faultType ?? ''} ${r.alert.annotations.summary ?? r.alert.labels.alertname ?? ''}`), el('div', new Date(r.startedAt).toLocaleString(), 'muted'));
       b.onclick = () => { selected = r.id; refresh(); };
       return b;
     }) : [el('p', 'No investigations yet.', 'muted')]));
     await showDetail();
-    showApprovals(await get(GATEWAY + '/api/approvals'));
+    const approvals = await get(GATEWAY + '/api/approvals');
+    showApprovals(approvals); showPages(approvals);
     killOn = (await get(GATEWAY + '/api/kill-switch')).on;
     $('kill').textContent = killOn ? 'Kill switch is ON: allow actions' : 'Block all actions';
   } catch (e) { $('message').textContent = e.message.startsWith('enter') ? 'To continue, ' + e.message : 'Not reachable: ' + e.message; }

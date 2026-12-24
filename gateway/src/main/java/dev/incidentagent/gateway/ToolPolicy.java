@@ -1,5 +1,6 @@
 package dev.incidentagent.gateway;
 
+import dev.incidentagent.mcp.Teams;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
 import dev.incidentagent.mcp.ToolResult;
@@ -25,9 +26,11 @@ class ToolPolicy {
     private final Approvals approvals;
     private final Redactor redactor;
     private final MeterRegistry metrics;
+    private final Teams teams;
 
     ToolPolicy(ToolBox toolsServer, GatewayProperties properties, KillSwitch killSwitch, Approvals approvals,
-            Redactor redactor, MeterRegistry metrics) {
+            Redactor redactor, MeterRegistry metrics, Teams teams) {
+        this.teams = teams;
         this.toolsServer = toolsServer;
         this.properties = properties;
         this.killSwitch = killSwitch;
@@ -55,9 +58,18 @@ class ToolPolicy {
         Object investigation = meta == null ? null : meta.get("investigationId");
         if (investigation == null) return refuse(tool, "the call does not say which investigation it belongs to");
         if (killSwitch.isOn()) return refuse(tool, "the kill switch is on");
+        boolean automatic = false;
+        if (tool.equals(Teams.TOOL)) {
+            var team = teams.find(String.valueOf(args.get("team")));
+            if (!teams.enabled() || team.isEmpty()) return refuse(tool, "config/teams.yml has no such team, or paging is off");
+            automatic = !team.get().approval();
+        }
         var approval = approvals.request(investigation.toString(), tool, args);
-        log.info("{} needs approval {}", tool, approval.id());
-        count(tool, "held");
+        if (automatic && approval.status().equals("PENDING")) {
+            // Written down like any other approval, so it is visible who allowed it: the file.
+            approval = approvals.approve(approval.id(), "config/teams.yml").orElse(approval);
+            count(tool, "automatic");
+        }
         boolean expired = approval.status().equals("PENDING") && approval.expiresAt().isBefore(Instant.now());
         return new ToolResult("%s approvalId=%s expires=%s".formatted(
                 expired ? "ALREADY_EXPIRED"

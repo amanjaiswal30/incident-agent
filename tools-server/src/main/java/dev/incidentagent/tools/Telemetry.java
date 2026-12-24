@@ -26,6 +26,9 @@ interface Telemetry {
 
     Database database();
 
+    /** Empty if this source can't tell. */
+    Optional<Boolean> firing(String alert);
+
     record LogLine(Instant time, String service, String level, String message, Integer partition, Long offset) {
     }
 

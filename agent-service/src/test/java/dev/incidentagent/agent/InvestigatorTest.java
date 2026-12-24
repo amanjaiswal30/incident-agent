@@ -29,7 +29,7 @@ class InvestigatorTest {
             {"status":"DIAGNOSED","component":"order-worker","faultType":"POISON_MESSAGE","summary":"s",
              "evidence":[{"id":"E1","quote":"partition=1 offset=98 Cannot parse"}],"confidence":"HIGH",
              "proposedAction":{"tool":"skip_to_dlq","partition":1,"offset":98}}""";
-    private String lessons = "";
+    private Briefing briefing = Briefing.EMPTY;
     private static final Alert ALERT = new Alert("firing", Map.of("alertname", "ConsumerLagHigh"), null, null, null);
 
     private final ScriptedModel model = new ScriptedModel();
@@ -51,7 +51,7 @@ class InvestigatorTest {
 
     @Test
     void earlierMistakesAreShownButCannotBeQuotedAsEvidence() {
-        lessons = "- Concluded BAD_RELEASE in payments, but it was POISON_MESSAGE in order-worker.";
+        briefing = new Briefing(null, "- Concluded BAD_RELEASE in payments, but it was POISON_MESSAGE in order-worker.", List.of(), List.of());
         String quotesTheLesson = GOOD.replace("partition=1 offset=98 Cannot parse", "Concluded BAD_RELEASE in payments");
         model.calls("search_logs", "{}").submits(quotesTheLesson).submits(quotesTheLesson);
 
@@ -185,6 +185,93 @@ class InvestigatorTest {
     }
 
     @Test
+    void aRunbookIsFollowedStepByStep() {
+        briefing = withRunbook(List.of(), List.of());
+        model.calls("run_step", "{}").calls("run_step", "{\"step\": 9}").submits(GOOD);
+
+        run(Strategy.AGENT);
+
+        // Step 1 ran before the model was asked, step 2 because it asked for the next one.
+        assertThat(tools.called).containsExactly("get_consumer_group", "search_logs", "list_changes");
+        assertThat(steps).startsWith("RUNBOOK", "TOOL_CALL", "TOOL_CALL", "MODEL_CALL", "RUNBOOK", "TOOL_CALL");
+        assertThat(model.offered.get(0)).contains("run_step");
+        assertThat(model.lastToolResponses().get(0)).contains("no such step", "Steps left: 3, 4, 5");
+    }
+
+    @Test
+    void theStepForAConfirmedCauseRunsFirstAndTheKnownFixIsShown() {
+        var fix = new Diagnosis.Action("rollback_change", null, null, null, "chg-1");
+        briefing = withRunbook(List.of(new Briefing.Known("HOT_PARTITION in clients", "one key", 3, null),
+                new Briefing.Known("BAD_RELEASE in order-worker", "", 1, fix)), List.of());
+        model.submits(GOOD).submits(GOOD);
+
+        run(Strategy.AGENT);
+
+        assertThat(tools.called).containsExactly("query_metric", "query_metric");
+        assertThat(model.seen.get(1).getText()).contains("HOT_PARTITION in clients (3 times). How to tell: one key",
+                "BAD_RELEASE in order-worker. Fixed by rollback_change.", "Runbook step 5", "Steps left: 1, 2, 3, 4");
+    }
+
+    @Test
+    void itCannotGiveUpBeforeEveryStepWasRun() {
+        briefing = withRunbook(List.of(), List.of());
+        String givesUp = "{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}";
+        model.submits(givesUp).submits(givesUp).submits(givesUp);
+        for (int i = 0; i < 4; i++) model.calls("run_step", "{}");
+        model.submits(givesUp);
+
+        // Three attempts are not three wrong answers, so the run goes on.
+        assertThat(run(Strategy.AGENT, 20).problem()).isNull();
+        assertThat(tools.called).hasSize(10);
+        assertThat(model.lastToolResponses().get(0)).endsWith("Every step has been run.");
+    }
+
+    @Test
+    void atTheToolLimitItMayGiveUpWithStepsLeft() {
+        briefing = withRunbook(List.of(), List.of());
+        for (int i = 0; i < 3; i++) model.calls("run_step", "{}");
+        model.submits("{\"status\":\"INSUFFICIENT_EVIDENCE\",\"summary\":\"s\"}");
+
+        var outcome = run(Strategy.AGENT);
+
+        assertThat(outcome.toolCalls()).isEqualTo(6);
+        assertThat(outcome.problem()).isNull();
+    }
+
+    @Test
+    void anActionThatDidNotHelpIsNotProposedAgain() {
+        var diagnosis = JsonMapper.builder().build().readValue(GOOD, Diagnosis.class);
+        briefing = withRunbook(List.of(), List.of(new Briefing.Round(1, diagnosis)));
+        String quote = GOOD;
+        model.submits(quote).submits(quote);
+
+        assertThat(run(Strategy.AGENT).problem()).contains("tried in an earlier round");
+        assertThat(model.seen.get(1).getText()).contains("Already tried", "Round 1 concluded POISON_MESSAGE in order-worker");
+    }
+
+    @Test
+    void theBaselinesDoNotUseTheRunbook() {
+        briefing = withRunbook(List.of(), List.of());
+        model.submits(GOOD);
+
+        run(Strategy.SINGLE_PROMPT);
+
+        assertThat(tools.called).hasSize(5);
+        assertThat(model.offered.get(0)).containsExactly("submit_diagnosis");
+    }
+
+    @Test
+    void aRunbookWithAnUnknownCauseStopsTheService() {
+        assertThatThrownBy(() -> TestConfig.with(Map.of("agent.runbooks[0].alert", "A", "agent.runbooks[0].steps[0].name", "n",
+                "agent.runbooks[0].steps[0].look-for", "l", "agent.runbooks[0].steps[0].checks[0].tool", "t",
+                "agent.runbooks[0].steps[0].causes[0]", "GREMLINS"))).hasStackTraceContaining("unknown cause GREMLINS");
+    }
+
+    private static Briefing withRunbook(List<Briefing.Known> known, List<Briefing.Round> rounds) {
+        return new Briefing(limits(15).runbookFor(ALERT), "", known, rounds);
+    }
+
+    @Test
     void theStoredVersionChangesWithTheSettingsThatInfluenceTheResult() {
         String version = Prompts.version(TestConfig.with(Map.of()));
 
@@ -200,13 +287,21 @@ class InvestigatorTest {
     }
 
     private Investigator.Outcome run(Strategy strategy) {
-        var limits = limits();
+        return run(strategy, 6);
+    }
+
+    private Investigator.Outcome run(Strategy strategy, int maxToolCalls) {
+        var limits = limits(maxToolCalls);
         return new Investigator(model, tools, limits, JsonMapper.builder().build())
-                .investigate("run-1", ALERT, strategy, true, lessons, (kind, name, id, request, response, ms) -> steps.add(kind));
+                .investigate("run-1", ALERT, strategy, true, briefing, (kind, name, id, request, response, ms) -> steps.add(kind));
     }
 
     private static AgentProperties limits() {
-        return TestConfig.with(Map.of("agent.limits.max-tool-calls", 6, "agent.limits.max-tokens", 1_000_000));
+        return limits(6);
+    }
+
+    private static AgentProperties limits(int maxToolCalls) {
+        return TestConfig.with(Map.of("agent.limits.max-tool-calls", maxToolCalls, "agent.limits.max-tokens", 1_000_000));
     }
 
     private static class FakeTools implements ToolBox {

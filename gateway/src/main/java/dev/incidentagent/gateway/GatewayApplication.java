@@ -3,6 +3,7 @@ package dev.incidentagent.gateway;
 import dev.incidentagent.mcp.BearerTokenFilter;
 import dev.incidentagent.mcp.RemoteTools;
 import dev.incidentagent.mcp.Secrets;
+import dev.incidentagent.mcp.Teams;
 import dev.incidentagent.mcp.ToolBox;
 import io.modelcontextprotocol.server.McpServerFeatures.SyncToolSpecification;
 import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
@@ -14,12 +15,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @ConfigurationPropertiesScan
+@EnableConfigurationProperties(Teams.class)
 @EnableScheduling
 public class GatewayApplication {
 

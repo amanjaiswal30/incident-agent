@@ -195,6 +195,14 @@ class ReadTools {
                 .collect(Collectors.joining("\n\n"));
     }
 
+    /** For the agent itself, to see whether an action helped. It isn't offered to the model. */
+    @McpTool(name = "check_alert", annotations = @McpAnnotations(readOnlyHint = true, destructiveHint = false,
+            openWorldHint = false), description = "Show whether an alert is firing now.")
+    String checkAlert(@McpToolParam(description = "Alert name") String alert) {
+        return "alert=%s state=%s".formatted(alert, telemetry.current().firing(alert)
+                .map(firing -> firing ? "firing" : "clear").orElse("unknown"));
+    }
+
     private static String describe(Session s, long seconds) {
         return "user=%s app=%s state=%s waiting_on=%s seconds=%d blocked_by=%s query=%s\n".formatted(s.user(),
                 s.application(), s.state(), s.waitingOn(), seconds, s.blockedBy().isEmpty() ? "none" : s.blockedBy(), s.query());

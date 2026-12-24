@@ -4,6 +4,7 @@
   run.py                             development cases, 3 runs each
   run.py --split heldout             held-out cases; do this once, after the prompts are final
   run.py --no-knowledge              without runbook search
+  run.py --no-runbook                the agent decides every step itself
   run.py --learn --strategies AGENT  save every wrong development answer as a lesson
   run.py --lessons                   show the agent and the baselines those lessons
   run.py --check                     only check that each case contains its own evidence
@@ -22,7 +23,7 @@ sys.path.insert(0, str(HERE.parent / "faults"))
 
 import stack  # noqa: E402
 from catalog import BY_NAME, FAULTS  # noqa: E402
-from scoring import score, summarize, table  # noqa: E402
+from scoring import score, summarize, table, team_score  # noqa: E402
 
 STRATEGIES = ["AGENT", "SCRIPT", "SINGLE_PROMPT"]
 
@@ -32,8 +33,9 @@ def load(name: str) -> dict:
     return {part: json.loads((folder / f"{part}.json").read_text()) for part in ("alert", "label", "snapshot")}
 
 
-def start(case: dict, strategy: str, knowledge: bool, lessons: bool = False) -> str:
-    body = {"alert": case["alert"], "strategy": strategy, "useKnowledge": knowledge, "useLessons": lessons}
+def start(case: dict, strategy: str, knowledge: bool, lessons: bool = False, runbook: bool = True) -> str:
+    body = {"alert": case["alert"], "strategy": strategy, "useKnowledge": knowledge, "useLessons": lessons,
+            "useRunbook": runbook}
     return stack.request("POST", f"{stack.AGENT}/api/evaluations", body)["investigations"][0]
 
 
@@ -65,6 +67,12 @@ def finish(run_id: str, timeout: float) -> dict:
         run = stack.request("GET", f"{stack.AGENT}/api/investigations/{run_id}")
         return run["finishedAt"] and run
     return stack.wait_for(f"investigation {run_id}", probe, timeout)
+
+
+def paged_team(run_id: str):
+    """The team that would have been paged. Evaluations never page anyone."""
+    steps = stack.request("GET", f"{stack.AGENT}/api/investigations/{run_id}/steps")
+    return next((s["name"] for s in steps if s["kind"] == "PAGE"), None)
 
 
 def explain(run: dict) -> str:
@@ -112,6 +120,7 @@ def main() -> int:
     parser.add_argument("--strategies", nargs="+", choices=STRATEGIES, default=STRATEGIES)
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--no-knowledge", action="store_true")
+    parser.add_argument("--no-runbook", action="store_true")
     parser.add_argument("--timeout", type=float, default=900, help="seconds to wait for one investigation")
     parser.add_argument("--out", type=Path, default=HERE / "results")
     parser.add_argument("--allow-outside", action="store_true", help="agree to send recorded data to a hosted model")
@@ -133,12 +142,13 @@ def main() -> int:
     try:
         if args.check:
             return check(names)
+        teams = stack.request("GET", f"{stack.AGENT}/api/teams")
         person = ask_to_send(len(names) * len(args.strategies) * args.repeat, args.allow_outside)
         for name in names:
             case = load(name)
             # One case at a time, because the tools server serves one recording at a time.
             stack.request("PUT", f"{stack.TOOLS}/admin/snapshot", case["snapshot"])
-            jobs = [(s, start(case, s, not args.no_knowledge, args.lessons)) for s in args.strategies for _ in range(args.repeat)]
+            jobs = [(s, start(case, s, not args.no_knowledge, args.lessons, not args.no_runbook)) for s in args.strategies for _ in range(args.repeat)]
             for _, run_id in jobs if person else []:
                 permit(run_id, person)
             for strategy, run_id in jobs:
@@ -146,7 +156,8 @@ def main() -> int:
                 model, version = run["model"], run["promptVersion"]
                 diagnosis = run["diagnosis"] or {}
                 rows.append({"case": name, "strategy": strategy,
-                             **score(case["label"], run), "status": run["status"],
+                             **score(case["label"], run), **team_score(case["label"], paged_team(run_id), teams),
+                             "status": run["status"],
                              "faultType": diagnosis.get("faultType"), "component": diagnosis.get("component"),
                              "confidence": diagnosis.get("confidence"), "failure": run["failure"],
                              "toolCalls": run["toolCalls"], "tokens": run["inputTokens"] + run["outputTokens"],
@@ -167,7 +178,7 @@ def main() -> int:
     split = "selected" if args.cases else args.split
     lines = [f"# Results: {split} cases", "",
              f"Model `{model}`, prompt version `{version}`, {len(names)} cases, {args.repeat} runs each, "
-             f"runbook search {'off' if args.no_knowledge else 'on'}, lessons {'on' if args.lessons else 'off'}, {stamp} UTC.", "", table(summaries), "",
+             f"runbook {'off' if args.no_runbook else 'on'}, runbook search {'off' if args.no_knowledge else 'on'}, lessons {'on' if args.lessons else 'off'}, {stamp} UTC.", "", table(summaries), "",
              "Runs correct per case:", "", "| Case | " + " | ".join(args.strategies) + " |",
              "| --- |" + " --- |" * len(args.strategies)]
     for name in names:

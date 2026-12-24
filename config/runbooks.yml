@@ -1,0 +1,157 @@
+# One runbook per alert. The agent follows it step by step and runs the checks of a step itself.
+# Change a file and run: docker compose restart agent-service
+#
+# If people confirmed the cause of an earlier alert of this kind, the step that covers that cause runs first. It is a
+# first guess and not an answer. The agent can't give up before every step has been run. An alert without a runbook
+# gets the checks under "checks" in agent.yml, and the model decides what to look at next.
+#
+# checks:   run by the agent, without asking, because they only read
+# look-for: tells the model how to read the results
+# causes:   fault types from agent.yml that this step can show
+# action:   what usually fixes it. It is only a suggestion, and a person approves every action
+agent:
+  runbooks:
+    - alert: ConsumerLagHigh
+      steps:
+        - name: Is the consumer running, and is one record or every record failing?
+          checks:
+            - { tool: get_consumer_group }
+            - { tool: search_logs, args: { level: ERROR } }
+          look-for: |
+            No members, or no owner for every partition: the consumer is down or reads another topic.
+            One partition that doesn't move and one offset that keeps failing: a single bad record. Read it with peek_record.
+            Many offsets failing in the same way: the producer, the consumer or a dependency changed, not one record.
+          causes: [CONSUMER_DOWN, POISON_MESSAGE, CONSTRAINT_VIOLATION, INCOMPATIBLE_SCHEMA, BAD_CREDENTIALS]
+          action: skip_to_dlq, only for a single bad record. restart_service, only if the consumer is down.
+        - name: What changed just before?
+          checks:
+            - { tool: list_changes }
+          look-for: |
+            A change to the producer, the consumer, its topic or its limits. A change is only a suspect until an error or a
+            metric connects it to the lag.
+          causes: [BAD_RELEASE, WRONG_TOPIC, INCOMPATIBLE_SCHEMA]
+          action: rollback_change, if the evidence connects the change to the problem.
+        - name: Is each order slow, or is the consumer being removed from its group?
+          checks:
+            - { tool: query_metric, args: { name: order_processing_ms } }
+            - { tool: query_metric, args: { name: consumer_rebalances } }
+          look-for: |
+            A rising rebalance count: records take longer than the poll limit allows.
+            Slow orders without rebalances: the work itself, or something it waits for.
+          causes: [SLOW_CONSUMER, REBALANCE_LOOP]
+          action: rollback_change, if a change made each order slower.
+        - name: Is a dependency holding it up?
+          checks:
+            - { tool: inspect_database }
+            - { tool: query_metric, args: { name: db_connections } }
+            - { tool: query_metric, args: { name: redis_up } }
+          look-for: |
+            Sessions with blocked_by set: follow them to the first one that is not blocked itself.
+            Every connection busy while most sessions are idle: connections are taken and never returned.
+            redis_up at 0: the cache is gone.
+          causes: [LOCK_CONTENTION, CONNECTION_LEAK, CACHE_DOWN, MISSING_INDEX]
+        - name: Is it the amount of work, or the memory?
+          checks:
+            - { tool: query_metric, args: { name: records_produced_per_second } }
+            - { tool: query_metric, args: { name: heap_used_percent } }
+          look-for: |
+            One partition receiving far more than the others: one key dominates.
+            Heap that keeps rising and then errors about memory: something is kept forever.
+          causes: [HOT_PARTITION, MEMORY_LEAK]
+          action: restart_service helps against a memory leak, but only for a while.
+
+    - alert: OrderProcessingSlow
+      steps:
+        - name: Since when, and what changed?
+          checks:
+            - { tool: query_metric, args: { name: order_processing_ms } }
+            - { tool: list_changes }
+          look-for: Whether the time jumped at once, which points to a change, or grew slowly.
+          causes: [SLOW_CONSUMER, BAD_RELEASE]
+          action: rollback_change, if the evidence connects the change to the problem.
+        - name: Does the cache still work?
+          checks:
+            - { tool: query_metric, args: { name: cache_lookups_per_second } }
+            - { tool: query_metric, args: { name: redis_up } }
+            - { tool: query_metric, args: { name: redis_evictions_per_second } }
+          look-for: |
+            Many misses with evictions above zero: Redis is at its memory limit.
+            Many misses without evictions: entries expire too early.
+          causes: [CACHE_TTL_TOO_SHORT, CACHE_EVICTION, CACHE_DOWN]
+          action: rollback_change, if the expiry time was changed.
+        - name: Is the database slow?
+          checks:
+            - { tool: inspect_database }
+          look-for: |
+            Sequential scans on a large table, and an index that is missing from the list.
+            Sessions that wait for a lock.
+          causes: [MISSING_INDEX, LOCK_CONTENTION, CONNECTION_LEAK]
+        - name: Are there errors?
+          checks:
+            - { tool: search_logs, args: { level: ERROR } }
+            - { tool: search_logs, args: { level: WARN } }
+          look-for: Errors that started at the same time as the slowness.
+          causes: [DEPENDENCY_TIMEOUT, BAD_CREDENTIALS]
+
+    - alert: OrderErrorsHigh
+      steps:
+        - name: Which errors do customers cause or see?
+          checks:
+            - { tool: search_logs, args: { level: ERROR } }
+            - { tool: query_metric, args: { name: api_requests_per_second } }
+          look-for: Whether order-api fails itself, or payments answers late or refuses.
+          causes: [DEPENDENCY_TIMEOUT, BAD_RELEASE]
+        - name: Is payments slow, or is it refusing work?
+          checks:
+            - { tool: query_metric, args: { name: payment_latency_ms } }
+            - { tool: query_metric, args: { name: payment_calls_per_second } }
+            - { tool: search_logs, args: { service: payments } }
+          look-for: |
+            Calls that take as long as the time limit: payments is slow.
+            Several calls to payments for every order, and rejections because of a limit: retries keep it overloaded.
+          causes: [DEPENDENCY_TIMEOUT, RETRY_STORM]
+        - name: What changed just before?
+          checks:
+            - { tool: list_changes }
+          look-for: A change to the number of attempts, a time limit or a release.
+          causes: [RETRY_STORM, BAD_RELEASE]
+          action: rollback_change, if the evidence connects the change to the problem.
+
+    - alert: OrderThroughputLow
+      steps:
+        - name: Are fewer orders arriving, or are fewer being answered?
+          checks:
+            - { tool: query_metric, args: { name: api_requests_per_second } }
+            - { tool: query_metric, args: { name: api_latency_ms } }
+            - { tool: search_logs, args: { level: ERROR } }
+          look-for: Fewer requests without errors and with higher latency means that requests wait for something.
+          causes: [DEPENDENCY_TIMEOUT]
+        - name: Are requests waiting for a thread?
+          checks:
+            - { tool: query_metric, args: { name: api_threads_busy } }
+            - { tool: query_metric, args: { name: api_threads_max } }
+          look-for: As many busy threads as the limit allows. One busy thread means nothing if the limit is 200.
+          causes: [THREAD_POOL_EXHAUSTED]
+        - name: What changed just before?
+          checks:
+            - { tool: list_changes }
+            - { tool: query_metric, args: { name: payment_latency_ms } }
+          look-for: A lowered limit, or a slower payments service.
+          causes: [THREAD_POOL_EXHAUSTED, DEPENDENCY_TIMEOUT]
+          action: rollback_change, if the evidence connects the change to the problem.
+
+    - alert: OrderTrafficHigh
+      steps:
+        - name: Does the system keep up?
+          checks:
+            - { tool: get_consumer_group }
+            - { tool: query_metric, args: { name: api_requests_per_second } }
+            - { tool: search_logs, args: { level: ERROR } }
+          look-for: No errors and no growing lag means that the system is only busy. That is NO_FAULT.
+          causes: []
+        - name: Is it one customer, or retries?
+          checks:
+            - { tool: query_metric, args: { name: records_produced_per_second } }
+            - { tool: query_metric, args: { name: payment_calls_per_second } }
+          look-for: One partition far above the others, or far more calls to payments than orders.
+          causes: [HOT_PARTITION, RETRY_STORM]

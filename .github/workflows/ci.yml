@@ -20,12 +20,15 @@ jobs:
     # Real services, fake model: fault -> alert -> diagnosis -> approval -> fix.
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml
     steps:
       - uses: actions/checkout@v5
       - run: docker compose up -d --build
+      # First, because the stand-in model would take the error lines of an earlier fault for a new one.
+      - name: Runbook steps, further rounds and paging
+        run: python3 evals/check_runbook.py
       - run: python3 evals/end_to_end.py
       - name: Every recorded case contains its own evidence
         run: if ls evals/cases/*/snapshot.json >/dev/null 2>&1; then python3 evals/run.py --split all --check; fi

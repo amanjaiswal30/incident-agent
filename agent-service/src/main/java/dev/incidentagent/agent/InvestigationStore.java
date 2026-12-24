@@ -1,5 +1,6 @@
 package dev.incidentagent.agent;
 
+import dev.incidentagent.agent.FollowUps.State;
 import dev.incidentagent.agent.Investigator.Outcome;
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -19,19 +20,34 @@ class InvestigationStore {
 
     record Investigation(UUID id, Alert alert, String strategy, String status, Diagnosis diagnosis, String failure,
             String model, String promptVersion, int inputTokens, int cacheReadTokens,
-            int cacheWriteTokens, int outputTokens, BigDecimal costUsd, int toolCalls, Instant startedAt, Instant finishedAt) {
+            int cacheWriteTokens, int outputTokens, BigDecimal costUsd, int toolCalls, Instant startedAt, Instant finishedAt,
+            UUID incident, int round, String followUp) {
     }
 
     record Step(int seq, String kind, String name, String evidenceId, String request, String response, int latencyMs,
             Instant createdAt) {
     }
 
-    /** @param proposeActions false for evaluations */
-    record Options(boolean useKnowledge, boolean useLessons, boolean proposeActions) {
+    /**
+     * @param proposeActions false for evaluations
+     * @param useRunbook     missing in rows of older versions, which means yes
+     */
+    record Options(boolean useKnowledge, boolean useLessons, boolean proposeActions, Boolean useRunbook) {
+        Options {
+            useRunbook = useRunbook == null || useRunbook;
+        }
+    }
+
+    /** An investigation whose action is being decided or checked. Its incident is the ID of the first round. */
+    record Open(UUID id, UUID incident, int round, Alert alert, Diagnosis diagnosis, State state, Instant since, Instant clearSince) {
+        Diagnosis.Action action() {
+            return diagnosis.proposedAction();
+        }
     }
 
     /** @param attempt 1 for the first try */
-    record Job(UUID id, Alert alert, Strategy strategy, Options options, int attempt) {
+    record Job(UUID id, Alert alert, Strategy strategy, Options options, int attempt,
+            UUID incident, int round) {
     }
 
     record Waiting(UUID id, Instant createdAt) {
@@ -53,7 +69,8 @@ class InvestigationStore {
                     INSERT INTO investigation (id, alert, alert_key, strategy, status, model, prompt_version, options)
                     SELECT :id, CAST(:alert AS jsonb), :key, :strategy, 'QUEUED', :model, :version, CAST(:options AS jsonb)
                     WHERE NOT EXISTS (SELECT FROM investigation WHERE alert_key = :key
-                        AND status NOT IN ('FAILED', 'DECLINED') AND finished_at > now() - make_interval(secs => :repeat))
+                        AND (status NOT IN ('FAILED', 'DECLINED') AND finished_at > now() - make_interval(secs => :repeat)
+                             OR follow_up IN ('WAITING_FOR_APPROVAL', 'VERIFYING')))
                     """)
                     .param("id", id).param("alert", json.writeValueAsString(alert)).param("key", alertKey)
                     .param("strategy", strategy.name()).param("model", model).param("version", version)
@@ -71,11 +88,11 @@ class InvestigationStore {
                     leased_by = :worker, lease_until = now() + make_interval(secs => :lease)
                 WHERE id = (SELECT id FROM investigation WHERE status = 'QUEUED' AND finished_at IS NULL
                     ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
-                RETURNING id, alert, strategy, options, attempts
+                RETURNING id, alert, strategy, options, attempts, coalesce(incident_id, id) AS incident, round
                 """).param("worker", worker).param("lease", lease.toSeconds())
                 .query((row, n) -> new Job(row.getObject("id", UUID.class), json.readValue(row.getString("alert"), Alert.class),
                         Strategy.valueOf(row.getString("strategy")), json.readValue(row.getString("options"), Options.class),
-                        row.getInt("attempts"))).optional();
+                        row.getInt("attempts"), row.getObject("incident", UUID.class), row.getInt("round"))).optional();
     }
 
     void renew(String worker, Duration lease) {
@@ -181,16 +198,64 @@ class InvestigationStore {
                 .param("write", tokens.cacheWrite()).param("cost", cost, java.sql.Types.NUMERIC).param("id", id).update();
     }
 
+    List<Open> openFollowUps() {
+        return jdbc.sql("""
+                SELECT *, coalesce(incident_id, id) AS incident FROM investigation
+                WHERE follow_up IN ('WAITING_FOR_APPROVAL', 'VERIFYING') ORDER BY follow_up_at
+                """).query((row, n) -> {
+                    var clear = row.getObject("clear_since", OffsetDateTime.class);
+                    return new Open(row.getObject("id", UUID.class), row.getObject("incident", UUID.class), row.getInt("round"),
+                            json.readValue(row.getString("alert"), Alert.class), json.readValue(row.getString("diagnosis"), Diagnosis.class),
+                            State.valueOf(row.getString("follow_up")), row.getObject("follow_up_at", OffsetDateTime.class).toInstant(),
+                            clear == null ? null : clear.toInstant());
+                }).list();
+    }
+
+    void followUp(UUID id, State state) {
+        jdbc.sql("UPDATE investigation SET follow_up = :state, follow_up_at = now(), clear_since = NULL WHERE id = :id")
+                .param("state", state.name()).param("id", id).update();
+    }
+
+    void clearSince(UUID id, Instant since) {
+        jdbc.sql("UPDATE investigation SET clear_since = CAST(:since AS timestamptz) WHERE id = :id")
+                .param("since", since == null ? null : since.toString(), java.sql.Types.VARCHAR).param("id", id).update();
+    }
+
+    /** Ends this round and queues the next one in a single statement, so a crash can't lose the incident in between. */
+    void nextRound(UUID id, UUID next) {
+        try {
+            jdbc.sql("""
+                    WITH ended AS (UPDATE investigation SET follow_up = 'NOT_RESOLVED', follow_up_at = now()
+                        WHERE id = :id AND follow_up = 'VERIFYING' RETURNING *)
+                    INSERT INTO investigation (id, alert, alert_key, strategy, status, model, prompt_version, options, incident_id, round)
+                    SELECT :next, alert, alert_key, strategy, 'QUEUED', model, prompt_version, options, coalesce(incident_id, id), round + 1
+                    FROM ended
+                    """).param("id", id).param("next", next).update();
+        } catch (DuplicateKeyException e) {
+            followUp(id, State.NOT_RESOLVED); // Another investigation of this alert is running already.
+        }
+    }
+
+    /** Earlier rounds of an incident whose action ran without success. */
+    List<Briefing.Round> failedRounds(UUID incident) {
+        return jdbc.sql("""
+                SELECT round, diagnosis FROM investigation
+                WHERE (id = :incident OR incident_id = :incident) AND follow_up = 'NOT_RESOLVED' ORDER BY round
+                """).param("incident", incident)
+                .query((row, n) -> new Briefing.Round(row.getInt("round"), json.readValue(row.getString("diagnosis"), Diagnosis.class))).list();
+    }
+
     /** Returns false if the worker lost this run to another one, whose result then counts. */
-    boolean finish(UUID id, String worker, Outcome outcome) {
+    boolean finish(UUID id, String worker, Outcome outcome, State followUp) {
         return jdbc.sql("""
                 UPDATE investigation SET status = :status, diagnosis = CAST(:diagnosis AS jsonb), failure = :failure,
-                    tool_calls = :calls, finished_at = now()
+                    tool_calls = :calls, finished_at = now(), follow_up = :followUp, follow_up_at = now()
                 WHERE id = :id AND leased_by = :worker AND status = 'RUNNING'
                 """)
                 .param("status", outcome.diagnosis().status().name())
                 .param("diagnosis", storable(json.writeValueAsString(outcome.diagnosis())))
                 .param("failure", outcome.problem(), java.sql.Types.VARCHAR)
+                .param("followUp", followUp == null ? null : followUp.name(), java.sql.Types.VARCHAR)
                 .param("calls", outcome.toolCalls()).param("id", id).param("worker", worker).update() == 1;
     }
 
@@ -235,7 +300,9 @@ class InvestigationStore {
                     row.getInt("cache_read_tokens"), row.getInt("cache_write_tokens"), row.getInt("output_tokens"),
                     row.getBigDecimal("cost_usd"), row.getInt("tool_calls"),
                     row.getObject("started_at", OffsetDateTime.class).toInstant(),
-                    finished == null ? null : finished.toInstant());
+                    finished == null ? null : finished.toInstant(),
+                    row.getObject("incident_id", UUID.class) == null ? row.getObject("id", UUID.class)
+                            : row.getObject("incident_id", UUID.class), row.getInt("round"), row.getString("follow_up"));
         };
     }
 }

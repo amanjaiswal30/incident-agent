@@ -2,6 +2,7 @@ package dev.incidentagent.gateway;
 
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
+import io.micrometer.core.instrument.MeterRegistry;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -46,9 +47,11 @@ class Approvals {
     private final ToolBox toolsServer;
     private final KillSwitch killSwitch;
     private final GatewayProperties properties;
+    private final MeterRegistry metrics;
 
     Approvals(JdbcClient jdbc, JsonMapper json, ToolBox toolsServer, KillSwitch killSwitch,
-            GatewayProperties properties) {
+            GatewayProperties properties, MeterRegistry metrics) {
+        this.metrics = metrics;
         this.jdbc = jdbc;
         this.json = json;
         this.toolsServer = toolsServer;
@@ -56,20 +59,31 @@ class Approvals {
         this.properties = properties;
     }
 
-    /** Asking twice for the same action in one investigation returns the first request. */
+    /**
+     * Asking twice for the same action in one investigation returns the first request. For a page, the same team is
+     * enough: one incident pages a team once, whatever the text says.
+     */
     Approval request(String investigationId, String tool, Map<String, Object> args) {
         String text = json.writeValueAsString(new TreeMap<>(args));
         String hash = hash(tool, text);
-        jdbc.sql("""
+        var id = UUID.randomUUID();
+        int added = jdbc.sql("""
                 INSERT INTO approval (id, investigation_id, tool, args, args_hash, status, expires_at)
                 VALUES (:id, :investigation, :tool, :args, :hash, 'PENDING', :expires)
-                ON CONFLICT (investigation_id, args_hash) DO NOTHING
+                ON CONFLICT DO NOTHING
                 """)
-                .param("id", UUID.randomUUID()).param("investigation", investigationId).param("tool", tool)
+                .param("id", id).param("investigation", investigationId).param("tool", tool)
                 .param("args", text).param("hash", hash)
                 .param("expires", OffsetDateTime.now(ZoneOffset.UTC).plus(properties.approvalTtl())).update();
-        return jdbc.sql("SELECT * FROM approval WHERE investigation_id = :investigation AND args_hash = :hash")
-                .param("investigation", investigationId).param("hash", hash).query(ROW).single();
+        if (added == 1) {
+            log.info("{} needs approval {}", tool, id);
+            metrics.counter("gateway.tool.calls", "tool", tool, "outcome", "held").increment();
+        }
+        return jdbc.sql("""
+                SELECT * FROM approval WHERE investigation_id = :investigation AND (args_hash = :hash
+                    OR tool = 'page_team' AND :tool = 'page_team' AND CAST(args AS json) ->> 'team' = :team)
+                """).param("investigation", investigationId).param("hash", hash).param("tool", tool)
+                .param("team", String.valueOf(args.get("team"))).query(ROW).single();
     }
 
     /** Approves and runs the action. Empty if it was already decided or has expired. */

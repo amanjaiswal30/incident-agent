@@ -12,6 +12,7 @@ import jakarta.annotation.PreDestroy;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -48,6 +49,8 @@ class InvestigationService {
     private final OutsidePermission permission;
     private final Lessons lessons;
     private final ToolBox gateway;
+    private final Paging paging;
+    private final FollowUps followUps;
     private final AgentProperties properties;
     private final JsonMapper json;
     private final MeterRegistry metrics;
@@ -57,16 +60,18 @@ class InvestigationService {
     private final String self = "agent-" + UUID.randomUUID();
     private final ExecutorService workers;
     /** One thread per task, so a slow gateway can't delay the lease. */
-    private final ScheduledExecutorService timer = Executors.newScheduledThreadPool(3);
+    private final ScheduledExecutorService timer = Executors.newScheduledThreadPool(4);
     private volatile boolean stopping;
 
     InvestigationService(Investigator investigator, InvestigationStore store, OutsidePermission permission,
-            Lessons lessons, ToolBox gateway, AgentProperties properties, JsonMapper json, MeterRegistry metrics) {
+            Lessons lessons, ToolBox gateway, Paging paging, FollowUps followUps, AgentProperties properties, JsonMapper json, MeterRegistry metrics) {
         this.investigator = investigator;
         this.store = store;
         this.permission = permission;
         this.lessons = lessons;
         this.gateway = gateway;
+        this.paging = paging;
+        this.followUps = followUps;
         this.properties = properties;
         this.json = json;
         this.metrics = metrics;
@@ -86,6 +91,7 @@ class InvestigationService {
             if (recovered > 0) log.warn("{} investigations lost their worker and were queued again or ended", recovered);
         });
         repeat("permission check", properties.permission().poll(), this::checkPermissions);
+        repeat("follow-up", properties.followUp().poll(), followUps::check);
         repeat("cleanup", Duration.ofHours(1), () -> {
             if (!properties.retention().isZero()) store.deleteOlderThan(properties.retention());
         });
@@ -203,13 +209,19 @@ class InvestigationService {
                 recorder.step("RESTARTED", "attempt " + job.attempt(), null, "", "The service stopped during the last attempt", 0);
             }
             var outcome = investigator.investigate(id.toString(), job.alert(), job.strategy(), job.options().useKnowledge(),
-                    job.options().useLessons() ? lessons.recall(job.alert()) : "", recorder);
+                    briefing(job), recorder);
             status = outcome.diagnosis().status().name();
-            var action = outcome.diagnosis().proposedAction();
-            if (job.options().proposeActions() && action != null && outcome.diagnosis().status() == Status.DIAGNOSED) {
-                propose(id, action, recorder);
+            var diagnosis = outcome.diagnosis();
+            var page = paging.decide(diagnosis);
+            FollowUps.State followUp = null;
+            if (job.options().proposeActions()) {
+                if (diagnosis.proposedAction() != null && diagnosis.status() == Status.DIAGNOSED
+                        && propose(id, diagnosis.proposedAction(), recorder)) followUp = FollowUps.State.WAITING_FOR_APPROVAL;
+                if (page.team() != null) paging.send(job.incident(), job.alert(), diagnosis, page, recorder);
+            } else if (page.team() != null) {
+                recorder.step("PAGE", page.team(), null, page.reason(), "Not sent: this is an evaluation", 0);
             }
-            if (!store.finish(id, self, outcome)) {
+            if (!store.finish(id, self, outcome, followUp)) {
                 log.warn("Another copy took over this investigation, so this result is dropped");
                 return;
             }
@@ -225,12 +237,22 @@ class InvestigationService {
                 .record(System.nanoTime() - start, TimeUnit.NANOSECONDS);
     }
 
+    private Briefing briefing(Job job) {
+        boolean learn = job.options().useLessons();
+        return new Briefing(job.options().useRunbook() ? properties.runbookFor(job.alert()) : null,
+                learn ? lessons.recall(job.alert()) : "", learn ? lessons.known(job.alert()) : List.of(),
+                store.failedRounds(job.incident()));
+    }
+
     private void count(Job job, String status) {
         metrics.counter("investigation.finished", "strategy", job.strategy().name(), "status", status).increment();
     }
 
-    /** Sends the action to the gateway, which holds it until a person approves. A failure here keeps the diagnosis. */
-    private void propose(UUID id, Action action, Recorder recorder) {
+    /**
+     * Sends the action to the gateway, which holds it until a person approves. A failure here keeps the diagnosis.
+     * Returns true if the gateway holds it.
+     */
+    private boolean propose(UUID id, Action action, Recorder recorder) {
         long start = System.nanoTime();
         String answer;
         try {
@@ -240,6 +262,7 @@ class InvestigationService {
         }
         recorder.step("ACTION", action.tool(), null, json.writeValueAsString(action.arguments()), answer,
                 (System.nanoTime() - start) / 1_000_000);
+        return answer.startsWith("PENDING_APPROVAL") || answer.startsWith("ALREADY_");
     }
 
     /** Lets running investigations finish for a while, then hands the rest to the next copy. */

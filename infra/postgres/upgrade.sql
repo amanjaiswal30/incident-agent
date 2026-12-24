@@ -46,3 +46,18 @@ GRANT SELECT, UPDATE ON kill_switch TO gateway;
 GRANT SELECT, INSERT, DELETE ON knowledge_chunk TO tools;
 -- To see what every session is waiting for. It can't read table contents.
 GRANT pg_monitor TO tools;
+
+-- What became of a proposed action, and further rounds of the same incident. FollowUps.java explains the states.
+ALTER TABLE investigation
+    ADD COLUMN IF NOT EXISTS follow_up    TEXT,
+    ADD COLUMN IF NOT EXISTS follow_up_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS clear_since  TIMESTAMPTZ,
+    -- The first round. NULL in the first round itself.
+    ADD COLUMN IF NOT EXISTS incident_id  UUID,
+    ADD COLUMN IF NOT EXISTS round        INT NOT NULL DEFAULT 1;
+CREATE INDEX IF NOT EXISTS investigation_follow_up_idx ON investigation (follow_up_at)
+    WHERE follow_up IN ('WAITING_FOR_APPROVAL', 'VERIFYING');
+CREATE INDEX IF NOT EXISTS investigation_incident_idx ON investigation (incident_id) WHERE incident_id IS NOT NULL;
+-- One incident pages a team once.
+CREATE UNIQUE INDEX IF NOT EXISTS one_page_per_team ON approval (investigation_id, (CAST(args AS json) ->> 'team'))
+    WHERE tool = 'page_team';
