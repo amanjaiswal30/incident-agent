@@ -284,7 +284,7 @@ class InvestigatorTest {
 
         // Step 1 ran before the model was asked, step 2 because it asked for the next one.
         assertThat(tools.called).containsExactly("get_consumer_group", "search_logs", "list_changes");
-        assertThat(steps).startsWith("RUNBOOK", "TOOL_CALL", "TOOL_CALL", "MODEL_CALL", "RUNBOOK", "TOOL_CALL");
+        assertThat(steps).startsWith("SOURCE_CHECK", "RUNBOOK", "TOOL_CALL", "TOOL_CALL", "MODEL_CALL", "RUNBOOK", "TOOL_CALL");
         assertThat(model.offered.get(0)).contains("run_step");
         assertThat(model.lastToolResponses().get(0)).contains("no such step", "Steps left: 3, 4, 5");
     }
