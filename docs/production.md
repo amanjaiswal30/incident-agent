@@ -37,6 +37,17 @@ Open http://localhost:8083. The page asks for two values from `.env`:
 **The agent never has the approver token**, so it can't approve its own actions. To replace a secret, change it in `.env` and run the
 `up` command again.
 
+## Which model may see company data?
+
+A hosted model gets everything an investigation reads. The approval asks a person, and `redact` removes common formats, but neither
+recognises every secret. **For company data, decide it by policy and not by a click:**
+
+| Choice | Setting |
+| --- | --- |
+| A model in your own network | `LLM_BASE_URL` with its address, and `outside: never` in `config/gateway.yml`. An address with a dot counts as outside |
+| A provider your company has a contract with | `outside: ask`, and outgoing traffic allowed only to that provider |
+| No model outside, whatever anyone clicks | `outside: never`. The gateway refuses the request, and no approval changes that |
+
 ## Before a real team uses it
 
 - [ ] Measured the accuracy with the model you will use

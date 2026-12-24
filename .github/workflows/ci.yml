@@ -29,6 +29,8 @@ jobs:
       - name: Runbook steps, further rounds and paging
         run: python3 evals/check_runbook.py
       - run: python3 evals/end_to_end.py
+      - name: Practice faults and analytics
+        run: python3 evals/check_drill.py
       - name: Every recorded case contains its own evidence
         run: if ls evals/cases/*/snapshot.json >/dev/null 2>&1; then python3 evals/run.py --split all --check; fi
       - name: Reset works after the worker was killed in the middle of a fault

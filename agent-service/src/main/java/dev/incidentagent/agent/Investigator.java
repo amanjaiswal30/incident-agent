@@ -41,6 +41,7 @@ class Investigator {
 
     private static final String SUBMIT = "submit_diagnosis";
     private static final String RUN_STEP = "run_step";
+    private static final String WHY = "why";
     private static final ToolSpec RUN_STEP_TOOL = new ToolSpec(RUN_STEP, "Run the checks of one runbook step.", """
             {"type": "object", "properties": {"step": {"type": "integer",
               "description": "Step number. Leave it out for the next step that hasn't been run"}}}""");
@@ -149,7 +150,7 @@ class Investigator {
             if (everythingDown) return inconclusive(NO_TOOL);
 
             var readTools = strategy == Strategy.AGENT ? readTools() : List.<ToolSpec>of();
-            var offered = with(runbook == null ? readTools : with(readTools, RUN_STEP_TOOL), submitTool);
+            var offered = with((runbook == null ? readTools : with(readTools, RUN_STEP_TOOL)).stream().map(Investigator.this::withReason).toList(), submitTool);
             boolean reminded = false;
             boolean warned = false;
             // Tool calls that never run don't count towards the tool limit, so turns need a limit of their own.
@@ -265,6 +266,10 @@ class Investigator {
             try {
                 String arguments = call.arguments() == null || call.arguments().isBlank() ? "{}" : call.arguments();
                 var args = json.readValue(arguments, new TypeReference<Map<String, Object>>() { });
+                // For the person who watches. The tool itself never sees it.
+                if (args.remove(WHY) instanceof String why && !why.isBlank()) {
+                    recorder.step("THOUGHT", call.name(), null, "", why.length() > 500 ? why.substring(0, 500) + "..." : why.strip(), 0);
+                }
                 return step ? nextStep(args) : execute(call.name(), args);
             } catch (JacksonException e) {
                 return "The arguments are not valid JSON: " + e.getOriginalMessage();
@@ -368,6 +373,20 @@ class Investigator {
         private Outcome inconclusive(String reason) {
             return new Outcome(Diagnosis.inconclusive(reason).withNotChecked(List.copyOf(down)), reason, tokens, toolCalls);
         }
+    }
+
+    /** Adds a field for the reason to a tool's form. A model that has to fill it in says why far more reliably than one that is asked to. */
+    private ToolSpec withReason(ToolSpec tool) {
+        var schema = json.readValue(tool.inputSchema(), new TypeReference<LinkedHashMap<String, Object>>() { });
+        var fields = new LinkedHashMap<String, Object>();
+        fields.put(WHY, Map.of("type", "string", "description",
+                "One or two short sentences for the person who watches: what the results so far show, and what this call should settle"));
+        if (schema.get("properties") instanceof Map<?, ?> own) own.forEach((name, field) -> fields.put(String.valueOf(name), field));
+        var required = new ArrayList<Object>(List.of(WHY));
+        if (schema.get("required") instanceof List<?> own) required.addAll(own);
+        schema.put("properties", fields);
+        schema.put("required", required);
+        return new ToolSpec(tool.name(), tool.description(), json.writeValueAsString(schema));
     }
 
     private static List<ToolSpec> with(List<ToolSpec> tools, ToolSpec extra) {

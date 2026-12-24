@@ -5,6 +5,8 @@ import dev.incidentagent.agent.InvestigationStore.Investigation;
 import dev.incidentagent.agent.InvestigationStore.Options;
 import dev.incidentagent.agent.InvestigationStore.Step;
 import dev.incidentagent.mcp.Teams;
+import java.time.DateTimeException;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -14,8 +16,10 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
@@ -40,9 +44,11 @@ class InvestigationController {
     private final AgentProperties properties;
     private final Teams teams;
     private final SourceStore sources;
+    private final Analytics analytics;
 
     InvestigationController(InvestigationService service, InvestigationStore store, Lessons lessons,
-            AgentProperties properties, Teams teams, SourceStore sources) {
+            AgentProperties properties, Teams teams, SourceStore sources, Analytics analytics) {
+        this.analytics = analytics;
         this.sources = sources;
         this.teams = teams;
         this.service = service;
@@ -81,8 +87,8 @@ class InvestigationController {
     }
 
     @GetMapping("/investigations")
-    List<Investigation> latest() {
-        return store.latest();
+    List<Investigation> latest(@RequestParam(required = false) Boolean evaluations) {
+        return store.latest(evaluations);
     }
 
     @GetMapping("/investigations/{id}")
@@ -116,6 +122,26 @@ class InvestigationController {
         var owners = new java.util.TreeMap<String, String>();
         teams.teams().forEach(team -> team.owns().forEach(component -> owners.put(component, team.name())));
         return Map.of("onCall", teams.onCall(), "owners", owners);
+    }
+
+    /** Cost, time and accuracy. Live incidents and evaluations are never mixed. */
+    @GetMapping("/analytics")
+    Map<String, Object> analytics(@RequestParam(defaultValue = "7") int days, @RequestParam(defaultValue = "false") boolean evaluations,
+            @RequestParam(defaultValue = "UTC") String zone) {
+        if (days < 1 || days > Analytics.MAX_DAYS) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "days must be 1 to " + Analytics.MAX_DAYS);
+        try {
+            return analytics.of(days, evaluations, ZoneId.of(zone));
+        } catch (DateTimeException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown time zone");
+        }
+    }
+
+    /** From evals/run.py and faults/faults.py, which know the right answer. */
+    @PutMapping("/investigations/{id}/score")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void score(@PathVariable UUID id, @RequestBody InvestigationStore.Score score) {
+        if (!properties.evaluationsEnabled()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Evaluations are turned off");
+        if (!store.score(id, score)) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
     }
 
     /** Which sources answer, and since when the others don't. */

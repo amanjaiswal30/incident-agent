@@ -163,6 +163,8 @@ def main() -> int:
                              "toolCalls": run["toolCalls"], "tokens": run["inputTokens"] + run["outputTokens"],
                              "inputTokens": run["inputTokens"], "cachedTokens": run["cacheReadTokens"], "cost": run["costUsd"],
                              "seconds": seconds(run), "id": run_id})
+                stack.request("PUT", f"{stack.AGENT}/api/investigations/{run_id}/score",
+                              {"case": name, "correct": rows[-1]["correct"], "confidentlyWrong": rows[-1]["confidentlyWrong"]})
                 if not rows[-1]["correct"]:
                     rows[-1]["why"] = explain(run)
                     if args.learn and case["label"]["status"] != "INSUFFICIENT_EVIDENCE":

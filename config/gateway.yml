@@ -4,6 +4,9 @@ gateway:
   # read-only by the tools server is refused.
   # page_team waits too, except for teams with "approval: false" in teams.yml.
   write-tools: [skip_to_dlq, restart_service, rollback_change, page_team]
+  # Sending data outside this machine, for example to a hosted model: ask a person each time, or never. With "never" the
+  # request is refused, and no approval can change that.
+  outside: ask
   approval-ttl: 10m           # an undecided request expires after this
   stuck-after: 2m             # an action without a result after this long is shown as UNKNOWN
   tools-timeout: 25s

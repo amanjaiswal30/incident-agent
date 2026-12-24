@@ -45,6 +45,7 @@ def main() -> int:
     expect(401, "an alert without the token is refused", "POST", f"{stack.AGENT}/api/alerts", {}, {"alerts": []})
     expect(200, "the right access token works", "GET", runs, AGENT)
     expect(200, "the web page itself is open", "GET", f"{stack.AGENT}/ui-settings")
+    expect(401, "the analytics need the token", "GET", f"{stack.AGENT}/api/analytics")
     expect(404, "evaluations are off", "POST", f"{stack.AGENT}/api/evaluations", AGENT, {})
     expect(403, "approvals need the approver token", "GET", f"{stack.GATEWAY}/api/approvals")
     expect(200, "the approver can see them", "GET", f"{stack.GATEWAY}/api/approvals", APPROVER)

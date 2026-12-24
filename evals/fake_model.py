@@ -21,12 +21,12 @@ def decide(body: dict) -> tuple:
     asked = {call["function"]["name"] for m in messages for call in m.get("tool_calls") or []}
     for tool, args in (("search_logs", {"level": "ERROR"}), ("get_consumer_group", {})):
         if tool in offered and tool not in asked:
-            return tool, args
+            return tool, {"why": "Nothing is known yet, so this shows where to look.", **args}
     text = "\n".join(content_of(m) for m in messages if m["role"] in ("tool", "user"))
     found = STUCK.search(text)
     slow = SLOW_PAYMENTS.search(text)
     if not found and not slow and "run_step" in offered and "Every step has been run" not in text:
-        return "run_step", {}
+        return "run_step", {"why": "No rule matches so far."}
     if not found and slow:
         return "submit_diagnosis", {
             "status": "DIAGNOSED", "component": "payments", "faultType": "DEPENDENCY_TIMEOUT",

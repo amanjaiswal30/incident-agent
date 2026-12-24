@@ -45,8 +45,21 @@ python3 faults/faults.py reset                    # waits until everything is he
 python3 faults/faults.py inject poison_message
 ```
 
-Open http://localhost:8083. Within about a minute an alert starts an investigation. Watch the steps, then
-approve the proposed fix with the approver token `local-demo`. The lag drops back to zero.
+Open http://localhost:8083 and enter your name and the approver token `local-demo`. Within about a minute an alert starts an
+investigation. The page shows each thing the agent looks at, why, and what it found. Then it asks you to approve the fix and shows the proof.
+
+### Does it really work?
+
+One known fault proves little. Let the script break something without telling you what:
+
+```
+python3 faults/faults.py reset
+python3 faults/faults.py inject random     # one of 12 faults, or harmless traffic that is no fault at all
+python3 faults/faults.py answer            # when the agent is done: what was broken, and was it right?
+python3 faults/faults.py drill --runs 5    # the same five times in a row, with a count
+```
+
+The **Analytics** page adds up the results, with cost, time, tokens and the tools that were used.
 
 **The free model shows how the agent works, not how good it can be.** In one quick check on 4 cases it found the right
 cause in 1, and took about 7 minutes per investigation on a 2-core machine.

@@ -4,197 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Incident agent</title>
-<style>
-  :root { color-scheme: light dark; --line: color-mix(in srgb, CanvasText 18%, Canvas); --soft: color-mix(in srgb, CanvasText 5%, Canvas); }
-  body { font: 15px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 1080px; padding: 24px 16px; }
-  h1 { font-size: 20px; } h2 { font-size: 16px; margin: 28px 0 8px; }
-  button { font: inherit; padding: 4px 12px; cursor: pointer; }
-  input, select, textarea { font: inherit; padding: 4px 8px; }
-  textarea { box-sizing: border-box; width: 100%; }
-  .row { box-sizing: border-box; display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: none; color: inherit; border-radius: 6px; padding: 10px 12px; margin: 6px 0; }
-  .row[aria-current=true] { border-width: 2px; border-color: #2563eb; }
-  .muted { opacity: .7; } .status { font-weight: 600; }
-  details { border-bottom: 1px solid var(--line); padding: 6px 0; } summary { cursor: pointer; }
-  pre { background: var(--soft); padding: 10px; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
-  .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; }
-  th, td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; min-width: 90px; }
-  .warning { border: 2px solid #c2410c; border-radius: 6px; padding: 10px 12px; }
-  .bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Incident agent</h1>
-<div class="bar">
-  <label>Your name <input id="person" autocomplete="name"></label>
-  <label>Approver token <input id="token" type="password" autocomplete="off"></label>
-  <label id="access" hidden>Access token <input id="api-token" type="password" autocomplete="off"></label>
-  <button id="kill">Kill switch</button>
-  <span id="message" role="status"></span>
+<header class="top">
+  <h1>Incident agent</h1>
+  <nav aria-label="Pages">
+    <button id="tab-incidents" aria-current="page">Incidents</button>
+    <button id="tab-analytics">Analytics</button>
+  </nav>
+  <div class="who">
+    <label>Your name <input id="person" autocomplete="name" size="12"></label>
+    <label>Approver token <input id="token" type="password" autocomplete="off" size="12"></label>
+    <label id="access" hidden>Access token <input id="api-token" type="password" autocomplete="off" size="12"></label>
+    <button id="kill">Block all actions</button>
+  </div>
+</header>
+<p id="message" role="status" hidden></p>
+<div id="sources" role="status"></div>
+<div id="incidents" class="incidents">
+  <aside>
+    <label class="filter">Show <select id="kind"><option value="false">Live incidents</option><option value="true">Evaluation runs</option></select></label>
+    <div id="list"></div>
+    <details id="pages-box"><summary>Messages to teams</summary><div id="pages"></div></details>
+  </aside>
+  <main id="detail"></main>
 </div>
-<p id="sources" role="status"></p>
-<h2>Waiting for approval</h2><div id="approvals"></div>
-<h2>Pages sent</h2><div id="pages"></div>
-<h2>Investigations</h2><div id="list"></div>
-<div id="detail"></div>
-<script>
-// Everything from the API is inserted as text, never as HTML: logs and messages are untrusted.
-let GATEWAY = '';
-const $ = id => document.getElementById(id);
-const el = (tag, text, className) => { const e = document.createElement(tag); e.textContent = text ?? ''; if (className) e.className = className; return e; };
-const headers = url => url.startsWith('http') ? ($('token').value ? { 'X-Approver-Token': $('token').value } : {}) : ($('api-token').value ? { Authorization: 'Bearer ' + $('api-token').value } : {});
-const get = async url => {
-  const r = await fetch(url, { headers: headers(url) });
-  if (r.status === 401) throw new Error('enter the access token');
-  if (r.status === 403) throw new Error('enter the approver token to see approvals');
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
-};
-let answers = null, selected = null, killOn = false, shown = '';
-
-async function send(method, path, body) {
-  const r = await fetch(GATEWAY + path, { method, headers: { 'Content-Type': 'application/json', 'X-Approver-Token': $('token').value }, body: JSON.stringify(body) });
-  const text = await r.text();
-  $('message').textContent = r.ok ? 'Done' : r.status === 403 ? 'Wrong approver token' : 'Failed: ' + (JSON.parse(text || '{}').message || r.status);
-  refresh();
-}
-function decide(approval, verb) {
-  if (!$('person').value.trim()) { $('message').textContent = 'Enter your name first'; return; }
-  send('POST', `/api/approvals/${approval.id}/${verb}`, { person: $('person').value.trim() });
-}
-$('kill').onclick = () => send('PUT', '/api/kill-switch', { on: !killOn, person: $('person').value.trim() });
-
-function showApprovals(all) {
-  const pending = all.filter(a => a.status === 'PENDING');
-  $('approvals').replaceChildren(...(pending.length ? pending.map(a => {
-    const box = el('div', '', 'row');
-    const outside = a.tool === 'use_outside_model', page = a.tool === 'page_team', args = JSON.parse(a.args);
-    box.append(el('div', outside ? `Send data outside this machine to ${args.destination}?` : page ? `Page ${args.team}?` : `${a.tool} ${a.args}`, 'status'));
-    if (page) box.append(el('div', args.title), el('pre', args.message));
-    if (!outside && !page) box.append(el('div', 'After the action runs, the agent checks whether the alert clears.'));
-    if (outside) box.append(el('div', `The investigation would use ${args.model}. The alert and everything it reads go there: logs, metrics, messages with customer IDs, database queries and changes. Nothing has been sent yet. This covers one investigation.`));
-    if (a.tool === 'skip_to_dlq') box.append(el('div', "The record goes to the dead-letter topic. Later orders from the same customer are processed without it."));
-    const yes = el('button', 'Approve'), no = el('button', 'Reject');
-    yes.onclick = () => decide(a, 'approve'); no.onclick = () => decide(a, 'reject');
-    const bar = el('div', '', 'bar'); bar.append(yes, no); box.append(bar);
-    return box;
-  }) : [el('p', 'Nothing is waiting.', 'muted')]));
-}
-function showSources(all) {
-  const box = $('sources'), down = all.filter(s => s.downSince);
-  const last = Math.max(0, ...all.map(s => Date.parse(s.checkedAt)));
-  box.className = down.length ? 'warning' : 'muted';
-  const stale = Date.now() - last > 180000;
-  if (stale && all.length) { box.className = 'warning'; box.textContent = `The tools were last checked at ${new Date(last).toLocaleTimeString()}, so it is not known whether they work now.`; return; }
-  if (!all.length) box.textContent = 'The tools have not been checked yet.';
-  else if (down.length) box.replaceChildren(
-    el('div', 'Not working: ' + down.map(s => s.source).join(', '), 'status'),
-    ...down.map(s => el('div', `${s.source}: no answer since ${new Date(s.downSince).toLocaleTimeString()}. ${s.reason ?? ''}`)),
-    el('div', down.some(s => ['The tools server', 'The model'].includes(s.source)) ? 'Nothing can be investigated until it works again.' : 'Investigations run without ' + (down.length > 1 ? 'them' : 'it') + ' and are marked as DEGRADED.' + (down.some(s => s.source === 'Prometheus') ? ' No new alert can fire while Prometheus is down.' : '')));
-  else box.textContent = `All ${all.length} tools and sources work. Checked at ${new Date(last).toLocaleTimeString()}.`;
-}
-function showPages(all) {
-  const sent = all.filter(a => a.tool === 'page_team' && !['PENDING', 'REJECTED', 'EXPIRED'].includes(a.status)).slice(0, 5);
-  const box = $('pages'), key = sent.map(a => a.id + a.status).join();
-  if (box.dataset.key === key) return;   // Keeps opened pages open.
-  box.dataset.key = key;
-  box.replaceChildren(...(sent.length ? sent.map(a => {
-    const d = el('details'), args = JSON.parse(a.args);
-    d.append(el('summary', `${args.team}: ${args.title} · ${a.status === 'EXECUTED' ? 'delivered' : a.status}, allowed by ${a.decidedBy}`), el('pre', args.message), el('p', a.result, 'muted'));
-    return d;
-  }) : [el('p', 'No pages yet.', 'muted')]));
-}
-const FOLLOW_UP = { WAITING_FOR_APPROVAL: 'Waiting for your decision above', VERIFYING: 'The action ran. Checking whether the alert clears', RESOLVED: 'Resolved: the alert cleared after the action', NOT_RESOLVED: 'The action did not help', NOT_VERIFIED: 'Prometheus did not answer, so it is not known whether the action helped. Check by hand', CLEARED_ALONE: 'The alert cleared before the action was approved', REJECTED: 'The action was rejected', EXPIRED: 'Nobody decided in time', FAILED: 'The action could not be run', UNKNOWN: 'It is not known whether the action ran. Check by hand' };
-function spent(run) {
-  const tokens = (run.inputTokens + run.outputTokens).toLocaleString() + ' tokens';
-  const cached = run.cacheReadTokens ? ` (${Math.round(100 * run.cacheReadTokens / run.inputTokens)}% of the input from the cache)` : '';
-  const cost = run.costUsd == null ? 'cost unknown, set LLM_PRICES' : run.costUsd === 0 ? 'free' : '$' + run.costUsd.toFixed(5);
-  return tokens + cached + (run.inputTokens ? ' · ' + cost : '');
-}
-async function showDetail() {
-  if (!selected) return;
-  const [run, steps, coverage] = await Promise.all(['', '/steps', '/checks'].map(part => get('/api/investigations/' + selected + part)));
-  const key = selected + run.status + run.followUp + run.degraded + steps.length;
-  if (key === shown) return;   // Keeps opened steps open while nothing changes.
-  shown = key;
-  const parts = [el('h2', 'Diagnosis'), el('pre', run.diagnosis ? JSON.stringify(run.diagnosis, null, 2) : run.failure || (run.status === 'WAITING_FOR_PERMISSION' ? 'Waiting for your permission above. Nothing has been read or sent.' : run.status === 'QUEUED' ? 'Waiting for a free worker' : 'Still investigating'))];
-  if (run.followUp) parts.splice(1, 0, el('p', FOLLOW_UP[run.followUp] ?? run.followUp, 'status'));
-  if (run.degraded) parts.splice(0, 0, el('p', `DEGRADED: no answer from ${run.degraded}. ${run.finishedAt ? 'The result was reached without it, so it may be incomplete.' : 'The investigation runs without it, so the result may be incomplete.'}`, 'warning status'));
-  parts.push(el('p', `${run.round > 1 ? 'Round ' + run.round + ' · ' : ''}${run.model} · ${run.toolCalls} tool calls · ${spent(run)}`, 'muted'), el('h2', 'What was checked'), checksTable(coverage), el('h2', 'Steps'));
-  for (const s of steps) {
-    const d = el('details'); d.append(el('summary', `${s.seq}. ${s.evidenceId ? '[' + s.evidenceId + '] ' : ''}${s.kind} ${s.name} · ${s.latencyMs} ms`));
-    d.append(el('pre', s.request), el('pre', s.response)); parts.push(d);
-  }
-  if (run.diagnosis) parts.splice(parts.findIndex(p => p.textContent === 'What was checked'), 0, await feedbackForm(run));
-  $('detail').replaceChildren(...parts);
-}
-function describeCheck(check) {
-  let args = {};
-  try { args = JSON.parse(check.arguments || '{}'); } catch { /* shown without arguments */ }
-  return [check.tool.replaceAll('_', ' '), ...Object.entries(args).map(([name, value]) => `${name} ${value}`)].join(', ');
-}
-function checksTable({ checks, notAsked }) {
-  const box = el('div');
-  if (!checks.length) { box.append(el('p', 'Nothing yet.', 'muted')); return box; }
-  const scroll = el('div', '', 'scroll'), table = el('table'), head = el('tr');
-  head.append(...['Source', 'Check', 'Why', 'Answer'].map(t => el('th', t))); table.append(head);
-  for (const c of checks) {
-    const row = el('tr');
-    row.append(el('td', c.source), el('td', describeCheck(c)), el('td', c.reason || 'The model chose it'), el('td', c.answered ? `[${c.evidenceId}] ${c.result}` : 'NO ANSWER. ' + c.result.replace('UNAVAILABLE: ', ''), c.answered ? '' : 'status'));
-    table.append(row);
-  }
-  scroll.append(table); box.append(scroll);
-  if (notAsked.length) box.append(el('p', 'Not looked at: ' + notAsked.join(', '), 'muted'));
-  return box;
-}
-async function feedbackForm(run) {
-  answers ??= await get('/api/answers');
-  const choice = (label, values, value) => {
-    const l = el('label', label + ' '), s = document.createElement('select');
-    s.append(...['', ...values].map(v => new Option(v || 'Choose', v))); s.value = values.includes(value) ? value : ''; l.append(s);
-    return [l, s];
-  };
-  const box = el('details', '', 'row'), d = run.diagnosis ?? {};
-  const [faultLabel, fault] = choice('Real cause', answers.faultTypes, run.status === 'NO_FAULT' ? 'NO_FAULT' : d.faultType);
-  const [placeLabel, place] = choice('Where', answers.components, d.component);
-  const noteLabel = el('label', 'How to recognise it next time (optional)'), note = document.createElement('textarea');
-  note.maxLength = 400; note.rows = 2; noteLabel.append(note);
-  const save = el('button', 'Save'), said = el('span'), bar = el('div', '', 'bar');
-  said.setAttribute('role', 'status');
-  save.onclick = async () => {
-    const person = $('person').value.trim();
-    if (!person) { said.textContent = 'Enter your name at the top first'; return; }
-    const r = await fetch(`/api/investigations/${run.id}/feedback`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers('') }, body: JSON.stringify({ faultType: fault.value, component: place.value || null, note: note.value, person }) });
-    const body = await r.json();
-    said.textContent = !r.ok ? 'Not saved: ' + (body.message || r.status) : body.correct ? 'Saved. The agent was right.' : 'Saved. Later investigations of this alert will see this mistake.';
-  };
-  bar.append(faultLabel, placeLabel);
-  const end = el('div', '', 'bar'); end.append(save, said);
-  box.append(el('summary', 'Was this right? Tell the agent the real cause'), bar, noteLabel, end);
-  return box;
-}
-async function refresh() {
-  try {
-    const runs = await get('/api/investigations');
-    if (!selected && runs.length) selected = runs[0].id;
-    $('list').replaceChildren(...(runs.length ? runs.slice(0, 10).map(r => {
-      const b = el('button', '', 'row'); b.setAttribute('aria-current', r.id === selected);
-      b.append(el('span', `${r.status}${r.round > 1 ? ' round ' + r.round : ''}${r.followUp ? ', ' + r.followUp : ''}${r.degraded ? ', DEGRADED' : ''} `.replaceAll('_', ' '), 'status'), el('span', `${r.diagnosis?.faultType ?? ''} ${r.alert.annotations.summary ?? r.alert.labels.alertname ?? ''}`), el('div', new Date(r.startedAt).toLocaleString(), 'muted'));
-      b.onclick = () => { selected = r.id; refresh(); };
-      return b;
-    }) : [el('p', 'No investigations yet.', 'muted')]));
-    showSources(await get('/api/sources'));
-    await showDetail();
-    const approvals = await get(GATEWAY + '/api/approvals');
-    showApprovals(approvals); showPages(approvals);
-    killOn = (await get(GATEWAY + '/api/kill-switch')).on;
-    $('kill').textContent = killOn ? 'Kill switch is ON: allow actions' : 'Block all actions';
-  } catch (e) { $('message').textContent = e.message.startsWith('enter') ? 'To continue, ' + e.message : 'Not reachable: ' + e.message; }
-}
-fetch('/ui-settings').then(r => r.json()).then(settings => {
-  GATEWAY = settings.gatewayUrl;
-  $('access').hidden = !settings.needsToken;
-  refresh(); setInterval(refresh, 3000);
-}).catch(e => { $('message').textContent = 'Not reachable: ' + e.message; });
-</script>
+<main id="analytics" hidden></main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+<script src="analytics.js"></script>
 </body>
 </html>

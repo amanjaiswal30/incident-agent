@@ -22,7 +22,7 @@ class InvestigationStore {
     record Investigation(UUID id, Alert alert, String strategy, String status, Diagnosis diagnosis, String failure,
             String model, String promptVersion, int inputTokens, int cacheReadTokens,
             int cacheWriteTokens, int outputTokens, BigDecimal costUsd, int toolCalls, Instant startedAt, Instant finishedAt,
-            UUID incident, int round, String followUp, String degraded) {
+            UUID incident, int round, String followUp, String degraded, boolean evaluation) {
     }
 
     record Step(int seq, String kind, String name, String evidenceId, String request, String response, int latencyMs,
@@ -49,6 +49,10 @@ class InvestigationStore {
     /** @param attempt 1 for the first try */
     record Job(UUID id, Alert alert, Strategy strategy, Options options, int attempt,
             UUID incident, int round) {
+    }
+
+    /** @param confidentlyWrong wrong, with high confidence */
+    record Score(@com.fasterxml.jackson.annotation.JsonProperty("case") String name, boolean correct, boolean confidentlyWrong) {
     }
 
     record Waiting(UUID id, Instant createdAt) {
@@ -284,8 +288,19 @@ class InvestigationStore {
         return jdbc.sql("SELECT * FROM investigation WHERE id = :id").param("id", id).query(investigation()).optional();
     }
 
-    List<Investigation> latest() {
-        return jdbc.sql("SELECT * FROM investigation ORDER BY started_at DESC LIMIT 50").query(investigation()).list();
+    /** @param evaluations only those, only the others, or both if null */
+    List<Investigation> latest(Boolean evaluations) {
+        return jdbc.sql("""
+                SELECT * FROM investigation WHERE CAST(:evaluations AS boolean) IS NULL
+                    OR coalesce(CAST(options ->> 'proposeActions' AS boolean), true) <> CAST(:evaluations AS boolean)
+                ORDER BY started_at DESC LIMIT 50
+                """).param("evaluations", evaluations, java.sql.Types.BOOLEAN).query(investigation()).list();
+    }
+
+    /** Compared with a known answer, by an evaluation or after a practice fault. Returns false if there is no such run. */
+    boolean score(UUID id, Score score) {
+        return jdbc.sql("UPDATE investigation SET score = CAST(:score AS jsonb) WHERE id = :id AND finished_at IS NOT NULL")
+                .param("score", json.writeValueAsString(score)).param("id", id).update() == 1;
     }
 
     List<Step> steps(UUID id) {
@@ -310,7 +325,7 @@ class InvestigationStore {
                     finished == null ? null : finished.toInstant(),
                     row.getObject("incident_id", UUID.class) == null ? row.getObject("id", UUID.class)
                             : row.getObject("incident_id", UUID.class), row.getInt("round"), row.getString("follow_up"),
-                    row.getString("degraded"));
+                    row.getString("degraded"), !json.readValue(row.getString("options"), Options.class).proposeActions());
         };
     }
 }

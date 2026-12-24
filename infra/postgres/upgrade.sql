@@ -75,3 +75,7 @@ CREATE TABLE IF NOT EXISTS source_status (
     notice_sent BOOLEAN NOT NULL DEFAULT false
 );
 GRANT SELECT, INSERT, UPDATE, DELETE ON source_status TO agent;
+
+-- The result of a comparison with a known answer: {"case", "correct", "confidentlyWrong"}. NULL if nobody compared it.
+ALTER TABLE investigation ADD COLUMN IF NOT EXISTS score JSONB;
+CREATE INDEX IF NOT EXISTS investigation_created_idx ON investigation (created_at);

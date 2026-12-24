@@ -6,6 +6,7 @@ Settings are in three places, by kind:
 | --- | --- | --- |
 | **Behaviour** | `config/*.yml`, in Git | Limits, budget, metrics, the description of the system |
 | **Secrets and the choice of model** | `.env`, never in Git | `LLM_API_KEY`, `APPROVER_TOKEN` |
+| **May data leave?** | `outside` in `config/gateway.yml` | `ask` a person each time, or `never` |
 | **Addresses** | `docker-compose.yml` | Where Kafka or Prometheus is |
 
 ## Change a value
