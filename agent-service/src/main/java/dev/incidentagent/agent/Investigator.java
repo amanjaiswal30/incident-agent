@@ -150,7 +150,7 @@ class Investigator {
             if (everythingDown) return inconclusive(NO_TOOL);
 
             var readTools = strategy == Strategy.AGENT ? readTools() : List.<ToolSpec>of();
-            var offered = with((runbook == null ? readTools : with(readTools, RUN_STEP_TOOL)).stream().map(this::withReason).toList(), submitTool);
+            var offered = with((runbook == null ? readTools : with(readTools, RUN_STEP_TOOL)).stream().map(Investigator.this::withReason).toList(), submitTool);
             boolean reminded = false;
             boolean warned = false;
             // Tool calls that never run don't count towards the tool limit, so turns need a limit of their own.
