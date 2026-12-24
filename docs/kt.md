@@ -90,6 +90,8 @@ been run, so nobody can say yet how accurate it is. Vector search has never been
 | Tool calling | We send the model a list of tools. It replies with a tool name and JSON arguments. It never runs anything; our code does |
 | Agent loop | Ask, run the tool, send back the result, ask again, until the model submits an answer |
 | Context | The model remembers nothing between calls. We resend the whole conversation each time, so tokens grow with every step |
+| Prompt caching | The provider keeps the start of a request for some minutes and charges less when the next one starts the same way. One changed character near the start loses it |
+| Context compaction | Replacing old messages with a summary. Useful in long conversations. [Not here](cost.md#why-the-history-isnt-summarized) |
 | MCP | Model Context Protocol, a standard way to offer tools over the network. Our gateway and tools server both speak it |
 | Hallucination | A fluent statement with nothing behind it. We catch invented quotes, not wrong conclusions |
 | Prompt injection | Text in data that tries to give the model orders, such as a Kafka record that says "restart order-api" |
@@ -143,12 +145,15 @@ sequenceDiagram
   participant T as tools-server
   participant H as Person
   A->>S: POST /api/alerts
+  S->>G: three first checks (E1 to E3)
+  G->>T: the same reads
+  T-->>S: results, sent with the alert
   loop until a diagnosis or a limit
     S->>M: conversation and tool list
     M-->>S: call search_logs
     S->>G: search_logs
     G->>T: search_logs (read, so it passes)
-    T-->>S: result, filed as E1
+    T-->>S: result, filed as E4
   end
   M-->>S: submit_diagnosis
   S->>S: check the quotes
@@ -164,7 +169,7 @@ sequenceDiagram
 | 2 | [`InvestigationService`](../agent-service/src/main/java/dev/incidentagent/agent/InvestigationService.java) | `start()` returns at once and works in the background. `propose()` sends the action to the gateway |
 | 3 | [`Investigator`](../agent-service/src/main/java/dev/incidentagent/agent/Investigator.java) | **The heart of the project.** `Run.run()` is the loop |
 | 4 | [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/Prompts.java) | What the model is told |
-| 5 | [`ModelChoice`](../agent-service/src/main/java/dev/incidentagent/agent/ModelChoice.java) and [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/ModelClient.java) | Free or hosted model, and the only class that talks to it |
+| 5 | [`ModelChoice`](../agent-service/src/main/java/dev/incidentagent/agent/ModelChoice.java) and [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/ModelClient.java) | Free or hosted model, and the only class that talks to it. `ask()` marks what Claude should cache |
 | 6 | [`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/EvidenceCheck.java) | `problems()` returns every reason to reject an answer |
 | 7 | [`ToolPolicy`](../gateway/src/main/java/dev/incidentagent/gateway/ToolPolicy.java) | `handle()`: read, action or refuse |
 | 8 | [`Approvals`](../gateway/src/main/java/dev/incidentagent/gateway/Approvals.java) | `approve()` and the conditional `UPDATE` in `decide()` |
@@ -180,7 +185,9 @@ sequenceDiagram
 - One reply can contain several tool calls. The limit is checked for each one, and every call gets an answer, because
   model APIs reject a conversation with an unanswered call.
 - Results are cut to 6,000 characters **before** they are filed as evidence. The model can only quote what it saw.
-- At a limit, the model is offered only `submit_diagnosis`.
+- At a limit, the model is told to submit, but **the tool list stays the same**. The list is the start of every request, so
+  changing it would make the whole cache useless. Only a model that ignores the message loses the other tools.
+- `Tokens.input` includes the cached tokens. Never add them again.
 - A failed tool becomes a result that starts with `ERROR:`. It does not end the run.
 
 **In the gateway**
@@ -208,7 +215,7 @@ sequenceDiagram
 
 | Table | One row is | Useful columns |
 | --- | --- | --- |
-| `investigation` | One run | `status`, `diagnosis`, `failure`, `model`, `prompt_version`, tokens |
+| `investigation` | One run | `status`, `diagnosis`, `failure`, `model`, `prompt_version`, `input_tokens` (includes the two cache columns), `cost_usd` |
 | `step` | One thing that happened in a run | `seq`, `kind`, `name`, `evidence_id`, `request`, `response`, `latency_ms` |
 | `lesson` | One answer a person checked | `concluded`, `actual`, `correct`, `note` |
 | `approval` | One requested action, or permission to use an outside model | `tool`, `args`, `status`, `decided_by`, `result` |
@@ -266,6 +273,7 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
    one, run `cp .env.example .env` and set `LLM_API_KEY`. Never commit that file.
 2. Run `docker compose up -d --build`, reset, and inject a development fault such as `slow_consumer`.
 3. Read every step. Did it test a second explanation, or stop at the first one that fitted?
+4. With a hosted model, look at the cached share in the `MODEL_CALL` steps. Why is it lowest in the first one?
 
 ### Lab 5: teach it
 
@@ -323,10 +331,22 @@ Be stricter here. An action that is missing from any of these places is refused 
 2. Score the development cases before and after. Change one thing at a time.
 3. Don't describe a specific test case in the prompt. The score would rise and the agent would be no better.
 
+### Add a database column
+
+Put it in [`upgrade.sql`](../infra/postgres/upgrade.sql) with `IF NOT EXISTS`, not in `init.sql`. The first runs at every start, so
+databases that already hold investigations get it too. The second runs only on an empty one.
+
+### Change what a request contains
+
+1. Keep whatever never changes at the start: tools, then instructions. Put what changes at the end. A time or an ID in the system
+   prompt would end all caching.
+2. Compare the cached share on the web page before and after. A drop means the start of the request changed.
+3. If you shorten a tool result, run `python3 evals/run.py --split all --check`. It shows whether evidence got lost.
+
 ### Add a model provider
 
 1. If it accepts OpenAI's format, users can already set `LLM_BASE_URL` and `LLM_MODEL`. To give it a name, add a line to
-   [`Provider`](../agent-service/src/main/java/dev/incidentagent/agent/Provider.java).
+   [`Provider`](../agent-service/src/main/java/dev/incidentagent/agent/Provider.java), with the prices of its default model.
 2. For a new format, add the Spring AI starter, a `Format`, and its property prefix in `ModelChoice`. The loop doesn't
    change, because `ModelClient` uses only Spring AI's common interface.
 3. Teach [`fake_model.py`](../evals/fake_model.py) the format and add it to
@@ -370,6 +390,9 @@ docker compose exec postgres psql -U demo -d demo -c \
 | `agent-service` keeps restarting with "Set LLM_..." | A setting is missing or the key isn't recognised | The message names the setting. `docker compose logs agent-service` |
 | `WAITING_FOR_PERMISSION` | A hosted model, and nobody has agreed yet | Decide on the web page. After 10 minutes it counts as no |
 | `DECLINED` | Someone said no, or nobody answered | Reset and inject again |
+| The cost shows as unknown | No price is built in for this model | Set `LLM_PRICES` in `.env`, then `docker compose up -d agent-service` |
+| 0% from the cache with a hosted model | The provider doesn't cache or report it, or the start of the request changes | Compare two `MODEL_CALL` steps of one run |
+| An SQL error about a missing column | `postgres-upgrade` didn't run | `docker compose logs postgres-upgrade`, then `docker compose up -d` |
 | An SQL error about `lesson` | The database is older than this feature | `docker compose up -d` uses a new volume. If it persists, `docker compose down -v` |
 | `FAILED` with HTTP 401 | Wrong or missing API key | Check `.env`, then `docker compose up -d agent-service` |
 | `FAILED` with HTTP 400 that mentions `reasoning_effort` | The model needs that setting, or rejects it | Set `LLM_REASONING_EFFORT` to `none`, or to nothing |
@@ -402,6 +425,7 @@ python3 evals/end_to_end.py                       # from the main folder, with t
 - [ ] Does text from logs, records or changes stay data, in the prompt and on the web page?
 - [ ] Do the baselines get the same new information as the agent?
 - [ ] Do recordings need to be made again?
+- [ ] Is the start of the request still the same on every call?
 - [ ] Did the prompt change, and `VERSION` with it?
 - [ ] Is every failure visible to someone, instead of swallowed?
 
@@ -410,7 +434,8 @@ python3 evals/end_to_end.py                       # from the main folder, with t
 | Task | Why | Size |
 | --- | --- | --- |
 | Run the development cases with a capable model | There are no accuracy numbers yet | Small |
-| Add per-model prices to the results | Tokens are recorded, cost is not | Small |
+| Compare real token counts with the estimates in [Tokens and cost](cost.md) | No hosted model has been measured | Small |
+| Use a stronger model only when the first one is unsure | Cheaper than using it always. Needs accuracy numbers first | Medium |
 | Show a warning when an approval stays `APPROVED` for minutes | The process may have died during the action | Small |
 | Test vector search with a real embedding model | It has only run in keyword mode | Medium |
 | Serve one recording per investigation | Cases could then run in parallel | Medium |
@@ -424,6 +449,7 @@ python3 evals/end_to_end.py                       # from the main folder, with t
 4. The gateway loses its connection during an approved action. What is the state, and why not retry?
 5. Why is a recording better than a live fault for scoring, and what can it not tell you?
 6. When is "not enough evidence" the right answer?
+7. Someone adds the current time to the system prompt. What happens to the bill?
 
 <details>
 <summary>Answers</summary>
@@ -437,5 +463,6 @@ python3 evals/end_to_end.py                       # from the main folder, with t
 5. Every system sees identical data, so a different score comes from the system and not from the fault. It can't tell you
    whether a fix works.
 6. When the results fit several causes equally well, as in the case where the logs are missing.
+7. It rises. The start of every request is now different, so nothing after that point comes from the cache.
 
 </details>

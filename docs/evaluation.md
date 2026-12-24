@@ -19,6 +19,9 @@ Run `python3 faults/faults.py list` to see them. Each case has the alert, the la
 | Confidently wrong | Wrong with `HIGH` confidence. The costliest kind of mistake |
 | Correct with complete evidence | Correct, and quotes the evidence listed in the label |
 | Failed runs | The run crashed. Counted as wrong, never dropped |
+| Input from the cache | Share of the input tokens charged at the lower price |
+| Mean cost | Average per run. "unknown" if any run has no known price; see [Tokens and cost](cost.md) |
+| Cost per correct answer | The cost of all runs, wrong ones included, divided by the correct ones |
 
 The table shows counts next to percentages. With 8 held-out faults, one case is 12.5 points.
 
@@ -28,6 +31,12 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 2. Change `Prompts.VERSION` with every prompt change. It is stored with each run.
 3. Run the held-out cases once, when the prompts are final, and publish that number whatever it is.
 4. After changing prompts because of a held-out result, those cases are development cases. Record new ones.
+
+## Did a cost change hurt accuracy?
+
+Score the development cases before and after, with the same model. Compare **Root cause correct** first and **Cost per correct answer**
+second. Results from different prompt versions are different experiments: `2026-12-v3` added the first checks, so don't mix it
+with `v2`.
 
 ## Do lessons help?
 

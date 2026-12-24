@@ -79,7 +79,7 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <p>With no settings at all, Docker Compose starts Ollama with <code>qwen3.5:4b</code> next to the agent. Nothing leaves your machine. Set <code>LLM_API_KEY</code> in a file named <code>.env</code> and the agent uses a hosted model instead. The local one is then not even downloaded.</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>No key</th><th>With a key</th></tr></thead><tbody>
 <tr><td>Model</td><td><code>qwen3.5:4b</code>, or your <code>LOCAL_MODEL</code></td><td>The provider's default, or your <code>LLM_MODEL</code></td></tr>
-<tr><td>Cost</td><td>Free</td><td>What your provider charges</td></tr>
+<tr><td>Cost</td><td>Free</td><td>What your provider charges. Shown for each investigation</td></tr>
 <tr><td>Speed</td><td>Minutes per investigation without a GPU</td><td>Usually much faster</td></tr>
 <tr><td>Memory for Docker</td><td>About 12 GB</td><td>About 6 GB</td></tr>
 <tr><td>Time limit</td><td>15 minutes</td><td>2 minutes</td></tr>
@@ -92,6 +92,7 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <tr><td><code>LLM_BASE_URL</code></td><td>Any other service that accepts OpenAI's format, including your own Ollama.</td></tr>
 <tr><td><code>LOCAL_MODEL</code></td><td>Another model from the Ollama library, if your machine can run it.</td></tr>
 <tr><td><code>LLM_REASONING_EFFORT</code></td><td>Set for you: <code>none</code> for the local model and for OpenAI models that accept tools only that way.</td></tr>
+<tr><td><code>LLM_PRICES</code></td><td>Dollars per million tokens: input, cached input, cache write, output. Built in for the four default models.</td></tr>
 <tr><td><code>APPROVER_TOKEN</code></td><td>A password you choose for approving actions. The default is <code>local-demo</code>.</td></tr>
 <tr><td><code>EMBEDDINGS</code></td><td>Adds vector search to the runbooks, with an embedding model on your own machine. Off by default, and not yet tested with a real one.</td></tr>
 </tbody></table></div>
@@ -119,7 +120,7 @@ python3 faults/faults.py inject poison_message</pre>
 <li><b>A record that can't be parsed reaches the <code>orders</code> topic</b><span><code>order-worker</code> retries it every second, forever. Its partition stops. The other two keep moving, because each partition has its own thread.</span></li>
 <li><b>Lag passes 50 for 20 seconds and <code>ConsumerLagHigh</code> fires</b><span>The alert says orders are waiting. It doesn't name a partition or a cause.</span></li>
 <li><b>Alertmanager calls <code>POST /api/alerts</code></b><span>A unique index allows one running investigation per alert, so a repeated webhook starts nothing.</span></li>
-<li><b>The model investigates</b><span>For example, <code>search_logs</code> shows one offset failing over and over, and <code>get_consumer_group</code> shows a committed offset that hasn't moved.</span></li>
+<li><b>The agent runs three first checks, then the model investigates</b><span>Here the first checks already show it: <code>search_logs</code> has one offset failing over and over, and <code>get_consumer_group</code> has a committed offset that hasn't moved.</span></li>
 <li><b>It submits a diagnosis, and code checks it</b><span>Each quote must appear in the result it cites, and the partition and offset in the proposed action must have been seen in a result.</span></li>
 <li><b>The gateway stores <code>skip_to_dlq</code> as a pending approval</b><span>Nothing has changed yet. The partition is still blocked.</span></li>
 <li><b>A person approves</b><span>On its next retry the worker copies the record to <code>orders.dlq</code> and returns normally, which commits the offset. The lag drains.</span></li>
@@ -130,13 +131,14 @@ python3 faults/faults.py inject poison_message</pre>
 <h2>The loop is hand-written, because the framework's loop hides what matters</h2>
 <p>Spring AI is used only to send messages to the model. <code>Investigator.java</code> decides what runs, what is recorded and when to stop.</p>
 <div class="two"><div>
+<p>First the agent reads the error logs, the consumer group and recent changes, and sends them with the alert.</p>
 <h3>Each turn</h3>
 <ol><li>Check the limits.</li><li>Ask the model, offering the read tools and <code>submit_diagnosis</code>.</li><li>Run each requested tool through the gateway and file the result as <code>E1</code>, <code>E2</code> and so on.</li><li>Send the results back, each cut to 6,000 characters with a note of how much is missing.</li><li>On <code>submit_diagnosis</code>, check it. A rejected answer gets one retry. Then the run ends as not enough evidence.</li></ol>
 </div><div>
 <h3>Limits for one investigation</h3>
 <div class="scroll"><table><tbody>
 <tr><td>Tool calls</td><td>12</td></tr><tr><td>Tokens</td><td>120,000</td></tr><tr><td>Time</td><td>2 minutes, or 15 with the local model</td></tr><tr><td>Turns</td><td>17</td></tr><tr><td>Rejected answers</td><td>1, then stop</td></tr></tbody></table></div>
-<p>At the call, token or time limit the model gets one last turn and can only submit. A limit is checked between calls, so one slow reply can run past the time.</p>
+<p>At the call, token or time limit the model is told to submit, and no other tool runs. If it doesn't, it gets one more turn with nothing else to choose. A limit is checked between calls, so one slow reply can run past the time.</p>
 </div></div>
 <h3>The diagnosis is a fixed form</h3>
 <pre>{
@@ -158,11 +160,24 @@ python3 faults/faults.py inject poison_message</pre>
 <ul><li>A failed tool call becomes an error result that the model can react to.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>Runs cut off by a restart are marked as failed when the service starts again.</li></ul>
 </div></section>
 
-<section class="band" id="tools"><div class="in">
+<section class="band" id="cost"><div class="in">
+<h2>Most of the bill is the same text, sent again and again</h2>
+<p>A model remembers nothing between calls, so each one repeats the instructions, the tool list and every earlier result. Four things keep that cheap.</p>
+<ul><li><b>Prompt caching.</b> Providers charge less for the start of a request they have just seen. OpenAI and Gemini do this by themselves. Claude does it only for marked parts, so the agent marks them.</li><li><b>A start that never changes.</b> The tool list stays the same even at a limit, because one change there loses the whole cache.</li><li><b>Three first checks in one step.</b> That saves three model calls.</li><li><b>Short results.</b> Similar log lines and identical idle database sessions are merged and counted.</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Estimate</th><th>Input tokens per investigation</th><th>1,000 investigations, at $0.10 / $0.50 per million</th></tr></thead><tbody>
+<tr><td>Before, no caching</td><td>18,400</td><td>$2.20</td></tr>
+<tr><td>Before, with caching</td><td>18,400</td><td>$0.94</td></tr>
+<tr><td>Now, with caching</td><td>10,600</td><td>$0.72</td></tr></tbody></table></div>
+<p class="note">Estimated by replaying the 24 recordings, not taken from a bill. The effect on accuracy hasn't been measured yet.</p>
+<h3>Why the history isn't summarized</h3>
+<p>Summaries, or context compaction, pay off in long conversations. Investigations stop at 12 tool calls. In the same estimate a summary made each one about 20% more expensive: it needs an extra call, breaks the cache, and loses the exact text that the diagnosis has to quote. The full reasoning is in <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/cost.md"><code>docs/cost.md</code></a>.</p>
+</div></section>
+
+<section class="band alt" id="tools"><div class="in">
 <h2>Seven tools read, three can change something</h2>
 <p>They are served over MCP, the Model Context Protocol, using streamable HTTP. Each returns short plain text, and says so when there is nothing to show.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>Type</th><th>What it does</th></tr></thead><tbody>
-<tr><td><code>search_logs</code></td><td>Read</td><td>Filters by service, level, text and time. Repeated lines appear once with a count, which saves tokens.</td></tr>
+<tr><td><code>search_logs</code></td><td>Read</td><td>Filters by service, level, text and time. Lines that differ only in numbers or IDs appear once with a count, which saves tokens.</td></tr>
 <tr><td><code>get_consumer_group</code></td><td>Read</td><td>Committed offset, lag and owner per partition, and how far each offset moved in the last minute.</td></tr>
 <tr><td><code>query_metric</code></td><td>Read</td><td>One of 21 named metrics over time. The model picks a name, so it can't send a broken or expensive query.</td></tr>
 <tr><td><code>peek_record</code></td><td>Read</td><td>One Kafka record, read without joining the consumer group.</td></tr>
@@ -179,7 +194,7 @@ python3 faults/faults.py inject poison_message</pre>
 <p>Listing index definitions needs a table lock. During the lock contention fault, the tool hung behind the lock it was meant to find. It now reads index names from the statistics views, and every query has a five-second timeout.</p>
 </div></section>
 
-<section class="band alt" id="gateway"><div class="in">
+<section class="band" id="gateway"><div class="in">
 <h2>The gateway assumes the model can be fooled</h2>
 <p>Logs and messages can contain text written to influence a model. So the gateway looks only at the tool and its arguments, never at the model's reasons.</p>
 <ul><li>The model is never offered an action as a tool. It can only name one in its diagnosis.</li><li>A tool that is neither read-only nor on the list of known actions is refused.</li><li>An approval covers one exact action. It is tied to a SHA-256 hash of the tool and arguments, and expires after 10 minutes.</li><li>One conditional <code>UPDATE</code> claims the approval, so two clicks can't run an action twice.</li><li>The kill switch blocks new requests and pending approvals. If its Redis can't be read, it counts as on.</li></ul>
@@ -198,7 +213,7 @@ python3 faults/faults.py inject poison_message</pre>
 <ul><li><strong>Network:</strong> the agent and the tools server share no Docker network. CI checks that the agent can't connect.</li><li><strong>Database:</strong> the agent's Postgres user can write investigations but has no rights on approvals.</li></ul>
 </div></section>
 
-<section class="band" id="demo"><div class="in">
+<section class="band alt" id="demo"><div class="in">
 <h2>The demo system is fragile on purpose</h2>
 <pre>load generator -> order-api -> payments
                       |
@@ -220,7 +235,7 @@ python3 faults/faults.py inject poison_message</pre>
 <tr><td><code>OrderTrafficHigh</code></td><td>More than 25 orders a second for 20 seconds</td></tr></tbody></table></div>
 </div></section>
 
-<section class="band alt" id="faults"><div class="in">
+<section class="band" id="faults"><div class="in">
 <h2>20 faults and 4 controls, all recorded from the running system</h2>
 <p>Development cases are for tuning. Held-out cases are for one final score.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>How it is caused</th><th>Set</th></tr></thead><tbody>
@@ -251,10 +266,10 @@ python3 faults/faults.py inject poison_message</pre>
 </tbody></table></div>
 </div></section>
 
-<section class="band" id="eval"><div class="in">
+<section class="band alt" id="eval"><div class="in">
 <h2>The agent has to beat a fixed script to be worth having</h2>
 <p>All three systems use the same model, answer form and evidence check. Only the way they gather evidence differs.</p>
-<div class="nums"><div><b>≤ 12</b>calls the agent chooses itself</div><div><b>~25</b>calls the script always makes</div><div><b>5</b>results in the single prompt</div></div>
+<div class="nums"><div><b>≤ 12</b>calls by the agent: 3 fixed, the rest its own choice</div><div><b>~25</b>calls the script always makes</div><div><b>5</b>results in the single prompt</div></div>
 <p class="note"><strong>No accuracy results yet.</strong> The cases and scoring are complete, but no full run with a capable model has been done. The numbers will be published here whatever they show.</p>
 <h3>How a run is scored</h3>
 <p>Plain comparisons in code. No second model acts as judge.</p>
@@ -263,7 +278,8 @@ python3 faults/faults.py inject poison_message</pre>
 <tr><td>Controls correct</td><td>The right status when there is no fault, or not enough evidence</td></tr>
 <tr><td>Confidently wrong</td><td>Wrong with high confidence, the costliest mistake for a person on call</td></tr>
 <tr><td>Correct with complete evidence</td><td>Correct, and it quotes the evidence listed in the label</td></tr>
-<tr><td>Failed runs</td><td>Crashed runs count as wrong and are never dropped</td></tr></tbody></table></div>
+<tr><td>Failed runs</td><td>Crashed runs count as wrong and are never dropped</td></tr>
+<tr><td>Cost per correct answer</td><td>The cost of all runs, wrong ones included, divided by the correct ones</td></tr></tbody></table></div>
 <h3>Rules that keep the score honest</h3>
 <ul><li>Tune prompts on development cases only. Every run stores the prompt version.</li><li>Run the held-out cases once, when the prompts are final.</li><li>Show counts next to percentages. With 8 held-out faults, one case is 12.5 points.</li></ul>
 <pre>docker compose up -d --build agent-service gateway gateway-redis tools-server
@@ -272,13 +288,13 @@ python3 evals/run.py                                     # 14 development cases,
 python3 evals/run.py --no-knowledge                      # does runbook search help?
 python3 evals/run.py --split heldout                     # once, at the end</pre>
 <h3>What CI checks on every push</h3>
-<ul><li>Unit tests for the loop, evidence check, policy, permissions, lessons and scoring.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li></ul>
+<ul><li>Unit tests for the loop, evidence check, policy, permissions, lessons and scoring.</li><li>The full path on real services: alert, diagnosis, a refused token, the kill switch, approval, one execution, lag cleared.</li><li>Every recorded case contains the evidence its label asks for.</li><li>Cached tokens and cost are recorded correctly for the OpenAI, Claude and Gemini formats.</li></ul>
 </div></section>
 
-<section class="band alt" id="data"><div class="in">
+<section class="band" id="data"><div class="in">
 <h2>Data and APIs</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Holds</th></tr></thead><tbody>
-<tr><td><code>investigation</code></td><td>Alert, strategy, status, diagnosis, model, prompt version, tokens and times</td></tr>
+<tr><td><code>investigation</code></td><td>Alert, strategy, status, diagnosis, model, prompt version, tokens, cost and times</td></tr>
 <tr><td><code>step</code></td><td>Every model call, tool call, evidence check and action, in order, with its latency</td></tr>
 <tr><td><code>lesson</code></td><td>Answers a person checked: what the agent concluded, what it really was, and a note</td></tr>
 <tr><td><code>approval</code></td><td>Tool, arguments, hash, state, who decided and the result</td></tr>
@@ -294,7 +310,7 @@ python3 evals/run.py --split heldout                     # once, at the end</pre
 <p>Built with Java 17, Spring Boot 4.2, Spring AI 2.1, the MCP Java SDK, Kafka, Postgres 17 with pgvector, Redis, Prometheus and Python with only its standard library.</p>
 </div></section>
 
-<section class="band" id="limits"><div class="in">
+<section class="band alt" id="limits"><div class="in">
 <h2>What this doesn't show</h2>
 <ul><li>How it behaves at scale. There are two main services and one topic.</li><li>How it handles messy incidents. One author wrote the system, the faults and the logs, and each case has a single cause.</li><li>A realistic guess rate. The model chooses from a list of fault types, which a person on call doesn't have.</li><li>Whether a fix works, except for the one fault that the end-to-end test repairs. Recordings can't show that.</li><li>Production security. Approval uses one shared token, meant for a local demo.</li></ul>
 </div></section>

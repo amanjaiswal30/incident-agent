@@ -39,7 +39,7 @@ class OutsidePermissionTest {
     private String ask(String... script) {
         answers.clear();
         answers.addAll(List.of(script));
-        var properties = new AgentProperties("", "m", "", "api.example.com", true, 1, 1, Duration.ofMinutes(1), 1);
+        var properties = new AgentProperties("", "m", "", "", "api.example.com", true, 1, 1, Duration.ofMinutes(1), 1);
         return new OutsidePermission(new ToolBox() {
             @Override
             public List<Tool> list() {

@@ -5,7 +5,8 @@
 Spring AI can run tools by itself. This project uses it only to talk to the model, and
 [`Investigator`](../agent-service/src/main/java/dev/incidentagent/agent/Investigator.java) runs the loop. That gives
 control over four things: limits on calls, tokens and time; a record of every step; what happens when a tool fails;
-and refusing an answer that doesn't pass the check. At a limit, the model gets one last call and can only submit.
+and refusing an answer that doesn't pass the check. At a limit, the model is told to submit and
+nothing else runs. If it still asks for a tool, it gets one more call with only `submit_diagnosis`.
 
 ## Quotes are checked, conclusions are not
 
@@ -13,6 +14,17 @@ and refusing an answer that doesn't pass the check. At a limit, the model gets o
 appears in the result it names, and that an action targets something seen in a result. It can't prove that the
 evidence supports the conclusion. Only the evaluation measures that. A rejected answer gets one retry, then the run
 ends as "not enough evidence".
+
+## Three checks run before the model is asked
+
+Error logs, the consumer group and recent changes help with nearly every alert. The agent runs them itself and includes them with
+the alert, which saves three model calls. They count towards the 12.
+
+- **The cost is freedom:** the model no longer chooses its first steps, so `AGENT` is a little closer to the baselines.
+- **Log text now also arrives in the opening message**, not only as a tool result. The prompt still says it is data, and actions
+  still need a person.
+
+[Tokens and cost](cost.md) covers this, caching, and why the history isn't summarized.
 
 ## Fault types are a closed list
 

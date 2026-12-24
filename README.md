@@ -68,7 +68,7 @@ cause in 1, and took about 7 minutes per investigation on a 2-core machine.
 | Mistral, DeepSeek | none | `LLM_PROVIDER` and `LLM_MODEL` |
 | Anything else that accepts OpenAI's format | none | `LLM_BASE_URL` and `LLM_MODEL` |
 
-`LLM_MODEL` overrides any default. The model must be able to call tools. The local model is then neither downloaded nor
+`LLM_MODEL` overrides any default. Set `LLM_PRICES` with it to see what each investigation costs. The model must be able to call tools. The local model is then neither downloaded nor
 started, and Docker needs about 6 GB. CI tests all three API formats with a stand-in; no hosted provider has been tried
 with a real key yet.
 
@@ -87,8 +87,8 @@ stand-in that only knows this one fault.
 ```
 
 1. An alert that names only a symptom starts an investigation.
-2. The model forms hypotheses and chooses one tool call at a time: logs, metrics, consumer group, records,
-   changes, database, runbooks.
+2. The agent runs three checks that nearly every incident needs: error logs, consumer group and recent changes. The model
+   then forms hypotheses and chooses what else to read: logs, metrics, records, database, runbooks.
 3. It submits a diagnosis that quotes its evidence. Code checks that each quote exists in a real tool result.
 4. If it proposes an action, the gateway holds it until a person approves that exact action.
 
@@ -97,6 +97,9 @@ until you allow it, because its logs, metrics and messages are sent to the provi
 
 **It learns from corrected mistakes.** Tell it the real cause on the web page, and later investigations of the same alert
 are shown that mistake. The model itself doesn't change; it gets better advice.
+
+**It keeps the bill small.** Prompt caching, shared first checks and short tool results cut the estimated input tokens by about
+40%, and every investigation shows what it cost. See [Tokens and cost](docs/cost.md).
 
 It may also answer "no fault" or "not enough evidence", and the evaluation rewards that when it is right.
 
@@ -107,6 +110,7 @@ It may also answer "no fault" or "not enough evidence", and the evaluation rewar
 | [Knowledge transfer](docs/kt.md) | Developers joining the project: walkthrough, labs, how to change things, debugging |
 | [Technical page](docs/index.html) | The full technical reference. GitHub shows its source; open it in a browser, or publish it with GitHub Pages |
 | [Design](docs/design.md) | Decisions, trade-offs and known limits |
+| [Tokens and cost](docs/cost.md) | Where the tokens go, what reduces them, and what was left out |
 | [Evaluation](docs/evaluation.md) | Metrics, rules for the held-out set, recording cases |
 
 ## Measure it
@@ -115,7 +119,7 @@ The agent is compared with two simpler systems that use the same model, output f
 
 | System | How it gathers evidence |
 | --- | --- |
-| `AGENT` | The model chooses each tool call |
+| `AGENT` | Three fixed checks, then the model chooses each tool call |
 | `SCRIPT` | The same 25 or so tool calls every time, then one conclusion |
 | `SINGLE_PROMPT` | Five fixed results, then one conclusion |
 
