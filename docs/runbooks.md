@@ -71,12 +71,43 @@ answer. It fills in while the investigation runs, and it names the sources that 
 
 ## When something doesn't answer
 
+### The check before the start
+
+**Every investigation starts by asking all six sources whether they answer.** It takes at most a few seconds and no model is involved.
+
+| Result | What happens |
+| --- | --- |
+| All answer | It runs as usual |
+| Some don't | It runs as **DEGRADED**. The list, the investigation and every page say so from the first second. The model is told what is missing and isn't offered those tools. The on-call team is told at once |
+| None do | It ends there, without a model call |
+
+`DEGRADED` stays on the investigation afterwards, so nobody mistakes the result for a complete one.
+
+### The check in between
+
+The same check runs every 30 seconds, also when nothing is being investigated. If a source is down for a minute, the on-call team gets one message, and
+another when it works again. The top of the web page shows the state now, `GET /api/sources` returns it, and `source_up` is a metric per source.
+
+**This also covers a silent failure: without Prometheus no alert can fire.** The agent notices that by itself.
+
+Both times are in [`agent.yml`](../config/agent.yml) under `source-checks`. How long a source may take is `check-timeout` in
+[`tools.yml`](../config/tools.yml).
+
+**What this can't tell you:**
+
+- **The tools server itself is down.** Messages go through it, so the web page shows the outage at once and the message comes when it works again.
+- **Alertmanager is down, or the agent is.** Nothing here watches those. Use a "dead man's switch": an alert that always fires, sent to a service outside
+  this system that raises the alarm when it stops arriving.
+- **A source answers but has old or missing data.** Only "does it answer" is checked.
+
+### What happens in each case
+
 **"Nothing was found" and "nobody could look" are different answers.** A source that is down never counts as a healthy one.
 
 | What fails | What happens |
 | --- | --- |
 | A short hiccup | The agent asks once more and carries on |
-| One source, such as Prometheus | It is skipped for the rest of this investigation. The other sources are used |
+| One source, such as Prometheus, before or during the investigation | It is skipped for the rest of this investigation, which is marked as degraded. The other sources are used |
 | A source that the conclusion needed | The answer is "not enough evidence", and the on-call team is told what couldn't be checked |
 | Every tool | No model is called, because it could only guess. The on-call request is recorded, but it can't be delivered while the tools server is down |
 | Prometheus, while a fix is being checked | After 6 minutes the state is `NOT_VERIFIED`, and the on-call team is told. No other action is proposed |
@@ -89,10 +120,6 @@ Three rules are enforced in code:
 - **The missing sources are written down** with the diagnosis, on the web page and in every page. The model can't change that list.
 
 It can still find a cause without a source, if the others prove it. A bad record is visible in the logs and in Kafka without Prometheus.
-
-**The blind spot: if Prometheus is down, no alert fires at all**, so no investigation starts. The agent can't notice that. The usual answer is a
-"dead man's switch": an alert that always fires, sent to a service outside this system that raises the alarm when it stops arriving. Set that up
-before you rely on the agent.
 
 ## "Have we seen this before?"
 

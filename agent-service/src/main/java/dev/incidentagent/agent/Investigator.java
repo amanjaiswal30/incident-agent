@@ -46,6 +46,7 @@ class Investigator {
               "description": "Step number. Leave it out for the next step that hasn't been run"}}}""");
     /** For the agent itself, after an action. An investigation knows that the alert is firing. */
     private static final String CHECK_ALERT = FollowUps.CHECK_ALERT;
+    private static final String NO_TOOL = "No tool answered, so nothing could be checked";
     private static final String NOT_RUN = "Not run: a limit is reached. Call submit_diagnosis.";
 
     private final ModelClient model;
@@ -112,9 +113,27 @@ class Investigator {
             this.meta = Map.of("investigationId", id);
         }
 
+        /** So that it is clear from the first second what this investigation can't see. */
+        private void checkSources() {
+            long start = System.nanoTime();
+            var report = SourceReport.ask(tools);
+            everythingDown = report.nothingAnswers();
+            down.addAll(everythingDown ? Source.ALL : report.down().keySet());
+            recorder.step("SOURCE_CHECK", down.isEmpty() ? "before the start" : "DEGRADED", null, SourceReport.TOOL, report.describe(), millisSince(start));
+            recorder.sources(report);
+            recorder.degraded(down);
+        }
+
         Outcome run() {
+            checkSources();
+            // Without any tool a model could only guess, and that would cost money.
+            if (everythingDown) return inconclusive(NO_TOOL);
             messages.add(new SystemMessage(Prompts.system(strategy, runbook != null, properties)));
             var opening = new StringBuilder("Alert:\n").append(alert.describe());
+            if (!down.isEmpty()) {
+                opening.append("\n\nThis investigation is degraded. These sources do not answer, and their tools are not offered: ")
+                        .append(String.join(", ", down)).append(". What they would have shown is unknown.");
+            }
             tell(opening, "EARLIER_ROUNDS", "Already tried for this incident, without success:", briefing.describeRounds());
             tell(opening, "KNOWN_INCIDENTS", "Causes of this alert in the past, confirmed by a person:", briefing.describeKnown());
             tell(opening, "LESSONS", "Earlier mistakes on this alert, confirmed by a person:", briefing.mistakes());
@@ -127,8 +146,7 @@ class Investigator {
                 }
             }
             messages.add(new UserMessage(opening.toString()));
-            // Without any tool a model could only guess, and that would cost money.
-            if (everythingDown) return inconclusive("No tool answered, so nothing could be checked");
+            if (everythingDown) return inconclusive(NO_TOOL);
 
             var readTools = strategy == Strategy.AGENT ? readTools() : List.<ToolSpec>of();
             var offered = with(runbook == null ? readTools : with(readTools, RUN_STEP_TOOL), submitTool);
@@ -280,6 +298,7 @@ class Investigator {
             if (Unavailable.is(text)) {
                 down.add(source);
                 everythingDown |= Unavailable.isEverything(text);
+                recorder.degraded(down);
             }
             if (text.length() > limits.maxResultLength()) {
                 text = text.substring(0, limits.maxResultLength())
@@ -332,7 +351,8 @@ class Investigator {
             return tools.list().stream()
                     .filter(tool -> tool.annotations() != null
                             && Boolean.TRUE.equals(tool.annotations().readOnlyHint()))
-                    .filter(tool -> !tool.name().equals(CHECK_ALERT))
+                    .filter(tool -> !tool.name().equals(CHECK_ALERT) && !tool.name().equals(SourceReport.TOOL))
+                    .filter(tool -> !down.contains(Source.of(tool.name())))
                     .filter(tool -> useKnowledge || !tool.name().equals("search_knowledge"))
                     // A fixed order, because the provider can only reuse a start that is identical.
                     .sorted(Comparator.comparing(Tool::name))

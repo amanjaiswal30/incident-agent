@@ -12,6 +12,7 @@ import jakarta.annotation.PreDestroy;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -51,6 +52,7 @@ class InvestigationService {
     private final ToolBox gateway;
     private final Paging paging;
     private final FollowUps followUps;
+    private final SourceWatch sources;
     private final AgentProperties properties;
     private final JsonMapper json;
     private final MeterRegistry metrics;
@@ -60,11 +62,11 @@ class InvestigationService {
     private final String self = "agent-" + UUID.randomUUID();
     private final ExecutorService workers;
     /** One thread per task, so a slow gateway can't delay the lease. */
-    private final ScheduledExecutorService timer = Executors.newScheduledThreadPool(4);
+    private final ScheduledExecutorService timer = Executors.newScheduledThreadPool(5);
     private volatile boolean stopping;
 
     InvestigationService(Investigator investigator, InvestigationStore store, OutsidePermission permission,
-            Lessons lessons, ToolBox gateway, Paging paging, FollowUps followUps, AgentProperties properties, JsonMapper json, MeterRegistry metrics) {
+            Lessons lessons, ToolBox gateway, Paging paging, FollowUps followUps, SourceWatch sources, AgentProperties properties, JsonMapper json, MeterRegistry metrics) {
         this.investigator = investigator;
         this.store = store;
         this.permission = permission;
@@ -72,6 +74,7 @@ class InvestigationService {
         this.gateway = gateway;
         this.paging = paging;
         this.followUps = followUps;
+        this.sources = sources;
         this.properties = properties;
         this.json = json;
         this.metrics = metrics;
@@ -92,6 +95,7 @@ class InvestigationService {
         });
         repeat("permission check", properties.permission().poll(), this::checkPermissions);
         repeat("follow-up", properties.followUp().poll(), followUps::check);
+        repeat("source check", properties.sourceChecks().every(), sources::check);
         repeat("cleanup", Duration.ofHours(1), () -> {
             if (!properties.retention().isZero()) store.deleteOlderThan(properties.retention());
         });
@@ -194,6 +198,16 @@ class InvestigationService {
             }
 
             @Override
+            public void sources(SourceReport report) {
+                if (job.options().proposeActions()) sources.tellNow(report); // An evaluation tells nobody.
+            }
+
+            @Override
+            public void degraded(Collection<String> down) {
+                store.degraded(id, down);
+            }
+
+            @Override
             public void used(Tokens tokens) {
                 BigDecimal cost = prices == null ? null : prices.cost(tokens);
                 store.addUsage(id, tokens, cost);
@@ -212,6 +226,7 @@ class InvestigationService {
                     briefing(job), recorder);
             status = outcome.diagnosis().status().name();
             var diagnosis = outcome.diagnosis();
+            if (!diagnosis.notChecked().isEmpty()) metrics.counter("investigation.degraded").increment();
             var page = paging.decide(diagnosis);
             FollowUps.State followUp = null;
             if (job.options().proposeActions()) {

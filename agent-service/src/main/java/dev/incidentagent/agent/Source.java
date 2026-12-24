@@ -1,15 +1,16 @@
 package dev.incidentagent.agent;
 
+import dev.incidentagent.mcp.SourceNames;
 import java.util.List;
 import java.util.Map;
 
 /** Where a tool looks. Used to skip a source that is down, and to show a person what was checked and what wasn't. */
 final class Source {
 
-    private static final Map<String, String> OF = Map.of("search_logs", "Logs", "get_consumer_group", "Kafka", "peek_record", "Kafka",
-            "query_metric", "Prometheus", "list_changes", "Change history", "inspect_database", "Postgres",
-            "search_knowledge", "Runbook articles");
-    static final List<String> ALL = List.of("Logs", "Kafka", "Prometheus", "Change history", "Postgres", "Runbook articles");
+    private static final Map<String, String> OF = Map.of("search_logs", SourceNames.LOGS, "get_consumer_group", SourceNames.KAFKA, "peek_record", SourceNames.KAFKA,
+            "query_metric", SourceNames.PROMETHEUS, "list_changes", SourceNames.CHANGES, "inspect_database", SourceNames.POSTGRES,
+            "search_knowledge", SourceNames.ARTICLES);
+    static final List<String> ALL = SourceNames.ALL;
 
     private Source() {
     }

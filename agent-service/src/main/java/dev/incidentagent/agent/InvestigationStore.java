@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -21,7 +22,7 @@ class InvestigationStore {
     record Investigation(UUID id, Alert alert, String strategy, String status, Diagnosis diagnosis, String failure,
             String model, String promptVersion, int inputTokens, int cacheReadTokens,
             int cacheWriteTokens, int outputTokens, BigDecimal costUsd, int toolCalls, Instant startedAt, Instant finishedAt,
-            UUID incident, int round, String followUp) {
+            UUID incident, int round, String followUp, String degraded) {
     }
 
     record Step(int seq, String kind, String name, String evidenceId, String request, String response, int latencyMs,
@@ -259,6 +260,12 @@ class InvestigationStore {
                 .param("calls", outcome.toolCalls()).param("id", id).param("worker", worker).update() == 1;
     }
 
+    /** Shown while the investigation still runs. Empty takes the mark away, for a new attempt. */
+    void degraded(UUID id, Collection<String> down) {
+        jdbc.sql("UPDATE investigation SET degraded = :down WHERE id = :id")
+                .param("down", down.isEmpty() ? null : String.join(", ", down), java.sql.Types.VARCHAR).param("id", id).update();
+    }
+
     void fail(UUID id, String worker, String reason) {
         jdbc.sql("""
                 UPDATE investigation SET status = 'FAILED', failure = :reason, finished_at = now()
@@ -302,7 +309,8 @@ class InvestigationStore {
                     row.getObject("started_at", OffsetDateTime.class).toInstant(),
                     finished == null ? null : finished.toInstant(),
                     row.getObject("incident_id", UUID.class) == null ? row.getObject("id", UUID.class)
-                            : row.getObject("incident_id", UUID.class), row.getInt("round"), row.getString("follow_up"));
+                            : row.getObject("incident_id", UUID.class), row.getInt("round"), row.getString("follow_up"),
+                    row.getString("degraded"));
         };
     }
 }

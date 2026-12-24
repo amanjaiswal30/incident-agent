@@ -36,7 +36,8 @@ def check_owner_is_paged() -> dict:
     BY_NAME["dependency_timeout"].inject()
     found = new_run(before, "the alert about slow payments")
     assert found["status"] == "DIAGNOSED" and found["diagnosis"]["component"] == "payments", found
-    assert steps(found["id"])[0]["kind"] in ("RUNBOOK", "KNOWN_INCIDENTS"), steps(found["id"])[0]
+    assert [s["kind"] for s in steps(found["id"])][0] == "SOURCE_CHECK" and found["degraded"] is None, steps(found["id"])[0]
+    assert steps(found["id"])[1]["kind"] in ("RUNBOOK", "KNOWN_INCIDENTS"), steps(found["id"])[1]
     page = approvals(found["id"], "page_team")
     assert len(page) == 1 and page[0]["status"] == "PENDING", page
     args = json.loads(page[0]["args"])

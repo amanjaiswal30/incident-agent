@@ -39,6 +39,11 @@ agent:
     verify-for: 3m            # after this long, the action didn't help
     max-rounds: 3             # investigations per incident; then the on-call team is paged
 
+  # Does every source, such as Prometheus, answer? Checked before each investigation and all the time in between.
+  source-checks:
+    every: 30s
+    notify-after: 1m          # down this long, the on-call team is told. At once if an investigation has to start without it
+
   max-lessons: 8              # earlier mistakes and known causes shown to the model
   retention: 90d              # older investigations are deleted; 0s keeps everything
   evaluations-enabled: true

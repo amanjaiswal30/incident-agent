@@ -116,9 +116,24 @@ def on_call_message(run_id: str) -> str:
                 if a["investigationId"] == run_id and a["tool"] == "page_team")
 
 
+def down_sources() -> list:
+    return [s["source"] for s in stack.request("GET", f"{stack.AGENT}/api/sources") if s["downSince"]]
+
+
+def notices(title: str) -> list:
+    """What the on-call team was told, newest first."""
+    return [json.loads(a["args"])["message"] for a in stack.request("GET", f"{stack.GATEWAY}/api/approvals")
+            if a["tool"] == "page_team" and a["status"] == "EXECUTED" and json.loads(a["args"])["title"] == title]
+
+
 def check_prometheus_down() -> None:
+    stack.wait_for("every source to answer", lambda: not down_sources(), 120)
+    told, told_again = len(notices("Not working: Prometheus")), len(notices("Works again: Prometheus"))
     stack.compose("stop", "prometheus")
     try:
+        # No alert and no investigation: the agent has to notice this by itself.
+        stack.wait_for("the notice about Prometheus", lambda: len(notices("Not working: Prometheus")) > told, 180)
+        assert down_sources() == ["Prometheus"], down_sources()
         result = alert_run()
         checks = stack.request("GET", f"{stack.AGENT}/api/investigations/{result['id']}/checks")
         verifying = insert("RUNNING", 2)
@@ -129,13 +144,19 @@ def check_prometheus_down() -> None:
         stack.wait_for("the fix check to end", lambda: find(verifying)["followUp"] == "NOT_VERIFIED", 90)
     finally:
         stack.compose("start", "prometheus")
+    stack.wait_for("the notice that it works again", lambda: len(notices("Works again: Prometheus")) > told_again, 180)
+    assert len(notices("Not working: Prometheus")) == told + 1, "one outage must be announced once"
+    assert result["degraded"] == "Prometheus", result
+    steps = stack.request("GET", f"{stack.AGENT}/api/investigations/{result['id']}/steps")
+    assert (steps[0]["kind"], steps[0]["name"]) == ("SOURCE_CHECK", "DEGRADED"), steps[0]
     assert result["status"] == "INSUFFICIENT_EVIDENCE" and result["diagnosis"]["notChecked"] == ["Prometheus"], result
     asked = [c["source"] for c in checks["checks"]]
     answered = {c["source"]: c["answered"] for c in checks["checks"]}
-    assert asked.count("Prometheus") == 1, "a source that is down must be asked only once per investigation"
-    assert not answered["Prometheus"] and answered["Logs"] and answered["Change history"], answered
+    assert "Prometheus" not in asked, "a source that is known to be down must not be asked"
+    assert answered["Logs"] and answered["Change history"], answered
     assert "Could not check, no answer: Prometheus" in on_call_message(result["id"])
-    print("ok: without Prometheus it uses the other sources, says what is missing and tells the on-call team")
+    print("ok: an outage is announced once without any alert, and again when it is over")
+    print("ok: without Prometheus it is marked as degraded from the first step, uses the other sources, says what is missing and tells the on-call team")
     print("ok: without Prometheus, checking a fix ends as not verified instead of waiting forever")
 
 
@@ -145,10 +166,11 @@ def check_tools_server_down() -> None:
         result = alert_run()
     finally:
         stack.compose("start", "tools-server")
+    assert result["toolCalls"] == 0 and len(result["degraded"].split(", ")) == 6, result
     assert result["status"] == "INSUFFICIENT_EVIDENCE" and result["inputTokens"] == 0 and "No tool answered" in result["failure"], result
     stack.wait_for("the tools server", lambda: stack.responds(f"{stack.TOOLS}/actuator/health"), 120)
     again = alert_run()
-    assert again["diagnosis"]["notChecked"] == [], again
+    assert again["diagnosis"]["notChecked"] == [] and again["degraded"] is None, again
     print("ok: without any tool no model is called, and after the restart everything works again")
 
 

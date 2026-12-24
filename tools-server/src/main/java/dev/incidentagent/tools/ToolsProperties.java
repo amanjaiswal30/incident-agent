@@ -24,7 +24,7 @@ public record ToolsProperties(String accessToken, boolean adminEnabled, @Valid @
         @Valid @NotNull Prometheus prometheus, @Valid @NotNull Logs logs, @Valid @NotNull DatabaseView database,
         @NotNull Path runtimeDir, @NotNull Path knowledgeDir, @NotEmpty Map<String, String> managementUrls,
         @NotBlank String skipService, @Positive int defaultMinutes, @Positive int maxMinutes,
-        @Positive int maxMetricPoints, @Positive int maxRecordLength, @Positive int knowledgeResults,
+        @NotNull Duration checkTimeout, @Positive int maxMetricPoints, @Positive int maxRecordLength, @Positive int knowledgeResults,
         @Valid @NotEmpty List<Metric> metrics) {
 
     public record Kafka(@NotBlank String bootstrapServers, @NotBlank String group, @NotBlank String topic,

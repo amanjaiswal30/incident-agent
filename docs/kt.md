@@ -421,7 +421,8 @@ docker compose exec postgres psql -U demo -d demo -c \
 | HTTP 401 | Production settings are on, or a token is wrong | Enter the access token. See [Production](production.md) |
 | A step named `RESTARTED` | The service stopped during the investigation | Normal. It started again from the beginning |
 | No investigation although the alert fires again | An earlier action for it is waiting or being checked | Decide on it. The alert starts a new one afterwards |
-| "No answer from: ..." above a diagnosis | That source was down | Check it. The conclusion was made without it |
+| `DEGRADED` on an investigation | A source didn't answer before or during it | Check that source. The result was reached without it |
+| "Not working: ..." at the top of the page | The check every 30 seconds gets no answer | Start that source. The on-call team is told when it works again |
 | `NOT_RESOLVED` | The action ran, but the alert kept firing | Look at the next round. Its first step lists what was tried |
 | A page `FAILED` | The channel has no address or refused it | The approval shows why. See `teams.yml` and `.env` |
 | Actions refused | Kill switch on, or the database is down | See the gateway's log |

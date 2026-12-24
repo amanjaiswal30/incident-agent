@@ -18,6 +18,7 @@ tools:
     hidden-users: [agent, gateway, tools]   # our own connections would only distract
   default-minutes: 10         # how far back a tool looks if the model doesn't say
   max-minutes: 60
+  check-timeout: 5s           # how long a source has to answer before it counts as down
   max-metric-points: 10
   max-record-length: 1500
   knowledge-results: 3

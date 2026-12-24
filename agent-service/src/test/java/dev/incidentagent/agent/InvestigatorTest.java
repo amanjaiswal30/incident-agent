@@ -46,7 +46,7 @@ class InvestigatorTest {
         assertThat(outcome.toolCalls()).isEqualTo(4);
         assertThat(outcome.tokens()).isEqualTo(new Tokens(20, 12, 0, 2));
         assertThat(tools.called).startsWith("search_logs", "get_consumer_group", "list_changes");
-        assertThat(steps).containsExactly("TOOL_CALL", "TOOL_CALL", "TOOL_CALL", "MODEL_CALL", "TOOL_CALL", "MODEL_CALL", "EVIDENCE_CHECK");
+        assertThat(steps).containsExactly("SOURCE_CHECK", "TOOL_CALL", "TOOL_CALL", "TOOL_CALL", "MODEL_CALL", "TOOL_CALL", "MODEL_CALL", "EVIDENCE_CHECK");
     }
 
     @Test
@@ -57,7 +57,7 @@ class InvestigatorTest {
 
         assertThat(run(Strategy.AGENT).diagnosis().status()).isEqualTo(Status.INSUFFICIENT_EVIDENCE);
         assertThat(model.seen.get(1).getText()).contains("Earlier mistakes", "BAD_RELEASE in payments");
-        assertThat(steps.get(0)).isEqualTo("LESSONS");
+        assertThat(steps.get(1)).isEqualTo("LESSONS");
     }
 
     @Test
@@ -185,6 +185,41 @@ class InvestigatorTest {
 
         assertThat(outcome.problem()).contains("No tool answered");
         assertThat(outcome.tokens()).isEqualTo(Tokens.NONE);
+        assertThat(tools.called).containsOnly("check_sources");
+        assertThat(steps).containsExactly("SOURCE_CHECK");
+    }
+
+    @Test
+    void theToolsServerCanAlsoFailAfterTheCheck() {
+        tools.unreachable = true;
+        tools.checkAnswers = true;
+
+        assertThat(run(Strategy.AGENT).problem()).contains("No tool answered");
+        assertThat(tools.called).containsOnly("search_logs");
+    }
+
+    @Test
+    void aSourceThatIsDownAtTheStartIsNeverAskedAndTheModelIsTold() {
+        tools.sources = "Logs: ok\nPrometheus: down, no answer within 5 seconds";
+        model.submits(GOOD);
+
+        var outcome = run(Strategy.SINGLE_PROMPT);
+
+        assertThat(tools.called).doesNotContain("query_metric");
+        assertThat(model.seen.get(1).getText()).contains("This investigation is degraded", "not offered: Prometheus.");
+        assertThat(outcome.diagnosis().status()).isEqualTo(Status.DIAGNOSED);
+        assertThat(outcome.diagnosis().notChecked()).containsExactly("Prometheus");
+    }
+
+    @Test
+    void theModelIsOfferedOnlyToolsThatWork() {
+        tools.offersMetrics = true;
+        tools.sources = "Prometheus: down, refused";
+        model.submits(GOOD);
+
+        run(Strategy.AGENT);
+
+        assertThat(model.offered.get(0)).containsExactly("search_logs", "submit_diagnosis");
     }
 
     @Test
@@ -249,7 +284,7 @@ class InvestigatorTest {
 
         // Step 1 ran before the model was asked, step 2 because it asked for the next one.
         assertThat(tools.called).containsExactly("get_consumer_group", "search_logs", "list_changes");
-        assertThat(steps).startsWith("RUNBOOK", "TOOL_CALL", "TOOL_CALL", "MODEL_CALL", "RUNBOOK", "TOOL_CALL");
+        assertThat(steps).startsWith("SOURCE_CHECK", "RUNBOOK", "TOOL_CALL", "TOOL_CALL", "MODEL_CALL", "RUNBOOK", "TOOL_CALL");
         assertThat(model.offered.get(0)).contains("run_step");
         assertThat(model.lastToolResponses().get(0)).contains("no such step", "Steps left: 3, 4, 5");
     }
@@ -366,10 +401,14 @@ class InvestigatorTest {
         boolean unreachable;
         int hiccups;
         java.util.Set<String> down = java.util.Set.of();
+        String sources = "Logs: ok\nPrometheus: ok";
+        /** The tools server goes away after the check at the start. */
+        boolean checkAnswers;
+        boolean offersMetrics;
 
         @Override
         public List<Tool> list() {
-            return List.of(tool("search_logs", true), tool("skip_to_dlq", false));
+            return offersMetrics ? List.of(tool("query_metric", true), tool("search_logs", true)) : List.of(tool("search_logs", true), tool("check_sources", true), tool("skip_to_dlq", false));
         }
 
         private static Tool tool(String name, boolean readOnly) {
@@ -379,6 +418,7 @@ class InvestigatorTest {
 
         @Override
         public ToolResult call(String tool, Map<String, Object> args, Map<String, Object> meta) {
+            if (tool.equals("check_sources") && (checkAnswers || !unreachable)) return new ToolResult(sources, false);
             called.add(tool);
             if (failing && called.size() > 3) return new ToolResult("bad input", true);
             if (unreachable) throw new ToolCallException("timeout", null);

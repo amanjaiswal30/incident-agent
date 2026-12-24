@@ -76,6 +76,24 @@ class LiveTelemetry implements Telemetry {
         return lines;
     }
 
+    void checkLogs() throws IOException {
+        Path dir = properties.runtimeDir().resolve("logs");
+        if (!Files.isDirectory(dir)) throw new IllegalStateException("The log folder is missing");
+        Files.newDirectoryStream(dir, "*.jsonl").close();
+    }
+
+    void checkPrometheus() throws IOException, InterruptedException {
+        try {
+            askPrometheus(properties.prometheus().url() + "/api/v1/query?query=1");
+        } catch (IOException e) {
+            throw new IOException("It can't be reached" + (e.getMessage() == null ? "" : ": " + e.getMessage()), e);
+        }
+    }
+
+    void checkDatabase() {
+        jdbc.sql("SELECT 1").query(Integer.class).single();
+    }
+
     private String tail(Path file) throws IOException {
         try (var in = new RandomAccessFile(file.toFile(), "r")) {
             long start = Math.max(0, in.length() - properties.logs().tailBytes());

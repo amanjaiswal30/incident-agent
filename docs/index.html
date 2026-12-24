@@ -163,7 +163,7 @@ python3 faults/faults.py inject poison_message</pre>
 <h3>Learning from mistakes</h3>
 <p>On the web page, a person can say what the real cause was. If the agent was wrong, the mistake is stored, and later investigations of the same alert see the most frequent ones. Only people can add lessons, because a model that learned from its own guesses would repeat them. Lessons are advice and can't be quoted as evidence. Whether they raise the score has not been measured yet.</p>
 <h3>When something goes wrong</h3>
-<ul><li>A source that doesn't answer is asked once more, then skipped and named. "No fault" is refused while a source is down, and an outage can't be quoted as evidence.</li><li>If no tool answers, no model is called.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>A run cut off by a restart goes back to the queue and is tried again, at most twice.</li></ul>
+<ul><li>Before each investigation, every source is asked whether it answers. If some don't, it runs as <code>DEGRADED</code> and says so from the first step. The same check runs every 30 seconds and tells the on-call team, also when no alert fires.</li><li>A source that stops answering is asked once more, then skipped and named. "No fault" is refused while a source is down, and an outage can't be quoted as evidence.</li><li>If no tool answers, no model is called.</li><li>Arguments that aren't valid JSON are reported back to the model.</li><li>A model that only talks gets one reminder, then the run ends.</li><li>A run cut off by a restart goes back to the queue and is tried again, at most twice.</li></ul>
 </div></section>
 
 <section class="band" id="cost"><div class="in">
