@@ -34,8 +34,8 @@ together. Java isn't the obstacle to a graph: [LangGraph4j](https://langgraph4j.
 works with Spring AI.
 
 To compare more than opinions, the repository contains the same agent a second time, written with LangGraph:
-[`langgraph-agent`](../langgraph-agent/README.md). That was possible without a change to the gateway or the tools, because they speak MCP. It isn't a
-replacement: it leaves out lessons, further rounds, paging and the web page.
+[`langgraph-agent`](../langgraph-agent/README.md). That was possible without a change to the gateway or the tools, because they speak MCP. It does
+everything agent-service does, can take its place, and has to pass the same live checks. Its README says what turned out to be different.
 
 ## Quotes are checked, conclusions are not
 

@@ -215,7 +215,7 @@ The result appears on the page under **Evaluation report** and fills in while it
 | [`tools-server`](tools-server/README.md) | MCP server with seven read-only tools for the model, and four actions |
 | [`gateway`](gateway/README.md) | MCP proxy with policy, approvals and a kill switch |
 | [`agent-service`](agent-service/README.md) | The investigation loop, evidence check, analytics, reports, API and web page |
-| [`langgraph-agent`](langgraph-agent/README.md) | The same agent in Python with LangGraph, for a comparison. Not started by default |
+| [`langgraph-agent`](langgraph-agent/README.md) | The same agent in Python with LangGraph. It can run next to `agent-service` or in its place. Not started by default |
 | [`mcp-support`](mcp-support/README.md) | Code that the three services above share |
 | `evals` | Recorded cases, runner, scoring and the end-to-end test |
 | `knowledge` | Runbooks for the search tool |
