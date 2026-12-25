@@ -18,7 +18,7 @@ class Paging:
             return None, ""
         if diagnosis["status"] == "INSUFFICIENT_EVIDENCE":
             return self.on_call, "The agent could not find the cause."
-        component = diagnosis["component"]
+        component = diagnosis.get("component")
         owner = next((team["name"] for team in self.teams["teams"] if component in team["owns"]), None)
         if owner in (None, self.on_call):
             return None, ""  # The alert has reached the on-call team already.
@@ -56,5 +56,5 @@ def message(incident: str, alert: dict, diagnosis: dict, team: str, reason: str)
         lines.append("DEGRADED investigation. Could not check, no answer: " + ", ".join(diagnosis["notChecked"]))
     lines += [f"Confidence: {diagnosis.get('confidence') if found else 'none'}", f"Incident: {incident}"]
     title = alert["labels"].get("alertname", "Alert") + ": " + (
-        f"{diagnosis['faultType']} in {diagnosis['component']}" if found else "needs a person")
+        f"{diagnosis.get('faultType')} in {diagnosis.get('component')}" if found else "needs a person")
     return {"message": "\n".join(lines), "team": team, "title": title}

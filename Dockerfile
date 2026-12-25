@@ -16,5 +16,6 @@ FROM eclipse-temurin:17-jre
 ARG SERVICE
 RUN useradd --system app
 USER app
+COPY infra/dns.security /dns.security
 COPY --from=build /src/${SERVICE}/build/libs/*.jar /app.jar
-ENTRYPOINT ["java", "-jar", "/app.jar"]
+ENTRYPOINT ["java", "-Djava.security.properties=/dns.security", "-jar", "/app.jar"]
