@@ -150,6 +150,11 @@ def main() -> int:
             stack.responds(f"{stack.LANGGRAPH}/ui-settings")
         except OSError:
             parser.error("langgraph-agent isn't running. Start it with: docker compose --profile langgraph up -d --build")
+    stack.request("DELETE", f"{stack.TOOLS}/admin/snapshot")  # One may be left from a run that was broken off.
+    for strategy in args.strategies:
+        # Right after a start the tools may be out of reach for some seconds, and that would count as a wrong answer.
+        stack.wait_for(f"{address(strategy)} to reach its tools", lambda at=address(strategy): any(
+            s["source"] == "The tools server" and not s["downSince"] for s in stack.request("GET", f"{at}/api/sources")), 120)
     rows, model, version = [], "", ""
     try:
         if args.check:
