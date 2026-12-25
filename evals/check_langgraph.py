@@ -8,6 +8,7 @@ infra/compose.langgraph.yml.
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -88,6 +89,7 @@ def check_crash() -> None:
 
 def main() -> int:
     stack.wait_for("both agents", lambda: get("/api/model") and stack.request("GET", f"{stack.AGENT}/api/model"), 180)
+    stack.wait_for("the gateway", lambda: stack.request("GET", f"{stack.GATEWAY}/api/kill-switch"), 120)
     check_page()
     check_comparison()
     check_crash()
