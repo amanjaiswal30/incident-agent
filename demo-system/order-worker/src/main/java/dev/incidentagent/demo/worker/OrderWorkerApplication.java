@@ -13,7 +13,7 @@ import org.springframework.util.backoff.FixedBackOff;
 @ConfigurationPropertiesScan
 public class OrderWorkerApplication {
 
-    static final String DEAD_LETTER_TOPIC = "orders.dlq";
+    public static final String DEAD_LETTER_TOPIC = "orders.dlq";
 
     public static void main(String[] args) {
         SpringApplication.run(OrderWorkerApplication.class, args);

@@ -1,8 +1,9 @@
 package dev.incidentagent.tools;
 
-import dev.incidentagent.mcp.BearerTokenFilter;
-import dev.incidentagent.mcp.Secrets;
-import dev.incidentagent.mcp.Teams;
+import dev.incidentagent.security.BearerTokenFilter;
+import dev.incidentagent.security.Secrets;
+import dev.incidentagent.team.Teams;
+import dev.incidentagent.tools.config.ToolsProperties;
 import jakarta.servlet.Filter;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;

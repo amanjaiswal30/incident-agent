@@ -1,10 +1,13 @@
 package dev.incidentagent.agent;
 
-import dev.incidentagent.mcp.BearerTokenFilter;
+import dev.incidentagent.agent.config.AgentProperties;
+import dev.incidentagent.agent.llm.ModelChoice;
+import dev.incidentagent.agent.web.UiSettings;
 import dev.incidentagent.mcp.RemoteTools;
-import dev.incidentagent.mcp.Secrets;
-import dev.incidentagent.mcp.Teams;
 import dev.incidentagent.mcp.ToolBox;
+import dev.incidentagent.security.BearerTokenFilter;
+import dev.incidentagent.security.Secrets;
+import dev.incidentagent.team.Teams;
 import jakarta.servlet.Filter;
 import java.util.Map;
 import java.util.Set;

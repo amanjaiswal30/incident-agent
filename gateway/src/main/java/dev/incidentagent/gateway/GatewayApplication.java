@@ -1,10 +1,13 @@
 package dev.incidentagent.gateway;
 
-import dev.incidentagent.mcp.BearerTokenFilter;
+import dev.incidentagent.gateway.approval.OutsideModel;
+import dev.incidentagent.gateway.config.GatewayProperties;
+import dev.incidentagent.gateway.policy.ToolPolicy;
 import dev.incidentagent.mcp.RemoteTools;
-import dev.incidentagent.mcp.Secrets;
-import dev.incidentagent.mcp.Teams;
 import dev.incidentagent.mcp.ToolBox;
+import dev.incidentagent.security.BearerTokenFilter;
+import dev.incidentagent.security.Secrets;
+import dev.incidentagent.team.Teams;
 import io.modelcontextprotocol.server.McpServerFeatures.SyncToolSpecification;
 import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
 import jakarta.servlet.Filter;
