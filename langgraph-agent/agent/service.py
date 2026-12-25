@@ -53,9 +53,7 @@ def main() -> None:
     runner.begin()
     threading.Thread(target=ThreadingHTTPServer(("", int(env("MANAGEMENT_PORT", "9083"))), Management).serve_forever, daemon=True).start()
     log.info("Using %s at %s, settings %s", settings.model.name, settings.model.host, settings.version)
-    # Returns after SIGTERM, when the open requests are answered.
     uvicorn.run(app, host="0.0.0.0", port=int(env("PORT", "8083")), log_level="warning", timeout_graceful_shutdown=5)
-    runner.stop()
 
 
 if __name__ == "__main__":

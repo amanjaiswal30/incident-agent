@@ -1,6 +1,8 @@
 """The HTTP interface. It is the same as that of agent-service, so the web page, Alertmanager and the scripts work with both."""
+import asyncio
 import hmac
 import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -47,7 +49,12 @@ def alert_of(body: dict) -> dict:
 
 
 def create(settings: Settings, runner: Runner) -> FastAPI:
-    app = FastAPI(title="Incident agent, LangGraph version", docs_url=None, redoc_url=None, openapi_url=None)
+    @asynccontextmanager
+    async def lifespan(_app):
+        yield
+        await asyncio.to_thread(runner.stop)  # Here and not after the server has ended, because uvicorn ends the whole process.
+
+    app = FastAPI(title="Incident agent, LangGraph version", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     store, agent = runner.store, settings.agent
     token, static = env("AGENT_API_TOKEN"), Path(env("STATIC_DIR", str(Path(__file__).resolve().parents[2] / "agent-service/src/main/resources/static")))
 
