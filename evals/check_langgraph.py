@@ -1,22 +1,18 @@
 #!/usr/bin/env python3
-"""Checks langgraph-agent against the real gateway: evaluation, permission, a crash in the middle, approval and fix.
+"""Checks langgraph-agent next to agent-service: both are scored on one case, and a crash in the middle of a run.
 
 Needs the stack with the stand-in model: docker compose --profile langgraph up -d --build
+How it handles alerts, approvals, rounds, paging and outages is checked by the same scripts as for agent-service, with
+infra/compose.langgraph.yml.
 """
-import os
 import re
 import subprocess
 import sys
 import urllib.request
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "faults"))
-
-import stack  # noqa: E402
-from catalog import BY_NAME  # noqa: E402
-
-TOKEN = {"X-Approver-Token": os.environ.get("APPROVER_TOKEN", "local-demo")}
+import run
+import stack
 
 
 def ok(text: str) -> None:
@@ -27,72 +23,75 @@ def get(path: str):
     return stack.request("GET", stack.LANGGRAPH + path)
 
 
-def until(run_id: str, *status: str, timeout: float = 120) -> dict:
-    def probe():
-        run = get(f"/api/investigations/{run_id}")
-        return run if run["status"] in status and (run["status"] == "WAITING" or run["finishedAt"]) else None
-    return stack.wait_for(f"the run to be {' or '.join(status)}", probe, timeout, every=0.5)
+def text(url: str, **headers) -> tuple:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as response:
+        return response.read().decode(), response.headers
 
 
-def restart(kill: bool = False, **env: str) -> None:
-    if kill:
-        stack.compose("kill", "langgraph-agent")  # No chance to tidy up, as in a power cut.
-    os.environ.update(env)
+def check_page() -> None:
+    assert "check_diagnosis -.-> propose" in text(f"{stack.LANGGRAPH}/graph")[0]
+    ok("the graph draws itself")
+    assert "Incident agent" in text(f"{stack.LANGGRAPH}/")[0] and get("/ui-settings")["name"] == "LangGraph version"
+    for port, allowed in ((8083, True), (8085, True), (9999, False)):
+        origin = f"http://localhost:{port}"
+        try:
+            given = text(f"{stack.GATEWAY}/api/kill-switch", Origin=origin)[1].get("Access-Control-Allow-Origin")
+        except urllib.error.HTTPError:
+            given = None
+        assert (given == origin) == allowed, (origin, given)
+    ok("it has the same page, and both pages may ask the gateway")
+
+
+def check_comparison() -> None:
+    result = subprocess.run([sys.executable, str(Path(__file__).with_name("run.py")), "--cases", "poison_message", "--strategies",
+                             "AGENT", "LANGGRAPH", "--repeat", "1", "--out", "/tmp/langgraph-results"], capture_output=True, text=True, timeout=600)
+    print(result.stdout, result.stderr)
+    assert result.returncode == 0 and "poison_message: AGENT 1/1, LANGGRAPH 1/1" in result.stdout
+    assert re.search(r"\| Root cause correct \| 1/1 \(100%\) \| 1/1 \(100%\) \|", result.stdout)
+    for address in (stack.AGENT, stack.LANGGRAPH):
+        report = stack.request("GET", f"{address}/api/evaluations")[0]
+        assert report["finished"] == report["correct"] == report["settings"]["planned"] == 1, report
+    ok("both agents are scored on the same recorded case, each on its own page")
+
+    def calls(address: str) -> list:
+        done = stack.request("GET", f"{address}/api/investigations?evaluations=true")[0]
+        steps = stack.request("GET", f"{address}/api/investigations/{done['id']}/steps")
+        return [(s["kind"], s["name"], s["request"] if s["kind"] == "TOOL_CALL" else "") for s in steps]
+    assert calls(stack.AGENT) == calls(stack.LANGGRAPH), (calls(stack.AGENT), calls(stack.LANGGRAPH))
+    ok("with the same model, both take exactly the same steps")
+
+
+def check_crash() -> None:
+    """Killed while the model thinks. Nothing that was finished before may happen again."""
+    stack.compose("pause", "fake-model")
+    try:
+        alert = {"status": "firing", "labels": {"alertname": "ConsumerLagHigh"}, "annotations": {}}
+        run_id = stack.request("POST", f"{stack.LANGGRAPH}/api/evaluations", {"alert": alert, "strategy": "AGENT"})["investigations"][0]
+
+        def tools() -> list:
+            return [s["evidenceId"] for s in get(f"/api/investigations/{run_id}/steps") if s["kind"] == "TOOL_CALL"]
+        stack.wait_for("the first checks", lambda: len(tools()) == 2, 60, every=0.5)
+        subprocess.run(["sleep", "3"], check=True)
+        stack.compose("--profile", "langgraph", "kill", "langgraph-agent")
+    finally:
+        stack.compose("unpause", "fake-model")
     stack.compose("--profile", "langgraph", "up", "-d", "langgraph-agent")
-    stack.wait_for("langgraph-agent", lambda: get("/health"), 60, every=0.5)
-
-
-def approve(run_id: str, tool: str) -> None:
-    approval = next(a for a in stack.request("GET", f"{stack.GATEWAY}/api/approvals")
-                    if a["investigationId"] == run_id and a["tool"] == tool and a["status"] == "PENDING")
-    stack.request("POST", f"{stack.GATEWAY}/api/approvals/{approval['id']}/approve", {"person": "CI"}, TOKEN)
-
-
-def alert() -> dict:
-    return {"status": "firing", "labels": {"alertname": "ConsumerLagHigh"}, "annotations": {"summary": "Orders wait"}}
+    stack.wait_for("langgraph-agent", lambda: get("/api/model"), 60)
+    run.finish(run_id, 180, "LANGGRAPH")
+    steps = get(f"/api/investigations/{run_id}/steps")
+    again = next(s for s in steps if s["kind"] == "RESTARTED")
+    assert "It goes on with: model" in again["response"], again
+    assert tools()[:3] == ["E1", "E2", "E3"], tools()
+    assert len([s for s in steps if s["kind"] == "SOURCE_CHECK"]) == 1, "it started from the beginning"
+    ok("killed while the model was thinking, it went on with that step and repeated nothing else")
 
 
 def main() -> int:
-    stack.wait_for("langgraph-agent", lambda: get("/health"), 120)
-    assert "check_diagnosis -.-> conclude" in get_text("/graph")
-    ok("the graph draws itself")
-
-    result = subprocess.run([sys.executable, str(HERE / "run.py"), "--cases", "poison_message", "control_low_threshold",
-                             "--strategies", "AGENT", "LANGGRAPH", "--repeat", "1", "--out", "/tmp/langgraph-results"],
-                            capture_output=True, text=True, timeout=600)
-    print(result.stdout, result.stderr)
-    assert result.returncode == 0 and re.search(r"poison_message: AGENT 1/1, LANGGRAPH 1/1", result.stdout)
-    assert re.search(r"\| Root cause correct \| 1/1 \(100%\) \| 1/1 \(100%\) \|", result.stdout)
-    ok("both agents are scored on the same recorded case")
-
-    restart(FAKE_LANGGRAPH_URL="http://llm.outside.test:8099/v1")
-    run_id = stack.request("POST", f"{stack.LANGGRAPH}/api/evaluations", {"alert": alert()})["investigations"][0]
-    assert until(run_id, "WAITING")["inputTokens"] == 0
-    ok("nothing is sent to a model outside before a person agrees")
-    restart(kill=True)
-    assert get(f"/api/investigations/{run_id}")["status"] == "WAITING"
-    approve(run_id, "use_outside_model")
-    until(run_id, "DIAGNOSED", "INSUFFICIENT_EVIDENCE", "NO_FAULT")
-    ok("it was killed while it waited, and went on after the approval")
-    restart(FAKE_LANGGRAPH_URL="http://fake-model:8099/v1")
-
-    stack.wait_healthy(420)
-    BY_NAME["poison_message"].inject()
-    stack.wait_for("the alert", lambda: any(a["labels"]["alertname"] == "ConsumerLagHigh" for a in stack.firing_alerts()), 300)
-    run_id = stack.request("POST", f"{stack.LANGGRAPH}/api/alerts", {"alerts": [alert()]})["investigations"][0]
-    run = until(run_id, "WAITING")
-    assert run["diagnosis"]["faultType"] == "POISON_MESSAGE" and run["nextNodes"] == ["propose"], run
-    ok("a live fault is found, and the action waits at the gateway")
-    approve(run_id, "skip_to_dlq")
-    run = until(run_id, "DIAGNOSED", timeout=300)
-    assert run["followUp"] == "RESOLVED", run
-    ok("after the approval the bad record is skipped and the alert clears")
+    stack.wait_for("both agents", lambda: get("/api/model") and stack.request("GET", f"{stack.AGENT}/api/model"), 180)
+    check_page()
+    check_comparison()
+    check_crash()
     return 0
-
-
-def get_text(path: str) -> str:
-    with urllib.request.urlopen(stack.LANGGRAPH + path, timeout=20) as response:
-        return response.read().decode()
 
 
 if __name__ == "__main__":

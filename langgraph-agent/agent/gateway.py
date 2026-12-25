@@ -9,7 +9,7 @@ TOOLS_SERVER = "The tools server"
 UNAVAILABLE = "UNAVAILABLE: "
 SOURCES = {"search_logs": "Logs", "get_consumer_group": "Kafka", "peek_record": "Kafka", "query_metric": "Prometheus",
            "list_changes": "Change history", "inspect_database": "Postgres", "search_knowledge": "Runbook articles"}
-ALL_SOURCES = list(dict.fromkeys(SOURCES.values()))
+ALL_SOURCES = ["Logs", "Kafka", "Prometheus", "Change history", "Postgres", "Runbook articles"]
 # For the agent's own code. The model isn't offered them.
 OWN_TOOLS = ("check_alert", "check_sources")
 
@@ -56,9 +56,31 @@ def nothing_works(text: str) -> bool:
     return text.startswith(UNAVAILABLE + TOOLS_SERVER)
 
 
-def sources_down(text: str) -> dict:
-    """The answer of check_sources: one line for each source, 'Kafka: ok' or 'Kafka: down, <reason>'."""
-    if nothing_works(text):
-        return {TOOLS_SERVER: text}
-    lines = (line.split(": ", 1) for line in text.splitlines() if ": " in line)
-    return {name: state.removeprefix("down, ") for name, state in lines if name in ALL_SOURCES and state != "ok"}
+class SourceReport:
+    """Which sources answered when they were all asked at once."""
+
+    def __init__(self, text: str):
+        """`text` has one line for each source, 'Kafka: ok' or 'Kafka: down, <reason>'."""
+        if nothing_works(text):
+            self.known, self.down = True, {TOOLS_SERVER: text.split(". ", 1)[-1]}
+            return
+        states = dict(line.split(": ", 1) for line in text.splitlines() if ": " in line)
+        states = {name: state for name, state in states.items() if name in ALL_SOURCES}
+        # During a recorded case the live sources aren't asked, so nothing is known about them.
+        self.known = bool(states)
+        self.down = {name: state.removeprefix("down, ") for name, state in states.items() if state != "ok"}
+
+    @staticmethod
+    def ask(gateway) -> "SourceReport":
+        """Asks once more if something seems to be down, because many failures last only a moment."""
+        first = SourceReport(gateway.call("check_sources", {})[0])
+        return SourceReport(gateway.call("check_sources", {})[0]) if first.down else first
+
+    @property
+    def nothing_answers(self) -> bool:
+        return TOOLS_SERVER in self.down or set(ALL_SOURCES) <= set(self.down)
+
+    def describe(self) -> str:
+        if not self.known:
+            return "Not checked: the tools work on a recorded case, or they don't support this check."
+        return "\n".join(f"{name} does not answer: {reason}" for name, reason in self.down.items()) or "Every source answers."

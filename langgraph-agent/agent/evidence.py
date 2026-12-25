@@ -66,15 +66,3 @@ def arguments(action: dict) -> dict:
     """Only the fields that belong to the action. The model may have filled in more."""
     fields = {"skip_to_dlq": ("partition", "offset"), "restart_service": ("service",), "rollback_change": ("changeId",)}
     return {name: action[name] for name in fields[action["tool"]]}
-
-
-def team_to_page(diagnosis: dict, teams: dict):
-    """Who should hear about it: the owner of the component, or the on-call team if there is no answer. Never the model's choice."""
-    if not teams["enabled"] or diagnosis["status"] == "NO_FAULT":
-        return None
-    if diagnosis["status"] == "INSUFFICIENT_EVIDENCE":
-        return teams["on-call"]
-    owner = next((team["name"] for team in teams["teams"] if diagnosis["component"] in team["owns"]), None)
-    if owner in (None, teams["on-call"]):
-        return None  # The alert has reached the on-call team already.
-    return owner if diagnosis.get("confidence") in teams["confidence"] else teams["on-call"]

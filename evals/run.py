@@ -41,7 +41,7 @@ def load(name: str) -> dict:
 
 
 def start(case: dict, strategy: str, knowledge: bool, lessons: bool = False, runbook: bool = True) -> str:
-    body = {"alert": case["alert"], "strategy": strategy, "useKnowledge": knowledge, "useLessons": lessons,
+    body = {"alert": case["alert"], "strategy": "AGENT" if strategy == LANGGRAPH else strategy, "useKnowledge": knowledge, "useLessons": lessons,
             "useRunbook": runbook}
     return stack.request("POST", f"{address(strategy)}/api/evaluations", body)["investigations"][0]
 
@@ -93,10 +93,10 @@ def explain(run: dict, strategy: str) -> str:
             f"{run['failure'] or diagnosis.get('summary')}" + (f" | rejected: {rejected}" if rejected else ""))
 
 
-def teach(run_id: str, label: dict) -> None:
+def teach(run_id: str, label: dict, strategy: str) -> None:
     """Saves the known answer as feedback, as a person would after an incident."""
     fault = label["faultType"] or "NO_FAULT"
-    stack.request("POST", f"{stack.AGENT}/api/investigations/{run_id}/feedback",
+    stack.request("POST", f"{address(strategy)}/api/investigations/{run_id}/feedback",
                   {"faultType": fault, "component": (label["components"] or [None])[0], "note": "", "person": "evaluation"})
 
 
@@ -146,10 +146,8 @@ def main() -> int:
     if not names:
         parser.error("no recorded cases found")
     if LANGGRAPH in args.strategies:
-        if args.lessons or args.no_runbook or args.no_knowledge:
-            parser.error("LANGGRAPH has no such setting, so the comparison would not be fair")
         try:
-            stack.request("GET", f"{stack.LANGGRAPH}/health")
+            stack.responds(f"{stack.LANGGRAPH}/ui-settings")
         except OSError:
             parser.error("langgraph-agent isn't running. Start it with: docker compose --profile langgraph up -d --build")
     rows, model, version = [], "", ""
@@ -157,13 +155,13 @@ def main() -> int:
         if args.check:
             return check(names)
         teams = stack.request("GET", f"{stack.AGENT}/api/teams")
-        report = {"id": datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"), "planned": len(names) * len([s for s in args.strategies if s != LANGGRAPH]) * args.repeat,
+        report = {"id": datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"), "planned": len(names) * len([s for s in args.strategies if address(s) == stack.AGENT]) * args.repeat,
                   "split": "selected" if args.cases else args.split, "repeat": args.repeat, "runbook": not args.no_runbook,
                   "knowledge": not args.no_knowledge, "lessons": args.lessons}
         person = ask_to_send(len(names) * len(args.strategies) * args.repeat, args.allow_outside)
         print(f"The report fills in while this runs: {stack.AGENT}, Evaluation report", flush=True)
         if LANGGRAPH in args.strategies:
-            print("LANGGRAPH is not on that page. The table at the end has both.", flush=True)
+            print(f"LANGGRAPH has its own page: {stack.LANGGRAPH}. The table at the end has both.", flush=True)
         for name in names:
             case = load(name)
             # One case at a time, because the tools server serves one recording at a time.
@@ -185,14 +183,14 @@ def main() -> int:
                              "seconds": seconds(run), "id": run_id})
                 if not rows[-1]["correct"]:
                     rows[-1]["why"] = explain(run, strategy)
-                if strategy != LANGGRAPH:
-                    stack.request("PUT", f"{stack.AGENT}/api/investigations/{run_id}/score",
-                                  {**{k: rows[-1].get(k) for k in ("case", "correct", "confidentlyWrong", "evidenceComplete", "why")},
-                                   "control": name.startswith("control_"), "report": report,
-                                   "expected": {k: case["label"][k] for k in ("status", "faultType", "components")}})
+                planned = len(names) * args.repeat if strategy == LANGGRAPH else report["planned"]
+                stack.request("PUT", f"{address(strategy)}/api/investigations/{run_id}/score",
+                              {**{k: rows[-1].get(k) for k in ("case", "correct", "confidentlyWrong", "evidenceComplete", "why")},
+                               "control": name.startswith("control_"), "report": {**report, "planned": planned},
+                               "expected": {k: case["label"][k] for k in ("status", "faultType", "components")}})
                 if not rows[-1]["correct"]:
-                    if args.learn and strategy != LANGGRAPH and case["label"]["status"] != "INSUFFICIENT_EVIDENCE":
-                        teach(run_id, case["label"])
+                    if args.learn and case["label"]["status"] != "INSUFFICIENT_EVIDENCE":
+                        teach(run_id, case["label"], strategy)
                     print(f"  {name} {strategy} wrong: {rows[-1]['why']}"[:900], flush=True)
             done = Counter((r["strategy"], r["correct"]) for r in rows if r["case"] == name)
             print(f"{name}: " + ", ".join(f"{s} {done[(s, True)]}/{args.repeat}" for s in args.strategies), flush=True)

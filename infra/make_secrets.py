@@ -10,10 +10,10 @@ from pathlib import Path
 
 ENV = Path(__file__).resolve().parents[1] / ".env"
 NAMES = ["AGENT_API_TOKEN", "GATEWAY_TOKEN", "TOOLS_TOKEN", "APPROVER_TOKEN",
-         "AGENT_DB_PASSWORD", "GATEWAY_DB_PASSWORD", "TOOLS_DB_PASSWORD"]
+         "AGENT_DB_PASSWORD", "GATEWAY_DB_PASSWORD", "TOOLS_DB_PASSWORD", "LANGGRAPH_DB_PASSWORD"]
 # The database keeps the password it was created with, so a new one would lock an existing installation out.
 ONLY_FOR_A_NEW_DATABASE = "POSTGRES_PASSWORD"
-PUBLISHED = {"", "local-demo", "demo", "agent", "gateway", "tools"}
+PUBLISHED = {"", "local-demo", "demo", "agent", "gateway", "tools", "langgraph"}
 
 
 def fill(text: str) -> tuple:

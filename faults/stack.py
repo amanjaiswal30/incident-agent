@@ -1,5 +1,6 @@
 """Talks to the running Docker Compose stack. Standard library only."""
 import json
+import os
 import subprocess
 import time
 import urllib.error
@@ -69,7 +70,9 @@ def brief(reason) -> str:
 
 
 def sql(statement: str) -> str:
-    return compose("exec", "-T", "postgres", "psql", "-U", "demo", "-d", "demo", "-v", "ON_ERROR_STOP=1",
+    # AGENT_SCHEMA=langgraph: the checks look at the tables of the LangGraph version.
+    path = f"PGOPTIONS=-c search_path={os.environ.get('AGENT_SCHEMA', 'public')},public"
+    return compose("exec", "-T", "-e", path, "postgres", "psql", "-U", "demo", "-d", "demo", "-v", "ON_ERROR_STOP=1",
                    "-qAt", "-c", statement)
 
 

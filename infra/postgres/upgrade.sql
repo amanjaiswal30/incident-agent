@@ -7,7 +7,9 @@ SELECT 'CREATE ROLE gateway LOGIN' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE 
 SELECT 'CREATE ROLE tools LOGIN' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'tools') \gexec
 ALTER ROLE agent PASSWORD :'agent_password';
 ALTER ROLE gateway PASSWORD :'gateway_password';
+SELECT 'CREATE ROLE langgraph LOGIN' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'langgraph') \gexec
 ALTER ROLE tools PASSWORD :'tools_password';
+ALTER ROLE langgraph PASSWORD :'langgraph_password';
 
 ALTER TABLE investigation
     -- Both are part of input_tokens.
@@ -79,3 +81,12 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON source_status TO agent;
 -- The result of a comparison with a known answer: {"case", "correct", "confidentlyWrong"}. NULL if nobody compared it.
 ALTER TABLE investigation ADD COLUMN IF NOT EXISTS score JSONB;
 CREATE INDEX IF NOT EXISTS investigation_created_idx ON investigation (created_at);
+
+-- langgraph-agent has the same tables in a schema of its own, so the two agents never see each other's work. LangGraph adds its own
+-- tables for checkpoints. LIKE copies only what a table has when it is created: a new column above needs a line here as well.
+CREATE SCHEMA IF NOT EXISTS langgraph AUTHORIZATION langgraph;
+CREATE TABLE IF NOT EXISTS langgraph.investigation (LIKE investigation INCLUDING ALL);
+CREATE TABLE IF NOT EXISTS langgraph.step (LIKE step INCLUDING ALL);
+CREATE TABLE IF NOT EXISTS langgraph.lesson (LIKE lesson INCLUDING ALL);
+CREATE TABLE IF NOT EXISTS langgraph.source_status (LIKE source_status INCLUDING ALL);
+GRANT SELECT, INSERT, UPDATE, DELETE ON langgraph.investigation, langgraph.step, langgraph.lesson, langgraph.source_status TO langgraph;

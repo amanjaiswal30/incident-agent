@@ -81,10 +81,10 @@ jobs:
           docker compose logs --tail 60 agent-service kafka-ui postgres-ui redis-ui
           tail -40 /tmp/ollama.log
   langgraph:
-    # The same agent in Python: its own tests, then against the real gateway.
+    # The same agent in Python: its own tests, next to agent-service, and then in its place.
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml
     steps:
@@ -97,12 +97,42 @@ jobs:
           pip install -q -r requirements.txt
           python -m unittest -v tests.test_agent
       - run: docker compose --profile langgraph up -d --build
-      - name: Against the real gateway
+      - name: Next to agent-service
         run: python3 evals/check_langgraph.py
+      - name: In the place of agent-service, with the same checks
+        env:
+          COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml:infra/compose.langgraph.yml
+          AGENT_SCHEMA: langgraph
+        run: |
+          docker compose --profile langgraph rm -sf langgraph-agent
+          docker compose up -d --build
+          curl -s --retry 30 --retry-all-errors --retry-delay 2 localhost:8083/ui-settings | grep "LangGraph version"
+          python3 evals/check_runbook.py
+          python3 evals/end_to_end.py
+          python3 evals/check_drill.py
+          python3 evals/check_providers.py
+          python3 evals/check_resilience.py
       - if: failure()
         run: |
           docker compose --profile langgraph ps -a
-          docker compose --profile langgraph logs --tail 80 langgraph-agent gateway tools-server
+          docker compose --profile langgraph logs --tail 150 agent-service langgraph-agent gateway tools-server postgres-upgrade
+  langgraph-production:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml:infra/compose.prod.yml:infra/compose.langgraph.yml
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
+          python3 infra/make_secrets.py
+      - run: docker compose up -d --build
+      - run: python3 evals/check_production.py
+      - if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail 100 agent-service gateway postgres-upgrade alertmanager
   development:
     # Everything in Docker except agent-service, which runs on the machine as it would from an IDE.
     needs: build
