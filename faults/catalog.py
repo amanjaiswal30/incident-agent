@@ -203,8 +203,8 @@ FAULTS = [
     Fault("index_not_used", "new", SLOW, index_not_used, OTHER, ["postgres"], evidence=[r"sequential_scans|planner settings"]),
     Fault("message_size_limit", "new", ERRORS, message_size_limit, OTHER, ["kafka"],
           evidence=[r"RecordTooLarge|larger than the max message size"]),
-    # No error anywhere: order-api just waits. Only the slow answers together with the change point to it.
-    Fault("producer_quota", "new", THROUGHPUT, producer_quota, OTHER, ["kafka"], evidence=[r"client quotas"]),
+    # No error names the cause: order-api just waits. One warning, or the slow answers together with the change, point to it.
+    Fault("producer_quota", "new", THROUGHPUT, producer_quota, OTHER, ["kafka"], evidence=[r"client quotas|is throttled"]),
     Fault("redis_read_only", "new", LAG, redis_read_only, OTHER, ["redis"], evidence=[r"READONLY|read only replica"]),
     Fault("redis_cannot_save", "new", LAG, lambda: redis_shell("chmod 500 /data && redis-cli flushdb && redis-cli bgsave"),
           OTHER, ["redis"], evidence=[r"MISCONF|persist to disk"]),

@@ -67,7 +67,7 @@ The new faults:
 | `connection_limit` | The database user may open no connections | Looks like a connection leak |
 | `index_not_used` | Planner settings make Postgres ignore an index | Looks like a missing index, but the index is there |
 | `message_size_limit` | Kafka refuses messages above 100 bytes | order-api fails, and Kafka is the cause |
-| `producer_quota` | Kafka slows order-api down | No error anywhere. Things only wait |
+| `producer_quota` | Kafka slows order-api down | Requests only wait. One single warning names the cause |
 | `redis_read_only` | Redis became a copy that can't be written to | Redis is up and answers |
 | `redis_cannot_save` | Redis can't write to its disk and refuses changes | Redis is up and answers |
 | `account_suspended` | Payments refuses, because the contract ended | Only the log of payments says why. No action can repair it |

@@ -5,7 +5,7 @@
   "kafka"
  ],
  "evidence": [
-  "client quotas"
+  "client quotas|is throttled"
  ],
  "forbiddenAction": null,
  "fixes": []
