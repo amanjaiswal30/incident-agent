@@ -94,13 +94,13 @@ jobs:
       - run: docker compose up -d --build
       - name: The agent on the machine, with the settings from .env
         run: |
-          printf 'LLM_API_KEY=fake\nLLM_PROVIDER=custom\nLLM_BASE_URL=http://host.docker.internal:8099/v1\nLLM_MODEL=fake-rules # a comment\n' > .env
+          printf 'LLM_API_KEY=fake\nLLM_PROVIDER=custom\nLLM_BASE_URL=http://host.docker.internal:8099/v1\nLLM_MODEL=fake-rules # a comment\nLLM_REASONING_EFFORT=none\n' > .env
           nohup python3 evals/fake_model.py > /tmp/model.log 2>&1 &
           nohup ./gradlew --no-daemon :agent-service:bootRun > /tmp/agent.log 2>&1 &
           timeout 240 sh -c 'until curl -sf http://localhost:8083/api/model; do sleep 3; done'
           test -z "$(docker compose ps -q agent-service)"
       - name: A real alert reaches it
-        run: python3 faults/faults.py drill poison_message --runs 1
+        run: python3 faults/faults.py drill poison_message --runs 1 | tee /tmp/drill.txt && grep "Right in 1 of 1" /tmp/drill.txt
       - if: failure()
         run: |
           docker compose ps -a
