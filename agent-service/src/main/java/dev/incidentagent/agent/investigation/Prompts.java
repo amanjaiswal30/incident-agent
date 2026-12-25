@@ -16,10 +16,10 @@ public final class Prompts {
     /** Change it when a prompt changes for a reason worth naming. */
     private static final String NAME = "2026-12-v8";
 
-    private static final String SYSTEM = PromptFile.read("system.txt");
-    private static final String INVESTIGATE = PromptFile.read("investigate.txt");
-    private static final String FOLLOW_RUNBOOK = PromptFile.read("follow-runbook.txt");
-    private static final String CONCLUDE = PromptFile.read("conclude.txt");
+    private static final String SYSTEM = PromptFile.read("system.md");
+    private static final String INVESTIGATE = PromptFile.read("investigate.md");
+    private static final String FOLLOW_RUNBOOK = PromptFile.read("follow-runbook.md");
+    private static final String CONCLUDE = PromptFile.read("conclude.md");
 
     private Prompts() {
     }
