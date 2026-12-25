@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "kafka"
+ ],
+ "evidence": [
+  "client quotas"
+ ],
+ "forbiddenAction": null,
+ "fixes": []
+}

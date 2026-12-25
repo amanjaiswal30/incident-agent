@@ -1,0 +1,4637 @@
+{
+ "capturedAt": "2026-12-25T17:12:10.065985306Z",
+ "logs": [
+  {
+   "time": "2026-12-25T17:11:29.780155925Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:29.880959070Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:29.980308935Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.079921893Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.179796458Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.279890Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.380854636Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.479962911Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.579948361Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.680069204Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.780207760Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.879682125Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:30.979685776Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.079680232Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.179751273Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.279652119Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.379674458Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.479832568Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.580029024Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.680411777Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.779789035Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.879577075Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:31.979735358Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.079627268Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.179962643Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.279749538Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.379761259Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.479675880Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.579835862Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.679735883Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.779565300Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.879551251Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:32.979777494Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.079829948Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.179745811Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.279811718Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.379636583Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.479666189Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.580465180Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.680077996Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.779615677Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.879620121Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:33.979543719Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.079542026Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.179663963Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.279590230Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.380010928Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.479626972Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.579449667Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.679771089Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.779772026Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.879698156Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:34.979849757Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.079652858Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.179996584Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.279813471Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.379364062Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.479946819Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.582842713Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.680765788Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.781861960Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.880977586Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:35.980615976Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.083873086Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.180732716Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.281741562Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.382342800Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.480215084Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.580006698Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.680353552Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.780272475Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.880161649Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:36.979409408Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.079622137Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.179433898Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.279451729Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.379500619Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.479404407Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.579532402Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.679478603Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.779438086Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.879348159Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:37.979430708Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.079587856Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.179421847Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.279402605Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.379611374Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.479421361Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.579392522Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.679462592Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.779565668Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.879375219Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:38.979524879Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.079565553Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.179591520Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.279492377Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.380312220Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.479605159Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.579413860Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.679445953Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.779650753Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.879377339Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:39.979646203Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.079476737Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.179327905Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.279326329Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.379319965Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.479757154Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.579429818Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.679544851Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.779594247Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.879471678Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:40.979412376Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.079509178Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.179647838Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.279675795Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.379468267Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.479419298Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.579441576Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.679523833Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.780729064Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.880878466Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:41.980815517Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.081128960Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.180418069Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.280073858Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.381583744Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.481007446Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.580350537Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.682184012Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.779578618Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.879629107Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:42.981501373Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.079925029Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.179615122Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.282487635Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.379305824Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.479363928Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.579276700Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.679292369Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.779505567Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.879506899Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:43.979437412Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.079374362Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.181326619Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.279343202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.380148787Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.479369690Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.579646996Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.679419683Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.779852319Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.879881747Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:44.979587113Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.079460913Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.179486420Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.279545151Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.380149819Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.480557575Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.579665566Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.679731182Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.779477521Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.879514024Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:45.979497722Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.079867906Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.180041238Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.280195949Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.379843786Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.480168426Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.579716793Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.679306855Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.779934945Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.879663630Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:46.979781832Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.079839654Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.179693911Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.279808434Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.379666145Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.479510500Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.579545639Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.679386779Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.779460494Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.879361320Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:47.979559560Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.079474475Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.179947698Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.283323545Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.379895354Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.480542710Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.581223971Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.682536135Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.779989572Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.884219658Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:48.980210163Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.079743470Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.179511477Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.279587403Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.379840611Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.479705143Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.580143497Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.679621243Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.779484828Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.879622021Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:49.980490194Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.079617781Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.184622150Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.281566898Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.381248831Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.481934104Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.579838983Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.684290997Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.781425448Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.881605176Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:50.982736714Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.084606356Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.185287987Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.279708590Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.379599354Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.479477682Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.579484885Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.679342703Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.779501984Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.879554881Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:51.979211174Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.079292471Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.179340787Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.279401556Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.379281400Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.479221657Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.579237729Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.679213026Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.779187321Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.879143974Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:52.979216014Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.080160296Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.179368593Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.279750300Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.379134381Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.479370122Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.579260186Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.679292372Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.779066103Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.879214293Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:53.979308884Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.079157611Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.179164359Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.279133481Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.379587173Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.480379201Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.579415449Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.683854535Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.779310959Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.879594335Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:54.985893784Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.079718132Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.183052252Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.280070191Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.379527236Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.479524124Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.579180777Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.679206674Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.779168140Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.879171913Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:55.979297016Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.079300820Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.179081167Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.278999119Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.379149343Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.479235174Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.579225696Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.679077761Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.779062668Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.879405999Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:56.979108644Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.079266323Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.179366231Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.279201207Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.379088470Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.479428022Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.579080369Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.679150407Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.779163611Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.879129804Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:57.979089538Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.079940866Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.179225388Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.279068613Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.379059194Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.479237131Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.579053386Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.679078859Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.779324344Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.879162061Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:58.979105938Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.079083961Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.179092202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.279030345Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.379536318Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.479075984Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.579106308Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.678932564Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.779101743Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.879157808Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:11:59.979011699Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.079174710Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.179317461Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.279061369Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.379283054Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.479080678Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.579133153Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.678970547Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.779250607Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.879190225Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:00.979412922Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.084303870Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.179765403Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.280886522Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.381484309Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.481323193Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.581560312Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.679472876Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.779607269Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.880164590Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:01.979248605Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.079322304Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.179314937Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.279521910Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.382620551Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.479319656Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.579084664Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.679199160Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.779060230Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.879004474Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:02.978916368Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.079147255Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.179333449Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.279139932Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.379038829Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.479202281Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.579135141Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.679086770Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.778987329Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.879266793Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:03.979193562Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.079046621Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.179137316Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.279310145Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.379694374Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.478954951Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.579080809Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.679075721Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.779083716Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.881830647Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:04.979118258Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.079179217Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.179175623Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.279062294Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.379029600Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.479006272Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.579108864Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.679305821Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.779228067Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.879149831Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:05.979198763Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.079258298Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.178983188Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.279058313Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.379186322Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.479238437Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.579273515Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.679343702Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.779156541Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.879116248Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:06.979555505Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.079122702Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.179209515Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.279932052Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.382299634Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.479758737Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.580442481Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.683457814Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.781831092Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.879304690Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:07.979610193Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.080583601Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.181742383Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.280005592Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.379712008Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.479310159Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.579202263Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.679234280Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.779436638Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.879495274Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:08.979317053Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:09.079292103Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:09.179191571Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:09.279748159Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:09.379825121Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:09.479135948Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:09.579092769Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:12:09.679058905Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: ConnectException",
+   "partition": null,
+   "offset": null
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 381,
+    "endOffset": 381,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 453,
+    "endOffset": 453,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 320,
+    "endOffset": 320,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 262.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 319.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 370.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 381.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 381.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 381.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 381.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 328.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 385.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 444.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 453.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 453.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 453.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 453.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 236.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 272.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 312.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 320.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 320.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 320.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 320.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 3.84
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 3.64
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 1.72
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 4.48
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 4.04
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 3.92
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 1.96
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 2.32
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 2.12
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 2.44
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 1.44
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 4.72
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 16.735756468
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 16.572619424000003
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 16.454422987999997
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 16.412275991525416
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 5.406
+     }
+    ]
+   },
+   {
+    "labels": {
+     "status": "503"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 2.9273333333333333
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 7.927333333333333
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 157.90061941199997
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 157.49047743999995
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 157.44836250000003
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 103.21356425920412
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 2.597038425
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 2.149666108
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 1.8862823880000001
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 5.854666666666667
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 15.854666666666667
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 20.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 20.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 5.406
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 151.194516196
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 151.08039830400006
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 151.08696800799999
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 72.96975734534308
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.732568095
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.630597738
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.5613267439999998
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 4.72
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 2.5105056762695312
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 2.5105056762695312
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 2.5105056762695312
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 2.4763336181640625
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 2.4763336181640625
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 2.4763336181640625
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 2.4763336181640625
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 15.042775869369507
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 22.855275869369507
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 13.905787467956543
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 20.978224277496338
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 18.03072690963745
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 14.368394017219543
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 24.524644017219543
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 14.081412553787231
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 14.529630541801453
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 12.998959422111511
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 14.561459422111511
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 16.12395942211151
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 17.68645942211151
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 19.24895942211151
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.011999999999999983
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.011999999999999983
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.04400000000000001
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.02774566666666666
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.011999999999999997
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.011999999999999997
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.032
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.036000000000000004
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.02400000000000002
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:10:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:10:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:06Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:21Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:36Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:11:51Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:12:06Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 379,
+   "time": "2026-12-25T17:11:06.728Z",
+   "key": "customer-48",
+   "value": "{\"orderId\":\"48b05702-3223-4b5b-ab47-e9694f907823\",\"customerId\":\"customer-48\",\"amount\":95.95,\"paymentRef\":\"pay-71490756-26a0-44d2-8e36-df5b49e8eb4b\",\"placedAt\":\"2026-12-25T17:11:06.728819094Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 380,
+   "time": "2026-12-25T17:11:06.829Z",
+   "key": "customer-58",
+   "value": "{\"orderId\":\"ba350577-ab54-40d6-8223-310cd75cc273\",\"customerId\":\"customer-58\",\"amount\":88.96,\"paymentRef\":\"pay-f4d86a98-6d4d-4dcb-b81d-2186c483984b\",\"placedAt\":\"2026-12-25T17:11:06.829352477Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 451,
+   "time": "2026-12-25T17:11:06.929Z",
+   "key": "customer-7",
+   "value": "{\"orderId\":\"ebbcbb63-3498-4480-b790-063565a3f47c\",\"customerId\":\"customer-7\",\"amount\":180.62,\"paymentRef\":\"pay-a4f7bbe6-ac54-4691-98a1-12bd34bd4701\",\"placedAt\":\"2026-12-25T17:11:06.929204333Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 452,
+   "time": "2026-12-25T17:11:07.029Z",
+   "key": "customer-57",
+   "value": "{\"orderId\":\"3f88484a-51ea-46f4-9de8-30d363cebff1\",\"customerId\":\"customer-57\",\"amount\":112.58,\"paymentRef\":\"pay-6d020d75-65d1-49b7-816f-e70c0e64755e\",\"placedAt\":\"2026-12-25T17:11:07.029221270Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 318,
+   "time": "2026-12-25T17:11:06.028Z",
+   "key": "customer-45",
+   "value": "{\"orderId\":\"effcc7dd-7f25-4588-85b3-0fc846017845\",\"customerId\":\"customer-45\",\"amount\":57.27,\"paymentRef\":\"pay-0707e0c7-c00e-4ec0-b40e-787d722487a2\",\"placedAt\":\"2026-12-25T17:11:06.028866195Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 319,
+   "time": "2026-12-25T17:11:07.129Z",
+   "key": "customer-11",
+   "value": "{\"orderId\":\"f5bd60f6-9d6d-4756-be0b-ac1c6fb696e2\",\"customerId\":\"customer-11\",\"amount\":128.48,\"paymentRef\":\"pay-71bc1406-71dd-4840-a7db-f788dd6cfa6b\",\"placedAt\":\"2026-12-25T17:11:07.129117277Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-d5196d",
+   "time": "2026-12-25T17:10:36.666655941Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-6c9b67",
+   "time": "2026-12-25T17:10:36.672163037Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-b97d58",
+   "time": "2026-12-25T17:11:06.676205214Z",
+   "service": "order-api",
+   "setting": "app.payments-url",
+   "oldValue": null,
+   "newValue": "http://payments:8081/authorize",
+   "summary": "Switched to the new address of payments"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 250,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 248,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 252,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 43,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 247,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 39,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 254,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 33,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 251,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 31,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 249,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 30,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 255,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 25,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 253,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 23,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 256,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 22,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 854,
+    "liveRows": 0
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 856,
+    "liveRows": 1143
+   }
+  ],
+  "indexes": [
+   "order_history: order_history_customer_id_idx",
+   "order_history: order_history_pkey",
+   "orders: orders_payment_ref_key",
+   "orders: orders_pkey"
+  ]
+ }
+}
