@@ -22,7 +22,7 @@ jobs:
       COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml
       FAULTS: ${{ inputs.faults }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: docker compose up -d --build
       - name: Record this shard
         run: |
