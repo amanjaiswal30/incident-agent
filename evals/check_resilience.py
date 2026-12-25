@@ -170,7 +170,7 @@ def check_tools_server_down() -> None:
     assert result["status"] == "INSUFFICIENT_EVIDENCE" and result["inputTokens"] == 0 and "No tool answered" in result["failure"], result
     stack.wait_for("the tools server", lambda: stack.responds(f"{stack.TOOLS}/actuator/health"), 120)
     again = alert_run()
-    assert again["diagnosis"]["notChecked"] == [] and again["degraded"] is None, again
+    assert again["diagnosis"]["notChecked"] == [] and again["degraded"] is None, stack.request("GET", f"{stack.AGENT}/api/investigations/{again['id']}/steps")
     print("ok: without any tool no model is called, and after the restart everything works again")
 
 

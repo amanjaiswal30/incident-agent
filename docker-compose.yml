@@ -84,12 +84,14 @@ services:
       AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:-agent}
       GATEWAY_DB_PASSWORD: ${GATEWAY_DB_PASSWORD:-gateway}
       TOOLS_DB_PASSWORD: ${TOOLS_DB_PASSWORD:-tools}
+      LANGGRAPH_DB_PASSWORD: ${LANGGRAPH_DB_PASSWORD:-langgraph}
     command:
       - sh
       - -c
       - >-
         psql -h postgres -U demo -d demo -v ON_ERROR_STOP=1 -v agent_password="$$AGENT_DB_PASSWORD"
-        -v gateway_password="$$GATEWAY_DB_PASSWORD" -v tools_password="$$TOOLS_DB_PASSWORD" -f /upgrade.sql
+        -v gateway_password="$$GATEWAY_DB_PASSWORD" -v tools_password="$$TOOLS_DB_PASSWORD"
+        -v langgraph_password="$$LANGGRAPH_DB_PASSWORD" -f /upgrade.sql
     volumes: ["./infra/postgres/upgrade.sql:/upgrade.sql:ro"]
     networks: [agent]
     depends_on:
@@ -232,7 +234,7 @@ services:
       MANAGEMENT_PORT: 9100
       TOOLS_TOKEN: ${TOOLS_TOKEN:-}
       GATEWAY_TOKEN: ${GATEWAY_TOKEN:-}
-      UI_ORIGIN: ${UI_ORIGIN:-http://localhost:8083}
+      UI_ORIGIN: "${UI_ORIGIN:-http://localhost:[8083,8085]}"
       CONFIG_DIR: /config
       SHARED_CONFIG_DIR: /shared-config
       DB_URL: jdbc:postgresql://postgres:5432/demo
@@ -279,43 +281,42 @@ services:
     depends_on:
       postgres-upgrade: { condition: service_completed_successfully }
 
-  # --- the same agent written with LangGraph, to compare the two. Only with: docker compose --profile langgraph up -d --build ---
-  # Like agent-service, it can reach the gateway but not the tools server.
+  # --- the same agent written with LangGraph, next to agent-service, to compare the two on recorded cases ---
+  # Only with: docker compose --profile langgraph up -d --build
+  # Alerts still go to agent-service. infra/compose.langgraph.yml puts this one in its place instead.
   langgraph-agent:
-    init: true
-    restart: unless-stopped
+    <<: *agent-java
     profiles: [langgraph]
+    image: incident-agent/langgraph-agent
     build:
       context: .
       dockerfile: langgraph-agent/Dockerfile
     environment:
-      GATEWAY_URL: http://gateway:8084
+      MANAGEMENT_PORT: 9100
       GATEWAY_TOKEN: ${GATEWAY_TOKEN:-}
       AGENT_API_TOKEN: ${AGENT_API_TOKEN:-}
+      PUBLIC_GATEWAY_URL: ${PUBLIC_GATEWAY_URL:-http://localhost:8084}
       CONFIG_DIR: /config
       SHARED_CONFIG_DIR: /shared-config
+      DB_URL: postgresql://postgres:5432/demo
+      DB_PASSWORD: ${LANGGRAPH_DB_PASSWORD:-langgraph}
+      GATEWAY_URL: http://gateway:8084
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_PROVIDER: ${LLM_PROVIDER:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_MODEL: ${LLM_MODEL:-}
       LOCAL_MODEL: ${LOCAL_MODEL:-}
-      LOCAL_LLM_URL: ${LOCAL_LLM_URL:-}
+      LOCAL_LLM_URL: ${LOCAL_LLM_URL:-http://host.docker.internal:11434/v1}
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
       LLM_PRICES: ${LLM_PRICES:-}
       LLM_TIMEOUT: ${LLM_TIMEOUT:-}
       MAX_DURATION: ${MAX_DURATION:-}
     extra_hosts: ["host.docker.internal:host-gateway"]
-    volumes: ["langgraph:/data", "./agent-service/config:/config:ro", "./config:/shared-config:ro"]
-    ports: ["127.0.0.1:8085:8085"]
+    volumes: ["./agent-service/config:/config:ro", "./config:/shared-config:ro"]
+    ports: ["127.0.0.1:8085:8083"]
     networks: [agent]
     depends_on:
-      gateway: { condition: service_healthy }
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8085/health', timeout=3)"]
-      interval: 5s
-      timeout: 5s
-      start_period: 30s
-      retries: 12
+      postgres-upgrade: { condition: service_completed_successfully }
 
   # --- web clients, to look inside. Only with: docker compose --profile clients up -d ---
   # They can only read, so the state of the system always comes from the services, a fault or an approved action.
@@ -361,6 +362,5 @@ networks:
   tools:
 
 volumes:
-  langgraph:
   runtime:
   postgres:

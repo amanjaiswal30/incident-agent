@@ -260,6 +260,6 @@ function open(name) {
 for (const t of ['incidents', 'analytics', 'report']) $('tab-' + t).onclick = () => open(t);
 setInterval(() => { const c = $('clock'); if (c) c.textContent = duration((Date.now() - Date.parse(c.dataset.since)) / 1000); }, 1000);
 fetch('/ui-settings').then(r => r.json()).then(async settings => {
-  GATEWAY = settings.gatewayUrl; $('access').hidden = !settings.needsToken;
+  GATEWAY = settings.gatewayUrl; if (settings.name) add(document.querySelector('.top h1'), el('span', ' ' + settings.name, 'soft small')); $('access').hidden = !settings.needsToken;
   for (;;) { await refresh(); await new Promise(r => setTimeout(r, runs.some(x => !x.finishedAt) ? 1500 : 3000)); }
 }).catch(e => say(`The page can't reach the agent. ${e.message}`, true));

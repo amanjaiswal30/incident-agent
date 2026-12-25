@@ -373,9 +373,10 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
 
 1. Read [`graph.py`](../langgraph-agent/agent/graph.py) next to [`InvestigationRun`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/InvestigationRun.java). Find the loop in
    both. In one it is a `for`, in the other two edges.
-2. Start it and compare both on one case, as [its README](../langgraph-agent/README.md#try-it) shows.
-3. While a run is `WAITING`, kill it with `docker compose kill langgraph-agent` and start it again. Why isn't the model asked a second time?
-4. What would happen if `ask_person()` came after a line that writes to a database?
+2. Start it and compare both on one case, as [its README](../langgraph-agent/README.md#run-it) shows.
+3. Put it [in the place of agent-service](../langgraph-agent/README.md#run-it), inject a fault and wait for the proposed fix. Now run `docker compose kill agent-service` and
+   `docker compose up -d agent-service`, then approve. Why isn't the model asked a second time?
+4. In `wait_for_decision()`, what would happen if a line that pages a team stood before `interrupt()`?
 
 ## 8. How to change things
 

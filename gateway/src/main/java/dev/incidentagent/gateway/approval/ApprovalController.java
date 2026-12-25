@@ -20,7 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 /** For people, through the web page. Decisions need the approver token. */
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "${gateway.ui-origin}")
+@CrossOrigin(originPatterns = "${gateway.ui-origin}")
 class ApprovalController {
 
     private static final String TOKEN = "X-Approver-Token";

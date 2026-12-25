@@ -1,15 +1,29 @@
 """The settings. They come from the files of agent-service, so both agents work under the same rules."""
+import hashlib
 import json
 import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import yaml
 
+from .model import Model
+
 ROOT = Path(__file__).resolve().parents[2]
 UNITS = {"ms": 0.001, "s": 1, "m": 60, "h": 3600, "d": 86400}
+PUBLISHED = {"local-demo", "demo", "agent", "gateway", "tools", "langgraph"}
+
+# Every setting there is. A name that isn't here is a typing mistake, and the service says so and stops.
+KEYS = {
+    "limits": ["max-tool-calls", "max-tokens", "max-duration", "local-max-duration", "max-result-length", "max-rejections",
+               "extra-turns", "tool-retries"],
+    "queue": ["workers", "max-waiting", "max-attempts", "lease", "poll", "shutdown-wait"],
+    "permission": ["poll", "max-wait"], "follow-up": ["poll", "stable-for", "verify-for", "max-rounds"],
+    "source-checks": ["every", "notify-after"], "checks": ["agent", "single-prompt", "script"],
+    "system": ["description", "components", "restartable", "fault-types"],
+    "daily-budget-usd": None, "repeat-after": None, "max-lessons": None, "retention": None, "evaluations-enabled": None,
+    "gateway-timeout": None, "prices": None}
 
 
 def seconds(text) -> float:
@@ -23,42 +37,18 @@ def env(name: str, default: str = "") -> str:
     return os.environ.get(name, "").strip() or default
 
 
-@dataclass(frozen=True)
-class Model:
-    """Only providers with OpenAI's format. agent-service also speaks to Claude and Gemini directly."""
-    name: str
-    url: str
-    key: str
-    effort: str
-
-    @staticmethod
-    def from_env() -> "Model":
-        key, url, name, provider = (env(n) for n in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "LLM_PROVIDER"))
-        if not key and not url:
-            local = env("LOCAL_MODEL", "qwen3.5:4b")
-            local = local if local.endswith("-32k") else (local if ":" in local else local + ":latest") + "-32k"
-            return Model(local, env("LOCAL_LLM_URL", "http://host.docker.internal:11434/v1"), "not-needed",
-                         env("LLM_REASONING_EFFORT", "none"))
-        if not url:
-            is_openai = provider.lower() == "openai" or not provider and re.match(r"sk-(?!ant-|or-)", key)
-            if not is_openai:
-                raise SystemExit("langgraph-agent knows only OpenAI by its key. For another provider with OpenAI's format, "
-                                 "set LLM_BASE_URL and LLM_MODEL in .env")
-            url, name = "https://api.openai.com/v1", name or "gpt-6-luna"
-        if not name:
-            raise SystemExit("Set LLM_MODEL in .env")
-        # These models accept tools on this API only with reasoning off.
-        return Model(name, url, key or "not-needed", env("LLM_REASONING_EFFORT", "none" if name.startswith("gpt-6") else ""))
-
-    @property
-    def host(self) -> str:
-        return (urlsplit(self.url).hostname or "unknown").lower()
-
-    @property
-    def outside(self) -> bool:
-        """Anything unclear counts as outside. A name without a dot is a container of this project."""
-        inside = self.host in ("localhost", "127.0.0.1", "::1", "host.docker.internal")
-        return self.host == "unknown" or not inside and ("." in self.host or ":" in self.host)
+def check_names(agent: dict) -> None:
+    unknown = [name for name in agent if name not in KEYS]
+    for part, names in KEYS.items():
+        if part not in agent:
+            raise SystemExit(f"agent.yml: the setting {part} is missing")
+        if names:
+            unknown += [f"{part}.{name}" for name in agent[part] if name not in names]
+            missing = [f"{part}.{name}" for name in names if name not in agent[part]]
+            if missing and not unknown:
+                raise SystemExit("agent.yml: missing " + ", ".join(missing))
+    if unknown:
+        raise SystemExit("agent.yml: unknown setting " + ", ".join(unknown))
 
 
 @dataclass(frozen=True)
@@ -68,9 +58,6 @@ class Settings:
     teams: dict
     prompts: dict
     model: Model
-    gateway_url: str = field(default_factory=lambda: env("GATEWAY_URL", "http://localhost:8084"))
-    gateway_token: str = field(default_factory=lambda: env("GATEWAY_TOKEN"))
-    data: Path = field(default_factory=lambda: Path(env("DATA_DIR", "/tmp/langgraph-agent")))
 
     @staticmethod
     def load(model: Model | None = None) -> "Settings":
@@ -80,12 +67,19 @@ class Settings:
 
         def read(path):
             return yaml.safe_load(path.read_text())
-        return Settings(
-            agent=read(config / "agent.yml")["agent"],
-            runbooks={book["alert"]: book["steps"] for book in read(config / "runbooks.yml")["agent"]["runbooks"]},
-            teams=read(shared / "teams.yml")["paging"],
-            prompts={file.stem: file.read_text(encoding="utf-8") for file in prompts.iterdir()},
-            model=model or Model.from_env())
+        agent = read(config / "agent.yml")["agent"]
+        if production():
+            agent |= read(config / "agent-prod.yml")["agent"]
+        check_names(agent)
+        faults = [fault["name"] for fault in agent["system"]["fault-types"]]
+        books = read(config / "runbooks.yml")["agent"]["runbooks"]
+        for book in books:
+            for cause in (cause for step in book["steps"] for cause in step.get("causes", [])):
+                if cause not in faults:
+                    raise SystemExit(f"Runbook {book['alert']} names the unknown cause {cause}")
+        return Settings(agent=agent, runbooks={book["alert"]: book["steps"] for book in books}, teams=read(shared / "teams.yml")["paging"],
+                        prompts={file.stem: file.read_text(encoding="utf-8") for file in prompts.iterdir()},
+                        model=model or Model.from_env())
 
     @property
     def limits(self) -> dict:
@@ -93,17 +87,22 @@ class Settings:
 
     @property
     def max_seconds(self) -> float:
-        local = self.model.key == "not-needed" and not self.model.outside
-        return seconds(env("MAX_DURATION") or self.limits["local-max-duration" if local else "max-duration"])
+        return seconds(env("MAX_DURATION") or self.limits["local-max-duration" if self.model.local else "max-duration"])
 
     @property
     def fault_names(self) -> list:
         return [fault["name"] for fault in self.agent["system"]["fault-types"]]
 
-    def system_prompt(self, has_runbook: bool) -> str:
+    @property
+    def version(self) -> str:
+        """Stored with every run, so results from different prompts or settings can't be mixed up by accident."""
+        parts = [self.prompts, self.limits, self.agent["checks"], self.agent["system"], self.runbooks]
+        return "langgraph-" + hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:8]
+
+    def system_prompt(self, strategy: str, has_runbook: bool) -> str:
         """The texts are shared with agent-service. '%s' and '%d' mean the same in Java and in Python."""
         most = self.limits["max-tool-calls"]
-        how = (self.prompts["follow-runbook"] % most if has_runbook
+        how = (self.prompts["conclude"] if strategy != "AGENT" else self.prompts["follow-runbook"] % most if has_runbook
                else self.prompts["investigate"] % (len(self.agent["checks"]["agent"]), most))
         faults = "\n".join(f"{fault['name']}: {fault['meaning']}" for fault in self.agent["system"]["fault-types"])
         return self.prompts["system"] % (self.agent["system"]["description"].strip(), how, faults)
@@ -115,14 +114,26 @@ class Settings:
 
     def cost(self, tokens: dict):
         """In US dollars. None if the price isn't known, because a wrong price would be worse than none."""
-        numbers = [float(n) for n in env("LLM_PRICES").split(",")] if env("LLM_PRICES") else None
-        if not numbers and self.model.key == "not-needed":
-            numbers = [0, 0, 0, 0]
-        if not numbers:
+        prices = self.model.prices
+        if prices == "listed":
             row = next((p for p in self.agent["prices"] if p["model"] == self.model.name), None)
             numbers = row and [float(row[k]) for k in ("input", "cached-input", "cache-write", "output")]
+        else:
+            numbers = [float(n) for n in prices.split(",")] if prices else None
         if not numbers:
             return None
         fresh = max(0, tokens["input"] - tokens["cached"] - tokens["cache_write"])
         parts = (fresh, tokens["cached"], tokens["cache_write"], tokens["output"])
         return round(sum(price * count for price, count in zip(numbers, parts)) / 1_000_000, 8)
+
+
+def production() -> bool:
+    return env("SPRING_PROFILES_ACTIVE") == "prod"
+
+
+def require_strong_secrets() -> None:
+    """Refuses to start a production service with missing, short or published secrets."""
+    weak = [name for name in ("AGENT_API_TOKEN", "DB_PASSWORD", "GATEWAY_TOKEN")
+            if len(env(name)) < 16 or env(name) in PUBLISHED]
+    if production() and weak:
+        raise SystemExit("Production needs secrets of at least 16 characters. Set: " + ", ".join(weak))

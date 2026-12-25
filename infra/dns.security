@@ -1,0 +1,4 @@
+# Added to Java's own settings in every container. Java remembers an address for 30 seconds, and that a name does not exist for 10.
+# A service that restarts in 4 seconds would still count as down, or be looked for at its old address.
+networkaddress.cache.ttl=5
+networkaddress.cache.negative.ttl=1

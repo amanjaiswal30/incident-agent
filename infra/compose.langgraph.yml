@@ -1,0 +1,15 @@
+# Puts the LangGraph version in the place of agent-service: same name, same port, same alerts, same web page.
+#
+#   export COMPOSE_FILE=docker-compose.yml:infra/compose.langgraph.yml
+#   docker compose up -d --build
+#
+# Back to the Java version: unset COMPOSE_FILE && docker compose up -d --build
+#
+# It keeps its records in a database schema of its own, so each version shows only its own investigations.
+services:
+  agent-service:
+    image: incident-agent/langgraph-agent
+    build:
+      dockerfile: langgraph-agent/Dockerfile
+    environment:
+      DB_PASSWORD: ${LANGGRAPH_DB_PASSWORD:-langgraph}

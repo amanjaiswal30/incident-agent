@@ -20,7 +20,7 @@ services:
       GOOGLE_GEMINI_BASE_URL: ${FAKE_GEMINI_URL:-http://fake-model:8099}
   langgraph-agent:
     environment:
-      LLM_BASE_URL: ${FAKE_LANGGRAPH_URL:-http://fake-model:8099/v1}
+      LLM_BASE_URL: http://fake-model:8099/v1
       LLM_API_KEY: fake
       LLM_MODEL: fake-rules
       LLM_REASONING_EFFORT: none
