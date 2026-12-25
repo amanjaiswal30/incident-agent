@@ -32,7 +32,7 @@ jobs:
       UNKNOWN: ${{ inputs.unknown && '--unknown' || '' }}
       REPEAT: ${{ inputs.repeat }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Prepare a local model
         if: env.LLM_API_KEY == '' && env.LLM_BASE_URL == ''
         run: |
@@ -53,5 +53,5 @@ jobs:
       - if: always()
         run: docker compose logs --tail 40 agent-service
       - if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with: { name: results, path: evals/results, if-no-files-found: ignore }
