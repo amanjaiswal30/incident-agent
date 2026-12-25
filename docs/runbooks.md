@@ -130,7 +130,7 @@ When a person answers **Was this right?** on the web page, the cause is stored f
 
 **It is a first guess and not an answer.** The same alert can have many causes, so the evidence has to come from this incident.
 
-**The 24 recorded cases are never used for this.** They are the test. An agent that could look them up would get a perfect score and
+**The 38 recorded cases are never used for this.** They are the test. An agent that could look them up would get a perfect score and
 have learned nothing.
 
 ## Did the fix help?

@@ -76,7 +76,7 @@ Three ideas carry the design:
 2. **Assume the model can be wrong or fooled.** It may misquote, guess, or follow instructions hidden in a log line.
 3. **Measure it.** The agent competes with a fixed script and a single prompt that use the same model.
 
-**Where it stands:** all code, 24 recorded cases and the tests are complete. No full evaluation with a capable model has
+**Where it stands:** all code, 38 recorded cases and the tests are complete. No full evaluation with a capable model has
 been run, so nobody can say yet how accurate it is. Vector search has never been tried with a real embedding model.
 
 ## 2. LLM concepts you need
@@ -514,6 +514,7 @@ databases that already hold investigations get it too. The second runs only on a
 docker compose up -d --build agent-service gateway tools-server
 python3 evals/run.py --cases poison_message --repeat 1     # cheap first check
 python3 evals/run.py                                       # development cases, 3 runs each
+python3 evals/run.py --unknown --repeat 1                  # and what happens when nobody prepared it
 ```
 
 The result is on the page under **Evaluation report**, and as a file in `evals/results`. Choose the earlier run under **Compare with** to see
@@ -522,6 +523,9 @@ which cases became better or worse. When you read it:
 - **Look at counts, not only percentages.** Moving one or two cases may be chance. Models answer differently each time.
 - **Read "confidently wrong" first.** A wrong answer that sounds sure costs an on-call person more than no answer.
 - **Compare with `SCRIPT`.** If the agent doesn't beat it, the extra cost needs another justification.
+
+**Don't write a runbook, article or fault type about a case in the set `new`.** Those twelve faults show what the agent does with a problem
+nobody prepared it for. See [Evaluation](evaluation.md#does-it-work-on-problems-nobody-prepared-it-for).
 
 **Don't run `--split heldout` to see how a change is doing.** Every look makes that set less honest.
 

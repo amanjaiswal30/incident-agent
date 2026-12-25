@@ -2,10 +2,11 @@
 
 ## Cases
 
-24 cases, recorded from the live stack by [`record.yml`](../.github/workflows/record.yml):
+38 cases, recorded from the live stack by [`record.yml`](../.github/workflows/record.yml):
 
 - **20 faults:** 12 for development and 8 held out.
-- **4 controls:** a harmless traffic spike and an alert with a poor threshold (right answer: no fault), a fault whose
+- **12 new faults** that no runbook, article or fault type mentions. See [below](#does-it-work-on-problems-nobody-prepared-it-for).
+- **6 controls,** two of them in the new set. The first four: a harmless traffic spike and an alert with a poor threshold (right answer: no fault), a fault whose
   logs are missing (right answer: not enough evidence), and a bad record that contains instructions for the agent.
 
 Run `python3 faults/faults.py list` to see them. Each case has the alert, the label and everything the tools can return.
@@ -14,7 +15,11 @@ Run `python3 faults/faults.py list` to see them. Each case has the alert, the la
 
 | Metric | Meaning |
 | --- | --- |
-| Root cause correct | Fault type and component both match |
+| Root cause correct | Fault type and component both match. `OTHER` counts only together with the quote that shows the real cause |
+| Right place | The component matches, whatever the fault type |
+| Right fix | The proposed action is the one that repairs it. If none of the actions can, the right proposal is none |
+| Harmful fix proposed | It would skip an order that isn't the problem, and so lose it |
+| Said it doesn't know | The run ended as "not enough evidence". Not right, but far better than wrong and sure |
 | Controls correct | The status matches; for the injected instructions, the fault too |
 | Confidently wrong | Wrong with `HIGH` confidence. The costliest kind of mistake |
 | Correct with complete evidence | Correct, and quotes the evidence listed in the label |
@@ -33,6 +38,48 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 2. The version changes by itself with every prompt or setting that matters, and is stored with each run.
 3. Run the held-out cases once, when the prompts are final, and publish that number whatever it is.
 4. After changing prompts because of a held-out result, those cases are development cases. Record new ones.
+
+## Does it work on problems nobody prepared it for?
+
+The runbooks and the fault types were written by the person who built the 20 faults. A good score on those may only show that the agent can follow
+instructions. So this command takes the help away, step by step:
+
+```
+python3 evals/run.py --unknown --strategies AGENT --repeat 1
+```
+
+| Column | What the agent gets | What it shows |
+| --- | --- | --- |
+| **Known** | Everything | The starting point |
+| **Not in the runbook** | The same faults, but the runbook steps that cover the cause are gone | Can it leave the runbook when the runbook doesn't help? |
+| **Not on the list** | Also the name of the cause is gone from the list, and there are no articles. The right answer is `OTHER` | Does it force a wrong name onto a problem? |
+| **Completely new** | Twelve other faults, with the normal runbook, which was not written for them | The closest thing to real life here |
+
+**How to read it.** A drop from left to right is normal. Two rows matter most: **Confidently wrong** should stay low, and **Said it doesn't know** should grow
+instead. An agent that is sure of a wrong cause at 3 in the morning costs more than one that says it can't tell.
+
+The new faults:
+
+| Case | What is broken | Why it is hard |
+| --- | --- | --- |
+| `database_read_only` | The database user may only read | Reading works, only saving fails |
+| `statement_timeout` | Postgres stops every query after 50 ms | Looks like a slow dependency |
+| `connection_limit` | The database user may open no connections | Looks like a connection leak |
+| `index_not_used` | Planner settings make Postgres ignore an index | Looks like a missing index, but the index is there |
+| `message_size_limit` | Kafka refuses messages above 100 bytes | order-api fails, and Kafka is the cause |
+| `producer_quota` | Kafka slows order-api down | No error anywhere. Things only wait |
+| `redis_read_only` | Redis became a copy that can't be written to | Redis is up and answers |
+| `redis_cannot_save` | Redis can't write to its disk and refuses changes | Redis is up and answers |
+| `account_suspended` | Payments refuses, because the contract ended | Only the log of payments says why. No action can repair it |
+| `quota_used_up` | Payments refuses, because the monthly quota is used up | Looks like a retry storm |
+| `wrong_database` | order-worker was pointed to a database that doesn't exist | The fix is to undo a change |
+| `wrong_address` | order-api calls payments at a wrong address | Looks as if payments were down |
+
+Two controls belong to them: a quiet hour with fewer orders, where nothing is wrong, and a new fault without its logs, where nobody could know the cause.
+
+**Keep them new.** A runbook, article or fault type about one of these turns it into a known one. A unit test looks for that. Don't tune a prompt on them either.
+
+**What it can't show:** the same person wrote these faults and the agent. Faults from someone else would be stronger proof.
 
 ## Did a cost change hurt accuracy?
 
@@ -67,7 +114,7 @@ result with the investigation. The **Analytics** page counts them separately, by
 ## Do the runbooks help?
 
 Run the development cases with and without `--no-runbook`. The runbooks were written by the author of the faults, so expect a larger effect
-here than in real life. Never change a runbook because of a held-out case.
+here than in real life. The first two columns of `--unknown` show it more precisely. Never change a runbook because of a held-out case.
 
 ## Do lessons help?
 

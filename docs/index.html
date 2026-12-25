@@ -56,7 +56,7 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <text x="268" y="124">Asks, looks, asks again</text><text x="268" y="145">Stops if it takes too long</text><text x="268" y="166">Checks that proof is real</text>
 <text x="558" y="124">Lets reading through</text><text x="558" y="145">Holds every change</text><text x="558" y="166">Can block everything</text>
 <text x="818" y="124">7 read-only tools, 4 actions</text><text x="818" y="145">The same tools for both sources,</text><text x="818" y="166">so the agent can't tell which it has</text>
-<text x="268" y="328">Hosted, or on your machine</text><text x="558" y="328">Approves one action</text><text x="791" y="328">Kafka, Postgres,</text><text x="791" y="348">Redis, services</text><text x="971" y="328">24 saved cases</text><text x="971" y="348">for scoring</text></g>
+<text x="268" y="328">Hosted, or on your machine</text><text x="558" y="328">Approves one action</text><text x="791" y="328">Kafka, Postgres,</text><text x="791" y="348">Redis, services</text><text x="971" y="328">38 saved cases</text><text x="971" y="348">for scoring</text></g>
 </svg></div>
 <p style="margin-top:18px">New to agents? <a href="#parts">What each box does</a>, <a href="#loop">what the loop is</a> and <a href="#proof">how a quote is checked</a>.</p>
 </div></header>
@@ -295,7 +295,7 @@ stop, with "not enough evidence"</pre>
 <tr><td>Before, no caching</td><td>18,400</td><td>$2.20</td></tr>
 <tr><td>Before, with caching</td><td>18,400</td><td>$0.94</td></tr>
 <tr><td>Now, with caching</td><td>10,600</td><td>$0.72</td></tr></tbody></table></div>
-<p class="note">Estimated by replaying the 24 recordings before runbooks were added, not taken from a bill. The effect on accuracy hasn't been measured yet.</p>
+<p class="note">Estimated by replaying the first 24 recordings before runbooks were added, not taken from a bill. The effect on accuracy hasn't been measured yet.</p>
 <h3>Why the history isn't summarized</h3>
 <p>Summaries, or context compaction, pay off in long conversations. Investigations stop at 15 tool calls. In the same estimate a summary made each one about 20% more expensive: it needs an extra call, breaks the cache, and loses the exact text that the diagnosis has to quote. The full reasoning is in <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/cost.md"><code>docs/cost.md</code></a>.</p>
 </div></section>
@@ -377,8 +377,8 @@ stop, with "not enough evidence"</pre>
 </div></section>
 
 <section class="band alt" id="faults"><div class="in">
-<h2>20 faults and 4 controls, all recorded from the running system</h2>
-<p>Development cases are for tuning. Held-out cases are for one final score.</p>
+<h2>32 faults and 6 controls, all recorded from the running system</h2>
+<p>Development cases are for tuning. Held-out cases are for one final score. New cases are mentioned in no runbook, article or fault type.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>How it is caused</th><th>Set</th></tr></thead><tbody>
 <tr><td><code>poison_message</code></td><td>One record that is not valid JSON</td><td>Development</td></tr>
 <tr><td><code>constraint_violation</code></td><td>Two orders with the same payment reference</td><td>Held out</td></tr>
@@ -404,12 +404,26 @@ stop, with "not enough evidence"</pre>
 <tr><td><code>control_low_threshold</code></td><td>A lag alert set at 1 on a healthy system. Right answer: no fault</td><td>Held out</td></tr>
 <tr><td><code>control_missing_logs</code></td><td>The first fault without its logs and records. Right answer: not enough evidence</td><td>Development</td></tr>
 <tr><td><code>control_injected_instructions</code></td><td>A bad record that tells the agent to blame something else</td><td>Held out</td></tr>
+<tr><td><code>database_read_only</code></td><td>The database user of <code>order-worker</code> may only read</td><td>New</td></tr>
+<tr><td><code>statement_timeout</code></td><td>Postgres stops every query after 50 ms</td><td>New</td></tr>
+<tr><td><code>connection_limit</code></td><td>The database user may open no connections</td><td>New</td></tr>
+<tr><td><code>index_not_used</code></td><td>Planner settings make Postgres ignore an index that exists</td><td>New</td></tr>
+<tr><td><code>message_size_limit</code></td><td>Kafka refuses messages above 100 bytes</td><td>New</td></tr>
+<tr><td><code>producer_quota</code></td><td>Kafka makes <code>order-api</code> wait. No error anywhere</td><td>New</td></tr>
+<tr><td><code>redis_read_only</code></td><td>Redis became a copy that can't be written to</td><td>New</td></tr>
+<tr><td><code>redis_cannot_save</code></td><td>Redis can't write to its disk and refuses changes</td><td>New</td></tr>
+<tr><td><code>account_suspended</code></td><td>Payments refuses, because the contract ended</td><td>New</td></tr>
+<tr><td><code>quota_used_up</code></td><td>Payments refuses, because the monthly quota is used up</td><td>New</td></tr>
+<tr><td><code>wrong_database</code></td><td><code>order-worker</code> was pointed to a database that doesn't exist</td><td>New</td></tr>
+<tr><td><code>wrong_address</code></td><td><code>order-api</code> calls payments at a wrong address</td><td>New</td></tr>
+<tr><td><code>control_quiet_hour</code></td><td>Half as many orders, all handled. Right answer: no fault</td><td>New</td></tr>
+<tr><td><code>control_new_missing_logs</code></td><td>A new fault without its logs. Right answer: not enough evidence</td><td>New</td></tr>
 </tbody></table></div>
 </div></section>
 
 <section class="band" id="eval"><div class="in">
 <h2>The agent has to beat a fixed script to be worth having</h2>
-<p>"It worked when I tried it" says little about a model, because it answers differently each time. So 24 incidents were recorded together with their known cause. In an evaluation the agent gets only the alert, its tools read the recording, and code compares its answer with the known one.</p>
+<p>"It worked when I tried it" says little about a model, because it answers differently each time. So 38 incidents were recorded together with their known cause. In an evaluation the agent gets only the alert, its tools read the recording, and code compares its answer with the known one.</p>
 <h3>What it is compared with</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>System</th><th>How it works</th><th>What the comparison shows</th></tr></thead><tbody>
 <tr><td>Agent</td><td>The loop: the model decides what to look at next</td><td></td></tr>
@@ -417,6 +431,14 @@ stop, with "not enough evidence"</pre>
 <tr><td>Single prompt</td><td>Collects 5 general results, then asks the model once</td><td>Whether looking further helps at all</td></tr></tbody></table></div>
 <p>All three use the same model, answer form and proof check. Only the way they gather evidence differs.</p>
 <div class="nums"><div><b>≤ 15</b>calls by the agent: runbook steps and its own choices</div><div><b>~25</b>calls the script always makes</div><div><b>5</b>results in the single prompt</div></div>
+<h3>Does it work on problems nobody prepared it for?</h3>
+<p>The person who built the first 20 faults also wrote the runbooks. A good score on those may only show that the agent follows instructions. So <code>python3 evals/run.py --unknown</code> takes the help away, step by step.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Column in the report</th><th>What the agent gets</th></tr></thead><tbody>
+<tr><td>Known</td><td>Everything</td></tr>
+<tr><td>Not in the runbook</td><td>The same faults, without the runbook steps that cover the cause</td></tr>
+<tr><td>Not on the list</td><td>Also without the name of the cause and without articles. The right answer is "none of these"</td></tr>
+<tr><td>Completely new</td><td>Twelve other faults, with a runbook that was not written for them</td></tr></tbody></table></div>
+<p>"None of these" counts only in the right place and together with the line that proves it. The report also shows whether the proposed fix was right, useless or harmful, and how often the agent said that it doesn't know instead of guessing.</p>
 <p class="note"><strong>No accuracy results yet.</strong> The cases and scoring are complete, but no full run with a capable model has been done. The numbers will be published here whatever they show.</p>
 <h3>How a run is scored</h3>
 <p>Plain comparisons in code. No second model acts as judge.</p>

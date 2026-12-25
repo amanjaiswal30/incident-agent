@@ -6,7 +6,8 @@ name: Evaluate
 on:
   workflow_dispatch:
     inputs:
-      split: { type: choice, options: [dev, heldout], default: dev }
+      split: { type: choice, options: [dev, heldout, new], default: dev }
+      unknown: { description: "Also with less and less help, and on completely new faults", type: boolean, default: false }
       cases: { description: "Only these cases, separated by spaces", default: "" }
       strategies: { default: "AGENT SCRIPT SINGLE_PROMPT" }
       repeat: { default: "3" }
@@ -28,6 +29,7 @@ jobs:
       CASES: ${{ inputs.cases }}
       STRATEGIES: ${{ inputs.strategies }}
       SPLIT: ${{ inputs.split }}
+      UNKNOWN: ${{ inputs.unknown && '--unknown' || '' }}
       REPEAT: ${{ inputs.repeat }}
     steps:
       - uses: actions/checkout@v5
@@ -46,7 +48,7 @@ jobs:
       - name: Run
         run: |
           python3 -c "import sys; sys.path.insert(0, 'faults'); import stack; stack.wait_for('the agent', lambda: stack.responds(stack.AGENT + '/api/investigations'), 180); stack.wait_for('the gateway', lambda: stack.responds(stack.GATEWAY + '/api/approvals'), 180)"
-          python3 evals/run.py --split "$SPLIT" ${CASES:+--cases $CASES} --strategies $STRATEGIES --repeat "$REPEAT" --timeout 2400 --allow-outside
+          python3 evals/run.py --split "$SPLIT" $UNKNOWN ${CASES:+--cases $CASES} --strategies $STRATEGIES --repeat "$REPEAT" --timeout 2400 --allow-outside
           cat evals/results/*.md >> "$GITHUB_STEP_SUMMARY"
       - if: always()
         run: docker compose logs --tail 40 agent-service

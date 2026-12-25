@@ -6,7 +6,7 @@ A small order system is broken on purpose in 20 different ways. The agent gets t
 read-only tools, and reports a root cause with evidence. It can propose a fix, but a person has to approve it.
 Every answer is scored against the known one.
 
-> **Results:** no accuracy figures are published yet. The code, the 24 recorded cases and the scoring are
+> **Results:** no accuracy figures are published yet. The code, the 38 recorded cases and the scoring are
 > complete; a full run with a capable model has not been done. See [Measure it](#measure-it).
 
 ## Prerequisites
@@ -170,13 +170,13 @@ It may also answer "no fault" or "not enough evidence", and the evaluation rewar
 | --- | --- |
 | [Knowledge transfer](docs/kt.md) | Developers joining the project: walkthrough, labs, how to change things, debugging |
 | [Technical page](docs/index.html) | The full technical reference. GitHub shows its source; open it in a browser, or publish it with GitHub Pages |
-| [Design](docs/design.md) | Decisions, trade-offs and known limits |
+| [Design](docs/design.md) | Why it is built this way, in plain words, with trade-offs and known limits |
 | [Tokens and cost](docs/cost.md) | Where the tokens go, what reduces them, and what was left out |
 | [Runbooks and paging](docs/runbooks.md) | How an investigation proceeds, checking fixes, and who is paged |
 | [Configuration](docs/configuration.md) | Every setting, and how to use the agent on another system |
 | [Production](docs/production.md) | Secure settings, monitoring and what happens when something stops |
 | [Code review](docs/review.md) | What was found, what was fixed and what is still open |
-| [Evaluation](docs/evaluation.md) | Metrics, rules for the held-out set, recording cases |
+| [Evaluation](docs/evaluation.md) | Metrics, problems nobody prepared it for, rules for the held-out set, recording cases |
 
 ## Measure it
 
@@ -196,6 +196,7 @@ python3 evals/run.py --strategies AGENT --repeat 1  # a first number: 14 cases, 
 python3 evals/run.py                              # 14 development cases, 3 runs each
 python3 evals/run.py --no-knowledge               # does runbook search help?
 python3 evals/run.py --no-runbook                 # do the runbooks help?
+python3 evals/run.py --unknown                    # known faults, the same with less help, and 12 completely new ones
 python3 evals/run.py --split heldout              # 10 held-out cases: once, when the prompts are final
 ```
 

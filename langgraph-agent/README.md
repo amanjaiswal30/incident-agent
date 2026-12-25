@@ -58,6 +58,7 @@ investigations.
 ```
 docker compose --profile langgraph up -d --build
 python3 evals/run.py --cases poison_message --strategies AGENT LANGGRAPH --repeat 1
+python3 evals/run.py --unknown --strategies AGENT LANGGRAPH --repeat 1      # also on problems nobody prepared them for
 ```
 
 Without `--cases` it runs every development case, three times each. With a hosted model that costs about twice as much as for one agent. While both run,
