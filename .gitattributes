@@ -3,3 +3,5 @@ gradlew text eol=lf
 *.sh text eol=lf
 *.bat text eol=crlf
 *.jar binary
+# The prompts are part of the stored version, so their line ends must be the same on every machine.
+agent-service/src/main/resources/prompts/* text eol=lf

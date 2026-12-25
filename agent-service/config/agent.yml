@@ -98,7 +98,7 @@ agent:
       - { tool: query_metric, args: { name: service_up } }
 
   # What the model is told about the system it investigates. Replace this part to use the agent on another system.
-  # The safety rules in the prompt are not here on purpose: they are in Prompts.java and need a code review.
+  # The safety rules in the prompt are not here on purpose: they are in src/main/resources/prompts and need a code review.
   system:
     description: |
       clients -> order-api -> payments (called for every order)

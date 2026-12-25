@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS, AGENT, GATEWAY = "http://localhost:8082", "http://localhost:8083", "http://localhost:8084"
+LANGGRAPH = "http://localhost:8085"
 PROMETHEUS, PAYMENTS, LOAD = "http://localhost:9090", "http://localhost:8091", "http://localhost:8090"
 KAFKA = "/opt/kafka/bin"
 GROUP, TOPIC = "order-worker", "orders"
