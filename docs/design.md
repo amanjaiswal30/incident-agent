@@ -8,6 +8,31 @@ control over four things: limits on calls, tokens and time; a record of every st
 and refusing an answer that doesn't pass the check. At a limit, the model is told to submit and
 nothing else runs. If it still asks for a tool, it gets one more call with only `submit_diagnosis`.
 
+## Spring AI and an own loop, not LangGraph
+
+LangGraph is the best-known framework for agents, and it is a Python library. There, the loop would be a graph: one node asks the model, one
+runs the tools, one checks the evidence, and edges say what comes next. This project uses Java, takes only the access to models from Spring AI, and
+writes the loop itself.
+
+**Why**
+
+- The systems around such an agent are often Java services. In the same language it shares their build, security, monitoring and people.
+- The loop is one method of about 50 lines. The difficult parts, which are limits, evidence and sources that are down, would be own code in a graph too.
+- The project is also for learning. An own loop shows what a framework does.
+
+| | This project | LangGraph in Python |
+| --- | --- | --- |
+| **Crash during an investigation** | Starts again from the beginning. The model calls are paid twice, but no old result is used | With a checkpointer it continues at the step that was interrupted. That step runs again |
+| **Waiting for a person** | The gateway holds the action, in another process. The agent has no other way to the tools | `interrupt()` pauses the graph. The approval is inside the agent, unless you add a gateway as well |
+| **Picture of the flow** | Drawn by hand, so it can become outdated | Drawn from the graph |
+| **Order of the steps** | Plain Java, easy to follow in a debugger | Spread over nodes and edges. Clearer once there are many branches or several agents |
+| **Libraries and examples** | Fewer. New features of the providers often come to Python first | Many |
+| **Changing the framework** | Little depends on Spring AI: `ModelClient`, `ModelChoice` and the message classes | State, nodes and edges depend on LangGraph |
+
+**When LangGraph would be the better choice:** a team that works in Python, long runs where a restart is expensive, or several agents that work
+together. Java isn't the obstacle to a graph: [LangGraph4j](https://langgraph4j.github.io/langgraph4j) offers graphs, checkpoints and diagrams, and
+works with Spring AI. And the tools speak MCP, so an agent in any language can use the same gateway.
+
 ## Quotes are checked, conclusions are not
 
 [`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/EvidenceCheck.java) proves that a quote
