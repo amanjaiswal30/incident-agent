@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import dev.incidentagent.tools.action.Pager;
 import dev.incidentagent.tools.config.TestConfig;
+import dev.incidentagent.tools.config.ToolsProperties;
 import dev.incidentagent.tools.knowledge.KnowledgeBase;
 import dev.incidentagent.tools.knowledge.KnowledgeChunk;
 import dev.incidentagent.tools.telemetry.LiveTelemetry;
@@ -41,8 +42,12 @@ class ReadToolsTest {
             List.of(new TopicRecord("orders", 1, 98, NOW, "customer-1", "{broken")),
             List.of(), new DatabaseState(List.of(), List.of(), List.of()));
     private final TelemetrySwitch telemetry = new TelemetrySwitch(mock(LiveTelemetry.class));
-    private final ReadTools tools = new ReadTools(telemetry, mock(KnowledgeBase.class),
-            new MetricCatalog(TestConfig.properties(Path.of("unused"))), TestConfig.properties(Path.of("unused")));
+    private final ToolsProperties properties = TestConfig.properties(Path.of("unused"));
+    private final MetricCatalog catalog = new MetricCatalog(properties);
+    private final LogTools logs = new LogTools(telemetry, properties);
+    private final KafkaTools kafka = new KafkaTools(telemetry, catalog, properties);
+    private final MetricQuery metrics = new MetricQuery(telemetry, catalog, properties);
+    private final DatabaseTools database = new DatabaseTools(telemetry);
 
     ReadToolsTest() {
         telemetry.use(snapshot);
@@ -50,7 +55,7 @@ class ReadToolsTest {
 
     @Test
     void groupsRepeatedLogLines() {
-        assertThat(tools.searchLogs(null, "error", null, null))
+        assertThat(logs.searchLogs(null, "error", null, null))
                 .contains("1 kinds of line", "partition=1 offset=98 Cannot parse [repeated 2 times since 10:09:30]");
     }
 
@@ -61,7 +66,7 @@ class ReadToolsTest {
                 new LogLine(NOW.minusSeconds(20), "order-worker", "ERROR", "Bad order 8", 1, 98L),
                 new LogLine(NOW.minusSeconds(10), "order-worker", "ERROR", "Bad order 9", 2, 5L)), List.of()));
 
-        assertThat(tools.searchLogs(null, null, null, null)).contains("2 kinds of line", "partition=2 offset=5 Bad order 9\n",
+        assertThat(logs.searchLogs(null, null, null, null)).contains("2 kinds of line", "partition=2 offset=5 Bad order 9\n",
                 "partition=1 offset=98 Bad order 8 [with other numbers or IDs, 2 times since 10:09:30, at 2 different offsets]");
     }
 
@@ -70,7 +75,7 @@ class ReadToolsTest {
         telemetry.use(with(List.of(), List.of(session(1, "idle", 5, ""), session(2, "idle", 9, ""),
                 session(3, "active", 40, "7"), session(4, "idle in transaction", 60, ""))));
 
-        assertThat(tools.inspectDatabase()).contains("sessions=2 user=worker app=jdbc state=idle", "seconds=9",
+        assertThat(database.inspectDatabase()).contains("sessions=2 user=worker app=jdbc state=idle", "seconds=9",
                 "pid=3 user=worker app=jdbc state=active", "blocked_by=7", "pid=4").doesNotContain("pid=1 ", "pid=2 ");
     }
 
@@ -87,43 +92,42 @@ class ReadToolsTest {
         when(broken.metric(any(), any())).thenThrow(new IllegalStateException("refused"));
         when(broken.database()).thenThrow(new IllegalStateException("refused"));
         when(broken.consumerGroup()).thenReturn(snapshot.consumerGroup());
-        var properties = TestConfig.properties(Path.of("unused"));
-        var tools = new ReadTools(new TelemetrySwitch(broken), mock(KnowledgeBase.class), new MetricCatalog(properties), properties);
+        var source = new TelemetrySwitch(broken);
 
-        assertThat(tools.searchLogs(null, null, null, null)).startsWith("UNAVAILABLE: The log source did not answer. The log folder is missing");
-        assertThat(tools.queryMetric("redis_up", null)).startsWith("UNAVAILABLE: Prometheus");
-        assertThat(tools.inspectDatabase()).startsWith("UNAVAILABLE: Postgres");
+        assertThat(new LogTools(source, properties).searchLogs(null, null, null, null)).startsWith("UNAVAILABLE: The log source did not answer. The log folder is missing");
+        assertThat(new MetricQuery(source, catalog, properties).query("redis_up", null)).startsWith("UNAVAILABLE: Prometheus");
+        assertThat(new DatabaseTools(source).inspectDatabase()).startsWith("UNAVAILABLE: Postgres");
         // Kafka still answers, so only the column that comes from Prometheus is missing.
-        assertThat(tools.getConsumerGroup()).contains("lag=62", "moved_last_minute=unknown");
+        assertThat(new KafkaTools(source, catalog, properties).getConsumerGroup()).contains("lag=62", "moved_last_minute=unknown");
     }
 
     @Test
     void noLinesAtAllIsReportedAsSuspicious() {
         telemetry.use(with(List.of(), List.of()));
 
-        assertThat(tools.searchLogs(null, "ERROR", null, null)).contains("no lines at all", "does not show that there were no errors");
+        assertThat(logs.searchLogs(null, "ERROR", null, null)).contains("no lines at all", "does not show that there were no errors");
     }
 
     @Test
     void aRecordingCannotTellWhetherAnAlertIsFiring() {
-        assertThat(tools.checkAlert("ConsumerLagHigh")).isEqualTo("alert=ConsumerLagHigh state=unknown");
+        assertThat(new AlertTools(telemetry).checkAlert("ConsumerLagHigh")).isEqualTo("alert=ConsumerLagHigh state=unknown");
     }
 
     @Test
     void saysWhenNothingMatches() {
-        assertThat(tools.searchLogs("payments", "", "null", 5)).startsWith("No matching log lines");
-        assertThat(tools.queryMetric("consumer_lag", null)).startsWith("No data");
-        assertThat(tools.peekRecord(0, 5)).startsWith("No record available");
+        assertThat(logs.searchLogs("payments", "", "null", 5)).startsWith("No matching log lines");
+        assertThat(metrics.query("consumer_lag", null)).startsWith("No data");
+        assertThat(kafka.peekRecord(0, 5)).startsWith("No record available");
     }
 
     @Test
     void anUnknownMetricListsTheValidOnes() {
-        assertThat(tools.queryMetric("lag", null)).contains("Unknown metric 'lag'", "consumer_lag:");
+        assertThat(metrics.query("lag", null)).contains("Unknown metric 'lag'", "consumer_lag:");
     }
 
     @Test
     void showsAPartitionThatIsNotMoving() {
-        assertThat(tools.getConsumerGroup()).contains("partition=1 committed=98 end=160 lag=62 owner=c-1 moved_last_minute=0");
+        assertThat(kafka.getConsumerGroup()).contains("partition=1 committed=98 end=160 lag=62 owner=c-1 moved_last_minute=0");
     }
 
     @Test

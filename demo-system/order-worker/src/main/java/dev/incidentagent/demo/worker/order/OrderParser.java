@@ -13,7 +13,7 @@ public class OrderParser {
         this.json = json;
     }
 
-    Order parse(String payload) {
+    public Order parse(String payload) {
         try {
             return json.readValue(payload, Order.class);
         } catch (JacksonException e) {

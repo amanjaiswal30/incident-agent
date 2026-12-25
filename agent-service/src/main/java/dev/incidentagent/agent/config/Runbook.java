@@ -1,6 +1,5 @@
 package dev.incidentagent.agent.config;
 
-import dev.incidentagent.agent.investigation.KnownCause;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -10,13 +9,14 @@ import java.util.List;
 public record Runbook(@NotBlank String alert, @Valid @NotEmpty List<RunbookStep> steps) {
 
     /**
-     * The step to begin with: the first one that covers the most frequent cause people confirmed for this alert, or
-     * the first step if there is none.
+     * The step to begin with, counted from 0: the first one that covers a cause people confirmed for this alert.
+     *
+     * @param faultTypes confirmed causes, most frequent first
      */
-    public int startFor(List<KnownCause> known) {
-        for (var incident : known) {
+    public int startFor(List<String> faultTypes) {
+        for (String faultType : faultTypes) {
             for (int i = 0; i < steps.size(); i++) {
-                if (steps.get(i).causes().contains(incident.faultType())) return i;
+                if (steps.get(i).causes().contains(faultType)) return i;
             }
         }
         return 0;

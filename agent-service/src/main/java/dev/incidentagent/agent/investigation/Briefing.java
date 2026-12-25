@@ -29,6 +29,11 @@ public record Briefing(Runbook runbook, String mistakes, List<KnownCause> known,
                 .collect(Collectors.joining("\n"));
     }
 
+    /** Confirmed causes, most frequent first. */
+    List<String> knownFaultTypes() {
+        return known.stream().map(KnownCause::faultType).toList();
+    }
+
     boolean alreadyTried(ProposedAction action) {
         return action != null && rounds.stream().anyMatch(round -> action.equals(round.diagnosis().proposedAction()));
     }

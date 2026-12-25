@@ -4,6 +4,7 @@ import dev.incidentagent.agent.config.AgentProperties;
 import dev.incidentagent.agent.config.FollowUpSettings;
 import dev.incidentagent.agent.investigation.Alert;
 import dev.incidentagent.agent.store.FollowUpState;
+import dev.incidentagent.agent.store.FollowUpStore;
 import dev.incidentagent.agent.store.InvestigationStore;
 import dev.incidentagent.agent.store.OpenFollowUp;
 import dev.incidentagent.mcp.ToolBox;
@@ -25,20 +26,22 @@ import org.springframework.stereotype.Component;
 public class FollowUps {
 
     private static final Logger log = LoggerFactory.getLogger(FollowUps.class);
-    public static final String CHECK_ALERT = "check_alert";
 
-    private final InvestigationStore store;
+    private final FollowUpStore store;
+    private final InvestigationStore investigations;
     private final ToolBox gateway;
     private final Paging paging;
     private final FollowUpSettings settings;
 
-    public FollowUps(InvestigationStore store, ToolBox gateway, Paging paging, AgentProperties properties) {
+    public FollowUps(FollowUpStore store, InvestigationStore investigations, ToolBox gateway, Paging paging, AgentProperties properties) {
         this.store = store;
+        this.investigations = investigations;
         this.gateway = gateway;
         this.paging = paging;
         this.settings = properties.followUp();
     }
 
+    /** Looks at every open follow-up once. Called again and again, so no thread waits for a person. */
     public void check() {
         for (OpenFollowUp open : store.openFollowUps()) {
             try {
@@ -54,7 +57,7 @@ public class FollowUps {
             var decided = decision(open);
             if (decided != null) {
                 store.followUp(open.id(), decided);
-                store.addStep(open.id(), "FOLLOW_UP", decided.name(), null, open.action().tool(), explain(decided), 0);
+                investigations.addStep(open.id(), "FOLLOW_UP", decided.name(), null, open.action().tool(), explain(decided), 0);
                 return;
             }
         }
@@ -63,7 +66,7 @@ public class FollowUps {
             // Waiting forever would hide that nobody knows. An unanswered question is no reason for another action either.
             if (open.state() == FollowUpState.VERIFYING && passed(open.since(), settings.verifyFor().multipliedBy(2))) {
                 store.followUp(open.id(), FollowUpState.NOT_VERIFIED);
-                store.addStep(open.id(), "FOLLOW_UP", FollowUpState.NOT_VERIFIED.name(), null, CHECK_ALERT, explain(FollowUpState.NOT_VERIFIED), 0);
+                investigations.addStep(open.id(), "FOLLOW_UP", FollowUpState.NOT_VERIFIED.name(), null, Alert.CHECK_TOOL, explain(FollowUpState.NOT_VERIFIED), 0);
                 page(open, "A fix was approved and ran, but Prometheus doesn't answer, so the agent can't tell whether it helped.");
             }
             return;
@@ -74,14 +77,14 @@ public class FollowUps {
         if (clearSince != null && passed(clearSince, settings.stableFor())) {
             var end = open.state() == FollowUpState.VERIFYING ? FollowUpState.RESOLVED : FollowUpState.CLEARED_ALONE;
             store.followUp(open.id(), end);
-            store.addStep(open.id(), "FOLLOW_UP", end.name(), null, CHECK_ALERT, explain(end), 0);
+            investigations.addStep(open.id(), "FOLLOW_UP", end.name(), null, Alert.CHECK_TOOL, explain(end), 0);
         } else if (firing && open.state() == FollowUpState.VERIFYING && passed(open.since(), settings.verifyFor())) {
             notResolved(open);
         }
     }
 
     private void notResolved(OpenFollowUp open) {
-        store.addStep(open.id(), "FOLLOW_UP", FollowUpState.NOT_RESOLVED.name(), null, CHECK_ALERT, explain(FollowUpState.NOT_RESOLVED), 0);
+        investigations.addStep(open.id(), "FOLLOW_UP", FollowUpState.NOT_RESOLVED.name(), null, Alert.CHECK_TOOL, explain(FollowUpState.NOT_RESOLVED), 0);
         if (open.round() < settings.maxRounds()) {
             store.nextRound(open.id(), UUID.randomUUID());
             return;
@@ -94,7 +97,7 @@ public class FollowUps {
         var page = paging.onCall(reason);
         if (page.team() != null) {
             paging.send(open.incident(), open.alert(), open.diagnosis(), page, (kind, name, evidence, request, response, ms) ->
-                    store.addStep(open.id(), kind, name, evidence, request, response, ms));
+                    investigations.addStep(open.id(), kind, name, evidence, request, response, ms));
         }
     }
 
@@ -120,7 +123,7 @@ public class FollowUps {
     private Boolean firing(Alert alert) {
         ToolResult answer;
         try {
-            answer = gateway.call(CHECK_ALERT, Map.of("alert", alert.name()), Map.of());
+            answer = gateway.call(Alert.CHECK_TOOL, Map.of("alert", alert.name()), Map.of());
         } catch (ToolCallException e) {
             return null;
         }

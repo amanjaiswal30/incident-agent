@@ -76,7 +76,7 @@ public final class Prompts {
      * limits it, so results from different settings can't be mixed up by accident.
      */
     public static String version(AgentProperties properties) {
-        var text = new StringBuilder(properties.system().diagnosisSchema()).append(properties.checks()).append(properties.limits())
+        var text = new StringBuilder(DiagnosisForm.schemaFor(properties.system())).append(properties.checks()).append(properties.limits())
                 .append(properties.runbooks()).append(system(Strategy.AGENT, true, properties));
         for (Strategy strategy : Strategy.values()) text.append(system(strategy, false, properties));
         try {

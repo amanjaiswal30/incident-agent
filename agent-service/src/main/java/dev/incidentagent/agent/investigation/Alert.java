@@ -7,6 +7,9 @@ import java.util.TreeMap;
 public record Alert(String status, Map<String, String> labels, Map<String, String> annotations, String startsAt,
         String fingerprint) {
 
+    /** Tells whether an alert is firing. For the agent itself, after an action; it isn't offered to the model. */
+    public static final String CHECK_TOOL = "check_alert";
+
     public Alert {
         labels = labels == null ? Map.of() : labels;
         annotations = annotations == null ? Map.of() : annotations;

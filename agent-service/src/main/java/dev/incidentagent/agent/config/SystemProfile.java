@@ -1,6 +1,5 @@
 package dev.incidentagent.agent.config;
 
-import dev.incidentagent.agent.investigation.Diagnosis;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -23,14 +22,5 @@ public record SystemProfile(@NotBlank String description, @NotEmpty List<String>
 
     public String describeFaultTypes() {
         return faultTypes.stream().map(type -> type.name() + ": " + type.meaning()).collect(Collectors.joining("\n"));
-    }
-
-    /** The form the model fills in to finish. */
-    public String diagnosisSchema() {
-        return Diagnosis.SCHEMA.formatted(quoted(components), quoted(faultNames()));
-    }
-
-    private static String quoted(List<String> values) {
-        return values.stream().map(value -> "\"" + value + "\"").collect(Collectors.joining(", "));
     }
 }

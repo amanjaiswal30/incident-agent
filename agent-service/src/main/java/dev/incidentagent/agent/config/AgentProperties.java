@@ -1,7 +1,5 @@
 package dev.incidentagent.agent.config;
 
-import dev.incidentagent.agent.investigation.Alert;
-import dev.incidentagent.agent.llm.ModelChoice;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -16,7 +14,7 @@ import org.springframework.validation.annotation.Validated;
 
 /**
  * The values and their explanations are in agent-service/config/agent.yml. Addresses and secrets come from the environment, and
- * {@link ModelChoice} fills in the model.
+ * the class ModelChoice fills in the model.
  *
  * @param gatewayToken     sent to the gateway
  * @param publicGatewayUrl where a person's browser finds the gateway
@@ -47,10 +45,11 @@ public record AgentProperties(@NotBlank String gatewayUrl, String gatewayToken, 
     }
 
     /** Null if this alert has no runbook. */
-    public Runbook runbookFor(Alert alert) {
-        return runbooks.stream().filter(runbook -> runbook.alert().equals(alert.name())).findFirst().orElse(null);
+    public Runbook runbookFor(String alertName) {
+        return runbooks.stream().filter(runbook -> runbook.alert().equals(alertName)).findFirst().orElse(null);
     }
 
+    /** A model on this machine is slower, so it gets more time. */
     public Duration maxDuration() {
         return model.local() ? limits.localMaxDuration() : limits.maxDuration();
     }

@@ -373,7 +373,7 @@ class InvestigatorTest {
     }
 
     private static Briefing withRunbook(List<KnownCause> known, List<EarlierRound> rounds) {
-        return new Briefing(limits(15).runbookFor(ALERT), "", known, rounds);
+        return new Briefing(limits(15).runbookFor(ALERT.name()), "", known, rounds);
     }
 
     @Test
@@ -479,7 +479,7 @@ class InvestigatorTest {
         }
 
         @Override
-        ModelReply ask(List<Message> messages, List<ToolSpec> tools) {
+        public ModelReply ask(List<Message> messages, List<ToolSpec> tools) {
             seen = List.copyOf(messages);
             forms = tools.stream().map(ToolSpec::inputSchema).toList();
             offered.add(tools.stream().map(ToolSpec::name).toList());
