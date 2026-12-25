@@ -80,6 +80,29 @@ jobs:
           docker compose ps -a
           docker compose logs --tail 60 agent-service kafka-ui postgres-ui redis-ui
           tail -40 /tmp/ollama.log
+  langgraph:
+    # The same agent in Python: its own tests, then against the real gateway.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: docker-compose.yml:infra/compose.fake-model.yml
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - name: Its own tests
+        working-directory: langgraph-agent
+        run: |
+          pip install -q -r requirements.txt
+          python -m unittest -v tests.test_agent
+      - run: docker compose --profile langgraph up -d --build
+      - name: Against the real gateway
+        run: python3 evals/check_langgraph.py
+      - if: failure()
+        run: |
+          docker compose --profile langgraph ps -a
+          docker compose --profile langgraph logs --tail 80 langgraph-agent gateway tools-server
   development:
     # Everything in Docker except agent-service, which runs on the machine as it would from an IDE.
     needs: build

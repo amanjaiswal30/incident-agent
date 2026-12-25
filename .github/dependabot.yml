@@ -1,5 +1,9 @@
 version: 2
 updates:
+  - package-ecosystem: pip
+    directory: /langgraph-agent
+    schedule: { interval: monthly }
+    groups: { all: { patterns: ["*"] } }
   - package-ecosystem: gradle
     directory: /
     schedule: { interval: monthly }

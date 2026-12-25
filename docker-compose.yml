@@ -279,6 +279,44 @@ services:
     depends_on:
       postgres-upgrade: { condition: service_completed_successfully }
 
+  # --- the same agent written with LangGraph, to compare the two. Only with: docker compose --profile langgraph up -d --build ---
+  # Like agent-service, it can reach the gateway but not the tools server.
+  langgraph-agent:
+    init: true
+    restart: unless-stopped
+    profiles: [langgraph]
+    build:
+      context: .
+      dockerfile: langgraph-agent/Dockerfile
+    environment:
+      GATEWAY_URL: http://gateway:8084
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:-}
+      AGENT_API_TOKEN: ${AGENT_API_TOKEN:-}
+      CONFIG_DIR: /config
+      SHARED_CONFIG_DIR: /shared-config
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LOCAL_MODEL: ${LOCAL_MODEL:-}
+      LOCAL_LLM_URL: ${LOCAL_LLM_URL:-}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      LLM_PRICES: ${LLM_PRICES:-}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-}
+      MAX_DURATION: ${MAX_DURATION:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["langgraph:/data", "./agent-service/config:/config:ro", "./config:/shared-config:ro"]
+    ports: ["127.0.0.1:8085:8085"]
+    networks: [agent]
+    depends_on:
+      gateway: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8085/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+
   # --- web clients, to look inside. Only with: docker compose --profile clients up -d ---
   # They can only read, so the state of the system always comes from the services, a fault or an approved action.
   kafka-ui:
@@ -323,5 +361,6 @@ networks:
   tools:
 
 volumes:
+  langgraph:
   runtime:
   postgres:

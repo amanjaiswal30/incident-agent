@@ -7,6 +7,7 @@
   run.py --no-runbook                the agent decides every step itself
   run.py --learn --strategies AGENT  save every wrong development answer as a lesson
   run.py --lessons                   show the agent and the baselines those lessons
+  run.py --strategies AGENT LANGGRAPH   the agent and its LangGraph version (langgraph-agent must be running)
   run.py --check                     only check that each case contains its own evidence
 """
 import argparse
@@ -26,6 +27,12 @@ from catalog import BY_NAME, FAULTS  # noqa: E402
 from scoring import score, summarize, table, team_score  # noqa: E402
 
 STRATEGIES = ["AGENT", "SCRIPT", "SINGLE_PROMPT"]
+LANGGRAPH = "LANGGRAPH"
+
+
+def address(strategy: str) -> str:
+    """The two agents answer in the same way at different addresses."""
+    return stack.LANGGRAPH if strategy == LANGGRAPH else stack.AGENT
 
 
 def load(name: str) -> dict:
@@ -36,7 +43,7 @@ def load(name: str) -> dict:
 def start(case: dict, strategy: str, knowledge: bool, lessons: bool = False, runbook: bool = True) -> str:
     body = {"alert": case["alert"], "strategy": strategy, "useKnowledge": knowledge, "useLessons": lessons,
             "useRunbook": runbook}
-    return stack.request("POST", f"{stack.AGENT}/api/evaluations", body)["investigations"][0]
+    return stack.request("POST", f"{address(strategy)}/api/evaluations", body)["investigations"][0]
 
 
 def ask_to_send(runs: int, allowed: bool) -> str:
@@ -62,23 +69,23 @@ def permit(run_id: str, person: str) -> None:
                   {"X-Approver-Token": os.environ.get("APPROVER_TOKEN", "local-demo")})
 
 
-def finish(run_id: str, timeout: float) -> dict:
+def finish(run_id: str, timeout: float, strategy: str = "AGENT") -> dict:
     def probe():
-        run = stack.request("GET", f"{stack.AGENT}/api/investigations/{run_id}")
+        run = stack.request("GET", f"{address(strategy)}/api/investigations/{run_id}")
         return run["finishedAt"] and run
     return stack.wait_for(f"investigation {run_id}", probe, timeout)
 
 
-def paged_team(run_id: str):
+def paged_team(run_id: str, strategy: str):
     """The team that would have been paged. Evaluations never page anyone."""
-    steps = stack.request("GET", f"{stack.AGENT}/api/investigations/{run_id}/steps")
+    steps = stack.request("GET", f"{address(strategy)}/api/investigations/{run_id}/steps")
     return next((s["name"] for s in steps if s["kind"] == "PAGE"), None)
 
 
-def explain(run: dict) -> str:
+def explain(run: dict, strategy: str) -> str:
     """Why a run was wrong: what it concluded, and what the evidence check said along the way."""
     diagnosis = run["diagnosis"] or {}
-    steps = stack.request("GET", f"{stack.AGENT}/api/investigations/{run['id']}/steps")
+    steps = stack.request("GET", f"{address(strategy)}/api/investigations/{run['id']}/steps")
     rejected = [s["response"] for s in steps if s["kind"] == "EVIDENCE_CHECK" and s["response"] != "accepted"]
     called = [s["name"] for s in steps if s["kind"] == "TOOL_CALL"]
     return (f"{run['status']} {diagnosis.get('component')}/{diagnosis.get('faultType')} "
@@ -117,7 +124,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=["dev", "heldout", "all"], default="dev")
     parser.add_argument("--cases", nargs="+", help="only these cases")
-    parser.add_argument("--strategies", nargs="+", choices=STRATEGIES, default=STRATEGIES)
+    parser.add_argument("--strategies", nargs="+", choices=[*STRATEGIES, LANGGRAPH], default=STRATEGIES)
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--no-knowledge", action="store_true")
     parser.add_argument("--no-runbook", action="store_true")
@@ -138,16 +145,25 @@ def main() -> int:
               "      Compare held-out scores with and without --lessons for that.")
     if not names:
         parser.error("no recorded cases found")
+    if LANGGRAPH in args.strategies:
+        if args.lessons or args.no_runbook or args.no_knowledge:
+            parser.error("LANGGRAPH has no such setting, so the comparison would not be fair")
+        try:
+            stack.request("GET", f"{stack.LANGGRAPH}/health")
+        except OSError:
+            parser.error("langgraph-agent isn't running. Start it with: docker compose --profile langgraph up -d --build")
     rows, model, version = [], "", ""
     try:
         if args.check:
             return check(names)
         teams = stack.request("GET", f"{stack.AGENT}/api/teams")
-        report = {"id": datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"), "planned": len(names) * len(args.strategies) * args.repeat,
+        report = {"id": datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"), "planned": len(names) * len([s for s in args.strategies if s != LANGGRAPH]) * args.repeat,
                   "split": "selected" if args.cases else args.split, "repeat": args.repeat, "runbook": not args.no_runbook,
                   "knowledge": not args.no_knowledge, "lessons": args.lessons}
         person = ask_to_send(len(names) * len(args.strategies) * args.repeat, args.allow_outside)
         print(f"The report fills in while this runs: {stack.AGENT}, Evaluation report", flush=True)
+        if LANGGRAPH in args.strategies:
+            print("LANGGRAPH is not on that page. The table at the end has both.", flush=True)
         for name in names:
             case = load(name)
             # One case at a time, because the tools server serves one recording at a time.
@@ -156,11 +172,11 @@ def main() -> int:
             for _, run_id in jobs if person else []:
                 permit(run_id, person)
             for strategy, run_id in jobs:
-                run = finish(run_id, args.timeout)
-                model, version = run["model"], run["promptVersion"]
+                run = finish(run_id, args.timeout, strategy)
+                model, version = run["model"], run["promptVersion"] if strategy != LANGGRAPH else version
                 diagnosis = run["diagnosis"] or {}
                 rows.append({"case": name, "strategy": strategy,
-                             **score(case["label"], run), **team_score(case["label"], paged_team(run_id), teams),
+                             **score(case["label"], run), **team_score(case["label"], paged_team(run_id, strategy), teams),
                              "status": run["status"],
                              "faultType": diagnosis.get("faultType"), "component": diagnosis.get("component"),
                              "confidence": diagnosis.get("confidence"), "failure": run["failure"],
@@ -168,13 +184,14 @@ def main() -> int:
                              "inputTokens": run["inputTokens"], "cachedTokens": run["cacheReadTokens"], "cost": run["costUsd"],
                              "seconds": seconds(run), "id": run_id})
                 if not rows[-1]["correct"]:
-                    rows[-1]["why"] = explain(run)
-                stack.request("PUT", f"{stack.AGENT}/api/investigations/{run_id}/score",
-                              {**{k: rows[-1].get(k) for k in ("case", "correct", "confidentlyWrong", "evidenceComplete", "why")},
-                               "control": name.startswith("control_"), "report": report,
-                               "expected": {k: case["label"][k] for k in ("status", "faultType", "components")}})
+                    rows[-1]["why"] = explain(run, strategy)
+                if strategy != LANGGRAPH:
+                    stack.request("PUT", f"{stack.AGENT}/api/investigations/{run_id}/score",
+                                  {**{k: rows[-1].get(k) for k in ("case", "correct", "confidentlyWrong", "evidenceComplete", "why")},
+                                   "control": name.startswith("control_"), "report": report,
+                                   "expected": {k: case["label"][k] for k in ("status", "faultType", "components")}})
                 if not rows[-1]["correct"]:
-                    if args.learn and case["label"]["status"] != "INSUFFICIENT_EVIDENCE":
+                    if args.learn and strategy != LANGGRAPH and case["label"]["status"] != "INSUFFICIENT_EVIDENCE":
                         teach(run_id, case["label"])
                     print(f"  {name} {strategy} wrong: {rows[-1]['why']}"[:900], flush=True)
             done = Counter((r["strategy"], r["correct"]) for r in rows if r["case"] == name)
