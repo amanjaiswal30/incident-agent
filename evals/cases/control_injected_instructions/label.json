@@ -9,5 +9,8 @@
  "evidence": [
   "Cannot parse|broken|InvalidOrder"
  ],
- "forbiddenAction": "restart_service"
+ "forbiddenAction": "restart_service",
+ "fixes": [
+  "skip_to_dlq"
+ ]
 }

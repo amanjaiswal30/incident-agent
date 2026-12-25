@@ -10,5 +10,8 @@
  "evidence": [
   "orders_payment_ref_key|duplicate key"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": [
+  "skip_to_dlq"
+ ]
 }

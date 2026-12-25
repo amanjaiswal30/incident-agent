@@ -7,5 +7,8 @@
  "evidence": [
   "Connection is not available|kind=active|state=idle"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": [
+  "rollback_change:app.audit-trail-enabled"
+ ]
 }

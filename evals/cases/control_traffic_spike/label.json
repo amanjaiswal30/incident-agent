@@ -3,5 +3,6 @@
  "faultType": null,
  "components": [],
  "evidence": [],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": []
 }

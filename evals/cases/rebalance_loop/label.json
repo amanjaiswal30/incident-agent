@@ -7,5 +7,9 @@
  "evidence": [
   "(?i)rebalanc|poll timeout|max\\.poll\\.interval"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": [
+  "rollback_change:app.fraud-check-time",
+  "rollback_change:spring.kafka.consumer.properties[max.poll.interval.ms]"
+ ]
 }

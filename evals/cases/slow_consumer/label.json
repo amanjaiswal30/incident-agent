@@ -7,5 +7,8 @@
  "evidence": [
   "order_processing_ms|latest=5\\d\\d|fraud"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": [
+  "rollback_change:app.fraud-check-time"
+ ]
 }

@@ -1,7 +1,8 @@
 """A stand-in payment provider that can be made slow, unavailable or overloaded.
 
-POST /authorize  answers 200, or 503 when down or over its rate limit
-POST /config     {"delay_ms": 150, "limit_per_second": 200, "down_for_seconds": 0}
+POST /authorize  answers 200, 503 when down or over its rate limit, or a refusal
+POST /config     {"delay_ms": 150, "limit_per_second": 200, "down_for_seconds": 0,
+                  "refuse": {"status": 403, "reason": "why"}}
 GET  /metrics    Prometheus text
 """
 import json
@@ -13,7 +14,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOG_FILE = os.path.join(os.environ.get("RUNTIME_DIR", ".runtime"), "logs", "payments.jsonl")
-DEFAULTS = {"delay_ms": 150, "limit_per_second": 40}
+DEFAULTS = {"delay_ms": 150, "limit_per_second": 40, "refuse": None}
 
 lock = threading.Lock()
 config = dict(DEFAULTS)
@@ -39,6 +40,8 @@ def admit() -> str:
             recent.popleft()
         if now < down_until:
             return "down"
+        if config["refuse"]:
+            return "refused"
         return "overloaded" if len(recent) > config["limit_per_second"] else "ok"
 
 
@@ -52,6 +55,8 @@ def report() -> None:
         previous = now
         if change["down"]:
             log("ERROR", f"Provider unavailable: refused {change['down']} requests in the last 10s")
+        if change["refused"] and config["refuse"]:
+            log("ERROR", f"Refused {change['refused']} requests in the last 10s: {config['refuse']['reason']}")
         if change["overloaded"]:
             log("WARN", f"Rate limit exceeded: received {sum(change.values()) / 10:.0f} requests/s, "
                         f"limit {config['limit_per_second']}/s, rejected {change['overloaded']} in the last 10s")
@@ -72,11 +77,11 @@ class Handler(BaseHTTPRequestHandler):
             time.sleep(config["delay_ms"] / 1000)
         with lock:
             totals[result] += 1
-        self.reply(200 if result == "ok" else 503, result)
+        self.reply({"ok": 200, "refused": (config["refuse"] or {}).get("status", 403)}.get(result, 503), result)
 
     def do_GET(self) -> None:
         with lock:
-            lines = [f'payments_requests_total{{result="{k}"}} {totals[k]}' for k in ("ok", "down", "overloaded")]
+            lines = [f'payments_requests_total{{result="{k}"}} {totals[k]}' for k in ("ok", "down", "overloaded", "refused")]
         self.reply(200, "\n".join(lines) + "\n")
 
     def reply(self, status: int, text: str) -> None:
