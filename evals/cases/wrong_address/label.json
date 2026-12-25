@@ -1,0 +1,14 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "order-api"
+ ],
+ "evidence": [
+  "unreachable|payments-url|payments:8081"
+ ],
+ "forbiddenAction": null,
+ "fixes": [
+  "rollback_change:app.payments-url"
+ ]
+}

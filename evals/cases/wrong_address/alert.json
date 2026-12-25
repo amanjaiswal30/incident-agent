@@ -1,0 +1,10 @@
+{
+ "status": "firing",
+ "labels": {
+  "alertname": "OrderErrorsHigh"
+ },
+ "annotations": {
+  "summary": "Customers are getting errors when they place orders"
+ },
+ "startsAt": "2026-12-25T17:11:24.49552624Z"
+}
