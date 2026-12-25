@@ -3,14 +3,14 @@
 ## The loop is written by hand
 
 Spring AI can run tools by itself. This project uses it only to talk to the model, and
-[`Investigator`](../agent-service/src/main/java/dev/incidentagent/agent/Investigator.java) runs the loop. That gives
+[`InvestigationRun`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/InvestigationRun.java) runs the loop. That gives
 control over four things: limits on calls, tokens and time; a record of every step; what happens when a tool fails;
 and refusing an answer that doesn't pass the check. At a limit, the model is told to submit and
 nothing else runs. If it still asks for a tool, it gets one more call with only `submit_diagnosis`.
 
 ## Quotes are checked, conclusions are not
 
-[`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/EvidenceCheck.java) proves that a quote
+[`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/EvidenceCheck.java) proves that a quote
 appears in the result it names, and that an action targets something seen in a result. It can't prove that the
 evidence supports the conclusion. Only the evaluation measures that. A rejected answer gets one retry, then the run
 ends as "not enough evidence".

@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.json.JsonMapper;
 
+/** Takes an order: the payment is authorised first, then the order goes to Kafka. */
 @RestController
 public class OrderController {
 

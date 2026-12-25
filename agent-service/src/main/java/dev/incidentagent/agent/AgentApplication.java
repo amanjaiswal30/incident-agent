@@ -21,6 +21,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.MapPropertySource;
 
+/**
+ * Starts the agent service. It chooses the model first, because Spring AI needs to know it before anything else is
+ * created.
+ */
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @EnableConfigurationProperties(Teams.class)

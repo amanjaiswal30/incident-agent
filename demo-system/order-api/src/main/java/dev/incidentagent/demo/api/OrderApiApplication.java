@@ -8,6 +8,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.kafka.config.TopicBuilder;
 
+/** The part of the demo shop that customers talk to. It takes orders and puts them on the Kafka topic. */
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class OrderApiApplication {

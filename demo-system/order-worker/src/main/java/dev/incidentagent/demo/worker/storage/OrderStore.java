@@ -5,6 +5,7 @@ import java.sql.Timestamp;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
+/** Saves orders in Postgres. */
 @Component
 public class OrderStore {
 

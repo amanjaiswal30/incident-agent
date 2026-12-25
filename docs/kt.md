@@ -165,18 +165,69 @@ sequenceDiagram
 
 | # | File | Look for |
 | --- | --- | --- |
-| 1 | [`InvestigationController`](../agent-service/src/main/java/dev/incidentagent/agent/InvestigationController.java) | `alerts()` for real alerts. `evaluate()` for scoring, which never proposes an action |
-| 2 | [`InvestigationService`](../agent-service/src/main/java/dev/incidentagent/agent/InvestigationService.java) | `start()` only adds a row to the queue. `work()` takes rows, `stop()` gives them back. `propose()` sends the action to the gateway |
-| 3 | [`Investigator`](../agent-service/src/main/java/dev/incidentagent/agent/Investigator.java) | **The heart of the project.** `Run.run()` is the loop |
-| 4 | [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/Prompts.java) | The rules the model is given. The system is described in [`agent-service/config/agent.yml`](../agent-service/config/agent.yml) |
-| 5 | [`ModelChoice`](../agent-service/src/main/java/dev/incidentagent/agent/ModelChoice.java) and [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/ModelClient.java) | Free or hosted model, and the only class that talks to it. `ask()` marks what Claude should cache |
-| 6 | [`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/EvidenceCheck.java) | `problems()` returns every reason to reject an answer |
-| 6b | [`Runbook`](../agent-service/src/main/java/dev/incidentagent/agent/Runbook.java), [`FollowUps`](../agent-service/src/main/java/dev/incidentagent/agent/FollowUps.java) and [`Paging`](../agent-service/src/main/java/dev/incidentagent/agent/Paging.java) | Which step comes first, whether a fix helped, and who hears about it |
-| 6c | [`Analytics`](../agent-service/src/main/java/dev/incidentagent/agent/Analytics.java), [`Reports`](../agent-service/src/main/java/dev/incidentagent/agent/Reports.java) and [`static/`](../agent-service/src/main/resources/static) | Numbers over many runs, the evaluation report, and the web page: `app.js` tells the story of one incident |
-| 7 | [`ToolPolicy`](../gateway/src/main/java/dev/incidentagent/gateway/ToolPolicy.java) | `handle()`: read, action or refuse |
-| 8 | [`Approvals`](../gateway/src/main/java/dev/incidentagent/gateway/Approvals.java) | `approve()` and the conditional `UPDATE` in `decide()` |
-| 9 | [`ReadTools`](../tools-server/src/main/java/dev/incidentagent/tools/ReadTools.java) | How raw data becomes short text for a model |
-| 10 | [`Telemetry`](../tools-server/src/main/java/dev/incidentagent/tools/Telemetry.java) | The interface with a live and a recorded implementation |
+| 1 | [`AlertController`](../agent-service/src/main/java/dev/incidentagent/agent/web/AlertController.java) | `alerts()` receives the alert from Alertmanager |
+| 2 | [`InvestigationService`](../agent-service/src/main/java/dev/incidentagent/agent/queue/InvestigationService.java) | `start()` only adds a row to the queue and returns |
+| 3 | [`QueueWorkers`](../agent-service/src/main/java/dev/incidentagent/agent/queue/QueueWorkers.java) | `work()` takes rows, `stop()` gives unfinished ones back |
+| 4 | [`JobRunner`](../agent-service/src/main/java/dev/incidentagent/agent/queue/JobRunner.java) | One investigation from start to end: `mayRun()`, `run()`, then `act()` proposes the action and pages a team |
+| 5 | [`InvestigationRun`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/InvestigationRun.java) | **The heart of the project.** `run()` prepares the first message, `converse()` is the loop |
+| 6 | [`EvidenceCollector`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/EvidenceCollector.java) and [`RunbookProgress`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/RunbookProgress.java) | Every tool result gets an ID here. The runbook steps, and which are left |
+| 7 | [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/Prompts.java) | The rules the model is given. The system is described in [`agent-service/config/agent.yml`](../agent-service/config/agent.yml) |
+| 8 | [`ModelChoice`](../agent-service/src/main/java/dev/incidentagent/agent/llm/ModelChoice.java) and [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/llm/ModelClient.java) | Free or hosted model, and the only class that talks to it. `ask()` marks what Claude should cache |
+| 9 | [`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/EvidenceCheck.java) | `problems()` returns every reason to reject an answer |
+| 10 | [`FollowUps`](../agent-service/src/main/java/dev/incidentagent/agent/followup/FollowUps.java) and [`Paging`](../agent-service/src/main/java/dev/incidentagent/agent/followup/Paging.java) | Whether a fix helped, and who hears about it |
+| 11 | [`Analytics`](../agent-service/src/main/java/dev/incidentagent/agent/report/Analytics.java), [`EvaluationReports`](../agent-service/src/main/java/dev/incidentagent/agent/report/EvaluationReports.java) and [`static/`](../agent-service/src/main/resources/static) | Numbers over many runs, the evaluation report, and the web page: `app.js` tells the story of one incident |
+| 12 | [`ToolPolicy`](../gateway/src/main/java/dev/incidentagent/gateway/policy/ToolPolicy.java) | `handle()`: read, action or refuse |
+| 13 | [`Approvals`](../gateway/src/main/java/dev/incidentagent/gateway/approval/Approvals.java) | `approve()` and the conditional `UPDATE` in `decide()` |
+| 14 | [`LogTools`](../tools-server/src/main/java/dev/incidentagent/tools/read/LogTools.java) and the other classes in `read` | How raw data becomes short text for a model |
+| 15 | [`Telemetry`](../tools-server/src/main/java/dev/incidentagent/tools/telemetry/Telemetry.java) | The interface with a live and a recorded implementation |
+
+### Where to find what
+
+Each service is split into packages by responsibility, with one class per file. Every package has a `package-info.java` that says what it is for. Your IDE shows it when you hover over the package.
+
+**`agent-service`**
+
+| Package | What it is for |
+| --- | --- |
+| [`web`](../agent-service/src/main/java/dev/incidentagent/agent/web) | The HTTP interface. An alert comes in here, and the web page gets its data here. |
+| [`queue`](../agent-service/src/main/java/dev/incidentagent/agent/queue) | Makes sure that every alert is investigated once, even if the service restarts. `InvestigationService` adds to the queue, `QueueWorkers` takes from it, and `JobRunner` handles one investigation from start to end. |
+| [`investigation`](../agent-service/src/main/java/dev/incidentagent/agent/investigation) | The heart of the project: the loop in `InvestigationRun`, the prompt, and the check that every quote is real. Nothing here knows about the database or HTTP. |
+| [`llm`](../agent-service/src/main/java/dev/incidentagent/agent/llm) | Everything about the language model: which one to use, how to call it, and what a call costs. The rest of the code doesn't know which provider is behind it. |
+| [`followup`](../agent-service/src/main/java/dev/incidentagent/agent/followup) | What happens after the diagnosis: wait for the approval, check whether the fix helped, start another round, and page a team. |
+| [`learning`](../agent-service/src/main/java/dev/incidentagent/agent/learning) | Remembers what people corrected, and gives it to later investigations as advice. |
+| [`source`](../agent-service/src/main/java/dev/incidentagent/agent/source) | The systems the agent reads from, such as logs and Kafka: which tool belongs to which, and whether they answer. |
+| [`store`](../agent-service/src/main/java/dev/incidentagent/agent/store) | Reads and writes the agent's tables in Postgres. All SQL about investigations is here. |
+| [`report`](../agent-service/src/main/java/dev/incidentagent/agent/report) | Numbers over many investigations: cost, time, accuracy, and the evaluation report. |
+| [`config`](../agent-service/src/main/java/dev/incidentagent/agent/config) | The settings of agent-service/config as Java objects. An unknown or impossible value stops the service at start. |
+
+**`gateway`**
+
+| Package | What it is for |
+| --- | --- |
+| [`policy`](../gateway/src/main/java/dev/incidentagent/gateway/policy) | Decides about each tool call: let it through, hold it for a person, or refuse it. Also removes secrets from every result. |
+| [`approval`](../gateway/src/main/java/dev/incidentagent/gateway/approval) | Actions that wait for a person, the decision, and the kill switch. An approved action runs exactly once. |
+| [`config`](../gateway/src/main/java/dev/incidentagent/gateway/config) | The settings of gateway/config as Java objects. |
+
+**`tools-server`**
+
+| Package | What it is for |
+| --- | --- |
+| [`read`](../tools-server/src/main/java/dev/incidentagent/tools/read) | The tools a model can use to look at the system. They change nothing and return short plain text. |
+| [`action`](../tools-server/src/main/java/dev/incidentagent/tools/action) | The few tools that change something, and the pager. The gateway lets them through only after an approval. |
+| [`change`](../tools-server/src/main/java/dev/incidentagent/tools/change) | The history of deploys and settings, which is also what makes a rollback possible. |
+| [`telemetry`](../tools-server/src/main/java/dev/incidentagent/tools/telemetry) | Where the read tools get their data. The live system and a recorded case look the same from outside, so the agent can be tested on recordings. |
+| [`telemetry.data`](../tools-server/src/main/java/dev/incidentagent/tools/telemetry/data) | Plain data that the sources return. Recorded cases in evals/cases contain exactly these objects as JSON. |
+| [`knowledge`](../tools-server/src/main/java/dev/incidentagent/tools/knowledge) | The runbook articles and their search, by meaning and by words. |
+| [`admin`](../tools-server/src/main/java/dev/incidentagent/tools/admin) | For the fault scripts and the evaluation. Turned off in production. |
+| [`config`](../tools-server/src/main/java/dev/incidentagent/tools/config) | The settings of tools-server/config as Java objects. |
+
+**`mcp-support`**
+
+| Package | What it is for |
+| --- | --- |
+| [`mcp`](../mcp-support/src/main/java/dev/incidentagent/mcp) | How the services call each other's tools, and the one way to say that a source did not answer. |
+| [`security`](../mcp-support/src/main/java/dev/incidentagent/security) | Tokens between the services, and the question whether an address is outside this machine. |
+| [`team`](../mcp-support/src/main/java/dev/incidentagent/team) | Which team owns what, and how it is told. From config/teams.yml. |
 
 ## 5. Details that are easy to miss
 
@@ -189,7 +240,7 @@ sequenceDiagram
 - Results are cut to 6,000 characters **before** they are filed as evidence. The model can only quote what it saw.
 - At a limit, the model is told to submit, but **the tool list stays the same**. The list is the start of every request, so
   changing it would make the whole cache useless. Only a model that ignores the message loses the other tools.
-- Every tool form gets a required field `why`. `Investigator` removes it before the tool runs, and stores it as a `THOUGHT`. It is what
+- Every tool form gets a required field `why`. `InvestigationRun` removes it before the tool runs, and stores it as a `THOUGHT`. It is what
   the model **says** its reason is. That helps a person to follow and to object, but it proves nothing.
 - `Tokens.input` includes the cached tokens. Never add them again.
 - A failed call becomes a result that starts with `ERROR:`. It does not end the run. `UNAVAILABLE:` means that the source
@@ -346,11 +397,11 @@ It reads the same `.env` as Docker, so your key and model stay as they are.
 
 **3. Break something:** `python3 faults/faults.py reset`, then `inject random`. The alert now reaches your copy.
 
-**Good places to stop**, all in `Investigator`:
+**Good places to stop**, all in `InvestigationRun`:
 
 | Method | You see |
 | --- | --- |
-| `Run.run()` | The whole loop, from the first check to the diagnosis |
+| `converse()` | The whole loop, from the first question to the diagnosis |
 | `ask(List<ToolSpec> offered)` | The complete conversation that goes to the model, in `messages`, and its reply |
 | `answer(ToolCall call, ...)` | What the model asked for, with its reason in `why` |
 | `EvidenceCheck.problems(...)` | Why a diagnosis is sent back |
@@ -376,10 +427,10 @@ Both are config files. [Runbooks and paging](runbooks.md) has the steps.
 
 ### Add a read tool
 
-1. Add a method with `@McpTool` and `readOnlyHint = true` to `ReadTools`. The agent only offers tools with that hint. Add
+1. Add a method with `@McpTool` and `readOnlyHint = true` to a class in the `read` package of `tools-server`. The agent only offers tools with that hint. Add
    `openWorldHint = false` **only if it makes no call outside this machine**. Otherwise the gateway asks a person each time.
 2. If it needs new data, extend `Telemetry`, both implementations, the `Snapshot` record and `capture()` in
-   [`AdminController`](../tools-server/src/main/java/dev/incidentagent/tools/AdminController.java). Then record again.
+   [`AdminController`](../tools-server/src/main/java/dev/incidentagent/tools/admin/AdminController.java). Then record again.
 3. Return short text. Say clearly when there is nothing to show, and never throw for bad input from the model.
 4. Add it to `checks.script` in `agent-service/config/agent.yml`.
 5. Restart the gateway. It reads the tool list only at start.
@@ -388,10 +439,10 @@ Both are config files. [Runbooks and paging](runbooks.md) has the steps.
 
 Be stricter here. An action that is missing from any of these places is refused or rejected.
 
-1. The method, in [`WriteTools`](../tools-server/src/main/java/dev/incidentagent/tools/WriteTools.java).
+1. The method, in [`WriteTools`](../tools-server/src/main/java/dev/incidentagent/tools/action/WriteTools.java).
 2. `write-tools` in [`gateway/config/gateway.yml`](../gateway/config/gateway.yml).
-3. The schema and `Action.arguments()` in
-   [`Diagnosis`](../agent-service/src/main/java/dev/incidentagent/agent/Diagnosis.java).
+3. The schema and `ProposedAction.arguments()`, in
+   [`DiagnosisForm`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/DiagnosisForm.java) and [`ProposedAction`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/ProposedAction.java).
 4. `checkAction()` in `EvidenceCheck`: what must have been seen before this may be proposed?
 5. Tests for the refused cases, not only the successful one.
 
@@ -408,7 +459,7 @@ Be stricter here. An action that is missing from any of these places is refused 
 
 ### Change the prompt
 
-1. Edit [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/Prompts.java), or the description in
+1. Edit [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/Prompts.java), or the description in
    `agent-service/config/agent.yml`. The stored version changes by itself.
 2. Score the development cases before and after. Change one thing at a time.
 3. Don't describe a specific test case in the prompt. The score would rise and the agent would be no better.
@@ -422,7 +473,7 @@ after a change. A new file must be listed in `AgentApplication.apiAccess`, or pr
 
 ### Add a number to the analytics
 
-Add a query to [`Analytics`](../agent-service/src/main/java/dev/incidentagent/agent/Analytics.java) that starts from `run`, so the period and the choice between live
+Add a query to [`Analytics`](../agent-service/src/main/java/dev/incidentagent/agent/report/Analytics.java) that starts from `run`, so the period and the choice between live
 and evaluation apply to it. Then show it in `analytics.js`, with a table behind each chart.
 
 ### Add a database column
@@ -440,8 +491,8 @@ databases that already hold investigations get it too. The second runs only on a
 ### Add a model provider
 
 1. If it accepts OpenAI's format, users can already set `LLM_BASE_URL` and `LLM_MODEL`. To give it a name, add a line to
-   [`Provider`](../agent-service/src/main/java/dev/incidentagent/agent/Provider.java), and the prices of its default model to `agent-service/config/agent.yml`.
-2. For a new format, add the Spring AI starter, a `Format`, and its property prefix in `ModelChoice`. The loop doesn't
+   [`Provider`](../agent-service/src/main/java/dev/incidentagent/agent/llm/Provider.java), and the prices of its default model to `agent-service/config/agent.yml`.
+2. For a new format, add the Spring AI starter, an `ApiFormat`, and its property prefix in `ModelChoice`. The loop doesn't
    change, because `ModelClient` uses only Spring AI's common interface.
 3. Teach [`fake_model.py`](../evals/fake_model.py) the format and add it to
    [`check_providers.py`](../evals/check_providers.py).

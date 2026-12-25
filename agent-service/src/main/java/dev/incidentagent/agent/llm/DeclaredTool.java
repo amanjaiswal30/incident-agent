@@ -3,6 +3,7 @@ package dev.incidentagent.agent.llm;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.definition.ToolDefinition;
 
+/** Tells Spring AI that a tool exists, without letting it run the tool. */
 record DeclaredTool(ToolSpec spec) implements ToolCallback {
 
     @Override

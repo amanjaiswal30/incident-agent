@@ -23,6 +23,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+/**
+ * Starts the gateway, which stands between the agent and every tool. It offers the tools of the tools server under
+ * its own address and checks each call.
+ */
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @EnableConfigurationProperties(Teams.class)

@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import javax.sql.DataSource;
 import org.springframework.stereotype.Component;
 
+/** Writes one line per order into the history table. */
 @Component
 public class AuditTrail {
 

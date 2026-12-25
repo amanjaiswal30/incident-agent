@@ -1,5 +1,6 @@
 package dev.incidentagent.agent.llm;
 
+/** The API formats that Spring AI has a client for. */
 enum ApiFormat {
     OPENAI("openai"), ANTHROPIC("anthropic"), GEMINI("google-genai");
 

@@ -4,6 +4,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 
+/** Turns the JSON of a record into an order. */
 @Component
 public class OrderParser {
 

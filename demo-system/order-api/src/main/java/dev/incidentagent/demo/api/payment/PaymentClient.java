@@ -10,6 +10,9 @@ import java.net.http.HttpResponse.BodyHandlers;
 import java.net.http.HttpTimeoutException;
 import org.springframework.stereotype.Component;
 
+/**
+ * Calls the payment provider, which is simulated by another container. One of the faults makes it slow or broken.
+ */
 @Component
 public class PaymentClient {
 

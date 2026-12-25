@@ -13,6 +13,10 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
+/**
+ * Reads one record after the other. A record that fails is tried again without end, on purpose: that keeps the order
+ * of the records, and it makes one broken record block its partition.
+ */
 @Component
 class OrderListener {
 

@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.springframework.stereotype.Component;
 
+/** What happens to one order: look up the customer, save the order, and write the audit entry. */
 @Component
 class OrderProcessor {
 

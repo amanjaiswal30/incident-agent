@@ -207,7 +207,7 @@ python3 faults/faults.py drill --runs 5 # five rounds, with a count</pre>
 <h3>Why everything is sent again each time</h3>
 <p>The LLM has no memory between turns, so each request contains the instructions, the alert and every result so far. That is why later turns have more input tokens than earlier ones, and why <a href="#cost">caching and short results</a> matter.</p>
 <h3>Why the loop is written by hand</h3>
-<p>Spring AI can run such a loop by itself. This project uses it only to send messages to the model. <code>Investigator.java</code> does the rest, because the points between the steps are where control is needed: stop at a limit, record what happened, skip a source that is down, refuse an answer without proof. In short:</p>
+<p>Spring AI can run such a loop by itself. This project uses it only to send messages to the model. <code>InvestigationRun.java</code> does the rest, because the points between the steps are where control is needed: stop at a limit, record what happened, skip a source that is down, refuse an answer without proof. In short:</p>
 <pre>results = run the first runbook step
 repeat, at most 20 times:
     if a limit is reached: tell the LLM to conclude now

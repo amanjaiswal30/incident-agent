@@ -209,11 +209,14 @@ The result appears on the page under **Evaluation report** and fills in while it
 | `config` | Only `teams.yml`, which all three use |
 | `demo-system` | The services that break: `order-api`, `order-worker`, a payment stub and a load generator |
 | `faults` | How to cause each fault, its known answer, and practice with random ones |
-| `tools-server` | MCP server with seven read-only tools for the model, and four actions |
-| `gateway` | MCP proxy with policy, approvals and a kill switch |
-| `agent-service` | The investigation loop, evidence check, analytics, reports, API and web page |
+| [`tools-server`](tools-server/README.md) | MCP server with seven read-only tools for the model, and four actions |
+| [`gateway`](gateway/README.md) | MCP proxy with policy, approvals and a kill switch |
+| [`agent-service`](agent-service/README.md) | The investigation loop, evidence check, analytics, reports, API and web page |
+| [`mcp-support`](mcp-support/README.md) | Code that the three services above share |
 | `evals` | Recorded cases, runner, scoring and the end-to-end test |
 | `knowledge` | Runbooks for the search tool |
+
+Every service is split into packages by responsibility. [Where to find what](docs/kt.md#where-to-find-what) lists them all.
 
 Built with Java 17, Spring Boot 4.2, Spring AI 2.1, the MCP Java SDK, Kafka, Postgres with pgvector, Redis and
 Python (standard library only).

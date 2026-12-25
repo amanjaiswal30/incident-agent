@@ -49,6 +49,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
+/** Reads the running system: log files, Kafka, Prometheus, Postgres and the change log. */
 @Component
 public class LiveTelemetry implements Telemetry {
 
