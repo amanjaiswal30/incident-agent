@@ -219,7 +219,7 @@ repeat, at most 20 times:
         else: run the tool, add its result to the conversation
 stop, with "not enough evidence"</pre>
 <h3>Why not LangGraph?</h3>
-<p>LangGraph is a Python framework that describes this loop as a graph. Here the agent is a Java service like the systems around it, and the loop is short enough to write directly. What that costs and what it gains:</p>
+<p>LangGraph is a Python framework that describes this loop as a graph. Here the agent is a Java service like the systems around it, and the loop is short enough to write directly. What that costs and what it gains is below. The repository also has <a href="https://github.com/amanjaiswal30/incident-agent/tree/main/langgraph-agent">the same agent written with LangGraph</a>, scored on the same recorded cases.</p>
 <div class="scroll"><table><thead><tr><th></th><th>This project</th><th>LangGraph in Python</th></tr></thead><tbody>
 <tr><td>Crash during a run</td><td>Starts again from the beginning</td><td>Continues at the interrupted step, if checkpoints are on</td></tr>
 <tr><td>Waiting for a person</td><td>A separate gateway holds the action</td><td>The graph pauses itself</td></tr>

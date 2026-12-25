@@ -31,7 +31,11 @@ writes the loop itself.
 
 **When LangGraph would be the better choice:** a team that works in Python, long runs where a restart is expensive, or several agents that work
 together. Java isn't the obstacle to a graph: [LangGraph4j](https://langgraph4j.github.io/langgraph4j) offers graphs, checkpoints and diagrams, and
-works with Spring AI. And the tools speak MCP, so an agent in any language can use the same gateway.
+works with Spring AI.
+
+To compare more than opinions, the repository contains the same agent a second time, written with LangGraph:
+[`langgraph-agent`](../langgraph-agent/README.md). That was possible without a change to the gateway or the tools, because they speak MCP. It isn't a
+replacement: it leaves out lessons, further rounds, paging and the web page.
 
 ## Quotes are checked, conclusions are not
 

@@ -171,7 +171,7 @@ sequenceDiagram
 | 4 | [`JobRunner`](../agent-service/src/main/java/dev/incidentagent/agent/queue/JobRunner.java) | One investigation from start to end: `mayRun()`, `run()`, then `act()` proposes the action and pages a team |
 | 5 | [`InvestigationRun`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/InvestigationRun.java) | **The heart of the project.** `run()` prepares the first message, `converse()` is the loop |
 | 6 | [`EvidenceCollector`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/EvidenceCollector.java) and [`RunbookProgress`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/RunbookProgress.java) | Every tool result gets an ID here. The runbook steps, and which are left |
-| 7 | [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/Prompts.java) | The rules the model is given. The system is described in [`agent-service/config/agent.yml`](../agent-service/config/agent.yml) |
+| 7 | [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/Prompts.java) | The rules the model is given, from [`resources/prompts`](../agent-service/src/main/resources/prompts). The system is described in [`agent-service/config/agent.yml`](../agent-service/config/agent.yml) |
 | 8 | [`ModelChoice`](../agent-service/src/main/java/dev/incidentagent/agent/llm/ModelChoice.java) and [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/llm/ModelClient.java) | Free or hosted model, and the only class that talks to it. `ask()` marks what Claude should cache |
 | 9 | [`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/EvidenceCheck.java) | `problems()` returns every reason to reject an answer |
 | 10 | [`FollowUps`](../agent-service/src/main/java/dev/incidentagent/agent/followup/FollowUps.java) and [`Paging`](../agent-service/src/main/java/dev/incidentagent/agent/followup/Paging.java) | Whether a fix helped, and who hears about it |
@@ -369,6 +369,14 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
    the two reports. **Discuss:** is the difference larger than one or two cases?
 5. Open **Analytics**. What would you shorten first to lower the cost?
 
+### Lab 7: the same agent with LangGraph
+
+1. Read [`graph.py`](../langgraph-agent/agent/graph.py) next to [`InvestigationRun`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/InvestigationRun.java). Find the loop in
+   both. In one it is a `for`, in the other two edges.
+2. Start it and compare both on one case, as [its README](../langgraph-agent/README.md#try-it) shows.
+3. While a run is `WAITING`, kill it with `docker compose kill langgraph-agent` and start it again. Why isn't the model asked a second time?
+4. What would happen if `ask_person()` came after a line that writes to a database?
+
 ## 8. How to change things
 
 ### Run the agent from your IDE
@@ -459,7 +467,7 @@ Be stricter here. An action that is missing from any of these places is refused 
 
 ### Change the prompt
 
-1. Edit [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/investigation/Prompts.java), or the description in
+1. Edit a text in [`resources/prompts`](../agent-service/src/main/resources/prompts), or the description in
    `agent-service/config/agent.yml`. The stored version changes by itself.
 2. Score the development cases before and after. Change one thing at a time.
 3. Don't describe a specific test case in the prompt. The score would rise and the agent would be no better.
