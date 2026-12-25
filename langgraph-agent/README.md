@@ -10,8 +10,8 @@ built, or from chance.
 
 ```mermaid
 graph TD;
-    start([start]) --> permission
-    permission -.->|refused| stop([end])
+    begin(["alert"]) --> permission
+    permission -.->|refused| stop(["finished"])
     permission -.-> check_sources
     check_sources -.-> opening
     check_sources -.->|nothing answers| conclude
