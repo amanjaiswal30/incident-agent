@@ -45,8 +45,12 @@ class EvaluationController {
         if (request.alert() == null || request.strategy() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "alert and strategy are required");
         }
+        if (request.hiddenCause() != null && !properties.system().faultNames().contains(request.hiddenCause())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "hiddenCause is not a fault type");
+        }
         return new StartedInvestigations(service.start(request.alert(), "evaluation-" + UUID.randomUUID(), request.strategy(),
-                new InvestigationOptions(request.useKnowledge(), request.useLessons(), false, request.useRunbook())).stream().toList());
+                new InvestigationOptions(request.useKnowledge(), request.useLessons(), false, request.useRunbook(),
+                        request.hiddenCause(), request.unlisted())).stream().toList());
     }
 
     /** From evals/run.py and faults/faults.py, which know the right answer. */

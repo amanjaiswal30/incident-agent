@@ -53,6 +53,7 @@ class State(TypedDict, total=False):
     live: bool                                        # False for an evaluation: propose nothing, page nobody
     use_knowledge: bool
     runbook: list | None
+    unlisted: str | None                              # a fault type that an evaluation leaves out of the list
     known: list                                       # causes that people confirmed for this alert
     mistakes: list                                    # earlier wrong answers for this alert
     rounds: list                                      # earlier rounds of this incident, whose fix didn't help
@@ -96,8 +97,13 @@ def build(settings: Settings, gateway, llm, desk, checkpointer=None):
     metrics, the teams. Notes are written while a node runs, because a person may be watching. So when a node runs again after a
     crash, its notes appear twice."""
     limits = settings.limits
-    submit_tool = {"name": SUBMIT, "description": "Finish the investigation with a conclusion.",
-                   "parameters": settings.diagnosis_form()}
+
+    def allowed(state: State) -> Settings:
+        """What this investigation may know. Only an evaluation hides something."""
+        return settings.hiding(state.get("unlisted"), unlisted=True)
+
+    def submit_tool(state: State) -> dict:
+        return {"name": SUBMIT, "description": "Finish the investigation with a conclusion.", "parameters": allowed(state).diagnosis_form()}
 
     def note(state: State, kind: str, name: str, request="", response="", evidence_id=None, started: float | None = None) -> None:
         desk.step(state["id"], kind, name, evidence_id, request, response, int((time.monotonic() - started) * 1000) if started else 0)
@@ -241,13 +247,13 @@ def build(settings: Settings, gateway, llm, desk, checkpointer=None):
             text += [f"Runbook for {alert['labels'].get('alertname')}:\n{names}", collector.runbook_step(first_step(book, state.get("known", [])))]
         else:
             text += [collector.collect(check["tool"], check.get("args") or {}) for check in fixed_checks(state)]
-        tools = [submit_tool]
+        tools = [submit_tool(state)]
         if state["strategy"] == "AGENT":
             read_tools = [t for t in gateway.read_tools() if not collector.is_down(SOURCES.get(t["name"], t["name"]))
                           and (state["use_knowledge"] or t["name"] != "search_knowledge")]
             tools = [with_reason(t) for t in [*read_tools, *([RUN_STEP_TOOL] if book else [])]] + tools
         return collector.update(tools=tools, messages=[
-            SystemMessage(settings.system_prompt(state["strategy"], bool(book))), HumanMessage("\n\n".join(text))])
+            SystemMessage(allowed(state).system_prompt(state["strategy"], bool(book))), HumanMessage("\n\n".join(text))])
 
     def first_step(book: list, known: list) -> int:
         """The step for the cause that people confirmed most often. It is only a first guess."""
@@ -275,7 +281,7 @@ def build(settings: Settings, gateway, llm, desk, checkpointer=None):
             new.append(HumanMessage(f"You have reached the {limit} limit. Call submit_diagnosis now, using only what you have."))
         # Changing the list of tools makes the provider's cache useless. So the model is told to stop first, and loses
         # the other tools only if it doesn't listen.
-        offered = [submit_tool] if last_chance else state["tools"]
+        offered = [submit_tool(state)] if last_chance else state["tools"]
         reply = ask(llm, state["messages"] + new, offered, mark_cache=settings.model.format == ANTHROPIC)
         tokens = tokens_of(reply)
         desk.used(state["id"], tokens)
@@ -330,7 +336,7 @@ def build(settings: Settings, gateway, llm, desk, checkpointer=None):
         call = next(c for c in open_calls(state) if c["name"] == SUBMIT and c["args"] is not None)
         diagnosis, left = call["args"], steps_left(state)
         try:
-            found = evidence.problems(diagnosis, state.get("results", {}), settings.agent["system"])
+            found = evidence.problems(diagnosis, state.get("results", {}), allowed(state).agent["system"])
         except (AttributeError, TypeError):
             found = ["the diagnosis does not match the schema"]
         if not found and advice.already_tried(diagnosis.get("proposedAction"), state.get("rounds", [])):

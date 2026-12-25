@@ -3,7 +3,7 @@ import hashlib
 import json
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import yaml
@@ -80,6 +80,17 @@ class Settings:
         return Settings(agent=agent, runbooks={book["alert"]: book["steps"] for book in books}, teams=read(shared / "teams.yml")["paging"],
                         prompts={file.stem: file.read_text(encoding="utf-8") for file in prompts.iterdir()},
                         model=model or Model.from_env())
+
+    def hiding(self, cause: str | None, unlisted: bool) -> "Settings":
+        """The same settings with less help, for an evaluation that asks what the agent does with a cause nobody prepared it for.
+        The runbook steps that cover the cause are left out. Unlisted also takes it off the list the model chooses from."""
+        if not cause:
+            return self
+        books = {alert: [step for step in steps if cause not in step.get("causes", [])] for alert, steps in self.runbooks.items()}
+        system = self.agent["system"]
+        if unlisted:
+            system = {**system, "fault-types": [fault for fault in system["fault-types"] if fault["name"] != cause]}
+        return replace(self, runbooks={alert: steps for alert, steps in books.items() if steps}, agent={**self.agent, "system": system})
 
     @property
     def limits(self) -> dict:

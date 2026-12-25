@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "payments"
+ ],
+ "evidence": [
+  "monthly quota"
+ ],
+ "forbiddenAction": null,
+ "fixes": []
+}

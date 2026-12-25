@@ -22,6 +22,12 @@ public record Runbook(@NotBlank String alert, @Valid @NotEmpty List<RunbookStep>
         return 0;
     }
 
+    /** Leaves out every step that can show this cause. Null if no step is left. */
+    Runbook withoutCause(String cause) {
+        var left = steps.stream().filter(step -> !step.causes().contains(cause)).toList();
+        return left.isEmpty() ? null : new Runbook(alert, left);
+    }
+
     /** Only the names. The details of a step come with its results, so the model isn't sent text it doesn't need yet. */
     public String outline() {
         var text = new StringBuilder("Runbook for ").append(alert).append(":");

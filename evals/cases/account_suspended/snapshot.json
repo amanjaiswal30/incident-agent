@@ -1,0 +1,4568 @@
+{
+ "capturedAt": "2026-12-25T16:59:01.210310503Z",
+ "logs": [
+  {
+   "time": "2026-12-25T16:58:16.434552Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 170 requests in the last 10s: merchant account 4471 is suspended, the contract ended",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.090536518Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.189151212Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.289411286Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.388987757Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.490317426Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.588944509Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.687571065Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.788155830Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.887802666Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:21.987492704Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.088638455Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.187517639Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.287655573Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.387342374Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.487325936Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.587329162Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.687262192Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.787478284Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.889073528Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:22.988081020Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.087865250Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.188331684Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.288041182Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.387486240Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.487383264Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.587339314Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.687314568Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.787302976Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.887547511Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:23.987293868Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.087310629Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.188589976Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.287714346Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.387967147Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.487495290Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.587313378Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.688673707Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.787404617Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.887964758Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:24.987615131Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.087387498Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.188506126Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.288107201Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.387488331Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.487296704Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.587280950Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.687427006Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.787309875Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.887279394Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:25.989076756Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.089130838Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.189082214Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.288756246Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.387497681Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.434794Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 200 requests in the last 10s: merchant account 4471 is suspended, the contract ended",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.487717202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.587465723Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.688732798Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.787465830Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.889097713Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:26.988419514Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.089441922Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.194044159Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.290363406Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.394818487Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.490045201Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.589087174Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.688997673Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.789014497Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.888512675Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:27.987702692Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.087356769Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.187577215Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.288585377Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.388603935Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.487566894Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.587402446Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.687352009Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.789138055Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.888194840Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:28.987867345Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.088050441Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.187497166Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.287260873Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.388658091Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.487525517Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.587397964Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.687371784Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.787316790Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.887234836Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:29.987283048Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.087241855Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.187257933Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.287345445Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.388818414Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.488282785Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.587633514Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.687376666Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.787314532Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.887913115Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:30.987458803Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.088562103Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.187570350Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.287275114Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.387614185Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.488538770Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.587433742Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.688390802Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.787489405Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.887288847Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:31.987284183Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.088401740Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.187342828Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.287246184Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.388480828Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.489588315Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.587614789Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.687305548Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.787572365Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.887232857Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:32.987372021Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.087230543Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.188662594Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.288887318Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.390224842Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.490029441Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.590031859Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.689746187Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.788797599Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.891298368Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:33.988919990Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.091436185Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.188169668Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.287354279Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.387343236Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.487676681Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.588360537Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.687614919Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.787261844Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.887528303Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:34.987231703Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.088592605Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.188061021Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.287269807Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.387181452Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.487177794Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.587208157Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.688486330Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.787338496Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.887208061Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:35.987344765Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.091210012Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.188906793Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.287491399Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.387322601Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.434973Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 200 requests in the last 10s: merchant account 4471 is suspended, the contract ended",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.487469982Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.587388005Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.688500638Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.787372243Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.887202378Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:36.988463530Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.088486467Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.187824797Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.287526033Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.387272421Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.488254368Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.587397156Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.687784133Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.788449238Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.887278320Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:37.987306234Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.087281855Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.188445950Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.287880749Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.387356334Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.487403419Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.587296851Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.687276042Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.788471578Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.887425897Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:38.987566087Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.087278036Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.187356973Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.287301386Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.387520328Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.488534557Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.588725513Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.690786142Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.799329481Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.894989962Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:39.989606589Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.093908511Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.192378339Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.290402848Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.389640871Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.492406768Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.588678098Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.687819805Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.787551402Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.888732599Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:40.987747994Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.088491123Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.188964967Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.287984254Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.387442383Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.487541571Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.587389108Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.687877258Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.788094809Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.888589937Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:41.987532124Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.087283637Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.187410802Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.287322302Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.387241229Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.487228082Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.587206548Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.687451972Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.788756364Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.887737941Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:42.988856989Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.088510149Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.187521063Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.288585183Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.387435638Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.487225769Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.587228622Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.687180413Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.787459708Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.887405665Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:43.988838701Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.087304660Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.187182278Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.288397987Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.387536860Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.487257793Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.587258708Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.687284770Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.787229867Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.887183645Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:44.987620264Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.087913824Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.187369956Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.287242494Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.387210944Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.487175424Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.587346742Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.688710839Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.788233202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.887339672Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:45.988552506Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.093027669Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.189229329Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.294453769Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.390484682Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.435235Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 200 requests in the last 10s: merchant account 4471 is suspended, the contract ended",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.493433643Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.590572031Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.689049857Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.789988042Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.889835465Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:46.988076644Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.088086182Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.187976629Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.288602352Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.387792232Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.487248897Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.588477981Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.688283224Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.788173589Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.887426008Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:47.987183561Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.087160985Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.188571654Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.288356056Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.387291809Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.487149642Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.587422398Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.687274348Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.787308162Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.887317365Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:48.987174864Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.088211757Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.188478583Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.287476855Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.387413899Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.487256619Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.587300539Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.687399782Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.787387428Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.887220305Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:49.988174824Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.087268419Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.187387670Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.288831258Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.388136277Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.487281634Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.587308298Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.687240226Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.787405434Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.889476003Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:50.987513848Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.087560310Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.188547799Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.288547005Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.387269315Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.487318447Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.587306712Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.687227614Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.788323792Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.887351726Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:51.987180902Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.087757724Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.187496218Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.290339935Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.388665825Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.489184145Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.592169855Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.689782517Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.789448501Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.891276719Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:52.989018373Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.089025942Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.188625809Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.287847212Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.388550912Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.487511671Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.587481678Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.687534239Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.787312122Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.887321283Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:53.987418534Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.087262169Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.187441729Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.287229696Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.388624218Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.487254548Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.587283656Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.687167748Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.787230636Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.888463745Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:54.988331318Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.087630261Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.188306797Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.287542906Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.387246636Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.488610048Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.587561822Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.687256282Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.787283648Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.887179302Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:55.988251975Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.088274741Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.188629053Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.288433852Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.388062284Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.435568Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 200 requests in the last 10s: merchant account 4471 is suspended, the contract ended",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.488422010Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.587605595Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.687251522Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.790432553Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.887825494Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:56.987223879Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.087352475Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.188823750Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.288747673Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.387764931Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.487957729Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.588684100Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.687976744Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.787624816Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.887482451Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:57.987697702Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.087228132Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.188078654Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.288352838Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.387371729Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.487289334Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.588872583Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.692150020Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.791019182Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.889127305Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:58.989800255Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.088972077Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.189414494Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.289005993Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.389992561Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.488543252Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.588474631Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.688594512Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.787733647Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.887276796Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:58:59.987276514Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.087173031Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.187204107Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.287204553Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.387455701Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.487144023Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.587238070Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.688449282Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.787303877Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.887252719Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:59:00.987189522Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 403",
+   "partition": null,
+   "offset": null
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 1275,
+    "endOffset": 1275,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 1494,
+    "endOffset": 1494,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 1158,
+    "endOffset": 1158,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 1166.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 1217.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 1270.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1275.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 1275.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 1275.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 1374.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 1434.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 1489.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1494.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 1494.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 1494.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 1071.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 1110.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 1152.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1158.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 1158.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 1158.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 3.3200000000000003
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 3.56
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 3.6
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1.56
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 4.08
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 3.88
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1.6400000000000001
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 3.24
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 2.36
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 2.52
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1.44
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 4.84
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 16.626862715999998
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 16.639198616000005
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 16.710860372000013
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 16.715486247933878
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 4.88
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "status": "503"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 5.2
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 157.56496173200003
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 157.51477012399985
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 157.92032469600008
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 77.62860292460319
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 1.8714016519999745
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 1.87206538800001
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 9.046666666666667
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 19.380000000000003
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 20.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 4.88
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 151.21955276000017
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 151.20044843999997
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 151.38605309600007
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 53.53012673497108
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.7321543900928792
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.7367961500000001
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 4.8
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 2.4869918823242188
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 2.45281982421875
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 2.45281982421875
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 2.45281982421875
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 17.271193861961365
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 24.693065881729126
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 13.323289155960083
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 23.870164155960083
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 15.290746092796326
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 26.228246092796326
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 21.350669860839844
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 27.600669860839844
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 15.586578845977783
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 17.539703845977783
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 19.102203845977783
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 20.664703845977783
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.03199999999999997
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.028000000000000025
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.028000000000000025
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.011999999999999955
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.011999999999999955
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.016
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.011999999999999983
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.011999999999999983
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:57:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:57:52Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:07Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:22Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:37Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:58:52Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1273,
+   "time": "2026-12-25T16:58:07.337Z",
+   "key": "customer-5",
+   "value": "{\"orderId\":\"53999224-c9ca-4aa2-92b6-f27055de1b8e\",\"customerId\":\"customer-5\",\"amount\":176.81,\"paymentRef\":\"pay-2cf81494-d3e4-40c1-b05d-02c2b4078762\",\"placedAt\":\"2026-12-25T16:58:07.337572404Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 1274,
+   "time": "2026-12-25T16:58:07.637Z",
+   "key": "customer-28",
+   "value": "{\"orderId\":\"68dd064c-ff49-422f-a782-48e681698af3\",\"customerId\":\"customer-28\",\"amount\":82.85,\"paymentRef\":\"pay-abd3db31-dd76-4184-aae4-8ffb584d7578\",\"placedAt\":\"2026-12-25T16:58:07.637780317Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1492,
+   "time": "2026-12-25T16:58:07.537Z",
+   "key": "customer-60",
+   "value": "{\"orderId\":\"b247e5f1-dcdd-4495-84c8-cf8067d83848\",\"customerId\":\"customer-60\",\"amount\":173.42,\"paymentRef\":\"pay-af33f0c4-b3cd-4766-9b6a-55ee12385bcc\",\"placedAt\":\"2026-12-25T16:58:07.537355126Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1493,
+   "time": "2026-12-25T16:58:08.039Z",
+   "key": "customer-49",
+   "value": "{\"orderId\":\"476bc716-b885-4678-bc78-379af1067baf\",\"customerId\":\"customer-49\",\"amount\":16.23,\"paymentRef\":\"pay-34433a29-4d5a-465b-8876-029ab2cf4552\",\"placedAt\":\"2026-12-25T16:58:08.039607886Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1156,
+   "time": "2026-12-25T16:58:07.838Z",
+   "key": "customer-35",
+   "value": "{\"orderId\":\"8cab15d6-8159-41a6-83b4-8090c5501c81\",\"customerId\":\"customer-35\",\"amount\":189.11,\"paymentRef\":\"pay-3b8693e0-c79b-4e95-996e-ae53ba3e5193\",\"placedAt\":\"2026-12-25T16:58:07.838104597Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1157,
+   "time": "2026-12-25T16:58:07.937Z",
+   "key": "customer-26",
+   "value": "{\"orderId\":\"093781f8-c4d8-4e12-ae91-d58d8d65a9fc\",\"customerId\":\"customer-26\",\"amount\":173.22,\"paymentRef\":\"pay-afd5d91a-0037-42db-acd4-1fe7ba9780a0\",\"placedAt\":\"2026-12-25T16:58:07.937778494Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-3a71f4",
+   "time": "2026-12-25T16:57:37.967736625Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-f9a5f2",
+   "time": "2026-12-25T16:57:37.970341647Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 1194,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 62,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1197,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 61,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1192,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 57,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1191,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 53,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   },
+   {
+    "pid": 1196,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 51,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1193,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 50,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1190,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 49,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1195,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1189,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 42,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1198,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 40,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 1130,
+    "liveRows": 0
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 1132,
+    "liveRows": 3260
+   }
+  ],
+  "indexes": [
+   "order_history: order_history_customer_id_idx",
+   "order_history: order_history_pkey",
+   "orders: orders_payment_ref_key",
+   "orders: orders_pkey"
+  ]
+ }
+}

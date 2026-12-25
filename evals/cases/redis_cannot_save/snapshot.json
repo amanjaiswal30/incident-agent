@@ -1,0 +1,2660 @@
+{
+ "capturedAt": "2026-12-25T16:57:00.252365182Z",
+ "logs": [
+  {
+   "time": "2026-12-25T16:56:04.826496951Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:04.916690670Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:05.814688753Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:05.916880330Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:06.003872161Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:06.900680467Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:07.005461412Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:07.088796581Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:07.986611360Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:08.091109039Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:08.174375305Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:09.073587824Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:09.181201061Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:09.267497529Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:10.159718395Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:10.268867193Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:10.356132008Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:11.245444671Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:11.356055708Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:11.442132857Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:12.330961192Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:12.441738699Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:12.527623915Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:13.416887920Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:13.526164049Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:13.612207938Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:14.503270763Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:14.610909491Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:14.697706412Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:15.591431585Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:15.697801179Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:15.786222808Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:16.678049957Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:16.784020256Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:16.874883531Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:17.762700576Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:17.869859796Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:17.960501106Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:18.848031946Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:18.955622675Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:19.045835601Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:19.932897246Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:20.040990320Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:20.131055144Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:21.018608568Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:21.130210818Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:21.216507947Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:22.104888770Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:22.214707114Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:22.303848399Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:23.191452629Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:23.300380153Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:23.390182467Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:24.276794250Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:24.385799240Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:24.475700298Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:25.362102296Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:25.471218521Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:25.561051694Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:26.447881829Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:26.555804218Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:26.646352953Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:27.533718123Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:27.641464187Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:27.731692610Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:28.619757188Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:28.727342384Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:28.818582368Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:29.709402441Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:29.815000899Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:29.905014074Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:30.794933500Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:30.900257566Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:30.990398522Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:31.880512167Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:31.985803528Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:32.076634157Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:32.965909701Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:33.071596382Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:33.161626011Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:34.051345653Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:34.155991098Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:34.246845197Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:35.136843244Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:35.241546857Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:35.338710468Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:36.224907314Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:36.331084613Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:36.423899660Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:37.310393718Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:37.416494708Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:37.509436190Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:38.395637448Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:38.502029405Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:38.594810245Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:39.480861208Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:39.587443801Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:39.680422389Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:40.569470037Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:40.673372020Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:40.765553089Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:41.655102326Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:41.758820971Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:41.851321169Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:42.741617440Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:42.845671434Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:42.939844927Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:43.827123011Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:43.931341152Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:44.025125360Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:44.911341529Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:45.016475727Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:45.110323339Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:45.996736103Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:46.101698313Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:46.194614085Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:47.082161374Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:47.186925035Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:47.278985131Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:48.167472418Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:48.272436746Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:48.364271313Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:49.254156211Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:49.359823714Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:49.451558163Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:50.340225531Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:50.445286114Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:50.536821429Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:51.425659617Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:51.529934420Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:51.622326238Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:52.510217924Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:52.615379609Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:52.707447350Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:53.595862363Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:53.700531528Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:53.792599999Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:54.682512634Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:54.788511918Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:54.877771757Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:55.769357717Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:55.874489858Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:55.964413115Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:56.855008265Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:56.958900142Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:57.050042631Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:57.939417484Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:58.043135597Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:58.135160702Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  },
+  {
+   "time": "2026-12-25T16:56:59.024742990Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 0,
+   "offset": 995
+  },
+  {
+   "time": "2026-12-25T16:56:59.128365005Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 2,
+   "offset": 898
+  },
+  {
+   "time": "2026-12-25T16:56:59.220349503Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: RedisSystemException: Error in execution | caused by RedisCommandExecutionException: MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.",
+   "partition": 1,
+   "offset": 1177
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 995,
+    "endOffset": 1167,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 1177,
+    "endOffset": 1388,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 898,
+    "endOffset": 1066,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 35.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 80.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 131.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 57.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 113.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 167.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 37.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 86.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 131.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 887.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 943.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 986.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 995.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 995.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 995.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 1059.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 1108.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 1171.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 1177.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 1177.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 1177.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 803.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 848.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 892.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 898.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 898.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 898.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 3.48
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 3.8000000000000003
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 3.24
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 2.92
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 3.2800000000000002
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 3.92
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 3.8000000000000003
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 4.28
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 3.84
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 3.64
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 2.6
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 2.96
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 2.96
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 3.16
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 3.08
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 1.29573
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 2.741190666666666
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 2.7600000000000002
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 5.04
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 19.34803397600001
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 23.029133996
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 24.13431607599999
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 34.932140682024034
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 83.94416734474119
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 83.49287885507243
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 9.96
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 9.96
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 159.01250609199997
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 158.5216303520001
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 158.48541645599994
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 158.36218170000006
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 158.23541159839365
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 158.16152231325322
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 151.630280696
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 151.57905410400008
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 151.582941936
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 151.60564911200007
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 151.5708117119998
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 151.52279284399992
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 5.04
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "result": "miss"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 1.29573
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 2.741190666666666
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 2.8000000000000003
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 2.4869308471679688
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 2.4869308471679688
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 2.4869308471679688
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 1.3414306640625
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 1.3414306640625
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 1.3414306640625
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 22.105056047439575
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 29.917553067207336
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 14.690616726875305
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 22.112491726875305
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 29.534363746643066
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 14.697539806365967
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 29.303207993507385
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 17.852652072906494
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 23.321402072906494
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 29.571402072906494
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 18.674585223197937
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 26.096460223197937
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.008000000000000007
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.023999999999999966
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 0.023999999999999966
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 0.008000000000000007
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.028000000000000004
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.011999999999999997
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:49Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:04Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:19Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:34Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:56:49Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 993,
+   "time": "2026-12-25T16:56:04.423Z",
+   "key": "customer-58",
+   "value": "{\"orderId\":\"3ffdccd4-3505-4339-a4c2-e0a64ae2d37b\",\"customerId\":\"customer-58\",\"amount\":52.97,\"paymentRef\":\"pay-a65b80cc-eb59-4660-938e-3f088a1a8351\",\"placedAt\":\"2026-12-25T16:56:04.423421276Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 994,
+   "time": "2026-12-25T16:56:04.623Z",
+   "key": "customer-10",
+   "value": "{\"orderId\":\"0dfcc0f4-07d6-4d03-a12a-3792f01cb1cd\",\"customerId\":\"customer-10\",\"amount\":10.6,\"paymentRef\":\"pay-10b0f475-6090-4043-9236-e88b6e3eca29\",\"placedAt\":\"2026-12-25T16:56:04.623731222Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 995,
+   "time": "2026-12-25T16:56:05.723Z",
+   "key": "customer-34",
+   "value": "{\"orderId\":\"49e8cb4a-0063-4815-b27a-6f7c341f9d23\",\"customerId\":\"customer-34\",\"amount\":42.26,\"paymentRef\":\"pay-d5e623fa-42e8-429d-bd4f-bdd024570c45\",\"placedAt\":\"2026-12-25T16:56:05.723359189Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 996,
+   "time": "2026-12-25T16:56:05.923Z",
+   "key": "customer-34",
+   "value": "{\"orderId\":\"e5987e48-5844-4b9b-aaee-97f70df75dec\",\"customerId\":\"customer-34\",\"amount\":68.29,\"paymentRef\":\"pay-5e32a7eb-9998-4459-9af0-2a256292a0ae\",\"placedAt\":\"2026-12-25T16:56:05.923508209Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 997,
+   "time": "2026-12-25T16:56:07.023Z",
+   "key": "customer-36",
+   "value": "{\"orderId\":\"09468092-3ec3-4a22-8626-47adfd55deb9\",\"customerId\":\"customer-36\",\"amount\":7.03,\"paymentRef\":\"pay-521bcad4-ef47-4d16-8d71-c26c92afe15f\",\"placedAt\":\"2026-12-25T16:56:07.023406301Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 998,
+   "time": "2026-12-25T16:56:07.323Z",
+   "key": "customer-42",
+   "value": "{\"orderId\":\"5b941fb4-594d-479c-be7c-fb3161fb609e\",\"customerId\":\"customer-42\",\"amount\":140.44,\"paymentRef\":\"pay-22228da1-a9a8-4fe4-a821-7678034b47a0\",\"placedAt\":\"2026-12-25T16:56:07.323608602Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 999,
+   "time": "2026-12-25T16:56:07.423Z",
+   "key": "customer-47",
+   "value": "{\"orderId\":\"fd5b47bd-8baf-46b3-9938-f9cf328d38bd\",\"customerId\":\"customer-47\",\"amount\":186.24,\"paymentRef\":\"pay-b722f93f-bb69-4234-82cc-80d0fb825e47\",\"placedAt\":\"2026-12-25T16:56:07.423462097Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1175,
+   "time": "2026-12-25T16:56:04.023Z",
+   "key": "customer-6",
+   "value": "{\"orderId\":\"152d1995-a399-4ca1-81ae-ef97cef930b8\",\"customerId\":\"customer-6\",\"amount\":150.97,\"paymentRef\":\"pay-e31f2b45-9ba5-4025-8b4a-810b69bbfd50\",\"placedAt\":\"2026-12-25T16:56:04.023332250Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1176,
+   "time": "2026-12-25T16:56:04.223Z",
+   "key": "customer-33",
+   "value": "{\"orderId\":\"8d08b41c-3ce9-4748-aea9-bd4f871594a9\",\"customerId\":\"customer-33\",\"amount\":74.18,\"paymentRef\":\"pay-7f51c55b-3a49-4315-804f-1b8155eeecb0\",\"placedAt\":\"2026-12-25T16:56:04.223291490Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1177,
+   "time": "2026-12-25T16:56:04.825Z",
+   "key": "customer-31",
+   "value": "{\"orderId\":\"15db0b3c-8455-47ee-8102-8ac752172a66\",\"customerId\":\"customer-31\",\"amount\":130.36,\"paymentRef\":\"pay-666b8408-3a32-44ce-84fe-4055fc011e45\",\"placedAt\":\"2026-12-25T16:56:04.825260084Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1178,
+   "time": "2026-12-25T16:56:04.923Z",
+   "key": "customer-14",
+   "value": "{\"orderId\":\"eadc142a-af52-4da8-b56f-77e6ea3ef326\",\"customerId\":\"customer-14\",\"amount\":70.24,\"paymentRef\":\"pay-b799b8be-24dc-4ce5-8d31-6f8d9e20319c\",\"placedAt\":\"2026-12-25T16:56:04.923818174Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1179,
+   "time": "2026-12-25T16:56:05.123Z",
+   "key": "customer-52",
+   "value": "{\"orderId\":\"63feffb8-5871-4256-9f46-651813379b28\",\"customerId\":\"customer-52\",\"amount\":80.76,\"paymentRef\":\"pay-1eab09e0-f2b5-46bb-8597-6edffdcf1234\",\"placedAt\":\"2026-12-25T16:56:05.123455140Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1180,
+   "time": "2026-12-25T16:56:05.223Z",
+   "key": "customer-52",
+   "value": "{\"orderId\":\"d87c77dd-c012-4480-a5ce-3f266bce7e52\",\"customerId\":\"customer-52\",\"amount\":123.57,\"paymentRef\":\"pay-d03e8788-f650-4998-bdd5-fe128eb4367d\",\"placedAt\":\"2026-12-25T16:56:05.223437138Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1181,
+   "time": "2026-12-25T16:56:05.323Z",
+   "key": "customer-51",
+   "value": "{\"orderId\":\"74c30d86-5fe6-475f-8a1e-1f3d4ac0150c\",\"customerId\":\"customer-51\",\"amount\":45.31,\"paymentRef\":\"pay-4a2e26fb-4c4b-4f53-b4a2-9f52548ee478\",\"placedAt\":\"2026-12-25T16:56:05.323456198Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 896,
+   "time": "2026-12-25T16:56:04.323Z",
+   "key": "customer-30",
+   "value": "{\"orderId\":\"819df6d4-e3c4-4146-9fc2-2d145c3d2e59\",\"customerId\":\"customer-30\",\"amount\":106.67,\"paymentRef\":\"pay-a5b60848-6dac-4aad-8038-241613ceebcb\",\"placedAt\":\"2026-12-25T16:56:04.323420263Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 897,
+   "time": "2026-12-25T16:56:04.523Z",
+   "key": "customer-2",
+   "value": "{\"orderId\":\"75ef54b8-9e60-4391-a576-0c1122b62637\",\"customerId\":\"customer-2\",\"amount\":77.22,\"paymentRef\":\"pay-35675897-8a2c-404c-b93d-96e494660abc\",\"placedAt\":\"2026-12-25T16:56:04.523541351Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 898,
+   "time": "2026-12-25T16:56:04.723Z",
+   "key": "customer-46",
+   "value": "{\"orderId\":\"e0963f9e-0616-4015-a883-e1dff88080d1\",\"customerId\":\"customer-46\",\"amount\":54.53,\"paymentRef\":\"pay-a5007e75-ae58-42ae-8710-37a1daf7f131\",\"placedAt\":\"2026-12-25T16:56:04.723388127Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 899,
+   "time": "2026-12-25T16:56:05.023Z",
+   "key": "customer-46",
+   "value": "{\"orderId\":\"18ac6742-00cb-4632-9190-60f1e271bc53\",\"customerId\":\"customer-46\",\"amount\":167.14,\"paymentRef\":\"pay-bfa97a0d-dc22-44df-843c-284ec7beee0a\",\"placedAt\":\"2026-12-25T16:56:05.023639681Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 900,
+   "time": "2026-12-25T16:56:05.423Z",
+   "key": "customer-46",
+   "value": "{\"orderId\":\"c302c1e9-4062-4387-a5bf-8e8dfc09cd2c\",\"customerId\":\"customer-46\",\"amount\":62.28,\"paymentRef\":\"pay-77f7ca5a-c4a3-4f94-845b-f9a782538b53\",\"placedAt\":\"2026-12-25T16:56:05.423407234Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 901,
+   "time": "2026-12-25T16:56:05.523Z",
+   "key": "customer-30",
+   "value": "{\"orderId\":\"648a2693-0922-4c46-a76d-e21a52032beb\",\"customerId\":\"customer-30\",\"amount\":61.48,\"paymentRef\":\"pay-8b6efc29-2a70-410a-8a8c-9a0eaeaed29d\",\"placedAt\":\"2026-12-25T16:56:05.523478132Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 902,
+   "time": "2026-12-25T16:56:06.023Z",
+   "key": "customer-55",
+   "value": "{\"orderId\":\"3c2f7381-0b77-4148-870c-562d39ebb01a\",\"customerId\":\"customer-55\",\"amount\":25.65,\"paymentRef\":\"pay-d945620a-6451-4738-90a2-327f4d5ac9c5\",\"placedAt\":\"2026-12-25T16:56:06.023361058Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-4b9d37",
+   "time": "2026-12-25T16:55:34.584184383Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-8a1523",
+   "time": "2026-12-25T16:55:34.587384760Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 2162,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "active",
+    "waitingOn": "Timeout:PgSleep",
+    "seconds": 0,
+    "blockedBy": "",
+    "query": "SELECT build_customer_profile($1)"
+   },
+   {
+    "pid": 2169,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 54,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2165,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 46,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2167,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 45,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2168,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 44,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2170,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 42,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2171,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 41,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2166,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 38,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 2164,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 0,
+    "blockedBy": "",
+    "query": "SELECT build_customer_profile($1)"
+   },
+   {
+    "pid": 2163,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 0,
+    "blockedBy": "",
+    "query": "SELECT build_customer_profile($1)"
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 21,
+    "rowsReadBySequentialScans": 10896735,
+    "indexScans": 1086,
+    "liveRows": 0
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 1102,
+    "liveRows": 3024
+   }
+  ],
+  "indexes": [
+   "order_history: order_history_customer_id_idx",
+   "order_history: order_history_pkey",
+   "orders: orders_payment_ref_key",
+   "orders: orders_pkey"
+  ]
+ }
+}

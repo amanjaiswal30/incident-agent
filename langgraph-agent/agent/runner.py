@@ -61,6 +61,11 @@ class Desk:
         return kept
 
 
+def suffix(options: dict) -> str:
+    """Added to the stored version, because a run with less help must not be averaged with the others."""
+    return "" if not options.get("hiddenCause") else "+unlisted" if options.get("unlisted") else "+runbook-gap"
+
+
 class Runner:
     def __init__(self, settings: Settings, store, gateway, llm, checkpointer):
         self.settings, self.store, self.gateway, self.checkpointer = settings, store, gateway, checkpointer
@@ -84,7 +89,7 @@ class Runner:
         if waiting >= self.queue["max-waiting"]:
             raise QueueFull(f"{waiting} investigations are waiting already")
         run_id = str(uuid.uuid4())
-        added = self.store.enqueue(run_id, alert, key, strategy, self.settings.model.name, self.settings.version, options,
+        added = self.store.enqueue(run_id, alert, key, strategy, self.settings.model.name, self.settings.version + suffix(options), options,
                                    seconds(self.settings.agent["repeat-after"]))
         return run_id if added else None
 
@@ -141,9 +146,11 @@ class Runner:
         """Everything the graph starts with, including what earlier incidents taught."""
         options, alert = job["options"], {"labels": {}, "annotations": {}, **job["alert"]}
         name, most, learn = alert["labels"].get("alertname", "unknown"), self.settings.agent["max-lessons"], options["useLessons"]
-        book = self.settings.runbooks.get(name) if job["strategy"] == "AGENT" and options.get("useRunbook") is not False else None
+        settings = self.settings.hiding(options.get("hiddenCause"), options.get("unlisted") is True)
+        book = settings.runbooks.get(name) if job["strategy"] == "AGENT" and options.get("useRunbook") is not False else None
         return {"id": job["id"], "incident": job["incident"], "round": job["round"], "alert": alert,
                 "strategy": job["strategy"], "live": options["proposeActions"], "use_knowledge": options["useKnowledge"], "runbook": book,
+                "unlisted": options.get("hiddenCause") if options.get("unlisted") else None,
                 "known": self.store.known_causes(name, most) if learn else [], "mistakes": self.store.mistakes(name, most) if learn else [],
                 "rounds": self.store.failed_rounds(job["incident"])}
 

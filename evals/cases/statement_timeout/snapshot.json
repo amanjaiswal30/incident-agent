@@ -1,0 +1,2849 @@
+{
+ "capturedAt": "2026-12-25T16:53:30.685455619Z",
+ "logs": [
+  {
+   "time": "2026-12-25T16:52:32.866737960Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@2f9e1f76 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:32.870478881Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection org.postgresql.jdbc.PgConnection@5b79a7f3 marked as broken because of SQLSTATE(57P01), ErrorCode(0)",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:32.881045803Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DataAccessResourceFailureException: PreparedStatementCallback; SQL [SELECT count(*) FROM order_history WHERE customer_id = ?]; FATAL: terminating connection due to administrator command | caused by PSQLException: FATAL: terminating connection due to administrator command",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:32.963816702Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@238237d4 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 391
+  },
+  {
+   "time": "2026-12-25T16:52:32.965215650Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@7869ff9d (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 391
+  },
+  {
+   "time": "2026-12-25T16:52:32.965676244Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@3fdfd0b4 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 391
+  },
+  {
+   "time": "2026-12-25T16:52:32.966101655Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@671c7341 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 391
+  },
+  {
+   "time": "2026-12-25T16:52:32.967164446Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@5512c4e1 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 391
+  },
+  {
+   "time": "2026-12-25T16:52:32.969178511Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@62305cc9 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 391
+  },
+  {
+   "time": "2026-12-25T16:52:32.970420562Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@23ab7a4b (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 391
+  },
+  {
+   "time": "2026-12-25T16:52:32.971646169Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@27299304 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 391
+  },
+  {
+   "time": "2026-12-25T16:52:33.113809843Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:33.610870548Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:33.939265696Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:34.168376027Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:34.665217697Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:34.993451197Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:35.222426434Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:35.718821356Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:36.047377353Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:36.279433061Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:36.772794237Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:37.101349673Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:37.333320623Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:37.826365648Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:38.155371106Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:38.387069972Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:38.880169219Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:39.210946852Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:39.440893303Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:39.934430143Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:40.265046625Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:40.494876244Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:40.988449699Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:41.319430645Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:41.548873694Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:42.042466310Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:42.373938022Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:42.603620490Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:43.099541889Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:43.428591226Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:43.658376759Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:44.153950460Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:44.482387874Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:44.712357021Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:45.208041243Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:45.536324009Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:45.766599962Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:46.262006164Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:46.590399248Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:46.820113464Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:47.315517594Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:47.644033502Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:47.874345228Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:48.369613874Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:48.698270679Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:48.929626304Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:49.425988027Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:49.752256823Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:49.983907915Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:50.480942526Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:50.806394281Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:51.037977882Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:51.535732297Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:51.860295444Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:52.091862389Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:52.589832353Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:52.914189315Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:53.145806512Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:53.643690026Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:53.968091193Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:54.199712757Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:54.697598063Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:55.022352688Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:55.254616205Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:55.753777564Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:56.077109275Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:56.312331745Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:56.811889161Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:57.130700351Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:57.365871443Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:57.865761751Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:58.184468745Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:58.419951027Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:58.919545800Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:52:59.238535660Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:52:59.473852963Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:52:59.973548969Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:00.292384827Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:00.527633947Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:01.027550595Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:01.346233306Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:01.587767787Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:02.083700809Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:02.402184606Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:02.642624819Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:03.137801535Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:03.456395799Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:03.697058857Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:04.192271257Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:04.510569935Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:04.755289139Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:05.246406424Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:05.564596544Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:05.809004125Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:06.300747596Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:06.618650159Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:06.863237141Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:07.355098324Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:07.672962249Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:07.917731199Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:08.412488635Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:08.727413117Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:08.973049935Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:09.467637301Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:09.781645471Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:10.026795220Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:10.525144134Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:10.838176509Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:11.087754256Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:11.581108058Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:11.892439965Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:12.142316698Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:12.634850749Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:12.946161525Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:13.196179250Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:13.688603466Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:13.999990098Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:14.250329302Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:14.745744803Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:15.056247547Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:15.305674349Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:15.799587731Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:16.110189515Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:16.359486234Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:16.854216888Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:17.164324717Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:17.413466904Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:17.908321369Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:18.218351041Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:18.469514193Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:18.962384328Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:19.272273038Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:19.523502039Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:20.016398969Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:20.326165780Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:20.577446598Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:21.073862192Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:21.381635378Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:21.633090005Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:22.128050364Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:22.440435286Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:22.687490758Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:23.181995147Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:23.494799841Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:23.741388871Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:24.236049645Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:24.548947149Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:24.795309477Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:25.290294530Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:25.604912566Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:25.849617557Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:26.344326174Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:26.659002758Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:26.903329870Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:27.399551956Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:27.718502865Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:27.957757444Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:28.453996050Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:28.773028714Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  },
+  {
+   "time": "2026-12-25T16:53:29.011643574Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 0,
+   "offset": 392
+  },
+  {
+   "time": "2026-12-25T16:53:29.508066343Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 1,
+   "offset": 415
+  },
+  {
+   "time": "2026-12-25T16:53:29.827637077Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: QueryTimeoutException: PreparedStatementCallback; SQL [SELECT build_customer_profile(?)]; ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\" | caused by PSQLException: ERROR: canceling statement due to statement timeout   Where: SQL statement \"SELECT pg_sleep(0.08)\"",
+   "partition": 2,
+   "offset": 346
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 392,
+    "endOffset": 584,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 415,
+    "endOffset": 634,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 346,
+    "endOffset": 507,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 48.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 85.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 143.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 52.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 118.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 167.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 31.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 78.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 121.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 297.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 341.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 384.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 392.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 392.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 392.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 283.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 341.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 405.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 415.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 415.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 415.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 253.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 301.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 344.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 346.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 346.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 346.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 3.04
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 2.92
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 2.88
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 3.36
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 3.52
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 3.88
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 4.08
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 4.04
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 4.24
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 3.6
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 3.08
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 2.52
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.96
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.2825866666666668
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.7842426666666666
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 2.84
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 4.88
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 17.3069067
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 17.116876851999997
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 16.903253823999997
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 24.22980915828526
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 51.49664891684347
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 51.923136478873246
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 159.59286630400004
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 159.370398352
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 159.18237301600004
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 159.06347445999995
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 158.92627759200002
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 159.21530859199993
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 2.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 151.71944995200005
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 151.67698016400004
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 151.65377119999994
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 151.6938325440001
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 151.67798147599993
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 151.83717074000003
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 4.88
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "result": "miss"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.3279386666666668
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.7842426666666666
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 2.84
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 2.4869308471679688
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 2.4869308471679688
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 2.4869308471679688
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.3178176879882812
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 1.3178176879882812
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 1.3178176879882812
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 20.157206058502197
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 27.96970307826996
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 16.628390550613403
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 23.659640550613403
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 11.16291880607605
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 18.58479380607605
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 18.49193572998047
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 26.30443572998047
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 16.131645441055298
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 23.16289246082306
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 28.63164246082306
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 18.754595518112183
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.011999999999999997
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.012000000000000004
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.016
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.016
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.008000000000000007
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.008000000000000007
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.011999999999999983
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 390,
+   "time": "2026-12-25T16:52:31.953Z",
+   "key": "customer-23",
+   "value": "{\"orderId\":\"c01644ec-2c15-49e5-829e-b28d5fdf1078\",\"customerId\":\"customer-23\",\"amount\":54.03,\"paymentRef\":\"pay-20271e3e-f6e3-4817-8882-f49fe0ebf3c7\",\"placedAt\":\"2026-12-25T16:52:31.953653983Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 391,
+   "time": "2026-12-25T16:52:32.955Z",
+   "key": "customer-24",
+   "value": "{\"orderId\":\"9be0aee4-f42e-4e61-a3f3-1e697586088c\",\"customerId\":\"customer-24\",\"amount\":23.73,\"paymentRef\":\"pay-b4e8331d-a150-4981-a790-fde37f0a57a5\",\"placedAt\":\"2026-12-25T16:52:32.954952832Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 392,
+   "time": "2026-12-25T16:52:33.055Z",
+   "key": "customer-50",
+   "value": "{\"orderId\":\"229ea881-cf04-4643-bb98-347df6702754\",\"customerId\":\"customer-50\",\"amount\":136.23,\"paymentRef\":\"pay-9c5dba28-ccff-44e1-a759-c7ae3ab3ea28\",\"placedAt\":\"2026-12-25T16:52:33.055209268Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 393,
+   "time": "2026-12-25T16:52:33.153Z",
+   "key": "customer-59",
+   "value": "{\"orderId\":\"214c12cc-5c45-4116-92bf-ebee8afb3fe4\",\"customerId\":\"customer-59\",\"amount\":177.4,\"paymentRef\":\"pay-5fbe39a3-05b3-4d3a-b7f8-9f4949037340\",\"placedAt\":\"2026-12-25T16:52:33.153765190Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 394,
+   "time": "2026-12-25T16:52:33.353Z",
+   "key": "customer-29",
+   "value": "{\"orderId\":\"a635e2dd-9e13-4dab-9b35-59ed34a2e0e5\",\"customerId\":\"customer-29\",\"amount\":174.9,\"paymentRef\":\"pay-8b213a51-1755-468e-9708-1db37daceebb\",\"placedAt\":\"2026-12-25T16:52:33.353358851Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 395,
+   "time": "2026-12-25T16:52:33.453Z",
+   "key": "customer-34",
+   "value": "{\"orderId\":\"0419c0a7-a9b8-4044-9341-aff0c9121c07\",\"customerId\":\"customer-34\",\"amount\":182.79,\"paymentRef\":\"pay-1c5c643e-922b-455b-9772-9eb1e8ffc748\",\"placedAt\":\"2026-12-25T16:52:33.453274919Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 396,
+   "time": "2026-12-25T16:52:33.653Z",
+   "key": "customer-50",
+   "value": "{\"orderId\":\"e40d66a3-c440-4717-aa25-07bb998a8ee8\",\"customerId\":\"customer-50\",\"amount\":55.72,\"paymentRef\":\"pay-daf4f210-c4ac-4f6f-be15-19a88dbd5969\",\"placedAt\":\"2026-12-25T16:52:33.653353967Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 413,
+   "time": "2026-12-25T16:52:32.654Z",
+   "key": "customer-3",
+   "value": "{\"orderId\":\"5e65cc56-9834-43ed-bd03-0904406e2581\",\"customerId\":\"customer-3\",\"amount\":62.34,\"paymentRef\":\"pay-ae900a8c-3133-4d73-88da-ecfdda6160c0\",\"placedAt\":\"2026-12-25T16:52:32.653890669Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 414,
+   "time": "2026-12-25T16:52:32.754Z",
+   "key": "customer-31",
+   "value": "{\"orderId\":\"f5e76f99-ec88-444c-9035-69f197cec9a7\",\"customerId\":\"customer-31\",\"amount\":13.87,\"paymentRef\":\"pay-0739c413-5c65-4271-b035-3a7067cf227e\",\"placedAt\":\"2026-12-25T16:52:32.754761700Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 415,
+   "time": "2026-12-25T16:52:33.553Z",
+   "key": "customer-14",
+   "value": "{\"orderId\":\"4d7f69f6-6d52-484e-b5f0-c75ce1d68213\",\"customerId\":\"customer-14\",\"amount\":91.89,\"paymentRef\":\"pay-f8a51486-7f43-41cd-a330-4c0d4da3a2e7\",\"placedAt\":\"2026-12-25T16:52:33.552911911Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 416,
+   "time": "2026-12-25T16:52:33.853Z",
+   "key": "customer-49",
+   "value": "{\"orderId\":\"7563c823-490f-45eb-b274-c22c047535bf\",\"customerId\":\"customer-49\",\"amount\":27.0,\"paymentRef\":\"pay-16852b86-95be-4210-8635-6c1343de782b\",\"placedAt\":\"2026-12-25T16:52:33.852996010Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 417,
+   "time": "2026-12-25T16:52:34.053Z",
+   "key": "customer-25",
+   "value": "{\"orderId\":\"e51e1f28-fce5-4e21-9bcd-017ab056bc83\",\"customerId\":\"customer-25\",\"amount\":122.81,\"paymentRef\":\"pay-8b8d5ba3-319d-4684-99e5-29b249676e70\",\"placedAt\":\"2026-12-25T16:52:34.053356250Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 418,
+   "time": "2026-12-25T16:52:34.353Z",
+   "key": "customer-4",
+   "value": "{\"orderId\":\"9279027b-4aca-46a3-abcf-28ce5d2223ef\",\"customerId\":\"customer-4\",\"amount\":19.08,\"paymentRef\":\"pay-cedee371-1445-4830-a1ce-39ef37b1d2a2\",\"placedAt\":\"2026-12-25T16:52:34.353663926Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 419,
+   "time": "2026-12-25T16:52:34.554Z",
+   "key": "customer-20",
+   "value": "{\"orderId\":\"71f743a1-7db1-4316-a825-e45429129e6f\",\"customerId\":\"customer-20\",\"amount\":124.42,\"paymentRef\":\"pay-05349f4f-ecea-41d2-b791-e640242681f7\",\"placedAt\":\"2026-12-25T16:52:34.554471059Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 344,
+   "time": "2026-12-25T16:52:32.053Z",
+   "key": "customer-38",
+   "value": "{\"orderId\":\"62e8f67c-456b-4fa5-ba31-8ffd43367181\",\"customerId\":\"customer-38\",\"amount\":142.52,\"paymentRef\":\"pay-5a214ca0-5ce8-4328-a4d2-6b32172cff80\",\"placedAt\":\"2026-12-25T16:52:32.053489398Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 345,
+   "time": "2026-12-25T16:52:32.153Z",
+   "key": "customer-11",
+   "value": "{\"orderId\":\"ddb5f72e-63d5-4ef3-8ac8-f172256020bb\",\"customerId\":\"customer-11\",\"amount\":147.36,\"paymentRef\":\"pay-0ba4eff2-16cc-4166-8d3e-dce15ececa25\",\"placedAt\":\"2026-12-25T16:52:32.153580010Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 346,
+   "time": "2026-12-25T16:52:32.854Z",
+   "key": "customer-45",
+   "value": "{\"orderId\":\"98508d0e-57a1-4511-9deb-30fdc129830d\",\"customerId\":\"customer-45\",\"amount\":25.84,\"paymentRef\":\"pay-dca48c6f-bfde-4535-acb3-4ddd1bd6fe4a\",\"placedAt\":\"2026-12-25T16:52:32.854011304Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 347,
+   "time": "2026-12-25T16:52:33.253Z",
+   "key": "customer-12",
+   "value": "{\"orderId\":\"1fcc2e7c-1820-43d1-a3b5-781ceebf5b35\",\"customerId\":\"customer-12\",\"amount\":31.88,\"paymentRef\":\"pay-e8ef1df4-b70c-48de-9891-810eb8eb04ef\",\"placedAt\":\"2026-12-25T16:52:33.253588634Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 348,
+   "time": "2026-12-25T16:52:34.655Z",
+   "key": "customer-26",
+   "value": "{\"orderId\":\"39674120-19ed-403a-8d97-b38e4b93343b\",\"customerId\":\"customer-26\",\"amount\":59.29,\"paymentRef\":\"pay-405c5a99-6c16-49fa-bbd8-16bf31ef00b2\",\"placedAt\":\"2026-12-25T16:52:34.655524337Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 349,
+   "time": "2026-12-25T16:52:36.053Z",
+   "key": "customer-30",
+   "value": "{\"orderId\":\"8a5f60ad-01ba-4cb8-a440-32ff9fd0bd69\",\"customerId\":\"customer-30\",\"amount\":94.87,\"paymentRef\":\"pay-ea15c732-fc76-4035-a5d6-40ff1f9930c7\",\"placedAt\":\"2026-12-25T16:52:36.053661337Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 350,
+   "time": "2026-12-25T16:52:36.355Z",
+   "key": "customer-8",
+   "value": "{\"orderId\":\"6f4df5d7-7820-4f54-bc67-b76bd1dcd4fa\",\"customerId\":\"customer-8\",\"amount\":119.45,\"paymentRef\":\"pay-699b9a47-2a77-43e9-b19f-0e6c23da5aa2\",\"placedAt\":\"2026-12-25T16:52:36.355576059Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-69ef09",
+   "time": "2026-12-25T16:52:02.598613427Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-ee1b41",
+   "time": "2026-12-25T16:52:02.604412353Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-fed29e",
+   "time": "2026-12-25T16:52:32.846805502Z",
+   "service": "postgres",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Set a time limit for statements of application users"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 491,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 485,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 486,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 487,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 488,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 489,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 490,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 493,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 57,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 492,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 57,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 484,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 0,
+    "blockedBy": "",
+    "query": "SELECT build_customer_profile($1)"
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 856,
+    "liveRows": 0
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 857,
+    "liveRows": 1141
+   }
+  ],
+  "indexes": [
+   "order_history: order_history_customer_id_idx",
+   "order_history: order_history_pkey",
+   "orders: orders_payment_ref_key",
+   "orders: orders_pkey"
+  ]
+ }
+}

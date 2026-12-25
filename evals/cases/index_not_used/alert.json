@@ -1,0 +1,10 @@
+{
+ "status": "firing",
+ "labels": {
+  "alertname": "OrderProcessingSlow"
+ },
+ "annotations": {
+  "summary": "Average order processing time is above 60 ms"
+ },
+ "startsAt": "2026-12-25T16:53:19.49552624Z"
+}

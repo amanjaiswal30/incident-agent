@@ -86,9 +86,18 @@ def produce(key: str, *values: str) -> None:
             stdin="".join(f"{key}|{value}\n" for value in values))
 
 
-def topic_config(settings: str) -> None:
-    compose("exec", "-T", "kafka", f"{KAFKA}/kafka-configs.sh", "--bootstrap-server", "kafka:9092", "--entity-type", "topics",
-            "--entity-name", TOPIC, "--alter", "--add-config", settings)
+def kafka_config(settings: str, *entity: str) -> None:
+    compose("exec", "-T", "kafka", f"{KAFKA}/kafka-configs.sh", "--bootstrap-server", "kafka:9092", *entity, "--alter",
+            "--add-config", settings)
+
+
+def message_limit(size: int) -> None:
+    kafka_config(f"max.message.bytes={size}", "--entity-type", "topics", "--entity-name", TOPIC)
+
+
+def producer_quota(bytes_per_second: int) -> None:
+    """For every client. Kafka doesn't refuse the ones above it, it makes them wait."""
+    kafka_config(f"producer_byte_rate={bytes_per_second}", "--entity-type", "clients", "--entity-default")
 
 
 def consume(topic: str, count: int = 1) -> str:
@@ -256,14 +265,16 @@ def reset() -> None:
     wait_until_up()
     say("Undoing any fault")
     compose("start", "redis")
+    # After a failed save Redis refuses everything, even a ping, until a save has worked.
+    compose("exec", "-T", "-u", "root", "redis", "sh", "-c", "chmod 755 /data; redis-cli bgsave", check=False)
     wait_for("redis", lambda: redis("ping") == "PONG", 30)
     redis("replicaof", "no", "one")
-    compose("exec", "-T", "-u", "root", "redis", "chmod", "755", "/data")
     redis("config", "set", "maxmemory", "0")
     sql("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE application_name = 'reporting-job'")
     sql("ALTER ROLE worker PASSWORD 'worker' CONNECTION LIMIT -1")
     sql("ALTER ROLE worker RESET ALL")
-    topic_config("max.message.bytes=1048588,min.insync.replicas=1")  # Kafka's own defaults.
+    message_limit(1_048_588)  # Kafka's own default.
+    producer_quota(1_000_000_000)  # As good as none.
     sql("CREATE INDEX IF NOT EXISTS order_history_customer_id_idx ON order_history (customer_id)")
     sql("SELECT pg_stat_reset()")  # Scan counts from an earlier fault would mislead the next investigation.
     request("POST", f"{PAYMENTS}/config", {})

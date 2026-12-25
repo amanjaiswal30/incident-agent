@@ -41,7 +41,8 @@ public class InvestigationService {
         int waiting = queue.waiting();
         if (waiting >= properties.queue().maxWaiting()) throw new QueueFullException(waiting);
         var id = UUID.randomUUID();
-        boolean added = queue.enqueue(id, alert, alertKey, strategy, properties.model().name(), version, options,
+        boolean added = queue.enqueue(id, alert, alertKey, strategy, properties.model().name(),
+                version + options.versionSuffix(), options,
                 properties.repeatAfter());
         return added ? Optional.of(id) : Optional.empty();
     }

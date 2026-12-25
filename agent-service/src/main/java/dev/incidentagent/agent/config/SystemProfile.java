@@ -20,6 +20,11 @@ public record SystemProfile(@NotBlank String description, @NotEmpty List<String>
         return faultTypes.stream().map(FaultType::name).toList();
     }
 
+    SystemProfile withoutFaultType(String name) {
+        return new SystemProfile(description, components, restartable,
+                faultTypes.stream().filter(type -> !type.name().equals(name)).toList());
+    }
+
     public String describeFaultTypes() {
         return faultTypes.stream().map(type -> type.name() + ": " + type.meaning()).collect(Collectors.joining("\n"));
     }

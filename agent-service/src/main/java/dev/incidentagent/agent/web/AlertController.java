@@ -29,7 +29,7 @@ class AlertController {
         if (webhook.alerts() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "alerts is required");
         return new StartedInvestigations(webhook.alerts().stream()
                 .filter(alert -> !"resolved".equals(alert.status()))
-                .flatMap(alert -> service.start(alert, alert.key(), Strategy.AGENT, new InvestigationOptions(true, true, true, true)).stream())
+                .flatMap(alert -> service.start(alert, alert.key(), Strategy.AGENT, InvestigationOptions.LIVE).stream())
                 .toList());
     }
 }

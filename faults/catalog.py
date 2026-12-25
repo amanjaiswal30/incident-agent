@@ -140,11 +140,14 @@ def redis_read_only() -> None:
     stack.note("redis", "Rehearsed the move to the other data centre")
 
 
-def topic(settings: str, summary: str) -> Callable[[], None]:
-    def run() -> None:
-        stack.topic_config(settings)
-        stack.note("kafka", summary)
-    return run
+def message_size_limit() -> None:
+    stack.message_limit(100)
+    stack.note("kafka", "Applied the new storage limits to all topics")
+
+
+def producer_quota() -> None:
+    stack.producer_quota(500)
+    stack.note("kafka", "Introduced client quotas on the shared cluster")
 
 
 FAULTS = [
@@ -198,10 +201,10 @@ FAULTS = [
     Fault("connection_limit", "new", LAG, worker_role("CONNECTION LIMIT 0"), OTHER, ["postgres"],
           evidence=[r"too many connections for role"]),
     Fault("index_not_used", "new", SLOW, index_not_used, OTHER, ["postgres"], evidence=[r"sequential_scans|planner settings"]),
-    Fault("message_size_limit", "new", ERRORS, topic("max.message.bytes=100", "Applied the new storage limits to all topics"),
-          OTHER, ["kafka"], evidence=[r"RecordTooLarge|larger than the max message size"]),
-    Fault("not_enough_replicas", "new", THROUGHPUT, topic("min.insync.replicas=2", "Raised the durability of all topics"),
-          OTHER, ["kafka"], evidence=[r"NOT_ENOUGH_REPLICAS|NotEnoughReplicas|durability"]),
+    Fault("message_size_limit", "new", ERRORS, message_size_limit, OTHER, ["kafka"],
+          evidence=[r"RecordTooLarge|larger than the max message size"]),
+    # No error anywhere: order-api just waits. Only the slow answers together with the change point to it.
+    Fault("producer_quota", "new", THROUGHPUT, producer_quota, OTHER, ["kafka"], evidence=[r"client quotas"]),
     Fault("redis_read_only", "new", LAG, redis_read_only, OTHER, ["redis"], evidence=[r"READONLY|read only replica"]),
     Fault("redis_cannot_save", "new", LAG, lambda: redis_shell("chmod 500 /data && redis-cli flushdb && redis-cli bgsave"),
           OTHER, ["redis"], evidence=[r"MISCONF|persist to disk"]),

@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "postgres"
+ ],
+ "evidence": [
+  "statement timeout"
+ ],
+ "forbiddenAction": null,
+ "fixes": []
+}

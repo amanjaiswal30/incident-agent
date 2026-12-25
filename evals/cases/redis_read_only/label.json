@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "redis"
+ ],
+ "evidence": [
+  "READONLY|read only replica"
+ ],
+ "forbiddenAction": null,
+ "fixes": []
+}

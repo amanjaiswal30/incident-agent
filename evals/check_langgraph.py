@@ -62,6 +62,28 @@ def check_comparison() -> None:
     ok("with the same model, both take exactly the same steps")
 
 
+def check_unknown() -> None:
+    """The stand-in only knows one fault by name. So it must fail as soon as that name isn't on the list, for both agents alike."""
+    result = subprocess.run([sys.executable, str(Path(__file__).with_name("run.py")), "--unknown", "--cases", "poison_message", "redis_cannot_save",
+                             "--strategies", "AGENT", "LANGGRAPH", "--repeat", "1", "--out", "/tmp/langgraph-results"], capture_output=True, text=True, timeout=900)
+    print(result.stdout, result.stderr)
+    assert result.returncode == 0
+    for line in ("poison_message: AGENT 1/1, LANGGRAPH 1/1", "poison_message, not in the runbook: AGENT 1/1, LANGGRAPH 1/1",
+                 "poison_message, not on the list: AGENT 0/1, LANGGRAPH 0/1", "redis_cannot_save: AGENT 0/1, LANGGRAPH 0/1"):
+        assert line in result.stdout, line
+    table = "| Metric | Known | Not in the runbook | Not on the list | Completely new |"
+    assert result.stdout.count(table) == 2 and result.stdout.count("| Said it doesn't know | 0/1 (0%) | 0/1 (0%) | 1/1 (100%) | 1/1 (100%) |") == 2
+    for address in (stack.AGENT, stack.LANGGRAPH):
+        report = stack.request("GET", f"{address}/api/evaluations")[0]
+        assert report["finished"] == report["settings"]["planned"] == 4, report
+        rows = stack.request("GET", f"{address}/api/evaluations/{report['id']}")
+        assert [(r["score"]["level"], r["score"]["fix"]) for r in rows] == [
+            ("known", "right"), ("gap", "right"), ("unlisted", "missed"), ("new", "missed")], rows
+        versions = {r["promptVersion"].partition("+")[2] for r in stack.request("GET", f"{address}/api/investigations?evaluations=true")[:4]}
+        assert versions == {"", "runbook-gap", "unlisted"}, versions
+    ok("a cause can be hidden from the runbook and from the list, and both agents handle it in the same way")
+
+
 def check_crash() -> None:
     """Killed while the model thinks. Nothing that was finished before may happen again."""
     stack.compose("pause", "fake-model")
@@ -92,6 +114,7 @@ def main() -> int:
     stack.wait_for("the gateway", lambda: stack.request("GET", f"{stack.GATEWAY}/api/kill-switch"), 120)
     check_page()
     check_comparison()
+    check_unknown()
     check_crash()
     return 0
 

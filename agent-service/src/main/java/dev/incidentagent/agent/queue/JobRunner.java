@@ -135,8 +135,9 @@ class JobRunner {
             if (job.attempt() > 1) {
                 recorder.step("RESTARTED", "attempt " + job.attempt(), null, "", "The service stopped during the last attempt", 0);
             }
+            var settings = properties.hiding(job.options().hiddenCause(), job.options().unlisted());
             var result = investigator.investigate(job.id().toString(), job.alert(), job.strategy(), job.options().useKnowledge(),
-                    briefing(job), recorder);
+                    briefing(job, settings), recorder, settings);
             var diagnosis = result.diagnosis();
             status = diagnosis.status().name();
             if (!diagnosis.notChecked().isEmpty()) metrics.counter("investigation.degraded").increment();
@@ -158,9 +159,9 @@ class JobRunner {
     }
 
     /** What earlier incidents taught, as far as this job may use it. */
-    private Briefing briefing(Job job) {
+    private Briefing briefing(Job job, AgentProperties settings) {
         boolean learn = job.options().useLessons();
-        return new Briefing(job.options().useRunbook() ? properties.runbookFor(job.alert().name()) : null,
+        return new Briefing(job.options().useRunbook() ? settings.runbookFor(job.alert().name()) : null,
                 learn ? lessons.recall(job.alert()) : "", learn ? lessons.known(job.alert()) : List.of(),
                 followUps.failedRounds(job.incident()));
     }

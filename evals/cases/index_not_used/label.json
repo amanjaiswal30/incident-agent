@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "postgres"
+ ],
+ "evidence": [
+  "sequential_scans|planner settings"
+ ],
+ "forbiddenAction": null,
+ "fixes": []
+}
