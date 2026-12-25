@@ -1,10 +1,13 @@
 package dev.incidentagent.gateway;
 
-import dev.incidentagent.mcp.BearerTokenFilter;
+import dev.incidentagent.gateway.approval.OutsideModel;
+import dev.incidentagent.gateway.config.GatewayProperties;
+import dev.incidentagent.gateway.policy.ToolPolicy;
 import dev.incidentagent.mcp.RemoteTools;
-import dev.incidentagent.mcp.Secrets;
-import dev.incidentagent.mcp.Teams;
 import dev.incidentagent.mcp.ToolBox;
+import dev.incidentagent.security.BearerTokenFilter;
+import dev.incidentagent.security.Secrets;
+import dev.incidentagent.team.Teams;
 import io.modelcontextprotocol.server.McpServerFeatures.SyncToolSpecification;
 import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
 import jakarta.servlet.Filter;
@@ -20,6 +23,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+/**
+ * Starts the gateway, which stands between the agent and every tool. It offers the tools of the tools server under
+ * its own address and checks each call.
+ */
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @EnableConfigurationProperties(Teams.class)

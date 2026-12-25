@@ -9,11 +9,12 @@ import org.springframework.kafka.core.KafkaAdmin;
 import org.springframework.kafka.listener.DefaultErrorHandler;
 import org.springframework.util.backoff.FixedBackOff;
 
+/** The part of the demo shop that works in the background. It reads orders from Kafka and saves them. */
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class OrderWorkerApplication {
 
-    static final String DEAD_LETTER_TOPIC = "orders.dlq";
+    public static final String DEAD_LETTER_TOPIC = "orders.dlq";
 
     public static void main(String[] args) {
         SpringApplication.run(OrderWorkerApplication.class, args);

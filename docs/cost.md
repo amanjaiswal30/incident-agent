@@ -14,10 +14,10 @@ In a typical investigation that fixed part, about 1,800 tokens, was sent 7 times
 | --- | --- | --- |
 | **Measures** | Stores input, cached and output tokens and the cost after every model call, so crashed runs count too | `Tokens`, `Prices`, `InvestigationStore` |
 | **Caches the prompt** | The provider charges less for the start of a request it has just seen | `ModelClient` |
-| **Keeps the start identical** | The tool list has a fixed order and doesn't change at a limit | `Investigator` |
-| **Runs a whole step at once** | The checks of a runbook step need no model call each. The first step is included with the alert | `Runbook`, `Investigator` |
+| **Keeps the start identical** | The tool list has a fixed order and doesn't change at a limit | `InvestigationTools`, `InvestigationRun` |
+| **Runs a whole step at once** | The checks of a runbook step need no model call each. The first step is included with the alert | `Runbook`, `RunbookProgress` |
 | **Asks for several results at once** | The prompt allows it when the checks don't depend on each other | `Prompts` |
-| **Shortens results** | Log lines that differ only in numbers or IDs become one line with a count. So do identical idle database sessions | `ReadTools` |
+| **Shortens results** | Log lines that differ only in numbers or IDs become one line with a count. So do identical idle database sessions | `LogTools`, `DatabaseTools` |
 
 Limits on calls, tokens, time and result length cap one investigation. `daily-budget-usd` caps all of them together: once it is
 reached, new investigations are declined for the rest of the 24 hours. It counts only models with a known price.

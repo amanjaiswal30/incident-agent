@@ -1,10 +1,13 @@
 package dev.incidentagent.agent;
 
-import dev.incidentagent.mcp.BearerTokenFilter;
+import dev.incidentagent.agent.config.AgentProperties;
+import dev.incidentagent.agent.llm.ModelChoice;
+import dev.incidentagent.agent.web.UiSettings;
 import dev.incidentagent.mcp.RemoteTools;
-import dev.incidentagent.mcp.Secrets;
-import dev.incidentagent.mcp.Teams;
 import dev.incidentagent.mcp.ToolBox;
+import dev.incidentagent.security.BearerTokenFilter;
+import dev.incidentagent.security.Secrets;
+import dev.incidentagent.team.Teams;
 import jakarta.servlet.Filter;
 import java.util.Map;
 import java.util.Set;
@@ -18,6 +21,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.MapPropertySource;
 
+/**
+ * Starts the agent service. It chooses the model first, because Spring AI needs to know it before anything else is
+ * created.
+ */
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @EnableConfigurationProperties(Teams.class)

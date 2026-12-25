@@ -1,8 +1,9 @@
 package dev.incidentagent.tools;
 
-import dev.incidentagent.mcp.BearerTokenFilter;
-import dev.incidentagent.mcp.Secrets;
-import dev.incidentagent.mcp.Teams;
+import dev.incidentagent.security.BearerTokenFilter;
+import dev.incidentagent.security.Secrets;
+import dev.incidentagent.team.Teams;
+import dev.incidentagent.tools.config.ToolsProperties;
 import jakarta.servlet.Filter;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
@@ -13,6 +14,9 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 
+/**
+ * Starts the tools server. It is the only service that can reach the logs, Kafka, Prometheus and the shop's database.
+ */
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @EnableConfigurationProperties(Teams.class)

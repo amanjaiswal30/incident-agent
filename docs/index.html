@@ -55,7 +55,7 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <text x="28" y="134">Symptom only,</text><text x="28" y="154">never a cause</text>
 <text x="268" y="124">Asks, looks, asks again</text><text x="268" y="145">Stops if it takes too long</text><text x="268" y="166">Checks that proof is real</text>
 <text x="558" y="124">Lets reading through</text><text x="558" y="145">Holds every change</text><text x="558" y="166">Can block everything</text>
-<text x="818" y="124">7 read-only tools, 3 actions</text><text x="818" y="145">The same tools for both sources,</text><text x="818" y="166">so the agent can't tell which it has</text>
+<text x="818" y="124">7 read-only tools, 4 actions</text><text x="818" y="145">The same tools for both sources,</text><text x="818" y="166">so the agent can't tell which it has</text>
 <text x="268" y="328">Hosted, or on your machine</text><text x="558" y="328">Approves one action</text><text x="791" y="328">Kafka, Postgres,</text><text x="791" y="348">Redis, services</text><text x="971" y="328">24 saved cases</text><text x="971" y="348">for scoring</text></g>
 </svg></div>
 <p style="margin-top:18px">New to agents? <a href="#parts">What each box does</a>, <a href="#loop">what the loop is</a> and <a href="#proof">how a quote is checked</a>.</p>
@@ -207,7 +207,7 @@ python3 faults/faults.py drill --runs 5 # five rounds, with a count</pre>
 <h3>Why everything is sent again each time</h3>
 <p>The LLM has no memory between turns, so each request contains the instructions, the alert and every result so far. That is why later turns have more input tokens than earlier ones, and why <a href="#cost">caching and short results</a> matter.</p>
 <h3>Why the loop is written by hand</h3>
-<p>Spring AI can run such a loop by itself. This project uses it only to send messages to the model. <code>Investigator.java</code> does the rest, because the points between the steps are where control is needed: stop at a limit, record what happened, skip a source that is down, refuse an answer without proof. In short:</p>
+<p>Spring AI can run such a loop by itself. This project uses it only to send messages to the model. <code>InvestigationRun.java</code> does the rest, because the points between the steps are where control is needed: stop at a limit, record what happened, skip a source that is down, refuse an answer without proof. In short:</p>
 <pre>results = run the first runbook step
 repeat, at most 20 times:
     if a limit is reached: tell the LLM to conclude now
@@ -218,6 +218,16 @@ repeat, at most 20 times:
             else: send back what is wrong, once
         else: run the tool, add its result to the conversation
 stop, with "not enough evidence"</pre>
+<h3>Why not LangGraph?</h3>
+<p>LangGraph is a Python framework that describes this loop as a graph. Here the agent is a Java service like the systems around it, and the loop is short enough to write directly. What that costs and what it gains:</p>
+<div class="scroll"><table><thead><tr><th></th><th>This project</th><th>LangGraph in Python</th></tr></thead><tbody>
+<tr><td>Crash during a run</td><td>Starts again from the beginning</td><td>Continues at the interrupted step, if checkpoints are on</td></tr>
+<tr><td>Waiting for a person</td><td>A separate gateway holds the action</td><td>The graph pauses itself</td></tr>
+<tr><td>Picture of the flow</td><td>Drawn by hand</td><td>Drawn from the graph</td></tr>
+<tr><td>Libraries and examples</td><td>Fewer</td><td>Many</td></tr>
+<tr><td>Fits best</td><td>Java teams, one agent, short runs</td><td>Python teams, several agents, long runs</td></tr>
+</tbody></table></div>
+
 </div></section>
 
 <section class="band" id="stop"><div class="in">
