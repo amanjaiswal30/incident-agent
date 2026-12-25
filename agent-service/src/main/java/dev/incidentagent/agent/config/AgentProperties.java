@@ -8,6 +8,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
+import java.util.Objects;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
@@ -42,6 +43,20 @@ public record AgentProperties(@NotBlank String gatewayUrl, String gatewayToken, 
                 }
             }
         }
+    }
+
+    /**
+     * The same settings with less help, for an evaluation that asks what the agent does with a cause nobody prepared it for.
+     *
+     * @param cause    the runbook steps that cover it are left out; null changes nothing
+     * @param unlisted also leave it out of the fault types the model can choose from
+     */
+    public AgentProperties hiding(String cause, boolean unlisted) {
+        if (cause == null) return this;
+        return new AgentProperties(gatewayUrl, gatewayToken, gatewayTimeout, publicGatewayUrl, apiToken, model, limits, queue,
+                dailyBudgetUsd, repeatAfter, permission, followUp, sourceChecks, maxLessons, retention, evaluationsEnabled, prices,
+                checks, unlisted ? system.withoutFaultType(cause) : system,
+                runbooks.stream().map(runbook -> runbook.withoutCause(cause)).filter(Objects::nonNull).toList());
     }
 
     /** Null if this alert has no runbook. */

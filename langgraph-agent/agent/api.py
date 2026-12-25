@@ -30,6 +30,8 @@ class Evaluation(BaseModel):
     useKnowledge: bool = False
     useLessons: bool = False
     useRunbook: bool | None = None
+    hiddenCause: str | None = None
+    unlisted: bool | None = None
 
 
 class Feedback(BaseModel):
@@ -110,7 +112,10 @@ def create(settings: Settings, runner: Runner) -> FastAPI:
             body = Evaluation.model_validate(await request.json())
         except ValueError:
             raise HTTPException(400, "alert and strategy are required") from None
-        options = {"useKnowledge": body.useKnowledge, "useLessons": body.useLessons, "proposeActions": False, "useRunbook": body.useRunbook is not False}
+        if body.hiddenCause and body.hiddenCause not in settings.fault_names:
+            raise HTTPException(400, "hiddenCause is not a fault type")
+        options = {"useKnowledge": body.useKnowledge, "useLessons": body.useLessons, "proposeActions": False, "useRunbook": body.useRunbook is not False,
+                   "hiddenCause": body.hiddenCause, "unlisted": body.unlisted is True}
         return {"investigations": [runner.start(alert_of(body.alert), f"evaluation-{uuid.uuid4()}", body.strategy, options)]}
 
     # --- investigations ----------------------------------------------------------------------------------------------

@@ -7,5 +7,8 @@
  "evidence": [
   "orders-v2"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": [
+  "rollback_change:app.topic"
+ ]
 }

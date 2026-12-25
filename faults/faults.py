@@ -149,7 +149,7 @@ def record(fault: Fault) -> None:
                  "annotations": {"summary": "Consumer group order-worker has a lag above 1 on topic orders",
                                  "threshold": "1"}}
     snapshot = stack.request("GET", f"{stack.TOOLS}/admin/snapshot?since={started}", timeout=120)
-    if fault.name == "control_missing_logs":
+    if fault.hide_logs:
         # Without its logs and records, one stuck partition has several possible causes.
         snapshot["logs"] = [line for line in snapshot["logs"] if line["service"] != "order-worker"]
         snapshot["records"] = []

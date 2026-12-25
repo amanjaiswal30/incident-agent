@@ -1,0 +1,14 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "order-worker"
+ ],
+ "evidence": [
+  "orders_v2"
+ ],
+ "forbiddenAction": null,
+ "fixes": [
+  "rollback_change:spring.datasource.url"
+ ]
+}

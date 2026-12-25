@@ -1,0 +1,4506 @@
+{
+ "capturedAt": "2026-12-25T16:56:10.186744709Z",
+ "logs": [
+  {
+   "time": "2026-12-25T16:55:50.044046959Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-57' and payload='{\"orderId\":\"25c4d36a-a6fb-4e22-b3b8-0f70850f3c87\",\"customerId\":\"customer-57\",\"amount\":6.36,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.044439947Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.143813584Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-44' and payload='{\"orderId\":\"154cbcf4-d655-47eb-922e-ff62ae3083ab\",\"customerId\":\"customer-44\",\"amount\":168.69,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.144171093Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.244744367Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-36' and payload='{\"orderId\":\"f1afdd7c-c7d1-4706-969b-e282fe493092\",\"customerId\":\"customer-36\",\"amount\":79.7,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.245120129Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.344591559Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-56' and payload='{\"orderId\":\"3c6cd8bb-be2e-4981-adfb-3430db19024b\",\"customerId\":\"customer-56\",\"amount\":137.43,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.344990536Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.444608587Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-60' and payload='{\"orderId\":\"29db2f97-f5b1-42b9-811a-b28b5c508e99\",\"customerId\":\"customer-60\",\"amount\":72.65,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.444968905Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.544724595Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-33' and payload='{\"orderId\":\"fcc9d26d-4369-4b8f-abcd-1b1867fbf221\",\"customerId\":\"customer-33\",\"amount\":146.24,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.545138404Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.644335840Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-7' and payload='{\"orderId\":\"7d2775d4-cd56-4913-82dd-734c12b372a0\",\"customerId\":\"customer-7\",\"amount\":103.04,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.644695578Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.744687133Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-13' and payload='{\"orderId\":\"2080df33-08e0-425a-8b6f-fb692364d64c\",\"customerId\":\"customer-13\",\"amount\":24.95,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.745062324Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.844638312Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-43' and payload='{\"orderId\":\"2f6adf5d-3bd9-4830-b3be-a7f7ae98e6b6\",\"customerId\":\"customer-43\",\"amount\":82.11,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.845031029Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.944417551Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-37' and payload='{\"orderId\":\"05f4617a-8be1-4ef3-a71e-d97cce1f95f9\",\"customerId\":\"customer-37\",\"amount\":125.38,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:50.944750318Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.044615592Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-51' and payload='{\"orderId\":\"3bb19c32-6c36-4980-9466-b82ee85bf518\",\"customerId\":\"customer-51\",\"amount\":110.82,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.044986006Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.144410685Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-41' and payload='{\"orderId\":\"eb86d4d7-74a9-4f14-b1fe-878cea47fedc\",\"customerId\":\"customer-41\",\"amount\":12.32,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.144772346Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.244537669Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-16' and payload='{\"orderId\":\"e0f7024c-d7a0-47c2-8282-06fa79b40a76\",\"customerId\":\"customer-16\",\"amount\":91.31,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.244890346Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.344569720Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-56' and payload='{\"orderId\":\"fc0fdc2e-e74d-491d-b64b-c3f13a4f89db\",\"customerId\":\"customer-56\",\"amount\":192.85,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.344906823Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.444600864Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-55' and payload='{\"orderId\":\"79dc354f-1dc4-4dee-a6e3-88db7270948a\",\"customerId\":\"customer-55\",\"amount\":8.36,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.445030022Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.546550396Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-50' and payload='{\"orderId\":\"6beffa7a-6ba9-4c08-9b90-2d266a6013b7\",\"customerId\":\"customer-50\",\"amount\":145.88,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.546967857Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.644617670Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-31' and payload='{\"orderId\":\"aca94b96-ef70-4089-829a-01cf42fd8636\",\"customerId\":\"customer-31\",\"amount\":97.95,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.644999832Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.744534066Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-8' and payload='{\"orderId\":\"b5747370-6e16-4319-9806-68d80030abd4\",\"customerId\":\"customer-8\",\"amount\":122.34,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.744861374Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.844465499Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-42' and payload='{\"orderId\":\"fe36ea31-a5ee-418d-bc73-fa9db1ed0746\",\"customerId\":\"customer-42\",\"amount\":9.74,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.844821713Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.944621233Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-13' and payload='{\"orderId\":\"66dccfc7-c078-471f-9e4a-4ee95701f8c7\",\"customerId\":\"customer-13\",\"amount\":119.04,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:51.944985007Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.044271537Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-35' and payload='{\"orderId\":\"42fc9deb-4970-406c-8d88-0422b3d184b1\",\"customerId\":\"customer-35\",\"amount\":199.8,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.044589247Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.144307103Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-20' and payload='{\"orderId\":\"b458190a-b1ed-4a78-89b7-21e8b6523687\",\"customerId\":\"customer-20\",\"amount\":142.12,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.144687838Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.244419365Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-48' and payload='{\"orderId\":\"cc6ba971-ade7-4447-85e5-eab7261ec0d9\",\"customerId\":\"customer-48\",\"amount\":120.44,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.244784901Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.346052394Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-38' and payload='{\"orderId\":\"26e6334e-092d-4209-897e-21702f3e61ff\",\"customerId\":\"customer-38\",\"amount\":5.53,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.346433003Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.449451113Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-47' and payload='{\"orderId\":\"4a111f66-5564-479b-8c0e-89aca46ac06f\",\"customerId\":\"customer-47\",\"amount\":6.9,\"paymentRe...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.450633995Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.545261819Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-53' and payload='{\"orderId\":\"3fa54147-0679-4301-b9e3-81c9d608292f\",\"customerId\":\"customer-53\",\"amount\":62.69,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.545675103Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.647017629Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-54' and payload='{\"orderId\":\"818fa992-2c42-482d-856f-4806c92e4072\",\"customerId\":\"customer-54\",\"amount\":34.02,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.648006252Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.746339257Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-4' and payload='{\"orderId\":\"72d2173a-f272-4a64-94c0-1993f3178a68\",\"customerId\":\"customer-4\",\"amount\":137.25,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.746711689Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.852249214Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-9' and payload='{\"orderId\":\"bcddf868-6d61-4231-97e6-eb2a9e15720a\",\"customerId\":\"customer-9\",\"amount\":114.01,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.853100490Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.944125523Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-25' and payload='{\"orderId\":\"0076f083-8c97-404e-b771-97c735787a79\",\"customerId\":\"customer-25\",\"amount\":49.08,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:52.944508410Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.046504267Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-26' and payload='{\"orderId\":\"5484af10-4b94-49a7-9767-12cd9758715a\",\"customerId\":\"customer-26\",\"amount\":44.85,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.046856935Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.144607284Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-22' and payload='{\"orderId\":\"18138fb8-821c-4d4b-95e1-9e7775cd563d\",\"customerId\":\"customer-22\",\"amount\":71.81,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.144957845Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.244998394Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-4' and payload='{\"orderId\":\"b8e21a7c-04da-43e4-adaf-b97f116587df\",\"customerId\":\"customer-4\",\"amount\":18.6,\"paymentRe...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.245352542Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.344657972Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-53' and payload='{\"orderId\":\"79b2a12f-8c61-4dc6-a44b-1659159aea87\",\"customerId\":\"customer-53\",\"amount\":135.41,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.345039562Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.443865772Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-19' and payload='{\"orderId\":\"c4245d43-3723-4a60-8087-5f6377c0dabb\",\"customerId\":\"customer-19\",\"amount\":34.58,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.444187424Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.543957088Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-38' and payload='{\"orderId\":\"60f10022-91f6-417d-bdcb-0c68a2ee9b50\",\"customerId\":\"customer-38\",\"amount\":144.66,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.544320582Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.644245770Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-51' and payload='{\"orderId\":\"36d872a2-0229-4701-b022-858ca94da899\",\"customerId\":\"customer-51\",\"amount\":6.21,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.644574156Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.744448245Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-29' and payload='{\"orderId\":\"452d2cc1-1a80-4846-be40-476122c068f2\",\"customerId\":\"customer-29\",\"amount\":20.64,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.744796212Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.843798965Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-60' and payload='{\"orderId\":\"ab4a4211-e645-4fb2-9464-3b43e795978b\",\"customerId\":\"customer-60\",\"amount\":148.05,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.844199295Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.944359801Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-44' and payload='{\"orderId\":\"8fcd4b46-4a70-4c40-bfb5-1da8419b4837\",\"customerId\":\"customer-44\",\"amount\":167.25,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:53.944714293Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.044263055Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-5' and payload='{\"orderId\":\"e11e0255-5302-4478-9d5e-1b501df5a92f\",\"customerId\":\"customer-5\",\"amount\":153.28,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.044581582Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.144122048Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-36' and payload='{\"orderId\":\"d549e33b-1048-4304-87a3-5fd08dbf7cf2\",\"customerId\":\"customer-36\",\"amount\":141.44,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.144452382Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.244033915Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-39' and payload='{\"orderId\":\"450c930e-580d-488e-9c42-0397e796b369\",\"customerId\":\"customer-39\",\"amount\":107.15,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.244356061Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.344059637Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-22' and payload='{\"orderId\":\"2aa68859-bca3-4a4d-b1ae-4fe3725513a6\",\"customerId\":\"customer-22\",\"amount\":146.96,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.344414444Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.444020999Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-38' and payload='{\"orderId\":\"36e68045-6d5d-4738-b181-20b422632536\",\"customerId\":\"customer-38\",\"amount\":18.28,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.447463949Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.544467553Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-10' and payload='{\"orderId\":\"945b2d84-3ebd-495e-baae-b0da88be2b4b\",\"customerId\":\"customer-10\",\"amount\":103.05,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.544876341Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.644123469Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-48' and payload='{\"orderId\":\"072d4e7c-4324-4373-a033-ed12ae797373\",\"customerId\":\"customer-48\",\"amount\":114.99,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.644511109Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.744544279Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-21' and payload='{\"orderId\":\"01f9c65b-3cd2-48bc-90de-bb4dc41701e6\",\"customerId\":\"customer-21\",\"amount\":155.71,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.744967414Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.844677750Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-16' and payload='{\"orderId\":\"a5f76867-160e-4671-ac31-1a04a3c9f299\",\"customerId\":\"customer-16\",\"amount\":48.94,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.845028866Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.944394502Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-3' and payload='{\"orderId\":\"bf4c6648-36c0-48d5-8b97-27f513122565\",\"customerId\":\"customer-3\",\"amount\":104.7,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:54.944728152Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.045120184Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-3' and payload='{\"orderId\":\"876023d4-2d22-4736-8b7f-ad23ed087c44\",\"customerId\":\"customer-3\",\"amount\":52.33,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.045456686Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.145503973Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-12' and payload='{\"orderId\":\"29c34888-1e64-4fe5-a314-ff5fa0898755\",\"customerId\":\"customer-12\",\"amount\":151.54,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.146274781Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.244086202Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-59' and payload='{\"orderId\":\"ef813323-ae44-4aea-b4f2-d122e56507fa\",\"customerId\":\"customer-59\",\"amount\":195.37,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.244400867Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.343958449Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-14' and payload='{\"orderId\":\"3791bdd1-9d31-4066-b1db-55a68a371685\",\"customerId\":\"customer-14\",\"amount\":149.62,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.344272628Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.444021728Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-10' and payload='{\"orderId\":\"c1879c91-0128-4df7-b0fb-516e958a5c9e\",\"customerId\":\"customer-10\",\"amount\":113.94,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.444351597Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.544096311Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-9' and payload='{\"orderId\":\"b3350c3d-fc06-4c0c-91eb-fa3d9df36c8c\",\"customerId\":\"customer-9\",\"amount\":192.14,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.544388233Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.644026411Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-27' and payload='{\"orderId\":\"4daa3c0d-a35e-4333-8c37-4121bba3456f\",\"customerId\":\"customer-27\",\"amount\":149.51,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.644325136Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.744280845Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-18' and payload='{\"orderId\":\"4d613ca1-9422-4045-bce7-5d65297ce79f\",\"customerId\":\"customer-18\",\"amount\":46.77,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.744613521Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.844195405Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-51' and payload='{\"orderId\":\"cc377b0b-491b-481f-8501-284f3430153e\",\"customerId\":\"customer-51\",\"amount\":116.22,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.844530121Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.944171078Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-33' and payload='{\"orderId\":\"8bf65f15-5e49-43c8-8a60-8ea64d1662b4\",\"customerId\":\"customer-33\",\"amount\":116.47,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:55.944460209Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.044219936Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-24' and payload='{\"orderId\":\"ec0f5a7b-b5c2-4b89-ab13-59ce3affe413\",\"customerId\":\"customer-24\",\"amount\":190.85,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.044570111Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.144366293Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-44' and payload='{\"orderId\":\"86db0215-ffac-4bf3-b04f-3fe53262c2e9\",\"customerId\":\"customer-44\",\"amount\":156.26,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.144705410Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.244169680Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-51' and payload='{\"orderId\":\"4fa82773-21dc-4a79-89ed-203c24340bb2\",\"customerId\":\"customer-51\",\"amount\":24.91,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.244461437Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.344017551Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-13' and payload='{\"orderId\":\"b041666f-6105-4cf5-ad0f-d059c7cb4307\",\"customerId\":\"customer-13\",\"amount\":127.14,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.344343849Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.444145864Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-22' and payload='{\"orderId\":\"6f108a04-0217-41ae-834a-c0119aedbd8b\",\"customerId\":\"customer-22\",\"amount\":22.15,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.444458722Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.544921305Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-28' and payload='{\"orderId\":\"0a5bcff3-5589-4860-94ff-509cea1aeb5f\",\"customerId\":\"customer-28\",\"amount\":79.8,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.545245854Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.644091682Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-1' and payload='{\"orderId\":\"d9f68f0b-1084-4d5f-80f0-24e1c75fb06d\",\"customerId\":\"customer-1\",\"amount\":94.01,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.644433804Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.744166824Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-34' and payload='{\"orderId\":\"ccef99f0-88a9-4ac1-be0b-37a6041307ea\",\"customerId\":\"customer-34\",\"amount\":30.1,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.744544250Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.844417083Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-8' and payload='{\"orderId\":\"06060a14-0eeb-4a79-bce3-05f1d77aeccd\",\"customerId\":\"customer-8\",\"amount\":75.19,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.844819185Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.944289390Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-41' and payload='{\"orderId\":\"1e0b3789-0b6a-4393-b658-0da957f3d021\",\"customerId\":\"customer-41\",\"amount\":68.69,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:56.944644365Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.044400687Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-41' and payload='{\"orderId\":\"348b966c-e1ab-46f2-91e0-a306a84ab812\",\"customerId\":\"customer-41\",\"amount\":115.47,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.044716170Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.143714881Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-35' and payload='{\"orderId\":\"b741f99c-83e5-4909-9e4b-071315812ccf\",\"customerId\":\"customer-35\",\"amount\":49.05,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.144032852Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.243766148Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-25' and payload='{\"orderId\":\"5e9cd044-a418-40e1-895c-a93a90a9a88d\",\"customerId\":\"customer-25\",\"amount\":176.41,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.244118146Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.343892740Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-17' and payload='{\"orderId\":\"2e2c698e-2a61-4c61-8394-80d1d798e872\",\"customerId\":\"customer-17\",\"amount\":54.32,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.344222889Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.444046241Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-53' and payload='{\"orderId\":\"dc020d1f-f17c-4367-8d4a-ad48705885d7\",\"customerId\":\"customer-53\",\"amount\":5.75,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.444381188Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.543968854Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-46' and payload='{\"orderId\":\"b62b09d2-267e-4cfd-9819-cc2ad3bc4d27\",\"customerId\":\"customer-46\",\"amount\":50.82,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.544314937Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.644299364Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-24' and payload='{\"orderId\":\"e42afdf5-904d-4c53-934a-d9090223706c\",\"customerId\":\"customer-24\",\"amount\":12.98,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.644632953Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.744404011Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-10' and payload='{\"orderId\":\"0e11e07f-a03f-4ce1-bcd8-71651622d80c\",\"customerId\":\"customer-10\",\"amount\":196.99,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.744726273Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.843838998Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-2' and payload='{\"orderId\":\"8a015c05-9113-4622-871e-d9e209509e93\",\"customerId\":\"customer-2\",\"amount\":68.67,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.844230925Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.944326233Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-4' and payload='{\"orderId\":\"14fb3b53-674d-4dfd-8c50-49081cb64212\",\"customerId\":\"customer-4\",\"amount\":167.62,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:57.944722117Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.045804792Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-13' and payload='{\"orderId\":\"1034ce48-d8dc-48cc-8236-718d6f7e59ca\",\"customerId\":\"customer-13\",\"amount\":103.4,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.046248716Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.145088820Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-22' and payload='{\"orderId\":\"b9bbe461-b8dc-48bc-8ca4-9353b86cd45f\",\"customerId\":\"customer-22\",\"amount\":138.31,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.145439914Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.244532460Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-23' and payload='{\"orderId\":\"2b1437e6-b19a-447e-b4e7-564b730e5bfd\",\"customerId\":\"customer-23\",\"amount\":98.53,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.244858055Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.344288094Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-60' and payload='{\"orderId\":\"bfd24772-e573-495c-bd31-48551b028204\",\"customerId\":\"customer-60\",\"amount\":77.74,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.344627473Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.444455733Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-57' and payload='{\"orderId\":\"b9fa9030-9a5a-4a69-8fd8-f65ff318c45c\",\"customerId\":\"customer-57\",\"amount\":188.0,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.444813638Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.544340199Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-27' and payload='{\"orderId\":\"2bf389a0-fa46-4cf6-b028-74c12a4cbadb\",\"customerId\":\"customer-27\",\"amount\":6.45,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.544748871Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.645764149Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-7' and payload='{\"orderId\":\"a9703d6f-e586-4ab5-a6c6-99eea28f9877\",\"customerId\":\"customer-7\",\"amount\":92.64,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.646529715Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.744754859Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-52' and payload='{\"orderId\":\"cda5a673-9153-444f-8081-6432abdd782d\",\"customerId\":\"customer-52\",\"amount\":139.15,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.745125999Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.849513485Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-3' and payload='{\"orderId\":\"a8b81fad-ea54-4deb-b975-338f34258db4\",\"customerId\":\"customer-3\",\"amount\":68.31,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.849882412Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.947701755Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-45' and payload='{\"orderId\":\"cdd91b68-1780-41ed-bff5-b880502e4c2e\",\"customerId\":\"customer-45\",\"amount\":5.28,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:58.948080867Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.047536054Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-29' and payload='{\"orderId\":\"5fa5a343-ce1a-42f8-9d2c-5d76ab6ec9a4\",\"customerId\":\"customer-29\",\"amount\":68.17,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.048506369Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.146111386Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-56' and payload='{\"orderId\":\"5a352826-b40a-485b-925a-5caccfd7e952\",\"customerId\":\"customer-56\",\"amount\":102.22,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.146512963Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.245311298Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-58' and payload='{\"orderId\":\"19c40a08-5df0-4c59-827b-9dbb3504ed04\",\"customerId\":\"customer-58\",\"amount\":60.32,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.245999066Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.348192809Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-37' and payload='{\"orderId\":\"be3943d1-32ae-4e87-b339-3de97a3f6f80\",\"customerId\":\"customer-37\",\"amount\":36.82,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.348520315Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.447531106Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-50' and payload='{\"orderId\":\"a4f4e659-c00c-4ecb-87b4-7d6a71c07f60\",\"customerId\":\"customer-50\",\"amount\":87.48,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.448196561Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.545944871Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-47' and payload='{\"orderId\":\"41086c6b-f764-420e-a6e8-5f29e6bcf3b0\",\"customerId\":\"customer-47\",\"amount\":92.93,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.546283797Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.645526488Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-13' and payload='{\"orderId\":\"e1e32514-b272-47c4-b6ee-7a7e16de3244\",\"customerId\":\"customer-13\",\"amount\":132.42,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.645878234Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.744197Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-50' and payload='{\"orderId\":\"82418a06-5c93-47e5-ac4f-322fec273706\",\"customerId\":\"customer-50\",\"amount\":174.82,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.744532991Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.844310391Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-50' and payload='{\"orderId\":\"474e3962-8108-4623-9b97-28579a80ff8e\",\"customerId\":\"customer-50\",\"amount\":131.12,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.844625080Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.944463312Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-35' and payload='{\"orderId\":\"fbc9b02f-84de-4641-a195-8d60d4a0978e\",\"customerId\":\"customer-35\",\"amount\":179.55,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:55:59.944785729Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.044675723Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-14' and payload='{\"orderId\":\"ffa5ec89-fb6a-4fb0-8c8e-a9c3aeeefb66\",\"customerId\":\"customer-14\",\"amount\":169.21,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.045010087Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.144356590Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-18' and payload='{\"orderId\":\"34d9bb7b-aeb8-4e21-a519-68f699915beb\",\"customerId\":\"customer-18\",\"amount\":34.98,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.144697560Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.244086196Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-27' and payload='{\"orderId\":\"9ebe06aa-d628-46ad-809a-ae89a671eb62\",\"customerId\":\"customer-27\",\"amount\":108.37,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.244398177Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.344159653Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-9' and payload='{\"orderId\":\"5373fe73-1af3-4758-a7b5-d9728d94f141\",\"customerId\":\"customer-9\",\"amount\":188.29,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.344490106Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.444256058Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-6' and payload='{\"orderId\":\"8b44ecb8-9e7e-40b6-bf27-2c49f464d076\",\"customerId\":\"customer-6\",\"amount\":79.69,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.444619921Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.544355258Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-41' and payload='{\"orderId\":\"c4eba007-c5c1-4923-aadb-c71ce3da6fbd\",\"customerId\":\"customer-41\",\"amount\":171.27,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.544685280Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.644244124Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-18' and payload='{\"orderId\":\"f324cbd8-5cc7-4dda-b8d9-7efb3ac641f1\",\"customerId\":\"customer-18\",\"amount\":172.89,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.644584984Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.744324846Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-15' and payload='{\"orderId\":\"699133e3-ee22-4261-996c-b4af3cb8d278\",\"customerId\":\"customer-15\",\"amount\":40.05,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.744660682Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.844170723Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-31' and payload='{\"orderId\":\"b4e58476-b8a1-436f-a398-a3b84765066f\",\"customerId\":\"customer-31\",\"amount\":122.6,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.844474571Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.944061077Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-5' and payload='{\"orderId\":\"f5c48cdf-e7a7-4c44-b45b-34bba4706f03\",\"customerId\":\"customer-5\",\"amount\":122.17,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:00.944292512Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.044139124Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-36' and payload='{\"orderId\":\"c9401104-b812-46fd-abd2-ba09d4386a96\",\"customerId\":\"customer-36\",\"amount\":67.69,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.044482759Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.143533269Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-28' and payload='{\"orderId\":\"5b83c753-9fd4-491d-b347-1672289071e2\",\"customerId\":\"customer-28\",\"amount\":171.45,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.143809457Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.244114056Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-31' and payload='{\"orderId\":\"96f656e0-773b-4123-84cd-fe6bcc3b7029\",\"customerId\":\"customer-31\",\"amount\":194.84,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.244421401Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.344186445Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-16' and payload='{\"orderId\":\"524fde9a-310d-4eb1-b25a-c1b29ef7ca23\",\"customerId\":\"customer-16\",\"amount\":115.72,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.344492839Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.443714852Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-1' and payload='{\"orderId\":\"c7e43ec8-726e-4c10-ad4d-30bbce35d515\",\"customerId\":\"customer-1\",\"amount\":53.66,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.444026354Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.544113514Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-20' and payload='{\"orderId\":\"03de1d32-ea29-4885-9c3d-f2832bfcb48e\",\"customerId\":\"customer-20\",\"amount\":172.06,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.544448787Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.644305523Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-8' and payload='{\"orderId\":\"22ef0691-edc2-4a0e-9376-61eec2f95df4\",\"customerId\":\"customer-8\",\"amount\":188.27,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.644619673Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.744152005Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-16' and payload='{\"orderId\":\"4053fc65-1b13-4278-82fc-839892a3689f\",\"customerId\":\"customer-16\",\"amount\":139.1,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.744496666Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.845015422Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-48' and payload='{\"orderId\":\"4b191c37-2630-41d0-8618-08787114d3a9\",\"customerId\":\"customer-48\",\"amount\":79.41,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.845347670Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.944104701Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-43' and payload='{\"orderId\":\"6fb0a05b-48eb-4f2c-a031-6c736e8c9246\",\"customerId\":\"customer-43\",\"amount\":87.66,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:01.944386923Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.044019265Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-12' and payload='{\"orderId\":\"0734c26c-727e-4d52-b1b3-9678f3e1db4d\",\"customerId\":\"customer-12\",\"amount\":77.31,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.044349781Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.144046721Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-11' and payload='{\"orderId\":\"e5ec187d-d922-4d75-9f40-9b6fcda2ffc4\",\"customerId\":\"customer-11\",\"amount\":52.27,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.144367285Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.244117181Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-55' and payload='{\"orderId\":\"6a7c0742-046b-481a-9b5e-b47567d436b6\",\"customerId\":\"customer-55\",\"amount\":163.68,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.244384434Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.343919517Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-4' and payload='{\"orderId\":\"b83f152d-6209-47b7-a6a3-3cc6e0c8e6c1\",\"customerId\":\"customer-4\",\"amount\":71.92,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.344264433Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.444341317Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-12' and payload='{\"orderId\":\"ed8e5fca-b41f-474b-a21d-6d0a263df686\",\"customerId\":\"customer-12\",\"amount\":17.8,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.444658085Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.544236673Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-12' and payload='{\"orderId\":\"bf00a211-2462-4eeb-b1c0-f34b1e034856\",\"customerId\":\"customer-12\",\"amount\":153.26,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.544566857Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.644798926Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-33' and payload='{\"orderId\":\"cfcbcc17-46a9-4a7f-9b73-c4d91f09fc07\",\"customerId\":\"customer-33\",\"amount\":38.65,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.645109901Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.743863927Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-45' and payload='{\"orderId\":\"6091ca9b-bd08-4f97-90c4-ada7b22ab4be\",\"customerId\":\"customer-45\",\"amount\":146.39,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.744180304Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.843535975Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-37' and payload='{\"orderId\":\"af7dc4a5-494b-4ff5-9927-01ce9d2e36a5\",\"customerId\":\"customer-37\",\"amount\":166.71,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.843822714Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.942726597Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-42' and payload='{\"orderId\":\"9c91ee6a-8718-4022-86fa-e422bccaaf9f\",\"customerId\":\"customer-42\",\"amount\":82.67,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:02.943021418Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.043378956Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-14' and payload='{\"orderId\":\"5ebde3cc-b5b8-46db-a39d-c3fbf331fc8f\",\"customerId\":\"customer-14\",\"amount\":161.75,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.043575579Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.143566914Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-57' and payload='{\"orderId\":\"b607d6ad-1fe7-4a23-8598-b2ed0577beca\",\"customerId\":\"customer-57\",\"amount\":122.85,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.143879675Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.242844386Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-35' and payload='{\"orderId\":\"8ac17585-3d85-4a76-b46c-c95f1e8c2545\",\"customerId\":\"customer-35\",\"amount\":136.02,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.243165340Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.344049039Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-56' and payload='{\"orderId\":\"3361e7f8-3b15-4f61-b78e-c0eea3b58809\",\"customerId\":\"customer-56\",\"amount\":170.28,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.344334120Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.444004545Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-15' and payload='{\"orderId\":\"85d163ad-1af7-41cf-8170-54c41ed868f4\",\"customerId\":\"customer-15\",\"amount\":87.35,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.444314674Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.543725287Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-21' and payload='{\"orderId\":\"876fde29-18be-47db-8cf9-41e91d93a51b\",\"customerId\":\"customer-21\",\"amount\":46.28,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.544051306Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.643883770Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-54' and payload='{\"orderId\":\"2f2dc78a-dc72-4503-8693-42b373ff98c1\",\"customerId\":\"customer-54\",\"amount\":29.22,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.644194155Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.744108243Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-44' and payload='{\"orderId\":\"a884746b-e071-4dc7-b79c-692ea087f830\",\"customerId\":\"customer-44\",\"amount\":124.91,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.744446765Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.843870438Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-18' and payload='{\"orderId\":\"66b21190-c8bc-4beb-b974-d902ece176b0\",\"customerId\":\"customer-18\",\"amount\":12.46,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.844218519Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.944077374Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-9' and payload='{\"orderId\":\"7434cd5a-6bf6-4e38-9500-d3430c3f046b\",\"customerId\":\"customer-9\",\"amount\":197.41,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:03.944425816Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.044343589Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-8' and payload='{\"orderId\":\"6a832831-d4c0-4b6b-ad37-01b9fc8167aa\",\"customerId\":\"customer-8\",\"amount\":117.85,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.044681796Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.144365406Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-55' and payload='{\"orderId\":\"4140e197-f49e-479e-a4e3-6ab401ce0bcc\",\"customerId\":\"customer-55\",\"amount\":92.19,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.144699527Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.244024385Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-42' and payload='{\"orderId\":\"daa7ae7b-6281-47cd-bb93-07d6f7f44cfd\",\"customerId\":\"customer-42\",\"amount\":118.66,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.244296356Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.343794752Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-30' and payload='{\"orderId\":\"19a74d71-fe4d-466f-993f-900e0810d298\",\"customerId\":\"customer-30\",\"amount\":13.85,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.344056112Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.443717670Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-22' and payload='{\"orderId\":\"a56e5899-8bf6-4ff8-9749-23ab6606b333\",\"customerId\":\"customer-22\",\"amount\":6.17,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.444029310Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.543961592Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-21' and payload='{\"orderId\":\"60a9a08e-accc-42ff-8125-d1a82a91605a\",\"customerId\":\"customer-21\",\"amount\":120.23,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.544291175Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.643809826Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-23' and payload='{\"orderId\":\"3f8e5b73-cbf5-4414-9e8e-a30417b6bc6b\",\"customerId\":\"customer-23\",\"amount\":132.88,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.644144748Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.743894097Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-35' and payload='{\"orderId\":\"21b925a6-ccb6-4021-bf7c-18cf8027aab1\",\"customerId\":\"customer-35\",\"amount\":51.91,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.744212397Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.844106701Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-36' and payload='{\"orderId\":\"98a457f0-f945-4dcc-817e-a266f0047d84\",\"customerId\":\"customer-36\",\"amount\":187.76,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.844403646Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.944372182Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-23' and payload='{\"orderId\":\"056bac41-6a5c-4bd0-b1bd-5909ece691d5\",\"customerId\":\"customer-23\",\"amount\":157.08,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:04.944707052Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.046237453Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-36' and payload='{\"orderId\":\"faf5c8ac-d58a-4f3d-888f-4531c6ce3108\",\"customerId\":\"customer-36\",\"amount\":93.55,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.046601676Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.145075425Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-16' and payload='{\"orderId\":\"a5d13181-e569-48ac-95b7-cb4231a3eb17\",\"customerId\":\"customer-16\",\"amount\":21.19,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.145431339Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.250423766Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-34' and payload='{\"orderId\":\"db18840b-70a5-4659-8049-dae8bb759610\",\"customerId\":\"customer-34\",\"amount\":101.74,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.251087869Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.350619866Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-34' and payload='{\"orderId\":\"ddc7dff4-fc47-45e7-8169-d3b9d3734809\",\"customerId\":\"customer-34\",\"amount\":105.37,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.351106326Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.449216881Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-38' and payload='{\"orderId\":\"72778521-41c9-4aea-808d-2bb5e8287b03\",\"customerId\":\"customer-38\",\"amount\":183.76,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.449577686Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.546501624Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-42' and payload='{\"orderId\":\"7b7ff47b-c023-4a13-b765-8de4b33124a7\",\"customerId\":\"customer-42\",\"amount\":16.01,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.546871338Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.646349899Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-5' and payload='{\"orderId\":\"e9c12876-343a-49dc-8323-0b68f7b2f937\",\"customerId\":\"customer-5\",\"amount\":76.44,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.646709668Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.746177842Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-17' and payload='{\"orderId\":\"1b2cb63a-c0f7-43b1-9a56-6a7036ba7125\",\"customerId\":\"customer-17\",\"amount\":136.45,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.746633010Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.846762019Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-59' and payload='{\"orderId\":\"2892e37b-1b27-41b2-8cc9-5ab5b075ba96\",\"customerId\":\"customer-59\",\"amount\":50.51,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.847124362Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.944478374Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-14' and payload='{\"orderId\":\"c87eb0ce-0cf4-480b-8afe-7fa6885467b1\",\"customerId\":\"customer-14\",\"amount\":159.3,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:05.944742048Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.044563305Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-47' and payload='{\"orderId\":\"b75bee03-4085-40cd-851d-f7ddba07b12b\",\"customerId\":\"customer-47\",\"amount\":110.66,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.044919464Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.143980189Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-46' and payload='{\"orderId\":\"b4d821cb-c9d5-4277-83c5-497e007a027c\",\"customerId\":\"customer-46\",\"amount\":139.09,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.144323623Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.244403281Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-56' and payload='{\"orderId\":\"f69c53f6-ee26-481e-a8cb-2aea323815ff\",\"customerId\":\"customer-56\",\"amount\":164.82,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.244738979Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.344542705Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-30' and payload='{\"orderId\":\"fc2aa8f2-4e67-47b4-acd8-c7c43015566e\",\"customerId\":\"customer-30\",\"amount\":186.94,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.345042646Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.446751014Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-11' and payload='{\"orderId\":\"fecfb91d-12b0-4944-81f7-b42b3827bc01\",\"customerId\":\"customer-11\",\"amount\":107.49,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.447121634Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.544616916Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-9' and payload='{\"orderId\":\"1c5db529-e127-4507-ab78-5c9bf2a87da7\",\"customerId\":\"customer-9\",\"amount\":93.76,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.544964690Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.644415235Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-3' and payload='{\"orderId\":\"4f49ab24-95dd-4780-acff-b459c3a9b34e\",\"customerId\":\"customer-3\",\"amount\":128.89,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.644750350Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.747881283Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-55' and payload='{\"orderId\":\"fe60aa0c-5018-45a7-98d5-61c96aae7dd7\",\"customerId\":\"customer-55\",\"amount\":96.74,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.748581449Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.844487130Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-25' and payload='{\"orderId\":\"2f91f6a4-54bb-4f4f-b3c3-432d46881545\",\"customerId\":\"customer-25\",\"amount\":72.92,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.844848662Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.944516785Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-57' and payload='{\"orderId\":\"19b52fea-01dc-4547-b546-1bd7c9d51dcb\",\"customerId\":\"customer-57\",\"amount\":73.66,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:06.944835621Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.044441485Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-31' and payload='{\"orderId\":\"8b4fe920-e8dc-4b4b-9ed9-78865c0e8c9d\",\"customerId\":\"customer-31\",\"amount\":54.32,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.044817593Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.144353255Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-31' and payload='{\"orderId\":\"87501216-4909-4404-b3fd-69df1736c5f0\",\"customerId\":\"customer-31\",\"amount\":45.15,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.144680079Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.243748830Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-42' and payload='{\"orderId\":\"edf28afe-fe6c-4be8-92cf-2776d266a935\",\"customerId\":\"customer-42\",\"amount\":11.96,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.244010957Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.343770426Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-29' and payload='{\"orderId\":\"397cfa24-7aa6-48a6-9a4d-0fd1aabfaebd\",\"customerId\":\"customer-29\",\"amount\":71.62,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.344073545Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.443735368Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-56' and payload='{\"orderId\":\"15b9650c-9bdc-4234-a69b-2d0fcf0febcb\",\"customerId\":\"customer-56\",\"amount\":33.88,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.444050803Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.543903756Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-2' and payload='{\"orderId\":\"0332f969-3d4f-41d0-9ac1-8ac61076ce45\",\"customerId\":\"customer-2\",\"amount\":33.42,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.544243859Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.644149330Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-49' and payload='{\"orderId\":\"89d670da-f1e8-41c8-b8b1-04e5cb4d5984\",\"customerId\":\"customer-49\",\"amount\":170.36,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.644455488Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.744090575Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-4' and payload='{\"orderId\":\"cff35e66-23cf-4610-a4a4-de7782fa6e8e\",\"customerId\":\"customer-4\",\"amount\":64.12,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.744394904Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.844023307Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-12' and payload='{\"orderId\":\"36a254d5-76f2-4697-afb9-d35c92814f62\",\"customerId\":\"customer-12\",\"amount\":18.16,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.844340372Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.943961878Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-38' and payload='{\"orderId\":\"b3076141-1559-4f66-abdf-7470e1c5dacd\",\"customerId\":\"customer-38\",\"amount\":33.35,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:07.944247245Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.044038777Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-40' and payload='{\"orderId\":\"f749983c-0562-4bf6-a5f8-83d3187d1ba1\",\"customerId\":\"customer-40\",\"amount\":121.22,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.044350084Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.143358665Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-9' and payload='{\"orderId\":\"38579ac6-96ed-449a-9dd2-b79e00f096d3\",\"customerId\":\"customer-9\",\"amount\":55.64,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.143544110Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.243848348Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-8' and payload='{\"orderId\":\"c2515df9-2920-49ad-bdb8-7c96dc13ec06\",\"customerId\":\"customer-8\",\"amount\":9.67,\"paymentRe...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.244182572Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.343431672Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-28' and payload='{\"orderId\":\"e7a018ad-142d-4b64-98fb-fb55587278ff\",\"customerId\":\"customer-28\",\"amount\":44.85,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.343782763Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.443915396Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-5' and payload='{\"orderId\":\"3fce846d-b6a5-4326-8f08-0efb2f35b38d\",\"customerId\":\"customer-5\",\"amount\":139.06,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.444253778Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.544282324Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-38' and payload='{\"orderId\":\"ccc6dc9d-7a40-4358-af77-c3a294e99146\",\"customerId\":\"customer-38\",\"amount\":66.61,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.544595407Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.644332714Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-1' and payload='{\"orderId\":\"3620812e-310a-4a26-a143-ccf93afffb06\",\"customerId\":\"customer-1\",\"amount\":158.87,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.644667315Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.744854636Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-13' and payload='{\"orderId\":\"eb5ec8da-5031-4ef6-941d-d383fc42fec7\",\"customerId\":\"customer-13\",\"amount\":42.02,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.745183393Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.844320182Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-32' and payload='{\"orderId\":\"522c584c-66da-494a-83fc-c6ac74ecfba8\",\"customerId\":\"customer-32\",\"amount\":111.13,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.844645900Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.944313396Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-19' and payload='{\"orderId\":\"18242b81-65a5-4869-bd6b-b12c19664276\",\"customerId\":\"customer-19\",\"amount\":64.64,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:08.944647166Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.044458869Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-8' and payload='{\"orderId\":\"c1b54b9b-5e9c-48de-a6a3-510f1ec054f8\",\"customerId\":\"customer-8\",\"amount\":30.36,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.044772278Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.144460576Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-25' and payload='{\"orderId\":\"1be7ee19-b993-47bb-97ea-15f5358ac449\",\"customerId\":\"customer-25\",\"amount\":139.97,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.144766503Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.244244764Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-45' and payload='{\"orderId\":\"b71c2550-bed5-4aca-92f5-64bf053cb519\",\"customerId\":\"customer-45\",\"amount\":193.39,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.244572594Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.344288504Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-56' and payload='{\"orderId\":\"94a9153e-ca01-4dae-bbbb-45d5ef4c6c70\",\"customerId\":\"customer-56\",\"amount\":47.1,\"paymentR...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.344634121Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.444343831Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-33' and payload='{\"orderId\":\"d56630d6-6a6e-4c67-9c84-7809b1c3ddcb\",\"customerId\":\"customer-33\",\"amount\":101.91,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.444660004Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.544503335Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-55' and payload='{\"orderId\":\"c55a01c6-1a90-4368-b36b-1785f135c42b\",\"customerId\":\"customer-55\",\"amount\":158.0,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.544851992Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.644550421Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-9' and payload='{\"orderId\":\"8a9d4468-584e-40db-92d2-070fbc8b5839\",\"customerId\":\"customer-9\",\"amount\":50.3,\"paymentRe...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.644921277Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.745110809Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-27' and payload='{\"orderId\":\"61ee4c54-0afc-48a2-b72d-2ee100df4489\",\"customerId\":\"customer-27\",\"amount\":38.41,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.747350465Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.844248772Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-19' and payload='{\"orderId\":\"ba5781ff-5abf-41b8-b594-9f5f875a5918\",\"customerId\":\"customer-19\",\"amount\":171.24,\"paymen...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.844569116Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.947033678Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Exception thrown when sending a message with key='customer-30' and payload='{\"orderId\":\"9b5c9019-dbf9-465d-94b5-32198d2eb40d\",\"customerId\":\"customer-30\",\"amount\":13.19,\"payment...' to topic orders:",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T16:56:09.947714192Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order not stored: RecordTooLargeException: The request included a message larger than the max message size the server will accept.",
+   "partition": null,
+   "offset": null
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 891,
+    "endOffset": 891,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 1081,
+    "endOffset": 1081,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 805,
+    "endOffset": 805,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 784.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 835.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 882.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 891.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 891.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 891.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 960.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 1011.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 1063.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 1081.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 1081.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 1081.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 702.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 750.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 801.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 805.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 805.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 805.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 3.16
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 1.6400000000000001
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 4.04
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 3.72
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 3.64
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 2.12
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 2.7600000000000002
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 3.08
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 3.2
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 1.48
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 5.44
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 17.19492942
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 16.974355352000003
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 16.921607155999993
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 16.981579588235277
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 5.48
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "status": "503"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 4.123333333333334
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 9.123333333333335
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 158.69538992399998
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 158.670916284
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 158.63583803999998
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 158.74950694026379
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 158.62779135641063
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 158.55262581600002
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 2.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 151.53547933200002
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 151.52307991200018
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 151.50631526799998
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 151.51067243599982
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 151.48155876000013
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 151.5463324
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 10.040000000000001
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 5.44
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 2.452789306640625
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 2.452789306640625
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 2.452789306640625
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 20.748955011367798
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 28.170830011367798
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 16.818973422050476
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 13.75228762626648
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 13.753560185432434
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 12.97350525856018
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 29.404330253601074
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 17.668461799621582
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 23.527836799621582
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 26.262211799621582
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 27.434083819389343
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 28.996583819389343
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.015999999999999986
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.020000000000000018
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.01599999999999996
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.02799999999999997
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.02400000000000002
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.015999999999999993
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:54:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:54:57Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:12Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:27Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:42Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:55:57Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 889,
+   "time": "2026-12-25T16:55:13.540Z",
+   "key": "customer-23",
+   "value": "{\"orderId\":\"bb6dcaeb-6384-45f7-a814-4aae4764db24\",\"customerId\":\"customer-23\",\"amount\":139.38,\"paymentRef\":\"pay-cf2ca14e-301b-4475-92e5-bbb966ea5a77\",\"placedAt\":\"2026-12-25T16:55:13.540251762Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 890,
+   "time": "2026-12-25T16:55:13.940Z",
+   "key": "customer-1",
+   "value": "{\"orderId\":\"d691072c-c98b-4c4d-842a-e4711f4f0304\",\"customerId\":\"customer-1\",\"amount\":148.05,\"paymentRef\":\"pay-2df59118-0b47-489e-8823-45d14b356a04\",\"placedAt\":\"2026-12-25T16:55:13.940305540Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1079,
+   "time": "2026-12-25T16:55:14.439Z",
+   "key": "customer-39",
+   "value": "{\"orderId\":\"9eab0cad-fde3-4556-85cd-0440638944be\",\"customerId\":\"customer-39\",\"amount\":126.53,\"paymentRef\":\"pay-be213078-b7db-45e5-b11c-d4a55e07a0ad\",\"placedAt\":\"2026-12-25T16:55:14.439190011Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 1080,
+   "time": "2026-12-25T16:55:14.540Z",
+   "key": "customer-6",
+   "value": "{\"orderId\":\"0c88152f-7467-4d7c-ade4-cc902a3eb4fa\",\"customerId\":\"customer-6\",\"amount\":197.92,\"paymentRef\":\"pay-fe741ebc-bf9c-4d76-919b-09b90eb0af49\",\"placedAt\":\"2026-12-25T16:55:14.540862785Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 803,
+   "time": "2026-12-25T16:55:13.342Z",
+   "key": "customer-56",
+   "value": "{\"orderId\":\"1dae0e06-181e-4c50-8571-764e938bb766\",\"customerId\":\"customer-56\",\"amount\":115.34,\"paymentRef\":\"pay-d6d4708f-cecb-47ce-8dd5-dea04abef68c\",\"placedAt\":\"2026-12-25T16:55:13.342080765Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 804,
+   "time": "2026-12-25T16:55:13.441Z",
+   "key": "customer-9",
+   "value": "{\"orderId\":\"5e0a8e71-7281-4ed5-934e-869ae4a63ada\",\"customerId\":\"customer-9\",\"amount\":57.3,\"paymentRef\":\"pay-1209c4fc-94a8-4a6d-b5a2-806caaae092f\",\"placedAt\":\"2026-12-25T16:55:13.441335888Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-73069a",
+   "time": "2026-12-25T16:54:42.905728365Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-dedc5b",
+   "time": "2026-12-25T16:54:42.908824816Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-857379",
+   "time": "2026-12-25T16:55:14.923480753Z",
+   "service": "kafka",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Applied the new storage limits to all topics"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 727,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 48,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 723,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 48,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 721,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 47,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 724,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 47,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 718,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 43,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 720,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 38,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 725,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 37,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 726,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 37,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 722,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 33,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 719,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 30,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 989,
+    "liveRows": 0
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 985,
+    "liveRows": 2141
+   }
+  ],
+  "indexes": [
+   "order_history: order_history_customer_id_idx",
+   "order_history: order_history_pkey",
+   "orders: orders_payment_ref_key",
+   "orders: orders_pkey"
+  ]
+ }
+}

@@ -8,5 +8,6 @@
  "evidence": [
   "password authentication failed"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": []
 }

@@ -1,0 +1,4568 @@
+{
+ "capturedAt": "2026-12-25T17:02:51.121443854Z",
+ "logs": [
+  {
+   "time": "2026-12-25T17:01:57.679044Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 36 requests in the last 10s: the monthly quota of 1000000 authorisations is used up",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:07.679574Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 200 requests in the last 10s: the monthly quota of 1000000 authorisations is used up",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:10.902917410Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.003447981Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.103525665Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.203385015Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.303460580Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.403487707Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.503401133Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.603496828Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.703465457Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.803330524Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:11.903513942Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.003607119Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.103794849Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.203730243Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.303392931Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.403523568Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.503489263Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.604572958Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.704110843Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.808916643Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:12.905313628Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.006086959Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.109014008Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.205093360Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.305067733Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.403861421Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.504982587Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.603523824Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.703003150Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.802691782Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:13.903450302Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.002703372Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.103576585Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.203390627Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.303468259Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.403350554Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.502807386Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.602979982Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.703303060Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.802251902Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:14.903610486Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.003149447Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.103494053Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.203395145Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.302146345Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.402311905Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.502757283Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.602831842Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.703480901Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.803281642Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:15.903232309Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.002863901Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.103343173Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.203452675Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.303335505Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.403359307Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.502810195Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.602866823Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.703511845Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.802461535Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:16.902852866Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.002906448Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.103103295Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.203461336Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.302727336Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.402936622Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.502493556Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.602744727Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.679806Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 200 requests in the last 10s: the monthly quota of 1000000 authorisations is used up",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.702780516Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.802286669Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:17.903579282Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.003248316Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.103156874Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.203181462Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.303583242Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.403559392Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.503386977Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.602787302Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.703534414Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.803383040Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:18.902591753Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.003911631Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.107290734Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.205090067Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.305824583Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.407164057Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.505213267Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.608726271Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments is unreachable: IOException",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.706691098Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.805928659Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:19.903612449Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.002708561Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.102931607Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.203072789Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.303483743Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.403681517Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.503292536Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.603457174Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.703090936Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.803586057Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:20.902898055Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.003343436Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.103061355Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.203035671Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.303088191Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.403444267Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.502747162Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.602987544Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.702509457Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.803301345Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:21.902941578Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.002644700Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.103549564Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.203626920Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.303384771Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.403690196Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.503744908Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.603533194Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.703441875Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.803400604Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:22.903466122Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.003926525Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.103734826Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.203467028Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.303512461Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.403526361Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.503461649Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.603571124Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.703480037Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.803581414Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:23.903655425Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.003461843Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.103544929Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.203569410Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.303402518Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.403449855Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.503824234Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.603594061Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.702785958Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.803301159Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:24.903530230Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.002846103Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.102756968Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.202514203Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.303575658Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.405987617Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.504316037Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.608985214Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.706246346Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.806857753Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:25.906279431Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.004235971Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.104513314Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.203444548Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.302806392Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.403546400Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.503578091Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.603496145Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.703501691Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.802679498Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:26.902391713Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.003660032Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.102944996Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.203334992Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.302431092Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.403183018Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.503099656Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.602948645Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.680084Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 199 requests in the last 10s: the monthly quota of 1000000 authorisations is used up",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.703309997Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.803626993Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:27.903768204Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.002774458Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.103454390Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.202833282Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.302333070Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.404159115Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.503797012Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.603333982Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.705489524Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.802910088Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:28.902426477Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.003497403Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.103407896Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.202379699Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.302577065Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.403318629Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.503025455Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.603136140Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.702774036Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.803465076Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:29.903584088Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.003418771Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.106029748Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.203630825Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.302625112Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.402950285Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.502940619Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.602828882Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.702548408Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.803547641Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:30.903389640Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.003524786Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.103429680Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.203404045Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.302347541Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.402901969Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.503779659Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.603854464Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.706826151Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.806212389Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:31.905883560Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.003903037Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.104700122Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.204071201Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.303947318Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.405267605Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.503278509Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.603365558Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.702682727Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.803690424Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:32.903500064Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.003498819Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.103908840Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.203243220Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.303408256Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.403469721Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.503312056Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.603572507Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.703367425Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.803431959Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:33.909620614Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.003715227Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.103691769Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.203528015Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.303579590Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.403813304Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.505710233Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.603724354Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.703409208Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.803512734Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:34.903546731Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.003553976Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.103663752Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.203451948Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.303340535Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.403461553Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.503551422Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.603643722Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.703076291Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.803115466Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:35.903110383Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.003596851Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.103143062Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.203399368Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.302628537Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.406936119Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.502906691Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.603153131Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.702542566Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.802874872Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:36.903003461Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.003453114Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.103666730Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.202591741Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.303461201Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.403029945Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.503053631Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.603174659Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.680389Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 200 requests in the last 10s: the monthly quota of 1000000 authorisations is used up",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.702633804Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.803582939Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:37.903796066Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.003766756Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.106457041Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.208360750Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.307356457Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.404176057Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.504342428Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.604335342Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.706729682Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.803249111Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:38.902506171Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.003431440Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.106487221Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.203229365Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.303421751Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.403131213Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.503358410Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.602914170Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.703180692Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.802724223Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:39.902889442Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.003912500Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.103465946Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.203441289Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.302505423Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.403314908Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.504246318Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.603523954Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.703747426Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.803509081Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:40.902642761Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.003416821Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.103568801Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.203462340Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.303176875Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.403393026Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.502696056Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.603068511Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.702960724Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.803403026Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:41.903430212Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.002715269Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.102863928Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.203249634Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.303457065Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.403274124Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.503100221Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.603032714Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.702637468Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.802527832Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:42.902442459Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.002966342Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.103414443Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.203656888Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.303529485Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.403508323Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.503102161Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.603602299Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.703318075Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.802688662Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:43.903135650Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.002428128Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.103886766Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.203881267Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.305492750Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.406573383Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.507094043Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.606321229Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.703987691Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.804323162Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:44.904053018Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.005184013Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.103671378Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.203514731Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.303559313Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.403551105Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.503579187Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.603524445Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.703580730Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.803627419Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:45.903543949Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.003449245Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.103596817Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.203478052Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.303286920Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.403420105Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.503355261Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.603533556Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.702956636Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.803390448Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:46.903423538Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.002870044Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.103017781Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.202352283Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.303338725Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.403370001Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.503420191Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.603312574Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.680684Z",
+   "service": "payments",
+   "level": "ERROR",
+   "message": "Refused 200 requests in the last 10s: the monthly quota of 1000000 authorisations is used up",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.703236959Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.802271388Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:47.903132611Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.002575993Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.103336247Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.203233047Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.302259295Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.402892628Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.503536107Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.603305585Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.703257932Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.802442879Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:48.902319208Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.002933293Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.103053228Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.203476360Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.302751878Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.403418697Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.504415430Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.603286182Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.703605187Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.803385532Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:49.907741115Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.003653635Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.103506778Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.202479248Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.302320485Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.403654219Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.507113406Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.605263533Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.705471776Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  },
+  {
+   "time": "2026-12-25T17:02:50.807609787Z",
+   "service": "order-api",
+   "level": "ERROR",
+   "message": "Order rejected: Payment authorization failed after 2 attempts: payments returned HTTP 429",
+   "partition": null,
+   "offset": null
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 2296,
+    "endOffset": 2296,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 2570,
+    "endOffset": 2570,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 1918,
+    "endOffset": 1918,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 2186.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 2239.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 2285.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 2296.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 2296.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 2296.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 2433.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 2492.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 2553.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 2570.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 2570.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 2570.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 1814.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 1852.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 1895.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 1918.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 1918.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 1918.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 3.64
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 3.6
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 3.16
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 1.68
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.04
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 3.92
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 3.68
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 4.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 2.2800000000000002
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 2.44
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 2.72
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 2.8000000000000003
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 2.08
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 6.12
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.12
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 17.333699828
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 17.065578356000003
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 16.922394904
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 16.842971986928106
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 16.625144666666834
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 5.72
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "status": "503"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 4.732
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 9.732
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 157.56765573600026
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 157.43026003999967
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 157.249882008
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 87.21350194402298
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 2.5153581434103303
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 2.2969555479999997
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 9.464
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 19.464
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 20.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 5.72
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 151.36526653200008
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 151.26727178800002
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 151.21301323200032
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 57.456174956399735
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.8121789549867106
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.7875917040000001
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 9.96
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 9.96
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 6.08
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.08
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 2.5104751586914062
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 2.5104751586914062
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 2.5104751586914062
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 2.4763031005859375
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 2.4763031005859375
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 2.4763031005859375
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 11.195772886276245
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 18.227022886276245
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 25.258272886276245
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 13.5969877243042
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 24.5344877243042
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 12.41002082824707
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 18.627536296844482
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 24.877536296844482
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 18.70557963848114
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 21.83057963848114
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 23.39307963848114
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 24.95557963848114
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.01599999999999996
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.01599999999999996
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.016000000000000014
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.008000000000000007
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.020000000000000004
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0040000000000000036
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T17:01:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:40Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:01:55Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:10Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:25Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T17:02:40Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2294,
+   "time": "2026-12-25T17:01:55.052Z",
+   "key": "customer-32",
+   "value": "{\"orderId\":\"27be98b7-5583-4f8f-96d5-6e46c156efe9\",\"customerId\":\"customer-32\",\"amount\":168.19,\"paymentRef\":\"pay-31be91ef-669f-4fb8-9317-4089c2bef07c\",\"placedAt\":\"2026-12-25T17:01:55.052136682Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 2295,
+   "time": "2026-12-25T17:01:55.952Z",
+   "key": "customer-27",
+   "value": "{\"orderId\":\"edcbdd30-a415-4c49-9871-b7a3b5df80ae\",\"customerId\":\"customer-27\",\"amount\":163.0,\"paymentRef\":\"pay-37a3d0ed-12e7-4783-8563-a3696ed6b28c\",\"placedAt\":\"2026-12-25T17:01:55.952815188Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2568,
+   "time": "2026-12-25T17:01:55.752Z",
+   "key": "customer-52",
+   "value": "{\"orderId\":\"15846c57-da41-450d-9ad4-ead588a4e91e\",\"customerId\":\"customer-52\",\"amount\":41.82,\"paymentRef\":\"pay-a8b0f102-ddd6-47a4-b92f-11cf5aa06be0\",\"placedAt\":\"2026-12-25T17:01:55.752613996Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 2569,
+   "time": "2026-12-25T17:01:55.852Z",
+   "key": "customer-15",
+   "value": "{\"orderId\":\"4e9a02b4-77a3-4b63-b1a5-25376701d729\",\"customerId\":\"customer-15\",\"amount\":55.03,\"paymentRef\":\"pay-4020a6f7-842b-4b43-a386-830f4ea74909\",\"placedAt\":\"2026-12-25T17:01:55.852373243Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1916,
+   "time": "2026-12-25T17:01:54.952Z",
+   "key": "customer-55",
+   "value": "{\"orderId\":\"c396ab11-7649-45f9-8df5-cbde8831751c\",\"customerId\":\"customer-55\",\"amount\":49.48,\"paymentRef\":\"pay-86d11ff1-3ba1-44f9-b361-fe848050fd4b\",\"placedAt\":\"2026-12-25T17:01:54.952217724Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 1917,
+   "time": "2026-12-25T17:01:55.652Z",
+   "key": "customer-46",
+   "value": "{\"orderId\":\"87f8e4af-ff59-4ffc-94ca-7dc7f7cda403\",\"customerId\":\"customer-46\",\"amount\":29.16,\"paymentRef\":\"pay-5052620a-29f5-44cf-80cd-3bcbc5bcc134\",\"placedAt\":\"2026-12-25T17:01:55.652703100Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-76dda6",
+   "time": "2026-12-25T17:01:25.823551363Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-ee2bc6",
+   "time": "2026-12-25T17:01:25.825815185Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 1861,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 36,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1859,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 35,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1856,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 32,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1860,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 31,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1854,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 29,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1858,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 26,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1857,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 25,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1862,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 23,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1855,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 23,
+    "blockedBy": "",
+    "query": ""
+   },
+   {
+    "pid": 1853,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 23,
+    "blockedBy": "",
+    "query": ""
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 853,
+    "liveRows": 0
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 854,
+    "liveRows": 6117
+   }
+  ],
+  "indexes": [
+   "order_history: order_history_customer_id_idx",
+   "order_history: order_history_pkey",
+   "orders: orders_payment_ref_key",
+   "orders: orders_pkey"
+  ]
+ }
+}

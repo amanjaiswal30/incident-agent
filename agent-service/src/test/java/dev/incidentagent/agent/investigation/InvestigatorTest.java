@@ -9,6 +9,7 @@ import dev.incidentagent.agent.llm.ModelClient;
 import dev.incidentagent.agent.llm.ModelReply;
 import dev.incidentagent.agent.llm.Tokens;
 import dev.incidentagent.agent.llm.ToolSpec;
+import dev.incidentagent.agent.store.InvestigationOptions;
 import dev.incidentagent.mcp.ToolBox;
 import dev.incidentagent.mcp.ToolCallException;
 import dev.incidentagent.mcp.ToolResult;
@@ -372,6 +373,38 @@ class InvestigatorTest {
                 "agent.runbooks[0].steps[0].causes[0]", "GREMLINS"))).hasStackTraceContaining("unknown cause GREMLINS");
     }
 
+    @Test
+    void aHiddenCauseIsGoneFromTheRunbookButStillOnTheList() {
+        var gap = limits(15).hiding("POISON_MESSAGE", false);
+
+        assertThat(limits(15).runbookFor("ConsumerLagHigh").steps()).hasSize(5);
+        assertThat(gap.runbookFor("ConsumerLagHigh").steps()).hasSize(4)
+                .noneMatch(step -> step.causes().contains("POISON_MESSAGE"));
+        assertThat(gap.runbookFor("OrderTrafficHigh").steps()).hasSize(2);
+        assertThat(gap.system().faultNames()).contains("POISON_MESSAGE");
+    }
+
+    @Test
+    void anUnlistedCauseIsNeitherShownNorAccepted() {
+        var unlisted = limits(15).hiding("POISON_MESSAGE", true);
+        briefing = new Briefing(unlisted.runbookFor(ALERT.name()), "", List.of(), List.of());
+        String other = GOOD.replace("POISON_MESSAGE", "OTHER");
+        model.calls("search_logs", "{}").submits(GOOD).submits(other.replace("\"E1\"", "\"E2\""));
+
+        var outcome = run(Strategy.AGENT, unlisted);
+
+        assertThat(outcome.diagnosis().faultType()).isEqualTo("OTHER");
+        assertThat(model.seen.get(0).getText()).contains("OTHER").doesNotContain("POISON_MESSAGE");
+        assertThat(DiagnosisForm.schemaFor(unlisted.system())).contains("OTHER").doesNotContain("POISON_MESSAGE");
+    }
+
+    @Test
+    void runsWithLessHelpGetAnotherVersion() {
+        assertThat(InvestigationOptions.LIVE.versionSuffix()).isEmpty();
+        assertThat(new InvestigationOptions(true, false, false, null, "OTHER", null).versionSuffix()).isEqualTo("+runbook-gap");
+        assertThat(new InvestigationOptions(true, false, false, null, "OTHER", true).versionSuffix()).isEqualTo("+unlisted");
+    }
+
     private static Briefing withRunbook(List<KnownCause> known, List<EarlierRound> rounds) {
         return new Briefing(limits(15).runbookFor(ALERT.name()), "", known, rounds);
     }
@@ -396,9 +429,13 @@ class InvestigatorTest {
     }
 
     private InvestigationResult run(Strategy strategy, int maxToolCalls) {
-        var limits = limits(maxToolCalls);
-        return new Investigator(model, tools, limits, JsonMapper.builder().build())
-                .investigate("run-1", ALERT, strategy, true, briefing, (kind, name, id, request, response, ms) -> steps.add(kind));
+        return run(strategy, limits(maxToolCalls));
+    }
+
+    private InvestigationResult run(Strategy strategy, AgentProperties settings) {
+        return new Investigator(model, tools, JsonMapper.builder().build())
+                .investigate("run-1", ALERT, strategy, true, briefing, (kind, name, id, request, response, ms) -> steps.add(kind),
+                        settings);
     }
 
     private static AgentProperties limits() {

@@ -1,0 +1,2858 @@
+{
+ "capturedAt": "2026-12-25T16:53:31.124819726Z",
+ "logs": [
+  {
+   "time": "2026-12-25T16:52:33.157792093Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@3ec3b48 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:33.161690039Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection org.postgresql.jdbc.PgConnection@d5db8bc marked as broken because of SQLSTATE(57P01), ErrorCode(0)",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:33.176966346Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DataAccessResourceFailureException: PreparedStatementCallback; SQL [SELECT count(*) FROM order_history WHERE customer_id = ?]; FATAL: terminating connection due to administrator command | caused by PSQLException: FATAL: terminating connection due to administrator command",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:33.247308329Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection org.postgresql.jdbc.PgConnection@7c752ce4 marked as broken because of SQLSTATE(57P01), ErrorCode(0)",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:33.250356071Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: DataAccessResourceFailureException: PreparedStatementCallback; SQL [SELECT count(*) FROM order_history WHERE customer_id = ?]; FATAL: terminating connection due to administrator command | caused by PSQLException: FATAL: terminating connection due to administrator command",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:33.346900854Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@48c3a6e2 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:33.347650095Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@32a450fe (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:33.348006584Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@7b0d480f (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:33.348420012Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@6cd2c913 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:33.348722739Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@39f396dd (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:33.349035902Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@294012bd (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:33.349319690Z",
+   "service": "order-worker",
+   "level": "WARN",
+   "message": "HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@381c7aaa (This connection has been closed.). Possibly consider using a shorter maxLifetime value.",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:33.368358065Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:34.201553089Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:34.270189130Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:34.388790487Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:35.221633304Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:35.290544375Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:35.408300626Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:36.241564700Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:36.310113868Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:36.427727430Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:37.261362473Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:37.329626547Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:37.447477145Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:38.283196966Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:38.350834535Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:38.468135529Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:39.303162399Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:39.370952257Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:39.489406437Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:40.323323622Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:40.390476357Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:40.509261983Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:41.343274450Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:41.410324143Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:41.529195868Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:42.363880283Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:42.429975115Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:42.550399615Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:43.383316070Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:43.450849889Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:43.571028869Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:44.405146854Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:44.473234555Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:44.593197392Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:45.426114814Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:45.492936735Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:45.613783011Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:46.445621138Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:46.512551462Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:46.632748638Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:47.465036444Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:47.531846727Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:47.651954839Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:48.484524260Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:48.553151426Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:48.672122932Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:49.504171614Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:49.572530268Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:49.691635929Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:50.525444533Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:50.592980028Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:50.717203193Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:51.546866494Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:51.613137093Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:51.736952086Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:52.566525821Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:52.635723707Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:52.756616726Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:53.586570405Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:53.655315027Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:53.776278838Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:54.606281582Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:54.674532722Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:54.795745841Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:55.625979203Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:55.694221429Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:55.815139002Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:56.645482304Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:56.713910533Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:56.834825946Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:57.667132134Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:57.738314355Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:57.854782321Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:58.686594087Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:58.758078551Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:58.874306184Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:52:59.706076414Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:52:59.777614272Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:52:59.893647451Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:00.725577293Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:00.797117204Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:00.912760504Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:01.744871529Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:01.816184938Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:01.932408576Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:02.764349939Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:02.835554909Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:02.951808201Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:03.785263596Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:03.858207902Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:03.973195983Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:04.805197578Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:04.877885062Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:04.993651954Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:05.824614741Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:05.897506951Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:06.013358776Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:06.844169284Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:06.916900566Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:07.032548799Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:07.863365306Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:07.936220575Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:08.051990391Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:08.882823599Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:08.955884639Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:09.071188597Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:09.905260971Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:09.976445145Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:10.099232950Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:10.939508040Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:11.002698600Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:11.127323117Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:11.960055637Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:12.024030922Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:12.147486424Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:12.979439058Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:13.048831837Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:13.166719518Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:13.999118743Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:14.068208315Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:14.186210980Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:15.018664943Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:15.087724611Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:15.205830195Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:16.038181343Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:16.107318799Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:16.225347702Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:17.060181373Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:17.133061531Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:17.246499801Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:18.079553061Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:18.152352932Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:18.266154577Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:19.099302403Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:19.171407099Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:19.285266481Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:20.118625212Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:20.190737524Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:20.304481522Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:21.138227331Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:21.210036336Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:21.323685301Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:22.157775798Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:22.229429266Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:22.343194950Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:23.180243783Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:23.249444328Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:23.371273131Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:24.200173617Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:24.271466562Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:24.392439657Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:25.219875942Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:25.297318506Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:25.411872686Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:26.239710427Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:26.317311440Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:26.431206966Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:27.259530353Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:27.337110101Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:27.450611200Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:28.279380388Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:28.356453069Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:28.469817486Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  },
+  {
+   "time": "2026-12-25T16:53:29.298963798Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 0,
+   "offset": 379
+  },
+  {
+   "time": "2026-12-25T16:53:29.375890128Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 1,
+   "offset": 448
+  },
+  {
+   "time": "2026-12-25T16:53:29.489173550Z",
+   "service": "order-worker",
+   "level": "ERROR",
+   "message": "Order processing failed: UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES (?, ?, ?, ?, ?) | caused by PSQLException: ERROR: cannot execute INSERT in a read-only transaction",
+   "partition": 2,
+   "offset": 335
+  }
+ ],
+ "consumerGroup": {
+  "groupId": "order-worker",
+  "state": "Stable",
+  "partitions": [
+   {
+    "topic": "orders",
+    "partition": 0,
+    "committedOffset": 379,
+    "endOffset": 563,
+    "consumer": "consumer-order-worker-1"
+   },
+   {
+    "topic": "orders",
+    "partition": 1,
+    "committedOffset": 448,
+    "endOffset": 676,
+    "consumer": "consumer-order-worker-2"
+   },
+   {
+    "topic": "orders",
+    "partition": 2,
+    "committedOffset": 335,
+    "endOffset": 495,
+    "consumer": "consumer-order-worker-3"
+   }
+  ]
+ },
+ "metrics": {
+  "consumer_lag": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 37.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 92.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 142.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 55.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 108.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 174.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 42.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 84.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 118.0
+     }
+    ]
+   }
+  ],
+  "committed_offset": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 283.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 328.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 375.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 379.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 379.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 379.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 313.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 377.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 439.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 448.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 448.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 448.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 250.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 291.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 332.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 335.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 335.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 335.0
+     }
+    ]
+   }
+  ],
+  "records_produced_per_second": [
+   {
+    "labels": {
+     "partition": "0"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 3.36
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 3.16
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 3.12
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 2.88
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 3.44
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 3.56
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "1"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 3.6
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 4.28
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 4.16
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 4.36
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 3.64
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 3.96
+     }
+    ]
+   },
+   {
+    "labels": {
+     "partition": "2"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 3.04
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 2.56
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 2.72
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 2.7600000000000002
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.92
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 2.48
+     }
+    ]
+   }
+  ],
+  "consumer_rebalances": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "orders_processed_per_second": [
+   {
+    "labels": {
+     "outcome": "error"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.3456
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.8956
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 2.92
+     }
+    ]
+   },
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 4.84
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "order_processing_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 17.61138506
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 17.283451564000003
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 17.107545144
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 17.186155160294867
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 17.407302470217804
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 17.40832032876712
+     }
+    ]
+   }
+  ],
+  "api_requests_per_second": [
+   {
+    "labels": {
+     "status": "202"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "api_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 160.422937144
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 160.11530354400003
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 159.8181563320001
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 159.78046493600004
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 159.48823989999994
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 159.33244585199998
+     }
+    ]
+   }
+  ],
+  "api_threads_busy": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 2.0
+     }
+    ]
+   }
+  ],
+  "api_threads_max": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 200.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 200.0
+     }
+    ]
+   }
+  ],
+  "payment_calls_per_second": [
+   {
+    "labels": {
+     "outcome": "success"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 10.0
+     }
+    ]
+   }
+  ],
+  "payment_latency_ms": [
+   {
+    "labels": {},
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 152.094055664
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 152.02227368799998
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 151.925445632
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 151.95352511600004
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 151.90070905200005
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 151.86866187200008
+     }
+    ]
+   }
+  ],
+  "cache_lookups_per_second": [
+   {
+    "labels": {
+     "result": "hit"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 6.36
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 3.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 2.92
+     }
+    ]
+   }
+  ],
+  "redis_up": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 1.0
+     }
+    ]
+   }
+  ],
+  "redis_memory_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 2.4869613647460938
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 2.4869613647460938
+     }
+    ]
+   }
+  ],
+  "redis_memory_limit_mb": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "redis_evictions_per_second": [
+   {
+    "labels": {
+     "job": "redis"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "db_connections": [
+   {
+    "labels": {
+     "kind": "active",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "max",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 10.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 10.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "kind": "waiting",
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ],
+  "heap_used_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 12.891101837158203
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 19.922351837158203
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 28.125473856925964
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 18.343311548233032
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 26.155811548233032
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 15.631896257400513
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 14.867758750915527
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 14.162886142730713
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 20.022261142730713
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 19.21432614326477
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 16.724014282226562
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 14.657527208328247
+     }
+    ]
+   }
+  ],
+  "gc_time_percent": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.027999999999999997
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.011999999999999983
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.020000000000000018
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.027999999999999997
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.00799999999999998
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.027999999999999997
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.01200000000000001
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.032
+     }
+    ]
+   }
+  ],
+  "service_up": [
+   {
+    "labels": {
+     "job": "order-api"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "order-worker"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 1.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "labels": {
+     "job": "payments"
+    },
+    "points": [
+     {
+      "time": "2026-12-25T16:52:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:17Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:32Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:52:47Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:02Z",
+      "value": 0.0
+     },
+     {
+      "time": "2026-12-25T16:53:17Z",
+      "value": 0.0
+     }
+    ]
+   }
+  ]
+ },
+ "records": [
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 377,
+   "time": "2026-12-25T16:52:32.141Z",
+   "key": "customer-1",
+   "value": "{\"orderId\":\"591fcf97-3c23-4eee-80c7-c6d472b736c3\",\"customerId\":\"customer-1\",\"amount\":64.8,\"paymentRef\":\"pay-0d8ce225-fd14-4463-9b91-9f49361b9206\",\"placedAt\":\"2026-12-25T16:52:32.141416764Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 378,
+   "time": "2026-12-25T16:52:32.239Z",
+   "key": "customer-18",
+   "value": "{\"orderId\":\"1130f7de-9bca-40ef-ac2f-eb246aa3a8ad\",\"customerId\":\"customer-18\",\"amount\":166.25,\"paymentRef\":\"pay-52166ecb-f4f0-4cfd-b5fe-4dfdf8eee263\",\"placedAt\":\"2026-12-25T16:52:32.239300450Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 379,
+   "time": "2026-12-25T16:52:33.139Z",
+   "key": "customer-53",
+   "value": "{\"orderId\":\"ed781798-ca0d-4f62-aa0b-d4c7fba519dc\",\"customerId\":\"customer-53\",\"amount\":58.99,\"paymentRef\":\"pay-af134e36-78a3-4f85-a828-596dd51c1b16\",\"placedAt\":\"2026-12-25T16:52:33.139495014Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 380,
+   "time": "2026-12-25T16:52:33.639Z",
+   "key": "customer-27",
+   "value": "{\"orderId\":\"5e680ff2-d9a7-40db-a73d-cca7e046a71f\",\"customerId\":\"customer-27\",\"amount\":45.94,\"paymentRef\":\"pay-c22bfbb6-4880-44b2-9452-2ca55520df9e\",\"placedAt\":\"2026-12-25T16:52:33.638948873Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 381,
+   "time": "2026-12-25T16:52:34.639Z",
+   "key": "customer-23",
+   "value": "{\"orderId\":\"519faef7-c94c-4b3f-af8c-707602fcffdd\",\"customerId\":\"customer-23\",\"amount\":189.26,\"paymentRef\":\"pay-bf335704-2200-4da0-89f6-a67082d3aec3\",\"placedAt\":\"2026-12-25T16:52:34.638883982Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 382,
+   "time": "2026-12-25T16:52:34.739Z",
+   "key": "customer-1",
+   "value": "{\"orderId\":\"f525c22a-5020-4ee5-b40c-b3b849208ba3\",\"customerId\":\"customer-1\",\"amount\":58.97,\"paymentRef\":\"pay-091ded14-56f3-4da2-a8fc-6fe858c75aef\",\"placedAt\":\"2026-12-25T16:52:34.738977136Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 0,
+   "offset": 383,
+   "time": "2026-12-25T16:52:35.239Z",
+   "key": "customer-58",
+   "value": "{\"orderId\":\"aa0412c9-7b65-4631-b3d7-d00404f3ec7c\",\"customerId\":\"customer-58\",\"amount\":180.15,\"paymentRef\":\"pay-b56a0385-0256-4f79-a0ff-3a902f1ba5f2\",\"placedAt\":\"2026-12-25T16:52:35.239119945Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 446,
+   "time": "2026-12-25T16:52:32.839Z",
+   "key": "customer-14",
+   "value": "{\"orderId\":\"7255fbca-20c9-4439-954e-2467d39c96c4\",\"customerId\":\"customer-14\",\"amount\":165.14,\"paymentRef\":\"pay-2bc98731-07b1-42e3-a907-472d3b073613\",\"placedAt\":\"2026-12-25T16:52:32.838986299Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 447,
+   "time": "2026-12-25T16:52:33.039Z",
+   "key": "customer-40",
+   "value": "{\"orderId\":\"d512d36a-6511-4db5-ad4c-0b2312adc5cc\",\"customerId\":\"customer-40\",\"amount\":61.68,\"paymentRef\":\"pay-e0a01e90-2ad2-4f84-9dd7-845e56aa42dc\",\"placedAt\":\"2026-12-25T16:52:33.039036951Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 448,
+   "time": "2026-12-25T16:52:33.239Z",
+   "key": "customer-25",
+   "value": "{\"orderId\":\"db9e531a-5f49-448b-bd75-aa81ea56c1bd\",\"customerId\":\"customer-25\",\"amount\":187.53,\"paymentRef\":\"pay-12874b83-629b-44cc-969b-0beb5756d38b\",\"placedAt\":\"2026-12-25T16:52:33.239224462Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 449,
+   "time": "2026-12-25T16:52:33.439Z",
+   "key": "customer-31",
+   "value": "{\"orderId\":\"329adb61-d1f1-42c6-a076-e53e7d4a03c6\",\"customerId\":\"customer-31\",\"amount\":191.35,\"paymentRef\":\"pay-bd41123f-4024-49f9-b673-78acb33d65a0\",\"placedAt\":\"2026-12-25T16:52:33.439077327Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 450,
+   "time": "2026-12-25T16:52:33.839Z",
+   "key": "customer-51",
+   "value": "{\"orderId\":\"4bdf1166-3b89-4cca-8768-c4f1974c45d3\",\"customerId\":\"customer-51\",\"amount\":61.55,\"paymentRef\":\"pay-9bbd7c86-ccbb-4509-817f-48d4292ed0e1\",\"placedAt\":\"2026-12-25T16:52:33.838915464Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 451,
+   "time": "2026-12-25T16:52:33.939Z",
+   "key": "customer-15",
+   "value": "{\"orderId\":\"d563e3ca-a074-4286-8f25-0ab183ee0074\",\"customerId\":\"customer-15\",\"amount\":69.52,\"paymentRef\":\"pay-1739c568-1ba2-4e17-9453-08867175074b\",\"placedAt\":\"2026-12-25T16:52:33.938969897Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 1,
+   "offset": 452,
+   "time": "2026-12-25T16:52:34.039Z",
+   "key": "customer-40",
+   "value": "{\"orderId\":\"38a9dc47-365e-4dc8-9bdd-8443f8b5848a\",\"customerId\":\"customer-40\",\"amount\":60.97,\"paymentRef\":\"pay-ccf3aadf-eefd-4c57-a920-3a20cf712984\",\"placedAt\":\"2026-12-25T16:52:34.039373444Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 333,
+   "time": "2026-12-25T16:52:31.741Z",
+   "key": "customer-8",
+   "value": "{\"orderId\":\"ba8903cf-1148-40c1-a2b8-3fc63eb940c4\",\"customerId\":\"customer-8\",\"amount\":12.23,\"paymentRef\":\"pay-fc8552b0-a471-402b-bf2b-595a3b0c1f5a\",\"placedAt\":\"2026-12-25T16:52:31.741168397Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 334,
+   "time": "2026-12-25T16:52:32.941Z",
+   "key": "customer-30",
+   "value": "{\"orderId\":\"51d86e82-277d-4b53-950c-849a1cfd869c\",\"customerId\":\"customer-30\",\"amount\":79.44,\"paymentRef\":\"pay-da193570-9d86-4404-9764-56cf57d608b7\",\"placedAt\":\"2026-12-25T16:52:32.941378157Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 335,
+   "time": "2026-12-25T16:52:33.339Z",
+   "key": "customer-11",
+   "value": "{\"orderId\":\"2ba4a7cb-4627-4480-8653-2c90ce81b76c\",\"customerId\":\"customer-11\",\"amount\":26.67,\"paymentRef\":\"pay-50ebe5d9-5662-493b-b083-a352aa66e3bc\",\"placedAt\":\"2026-12-25T16:52:33.338947378Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 336,
+   "time": "2026-12-25T16:52:33.539Z",
+   "key": "customer-2",
+   "value": "{\"orderId\":\"a0b05e05-a78d-4263-bb04-2bc67167ea3a\",\"customerId\":\"customer-2\",\"amount\":122.2,\"paymentRef\":\"pay-da202c1b-3071-4044-b254-75358af4b922\",\"placedAt\":\"2026-12-25T16:52:33.538996667Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 337,
+   "time": "2026-12-25T16:52:33.738Z",
+   "key": "customer-9",
+   "value": "{\"orderId\":\"f946a403-179f-4472-ac44-60315a469411\",\"customerId\":\"customer-9\",\"amount\":82.37,\"paymentRef\":\"pay-251b8658-e397-4ae0-b9fc-9b170fba6a59\",\"placedAt\":\"2026-12-25T16:52:33.738804688Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 338,
+   "time": "2026-12-25T16:52:34.139Z",
+   "key": "customer-22",
+   "value": "{\"orderId\":\"2112509e-2452-4c1a-9bbf-e5a0e2e1bd04\",\"customerId\":\"customer-22\",\"amount\":118.95,\"paymentRef\":\"pay-3965620e-ebf3-4cdf-8bea-aff4779c0541\",\"placedAt\":\"2026-12-25T16:52:34.139523429Z\"}"
+  },
+  {
+   "topic": "orders",
+   "partition": 2,
+   "offset": 339,
+   "time": "2026-12-25T16:52:34.239Z",
+   "key": "customer-11",
+   "value": "{\"orderId\":\"5990cb9b-b7f0-4fea-97bf-e3268b05b896\",\"customerId\":\"customer-11\",\"amount\":136.14,\"paymentRef\":\"pay-2f6fcb8b-76f3-4f40-b173-959cc4702b22\",\"placedAt\":\"2026-12-25T16:52:34.239024339Z\"}"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-189c3c",
+   "time": "2026-12-25T16:52:02.893818653Z",
+   "service": "order-api",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Updated the log retention policy"
+  },
+  {
+   "id": "chg-c0069a",
+   "time": "2026-12-25T16:52:02.899097068Z",
+   "service": "payments",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Renewed the TLS certificate"
+  },
+  {
+   "id": "chg-94ba27",
+   "time": "2026-12-25T16:52:33.160875855Z",
+   "service": "postgres",
+   "setting": null,
+   "oldValue": null,
+   "newValue": null,
+   "summary": "Prepared the storage move"
+  }
+ ],
+ "database": {
+  "sessions": [
+   {
+    "pid": 494,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 486,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 487,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 488,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 489,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 490,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 491,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 492,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 493,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 58,
+    "blockedBy": "",
+    "query": "SET application_name = 'PostgreSQL JDBC Driver'"
+   },
+   {
+    "pid": 485,
+    "application": "PostgreSQL JDBC Driver",
+    "user": "worker",
+    "state": "idle",
+    "waitingOn": "Client:ClientRead",
+    "seconds": 1,
+    "blockedBy": "",
+    "query": "INSERT INTO orders (order_id, customer_id, amount, payment_ref, placed_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (order_id) DO NOTHING "
+   }
+  ],
+  "tables": [
+   {
+    "table": "order_history",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 1019,
+    "liveRows": 0
+   },
+   {
+    "table": "orders",
+    "sequentialScans": 0,
+    "rowsReadBySequentialScans": 0,
+    "indexScans": 855,
+    "liveRows": 1143
+   }
+  ],
+  "indexes": [
+   "order_history: order_history_customer_id_idx",
+   "order_history: order_history_pkey",
+   "orders: orders_payment_ref_key",
+   "orders: orders_pkey"
+  ]
+ }
+}

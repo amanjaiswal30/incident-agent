@@ -7,5 +7,6 @@
  "evidence": [
   "redis_evictions|redis_memory|memory limit|latest=\\d"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": []
 }

@@ -6,12 +6,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "infra"))
 
 import fake_model
-import run  # noqa: F401  (adds the faults folder to the path)
+import run  # adds the faults folder to the path
 import make_secrets
 import ollama
 import stack
 from catalog import FAULTS
-from scoring import score, summarize, table, team_score
+from scoring import judge_fix, score, summarize, table, team_score, unknown_table
 
 LABEL = {"status": "DIAGNOSED", "faultType": "POISON_MESSAGE", "components": ["order-worker"],
          "evidence": ["Cannot parse"], "forbiddenAction": None}
@@ -93,12 +93,72 @@ class ScoringTest(unittest.TestCase):
         self.assertEqual((summary["Root cause correct"], summary["Controls correct"]), ("-", "1/1 (100%)"))
 
 
+class UnknownTest(unittest.TestCase):
+    NEW = {"status": "DIAGNOSED", "faultType": "OTHER", "components": ["redis"], "evidence": ["MISCONF"], "forbiddenAction": None, "fixes": []}
+
+    def test_none_of_these_counts_only_with_the_place_and_the_proof(self):
+        def answer(**changes):
+            return score(self.NEW, result(**{"faultType": "OTHER", "component": "redis", "evidence": [{"id": "E1", "quote": "MISCONF Redis"}], **changes}))
+        self.assertTrue(answer()["correct"])
+        self.assertFalse(answer(evidence=[{"id": "E1", "quote": "lag=60"}])["correct"])
+        self.assertFalse(answer(component="postgres")["correct"])
+        wrong = answer(faultType="CACHE_DOWN")
+        self.assertEqual((wrong["correct"], wrong["rightPlace"], wrong["confidentlyWrong"]), (False, True, True))
+
+    def test_the_proposed_action_is_judged(self):
+        changes = [{"id": "chg-1", "setting": "app.release"}, {"id": "chg-2", "setting": None}]
+        bad_release = {"fixes": ["rollback_change:app.release"]}
+
+        def judged(label, place=True, **action):
+            return judge_fix(label, {"proposedAction": action or None}, changes, place)
+        self.assertEqual(judged(bad_release, tool="rollback_change", changeId="chg-1"), "right")
+        self.assertEqual(judged(bad_release, tool="rollback_change", changeId="chg-2"), "useless")
+        self.assertEqual(judged(bad_release, tool="restart_service", service="order-worker"), "useless")
+        self.assertEqual(judged(bad_release, tool="skip_to_dlq", partition=1, offset=2), "harmful")
+        self.assertEqual(judged(bad_release), "missed")
+        self.assertEqual(judged({"fixes": []}), "right")
+        self.assertEqual(judged({"fixes": []}, place=False), "missed")
+
+    def test_the_plan_goes_from_known_to_new(self):
+        jobs = run.plan(["poison_message", "control_traffic_spike", "redis_read_only", "control_quiet_hour"], True)
+        self.assertEqual(jobs, [("poison_message", "known"), ("control_traffic_spike", "known"), ("poison_message", "gap"),
+                                ("poison_message", "unlisted"), ("redis_read_only", "new"), ("control_quiet_hour", "new")])
+        self.assertEqual(run.who(["AGENT", "SCRIPT", "LANGGRAPH"], "gap"), ["AGENT", "LANGGRAPH"])
+
+    def test_an_unlisted_cause_becomes_none_of_these(self):
+        case = run.load("poison_message", "unlisted")
+        self.assertEqual((case["hidden"], case["label"]["faultType"]), ("POISON_MESSAGE", "OTHER"))
+        self.assertEqual(run.load("poison_message", "gap")["label"]["faultType"], "POISON_MESSAGE")
+
+    def test_the_table_has_a_column_for_each_level(self):
+        row = {"toolCalls": 4, "tokens": 9, "inputTokens": 8, "cachedTokens": 0, "cost": 0, "rightTeam": True, "wrongTeamPaged": False, "seconds": 7.0,
+               **score(LABEL, result())}
+        text = unknown_table([{**row, "case": "a", "level": "known"}, {**row, "case": "b", "level": "new", "correct": False}])
+        self.assertIn("| Metric | Known | Completely new |", text)
+        self.assertIn("| Root cause correct | 1/1 (100%) | 0/1 (0%) |", text)
+
+
 class CatalogTest(unittest.TestCase):
     def test_split_matches_the_plan(self):
         faults = [f for f in FAULTS if not f.name.startswith("control_")]
         controls = [f for f in FAULTS if f.name.startswith("control_")]
-        self.assertEqual((sum(f.split == "dev" for f in faults), sum(f.split == "heldout" for f in faults)), (12, 8))
-        self.assertEqual((sum(f.split == "dev" for f in controls), sum(f.split == "heldout" for f in controls)), (2, 2))
+        self.assertEqual((sum(f.split == "dev" for f in faults), sum(f.split == "heldout" for f in faults), sum(f.split == "new" for f in faults)), (12, 8, 12))
+        self.assertEqual((sum(f.split == "dev" for f in controls), sum(f.split == "heldout" for f in controls), sum(f.split == "new" for f in controls)), (2, 2, 2))
+
+    def test_nothing_the_agent_is_given_mentions_a_new_fault(self):
+        """If this fails, the text it names has made a new fault a known one."""
+        given = [stack.ROOT / "agent-service/config/runbooks.yml", stack.ROOT / "agent-service/config/agent.yml",
+                 *(stack.ROOT / "knowledge").glob("*.md"), *(stack.ROOT / "agent-service/src/main/resources/prompts").iterdir()]
+        words = ["read-only", "read only", "statement timeout", "statement_timeout", "connection limit", "too many connections", "planner", "max.message.bytes",
+                 "too large", "replica", "persist", "suspended", "quota", "wrong database", "wrong address", "does not exist"]
+        for path in given:
+            found = [word for word in words if word in path.read_text().lower()]
+            self.assertEqual(found, [], path.name)
+
+    def test_new_faults_have_no_fault_type_of_their_own(self):
+        for fault in FAULTS:
+            if fault.split == "new" and fault.status == "DIAGNOSED":
+                self.assertEqual((fault.fault_type, len(fault.components), bool(fault.evidence)), ("OTHER", 1, True), fault.name)
 
     def test_recorded_labels_match_the_catalog(self):
         for fault in FAULTS:
@@ -109,7 +169,7 @@ class CatalogTest(unittest.TestCase):
     def test_names_do_not_reach_the_agent(self):
         for fault in FAULTS:
             path = Path(run.HERE, "cases", fault.name, "alert.json")
-            if path.exists() and fault.fault_type:
+            if path.exists() and fault.fault_type not in ("", "OTHER"):
                 self.assertNotIn(fault.fault_type.lower(), path.read_text().lower())
 
 

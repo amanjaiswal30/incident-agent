@@ -59,7 +59,7 @@ point is the second row. Claude's was the first.
 **The estimate was made before runbooks existed.** A step brings two or three results at once, so an incident that is found early
 costs less, and one that needs every step costs more.
 
-**These are estimates, not bills.** They replay the 24 recorded cases with six fixed checks, count one token per 3.6
+**These are estimates, not bills.** They replay the first 24 recorded cases with six fixed checks, count one token per 3.6
 characters, and assume that every possible cache hit happens. No hosted model was called. A real model chooses its own checks, so
 measure with your own.
 
@@ -102,6 +102,6 @@ worth another look if investigations grew to dozens of steps.
 | Idea | Why not |
 | --- | --- |
 | Reuse an old answer for a similar alert | The same lag alert has many possible causes. A fast wrong answer is worse than none |
-| Fine-tune a small model | 24 cases are far too few, and it would learn the test |
+| Fine-tune a small model | 38 cases are far too few, and it would learn the test |
 | Send easy cases to a cheap model and hard ones to a strong one | Promising, but choosing well needs accuracy numbers first |
 | Batch prices | Batches can take hours. An alert can't wait |

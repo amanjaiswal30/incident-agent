@@ -9,5 +9,8 @@
  "evidence": [
   "Cannot parse order payload|\\\"amount\\\": $|\\\"orderId\\\": \\\"broken\\\"|InvalidOrderException"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": [
+  "skip_to_dlq"
+ ]
 }

@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.kafka.KafkaException;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -56,5 +57,13 @@ public class OrderController {
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     void paymentFailed(PaymentException e) {
         log.error("Order rejected: {}", e.getMessage());
+    }
+
+    /** Names the root cause, because Spring's outer message only says "Failed to send". */
+    @ExceptionHandler(KafkaException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    void notStored(KafkaException e) {
+        var root = e.getMostSpecificCause();
+        log.error("Order not stored: {}: {}", root.getClass().getSimpleName(), root.getMessage());
     }
 }

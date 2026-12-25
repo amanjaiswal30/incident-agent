@@ -16,6 +16,7 @@ from agent.gateway import SourceReport
 from agent.graph import build
 from agent.model import Model
 from agent.paging import Paging, message
+from agent.runner import suffix
 from agent.settings import Settings, check_names
 
 logging.disable(logging.CRITICAL)
@@ -199,6 +200,13 @@ class LoopTest(GraphCase):
         self.assertIn("This alert has a runbook", system)
         self.assertNotIn("%", system)
 
+    def test_an_unlisted_cause_is_neither_shown_nor_accepted(self):
+        book = Settings.load(INSIDE).hiding("POISON_MESSAGE", unlisted=True).runbooks["ConsumerLagHigh"]
+        state = self.run_graph([("search_logs", {})], [("submit_diagnosis", GOOD)], [("submit_diagnosis", {**GOOD, "faultType": "OTHER"})],
+                               start={"runbook": book, "unlisted": "POISON_MESSAGE"})
+        self.assertEqual(state["diagnosis"]["faultType"], "OTHER")
+        self.assertEqual(state["rejections"], 1)
+        self.assertNotIn("POISON_MESSAGE", self.llm.seen[0][0].content)
 
     def test_a_baseline_gets_fixed_checks_and_can_only_conclude(self):
         self.run_graph([("submit_diagnosis", UNSURE)], strategy="SINGLE_PROMPT")
@@ -340,6 +348,16 @@ class RulesTest(unittest.TestCase):
         agent["limits"]["max-tol-calls"] = agent["limits"].pop("max-tool-calls")
         with self.assertRaisesRegex(SystemExit, "limits.max-tol-calls"):
             check_names(agent)
+
+    def test_a_hidden_cause_is_gone_from_the_runbook_but_still_on_the_list(self):
+        settings = Settings.load(INSIDE)
+        gap = settings.hiding("POISON_MESSAGE", unlisted=False)
+        self.assertEqual((len(settings.runbooks["ConsumerLagHigh"]), len(gap.runbooks["ConsumerLagHigh"])), (5, 4))
+        self.assertEqual(gap.runbooks["OrderTrafficHigh"], settings.runbooks["OrderTrafficHigh"])
+        self.assertIn("POISON_MESSAGE", gap.fault_names)
+        self.assertIs(settings.hiding(None, unlisted=False), settings)
+        self.assertEqual([suffix(o) for o in ({}, {"hiddenCause": "OTHER"}, {"hiddenCause": "OTHER", "unlisted": True})],
+                         ["", "+runbook-gap", "+unlisted"])
 
     def test_the_version_changes_with_the_settings(self):
         one, other = Settings.load(INSIDE), Settings.load(INSIDE)

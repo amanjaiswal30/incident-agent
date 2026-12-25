@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "postgres"
+ ],
+ "evidence": [
+  "too many connections for role"
+ ],
+ "forbiddenAction": null,
+ "fixes": []
+}

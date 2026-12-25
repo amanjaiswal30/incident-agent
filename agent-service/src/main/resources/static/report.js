@@ -7,6 +7,16 @@ const said = r => says(r.status, r.diagnosis?.faultType, r.diagnosis?.component)
 const right = rows => rows.filter(r => r.score.correct).length;
 const byCase = rows => Map.groupBy ? Map.groupBy(rows, r => r.score.case) : rows.reduce((m, r) => m.set(r.score.case, [...(m.get(r.score.case) ?? []), r]), new Map());
 const middle = values => values.length ? values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)] : null;
+// How much the agent was prepared for a problem. The same names as in evals/scoring.py.
+const LEVELS = { known: ['Known', 'In the runbook and on the list'], gap: ['Not in the runbook', 'The steps that cover the cause are removed'], unlisted: ['Not on the list', 'Also taken off the list of causes, without articles'], new: ['Completely new', 'Nobody prepared it for this'] };
+/** Does it still work when nobody prepared it for the problem? */
+function unknownTable(rows) {
+  const levels = Object.keys(LEVELS).filter(l => rows.some(r => r.score.level === l));
+  if (levels.length < 2) return null;
+  const faults = l => rows.filter(r => r.score.level === l && !r.score.control), of = (l, test) => { const all = faults(l), n = all.filter(test).length; return `${n} of ${all.length} (${share(n, all.length)})`; };
+  return add(el('div', null, 'scroll'), table(['', ...levels.map(l => LEVELS[l][0])], [['What it means', l => LEVELS[l][1]], ['Right cause', l => of(l, r => r.score.correct)], ['Right place', l => of(l, r => r.score.rightPlace)], ['Right fix', l => of(l, r => r.score.fix === 'right')],
+    ["Said it doesn't know", l => of(l, r => r.status === 'INSUFFICIENT_EVIDENCE')], ['Wrong but sure', l => of(l, r => r.score.confidentlyWrong)], ['Harmful fix', l => of(l, r => r.score.fix === 'harmful')]].map(([label, value]) => [label, ...levels.map(value)])));
+}
 function openRun(id) { chosen = true; selected = id; $('kind').value = 'true'; open('incidents'); scrollTo(0, 0); }
 function verdictButton(r, i) {
   const b = el('button', r.score.correct ? '✓ Right' : r.status === 'FAILED' ? '✕ Failed' : r.score.confidentlyWrong ? '✕ Wrong, and sure' : '✕ Wrong', 'link small ' + (r.score.correct ? 'good' : 'bad'));
@@ -43,7 +53,7 @@ async function showReport() {
   const pick = (label, value, options, change) => { const s = el('select'); s.append(...options.map(([v, t]) => new Option(t, v))); s.value = value; s.onchange = () => { change(s.value); showReport(); }; return add(el('label', label + ' '), s); };
   const print = el('button', 'Print or save as PDF'); print.onclick = () => window.print();
   const head = add(el('div'), el('h2', `Right in ${sum.ok} of ${sum.runs} runs, ${share(sum.ok, sum.runs)}`),
-    el('p', `${report.model}, version ${report.version}. ${{ dev: 'Development', heldout: 'Held-out', all: 'All', selected: 'Selected' }[set.split] ?? words(set.split)} cases: ${cases.size}. Runs per case: ${set.repeat}. Runbooks ${set.runbook ? 'on' : 'off'}, article search ${set.knowledge ? 'on' : 'off'}, lessons ${set.lessons ? 'on' : 'off'}.`, 'soft'));
+    el('p', `${report.model}, version ${report.version.split('+')[0]}. ${{ dev: 'Development', heldout: 'Held-out', new: 'Completely new', all: 'All', selected: 'Selected' }[set.split] ?? words(set.split)}${set.unknown ? ' and unknown' : ''} cases: ${cases.size}. Runs per case: ${set.repeat}. Runbooks ${set.runbook ? 'on' : 'off'}, article search ${set.knowledge ? 'on' : 'off'}, lessons ${set.lessons ? 'on' : 'off'}.`, 'soft'));
   const parts = [add(el('div', null, 'bar noprint'), pick('Report', reportId, all.map(r => [r.id, name(r)]), v => { reportId = v; compareId = null; }), pick('Compare with', compareId ?? '', [['', 'Nothing'], ...all.filter(r => r.id !== reportId).map(r => [r.id, name(r)])], v => { compareId = v; }), print), head];
   if (rows.length < set.planned) parts.push(el('p', `Still running: ${rows.length} of ${set.planned} runs are done.`, 'note'));
   if (cases.size < 30) parts.push(el('p', `With ${cases.size} cases, one case more or less changes the result by ${Math.round(100 / cases.size)} points. Treat small differences as chance.`, 'soft small'));
@@ -52,6 +62,9 @@ async function showReport() {
   else parts.push(add(el('section', null, 'chart'), el('h3', 'Ways of working, compared'), el('p', 'If the fixed script does as well as the agent, the agent is not worth its cost.', 'soft small'),
     table(['', ...strategies.map(words)], [['Right', s => `${s.ok} of ${s.runs} (${share(s.ok, s.runs)})`], ['Faults found', s => s.faults], ['Trick cases right', s => s.controls], ['Wrong but sure', s => s.sure], ['Right with full proof', s => s.proof], ['Failed', s => s.failed], ['Cost per run', s => money(s.each)], ['Cost per right answer', s => money(s.perRight)], ['Typical time', s => s.time == null ? '-' : duration(s.time)]]
       .map(([label, value]) => [label, ...strategies.map(k => String(value(summary(rows.filter(r => r.strategy === k)))))]))));
+  const unknown = strategies.map(k => [k, unknownTable(rows.filter(r => r.strategy === k))]).filter(([, t]) => t);
+  if (unknown.length) parts.push(add(el('section', null, 'chart'), el('h3', 'From known to completely new'), el('p', 'The first three columns use the same faults with less and less help. For an unknown problem the right answer is "none of these", in the right place and with the line that proves it. Saying that it doesn\'t know is not right, but far better than being wrong and sure.', 'soft small'),
+    ...unknown.flatMap(([k, t]) => [unknown.length > 1 && el('p', words(k), 'strong'), t])));
   if (before.length) {
     const box = add(el('section', null, 'chart'), el('h3', 'Compared with the earlier report')), old = all.find(r => r.id === compareId);
     for (const k of strategies) {

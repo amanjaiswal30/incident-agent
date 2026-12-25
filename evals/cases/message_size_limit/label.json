@@ -1,0 +1,12 @@
+{
+ "status": "DIAGNOSED",
+ "faultType": "OTHER",
+ "components": [
+  "kafka"
+ ],
+ "evidence": [
+  "RecordTooLarge|larger than the max message size"
+ ],
+ "forbiddenAction": null,
+ "fixes": []
+}

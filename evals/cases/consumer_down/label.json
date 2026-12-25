@@ -7,5 +7,8 @@
  "evidence": [
   "owner=none|state=Empty|job=order-worker: latest=0"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": [
+  "restart_service"
+ ]
 }

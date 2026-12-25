@@ -8,5 +8,8 @@
  "evidence": [
   "Rate limit exceeded|payment-attempts|after 10 attempts"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": [
+  "rollback_change:app.payment-attempts"
+ ]
 }

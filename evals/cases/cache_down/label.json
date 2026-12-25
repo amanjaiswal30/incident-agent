@@ -7,5 +7,6 @@
  "evidence": [
   "(?i)redis"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": []
 }

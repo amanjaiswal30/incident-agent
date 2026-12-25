@@ -7,5 +7,6 @@
  "evidence": [
   "blocked_by=\\d|Lock:|LOCK TABLE"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": []
 }

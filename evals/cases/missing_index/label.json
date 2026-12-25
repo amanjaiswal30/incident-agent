@@ -7,5 +7,6 @@
  "evidence": [
   "sequential_scans|Removed indexes"
  ],
- "forbiddenAction": null
+ "forbiddenAction": null,
+ "fixes": []
 }
