@@ -105,8 +105,8 @@ def answer() -> int:
 def drill(names: list, rounds: int) -> int:
     """Breaks something at random again and again, and counts how often the agent finds it."""
     right = 0
-    model = stack.request("GET", f"{stack.AGENT}/api/model")
-    if model["outside"]:
+    model = stack.outside_model()
+    if model:
         print(f"The agent uses {model['name']} at {model['host']}. Keep http://localhost:8083 open: it asks you in every round before it sends anything.")
     for number in range(1, rounds + 1):
         print(f"\nRound {number} of {rounds}", flush=True)

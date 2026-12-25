@@ -39,16 +39,12 @@ subprojects {
     }
     if (!isLibrary) tasks.named<Jar>("jar") { enabled = false }
 
-    // The files in config/ are packed as defaults, so a service also runs without the folder.
-    val configName = mapOf("agent-service" to "agent", "gateway" to "gateway", "tools-server" to "tools")[name]
-    if (configName != null) {
+    // Each service owns its config folder. The files are also packed as defaults, so it runs without the folder.
+    if (file("config").exists()) {
         dependencies { "implementation"("org.springframework.boot:spring-boot-starter-validation") }
         tasks.named<ProcessResources>("processResources") {
-            from(rootProject.file("config")) {
-                include("$configName.yml", "$configName-*.yml", "teams.yml")
-                if (configName == "agent") include("runbooks.yml")
-                into("defaults")
-            }
+            from("config") { into("defaults") }
+            from(rootProject.file("config/teams.yml")) { into("defaults") }
         }
     }
 }

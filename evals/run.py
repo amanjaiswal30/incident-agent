@@ -40,9 +40,9 @@ def start(case: dict, strategy: str, knowledge: bool, lessons: bool = False, run
 
 
 def ask_to_send(runs: int, allowed: bool) -> str:
-    """Empty if the model is on this machine. Otherwise asks, and returns who agreed."""
-    model = stack.request("GET", f"{stack.AGENT}/api/model")
-    if not model["outside"]:
+    """Empty if the model is on this machine or trusted. Otherwise asks, and returns who agreed."""
+    model = stack.outside_model()
+    if not model:
         return ""
     print(f"{model['name']} runs at {model['host']}, outside this machine. {runs} investigations would send recorded "
           "logs, metrics and messages there, and may cost money.")

@@ -79,11 +79,12 @@ There are three ways data could go outside, and all ask first:
 - **A tool that reaches outside.** None exists today. MCP tools can declare `openWorldHint`, and the gateway holds every tool
   that doesn't say it stays inside. A new tool is therefore held until its author has thought about it.
 
-"Inside" means localhost, the Docker network and `host.docker.internal`. Company networks count as outside. Embedding models
+"Inside" means localhost, the Docker network and `host.docker.internal`. Company networks count as outside,
+unless `trusted-destinations` in the gateway's settings names the host. Embedding models
 must be inside, because every search would otherwise send text out.
 
-**A click is not a data policy.** The person on call can't judge at night what may leave the company. `outside: never` in `config/gateway.yml` takes the
-choice away: the gateway refuses, and no approval changes that. [Production](production.md#which-model-may-see-company-data) compares the options.
+**A click is not a data policy.** The person on call can't judge at night what may leave the company. `outside: never` in `gateway/config/gateway.yml` takes the
+choice away: the gateway refuses, and no approval changes that. A company's own model goes into `trusted-destinations`. [Production](production.md#which-model-may-see-company-data) compares the options.
 
 **What this doesn't cover:** the rule is in the code, not in a firewall. The language model can't get around it, because it
 can only produce text. A developer who adds an HTTP call could. For production, block outgoing traffic at the network too.

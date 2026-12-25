@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
-/** The metrics from config/tools.yml. The agent picks a name, so it can't send an arbitrary or malformed query. */
+/** The metrics from tools-server/config/tools.yml. The agent picks a name, so it can't send an arbitrary or malformed query. */
 @Component
 class MetricCatalog {
 

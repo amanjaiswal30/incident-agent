@@ -150,10 +150,11 @@ The Kafka, Postgres and Redis clients can only read. They need no login, so they
 
 **Nothing leaves your machine without asking.** The free model runs locally. With a hosted model, each investigation waits
 until you allow it, because its logs, metrics and messages are sent to the provider. With `outside: never` in
-[`config/gateway.yml`](config/gateway.yml), nothing leaves at all, whatever anyone approves.
+[`gateway/config/gateway.yml`](gateway/config/gateway.yml), nothing leaves at all, whatever anyone approves.
+A model in your company's own network can be listed there as trusted.
 
 **You tune it without changing code.** Limits, budget, metrics, first checks and the description of the system are in
-[`config/`](config). A changed file takes a restart, not a build. See [Configuration](docs/configuration.md).
+the `config` folder of the service that uses them. A changed file takes a restart, not a build. See [Configuration](docs/configuration.md).
 
 **It learns from corrected mistakes.** Tell it the real cause on the web page, and later investigations of the same alert
 are shown that mistake. The model itself doesn't change; it gets better advice.
@@ -204,7 +205,8 @@ The result appears on the page under **Evaluation report** and fills in while it
 
 | Folder | What it is |
 | --- | --- |
-| `config` | Settings: limits, budget, metrics, redaction and the description of the system |
+| `agent-service/config`, `gateway/config`, `tools-server/config` | The settings of each service |
+| `config` | Only `teams.yml`, which all three use |
 | `demo-system` | The services that break: `order-api`, `order-worker`, a payment stub and a load generator |
 | `faults` | How to cause each fault, its known answer, and practice with random ones |
 | `tools-server` | MCP server with seven read-only tools for the model, and four actions |
@@ -217,6 +219,9 @@ Built with Java 17, Spring Boot 4.2, Spring AI 2.1, the MCP Java SDK, Kafka, Pos
 Python (standard library only).
 
 ## Development
+
+To work on the agent, run it [from your IDE](docs/kt.md#run-the-agent-from-your-ide) with everything else in Docker. That gives you breakpoints and quick
+restarts.
 
 ```
 ./gradlew build

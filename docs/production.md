@@ -44,9 +44,19 @@ recognises every secret. **For company data, decide it by policy and not by a cl
 
 | Choice | Setting |
 | --- | --- |
-| A model in your own network | `LLM_BASE_URL` with its address, and `outside: never` in `config/gateway.yml`. An address with a dot counts as outside |
+| A model in your own network | `LLM_BASE_URL` with its address. In `gateway/config/gateway.yml`: `outside: never`, and its host name in `trusted-destinations` |
 | A provider your company has a contract with | `outside: ask`, and outgoing traffic allowed only to that provider |
 | No model outside, whatever anyone clicks | `outside: never`. The gateway refuses the request, and no approval changes that |
+
+```
+gateway:
+  outside: never
+  trusted-destinations: [llm.mycompany.com]
+```
+
+The host name must match completely. A trusted model needs no click, and each use is still written down with the file as the one who allowed it. Protect
+that file like a firewall rule, with a code review. It is enforced by the gateway, but the call to the model comes from the agent. So block all
+other outgoing traffic in the network as well.
 
 ## Before a real team uses it
 

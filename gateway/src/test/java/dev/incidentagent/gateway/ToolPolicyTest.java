@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -80,6 +81,20 @@ class ToolPolicyTest {
                 .startsWith("REFUSED").contains("nothing may leave");
         assertThat(strict.handle("a_new_tool", true, false, Map.of(), META).isError()).isTrue();
         verifyNoInteractions(approvals, toolsServer);
+    }
+
+    @Test
+    void aTrustedModelNeedsNoPersonEvenWithNever() {
+        var own = policy(properties(Map.of("gateway.outside", "never", "gateway.trusted-destinations", "llm.mycompany.com")));
+        when(approvals.request(any(), any(), any())).thenReturn(approval("PENDING", 600));
+        when(approvals.approve(any(), any())).thenReturn(Optional.of(approval("EXECUTED", 600)));
+
+        assertThat(own.handle("use_outside_model", false, false, Map.of("destination", "llm.mycompany.com"), META).text())
+                .startsWith("ALREADY_EXECUTED");
+        for (String other : new String[] {"llm.mycompany.com.evil.example", "evil.example", "mycompany.com"}) {
+            assertThat(own.handle("use_outside_model", false, false, Map.of("destination", other), META).text()).startsWith("REFUSED");
+        }
+        verify(approvals, times(1)).approve(any(), any());
     }
 
     @Test

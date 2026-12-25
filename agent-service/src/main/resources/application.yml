@@ -1,4 +1,4 @@
-# How the parts are connected. How the agent behaves is in config/agent.yml.
+# How the parts are connected. How the agent behaves is in agent-service/config/agent.yml.
 server:
   port: 8083
   shutdown: graceful
@@ -15,7 +15,7 @@ spring:
       - classpath:defaults/runbooks.yml
       - optional:file:${CONFIG_DIR:config}/runbooks.yml
       - classpath:defaults/teams.yml
-      - optional:file:${CONFIG_DIR:config}/teams.yml
+      - optional:file:${SHARED_CONFIG_DIR:../config}/teams.yml
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
     username: agent

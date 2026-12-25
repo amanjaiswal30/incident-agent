@@ -65,6 +65,13 @@ class ApprovalController {
         return approvals.reject(id, by.person()).orElseThrow(ApprovalController::notPending);
     }
 
+    /** What may leave without a person. The evaluation scripts ask, so they don't ask people for nothing. */
+    @GetMapping("/policy")
+    Map<String, Object> policy(@RequestHeader(value = TOKEN, required = false) String token) {
+        requireReader(token);
+        return Map.of("outside", properties.outside(), "trustedDestinations", properties.trustedDestinations());
+    }
+
     @GetMapping("/kill-switch")
     Map<String, Boolean> killSwitch(@RequestHeader(value = TOKEN, required = false) String token) {
         requireReader(token);

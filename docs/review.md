@@ -51,12 +51,14 @@ often a capable model is right, and access uses shared tokens instead of user ac
 | Ollama gives most laptops room for 4,096 tokens and silently drops the beginning, which is where the rules and the alert are | `infra/ollama.py` makes a variant with 32,768 |
 | Approvals were a row of buttons without reasons, so people would simply click yes | Each shows the reason, the proof, what was ruled out and what it costs |
 | Trying it always meant the same fault, so a right answer proved nothing | Random faults, and a comparison with what was broken |
+| A company's own model counted as outside, because its address has a dot. `never` would have blocked it | `trusted-destinations` names such hosts |
+| All settings were in one folder that every container could read | Each service has its own and sees no other |
 | Whether data may leave was only ever a person's click | `outside: never` forbids it |
 
 ## The largest limit was not a bug
 
 The topic, metrics, components, fault types and the description of the system were written in Java, so the agent could only ever
-investigate the demo. They are now in [`config/`](../config). [Configuration](configuration.md) explains how to point it at another system.
+investigate the demo. They are now in the `config` folder of each service. [Configuration](configuration.md) explains how to point it at another system.
 
 ## What is still open
 

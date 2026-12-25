@@ -73,7 +73,7 @@ measure with your own.
 - **An evaluation:** the results table has the cached share, the mean cost and the **cost per correct answer**. Wrong runs cost
   money too, so they count towards it. It is the number to compare models with: a cheap model that is often wrong can cost more.
 
-Prices for the four default models are in [`config/agent.yml`](../config/agent.yml) and were checked in December 2026. Gemini's is the one that starts in January
+Prices for the four default models are in [`agent-service/config/agent.yml`](../agent-service/config/agent.yml) and were checked in December 2026. Gemini's is the one that starts in January
 2027. For another model, or after a price change, edit that list, or set `LLM_PRICES` in `.env`: four numbers in dollars per million tokens, for
 input, cached input, cache write and output.
 

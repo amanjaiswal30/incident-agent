@@ -168,7 +168,7 @@ sequenceDiagram
 | 1 | [`InvestigationController`](../agent-service/src/main/java/dev/incidentagent/agent/InvestigationController.java) | `alerts()` for real alerts. `evaluate()` for scoring, which never proposes an action |
 | 2 | [`InvestigationService`](../agent-service/src/main/java/dev/incidentagent/agent/InvestigationService.java) | `start()` only adds a row to the queue. `work()` takes rows, `stop()` gives them back. `propose()` sends the action to the gateway |
 | 3 | [`Investigator`](../agent-service/src/main/java/dev/incidentagent/agent/Investigator.java) | **The heart of the project.** `Run.run()` is the loop |
-| 4 | [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/Prompts.java) | The rules the model is given. The system is described in [`config/agent.yml`](../config/agent.yml) |
+| 4 | [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/Prompts.java) | The rules the model is given. The system is described in [`agent-service/config/agent.yml`](../agent-service/config/agent.yml) |
 | 5 | [`ModelChoice`](../agent-service/src/main/java/dev/incidentagent/agent/ModelChoice.java) and [`ModelClient`](../agent-service/src/main/java/dev/incidentagent/agent/ModelClient.java) | Free or hosted model, and the only class that talks to it. `ask()` marks what Claude should cache |
 | 6 | [`EvidenceCheck`](../agent-service/src/main/java/dev/incidentagent/agent/EvidenceCheck.java) | `problems()` returns every reason to reject an answer |
 | 6b | [`Runbook`](../agent-service/src/main/java/dev/incidentagent/agent/Runbook.java), [`FollowUps`](../agent-service/src/main/java/dev/incidentagent/agent/FollowUps.java) and [`Paging`](../agent-service/src/main/java/dev/incidentagent/agent/Paging.java) | Which step comes first, whether a fix helped, and who hears about it |
@@ -314,11 +314,53 @@ docker compose exec agent-service bash -c '(echo > /dev/tcp/tools-server/8082) 2
    the page open, because it asks you in every round.
 2. Run `python3 evals/run.py --strategies AGENT --repeat 1` and open **Evaluation report**. Start with **What went wrong**.
 3. Pick one mistake and choose **See how it got there**. At which step did it take the wrong turn?
-4. Change one thing in `config/agent.yml` or `config/runbooks.yml`, restart `agent-service`, run the same evaluation again and compare
+4. Change one thing in `agent-service/config/agent.yml` or `agent-service/config/runbooks.yml`, restart `agent-service`, run the same evaluation again and compare
    the two reports. **Discuss:** is the difference larger than one or two cases?
 5. Open **Analytics**. What would you shorten first to lower the cost?
 
 ## 8. How to change things
+
+### Run the agent from your IDE
+
+Everything else stays in Docker. You get breakpoints, and a restart takes seconds instead of a Docker build. You need JDK 17 or later.
+
+**1. Start the rest:**
+
+```
+docker compose rm -sf agent-service
+export COMPOSE_FILE=docker-compose.yml:infra/compose.dev.yml
+docker compose up -d --build
+```
+
+The `export` applies to this terminal only. Use the same one for later `docker compose` commands.
+
+**2. Start the agent.** In IntelliJ, open the project folder, wait for the Gradle import, choose **agent-service on this machine** at the top right, and
+click the bug icon. In any other editor, or without one:
+
+```
+./gradlew :agent-service:bootRun               # just run
+./gradlew :agent-service:bootRun --debug-jvm   # wait for a debugger on port 5005
+```
+
+It reads the same `.env` as Docker, so your key and model stay as they are.
+
+**3. Break something:** `python3 faults/faults.py reset`, then `inject random`. The alert now reaches your copy.
+
+**Good places to stop**, all in `Investigator`:
+
+| Method | You see |
+| --- | --- |
+| `Run.run()` | The whole loop, from the first check to the diagnosis |
+| `ask(List<ToolSpec> offered)` | The complete conversation that goes to the model, in `messages`, and its reply |
+| `answer(ToolCall call, ...)` | What the model asked for, with its reason in `why` |
+| `EvidenceCheck.problems(...)` | Why a diagnosis is sent back |
+
+**Right-click the breakpoint and choose Suspend: Thread.** With "All", the part that keeps the investigation reserved stops too. After a minute it
+counts as abandoned and may start again. The time limit is an hour in this mode, unless `.env` sets `MAX_DURATION`.
+
+Prometheus doesn't collect the agent's own metrics in this mode. Nothing else is missing.
+
+**Back to Docker:** stop it in the IDE, run `unset COMPOSE_FILE`, then `docker compose up -d --build`.
 
 ### Add a runbook or a team
 
@@ -326,8 +368,8 @@ Both are config files. [Runbooks and paging](runbooks.md) has the steps.
 
 ### Add a metric
 
-1. Add it to `metrics` in [`config/tools.yml`](../config/tools.yml). The model is told the names and descriptions from there.
-2. Add it to `checks.script` in [`config/agent.yml`](../config/agent.yml), so the script gets the same information and the
+1. Add it to `metrics` in [`tools-server/config/tools.yml`](../tools-server/config/tools.yml). The model is told the names and descriptions from there.
+2. Add it to `checks.script` in [`agent-service/config/agent.yml`](../agent-service/config/agent.yml), so the script gets the same information and the
    comparison stays fair.
 3. Restart `tools-server`, `gateway` and `agent-service`.
 4. Record the cases again. Old recordings answer "No data" for it.
@@ -339,7 +381,7 @@ Both are config files. [Runbooks and paging](runbooks.md) has the steps.
 2. If it needs new data, extend `Telemetry`, both implementations, the `Snapshot` record and `capture()` in
    [`AdminController`](../tools-server/src/main/java/dev/incidentagent/tools/AdminController.java). Then record again.
 3. Return short text. Say clearly when there is nothing to show, and never throw for bad input from the model.
-4. Add it to `checks.script` in `config/agent.yml`.
+4. Add it to `checks.script` in `agent-service/config/agent.yml`.
 5. Restart the gateway. It reads the tool list only at start.
 
 ### Add an action
@@ -347,7 +389,7 @@ Both are config files. [Runbooks and paging](runbooks.md) has the steps.
 Be stricter here. An action that is missing from any of these places is refused or rejected.
 
 1. The method, in [`WriteTools`](../tools-server/src/main/java/dev/incidentagent/tools/WriteTools.java).
-2. `write-tools` in [`config/gateway.yml`](../config/gateway.yml).
+2. `write-tools` in [`gateway/config/gateway.yml`](../gateway/config/gateway.yml).
 3. The schema and `Action.arguments()` in
    [`Diagnosis`](../agent-service/src/main/java/dev/incidentagent/agent/Diagnosis.java).
 4. `checkAction()` in `EvidenceCheck`: what must have been seen before this may be proposed?
@@ -359,7 +401,7 @@ Be stricter here. An action that is missing from any of these places is refused 
 2. Add an entry to [`catalog.py`](../faults/catalog.py): cause, expected alert, fault type, accepted components and evidence.
 3. Make sure `reset()` in [`stack.py`](../faults/stack.py) undoes it. Settings changed through `stack.change` are undone
    already.
-4. If it is a new type, add it to `system.fault-types` in [`config/agent.yml`](../config/agent.yml).
+4. If it is a new type, add it to `system.fault-types` in [`agent-service/config/agent.yml`](../agent-service/config/agent.yml).
 5. With the stand-in stack running, record it with `python3 faults/faults.py record <name>`. Then **look at the
    snapshot**: could a careful person tell this fault from its closest neighbour?
 6. Update the expected counts in [`test_evals.py`](../evals/test_evals.py).
@@ -367,7 +409,7 @@ Be stricter here. An action that is missing from any of these places is refused 
 ### Change the prompt
 
 1. Edit [`Prompts`](../agent-service/src/main/java/dev/incidentagent/agent/Prompts.java), or the description in
-   `config/agent.yml`. The stored version changes by itself.
+   `agent-service/config/agent.yml`. The stored version changes by itself.
 2. Score the development cases before and after. Change one thing at a time.
 3. Don't describe a specific test case in the prompt. The score would rise and the agent would be no better.
 
@@ -398,7 +440,7 @@ databases that already hold investigations get it too. The second runs only on a
 ### Add a model provider
 
 1. If it accepts OpenAI's format, users can already set `LLM_BASE_URL` and `LLM_MODEL`. To give it a name, add a line to
-   [`Provider`](../agent-service/src/main/java/dev/incidentagent/agent/Provider.java), and the prices of its default model to `config/agent.yml`.
+   [`Provider`](../agent-service/src/main/java/dev/incidentagent/agent/Provider.java), and the prices of its default model to `agent-service/config/agent.yml`.
 2. For a new format, add the Spring AI starter, a `Format`, and its property prefix in `ModelChoice`. The loop doesn't
    change, because `ModelClient` uses only Spring AI's common interface.
 3. Teach [`fake_model.py`](../evals/fake_model.py) the format and add it to
@@ -444,7 +486,7 @@ docker compose exec postgres psql -U demo -d demo -c \
 | Everything is slow while the model works | It runs on the CPU | `ollama ps` shows CPU or GPU. Choose a smaller model or a hosted one |
 | Model not found, or "connection refused" to port 11434 | `LLM_MODEL` or `LLM_BASE_URL` left over in `.env` | Remove them to use the free model |
 | `agent-service` keeps restarting with "Set LLM_..." | A setting is missing or the key isn't recognised | The message names the setting. `docker compose logs agent-service` |
-| `REFUSED` with "nothing may leave this machine" | `outside: never` in `config/gateway.yml` | Use a model inside, or change it to `ask` |
+| `REFUSED` with "nothing may leave this machine" | `outside: never` in `gateway/config/gateway.yml` | Use a model inside, add its host to `trusted-destinations`, or change it to `ask` |
 | The agent never says why | The model ignores required fields | Often a weak model. The investigation still works |
 | `inject random` says something is wrong already | The last fault is still there | `python3 faults/faults.py reset` |
 | No evaluation report | The runs are older than this feature | Run the evaluation again |
@@ -461,9 +503,11 @@ docker compose exec postgres psql -U demo -d demo -c \
 | The same call over and over | A weak model, or a result that is hard to read | Read the tool's output as if you had never seen it |
 | Right cause, marked wrong | The component is not in the label's list | Decide if the label is unfair. Never change it only to raise a score |
 | No investigation after an alert | It is already running, or Alertmanager is waiting | It repeats an unchanged alert only after 4 hours. Run `faults.py reset`, then inject again |
-| A service stops at start with a setting's name | A mistake in `config/` | The message names it. See [Configuration](configuration.md) |
-| `QUEUED` for a long time | Every worker is busy, or the service is down | `docker compose ps`; raise `queue.workers` in `config/agent.yml` |
-| `DECLINED` with "daily budget" | The limit of the last 24 hours is reached | Raise `daily-budget-usd` in `config/agent.yml` |
+| Breakpoint never reached | The container runs, not your copy | `docker compose rm -sf agent-service`, and see [Run the agent from your IDE](#run-the-agent-from-your-ide) |
+| "Connection refused" to `localhost:5433` | The stack runs without the development file | `export COMPOSE_FILE=docker-compose.yml:infra/compose.dev.yml`, then `docker compose up -d` |
+| A service stops at start with a setting's name | A mistake in its `config` folder | The message names it. See [Configuration](configuration.md) |
+| `QUEUED` for a long time | Every worker is busy, or the service is down | `docker compose ps`; raise `queue.workers` in `agent-service/config/agent.yml` |
+| `DECLINED` with "daily budget" | The limit of the last 24 hours is reached | Raise `daily-budget-usd` in `agent-service/config/agent.yml` |
 | HTTP 401 | Production settings are on, or a token is wrong | Enter the access token. See [Production](production.md) |
 | A step named `RESTARTED` | The service stopped during the investigation | Normal. It started again from the beginning |
 | No investigation although the alert fires again | An earlier action for it is waiting or being checked | Decide on it. The alert starts a new one afterwards |

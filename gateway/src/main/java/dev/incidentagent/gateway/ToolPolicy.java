@@ -42,8 +42,8 @@ class ToolPolicy {
 
     ToolResult handle(String tool, boolean readOnly, boolean inside, Map<String, Object> arguments, Map<String, Object> meta) {
         var args = arguments == null ? Map.<String, Object>of() : arguments;
-        boolean leaves = tool.equals(OutsideModel.NAME) || readOnly && !inside;
-        if (leaves && properties.outside() == GatewayProperties.Outside.NEVER) return refuse(tool, "config/gateway.yml says that nothing may leave this machine");
+        boolean leaves = tool.equals(OutsideModel.NAME) && !trusted(args) || readOnly && !inside;
+        if (leaves && properties.outside() == GatewayProperties.Outside.NEVER) return refuse(tool, "gateway/config/gateway.yml says that nothing may leave this machine");
         if (tool.equals(OutsideModel.NAME) || properties.writeTools().contains(tool)) return requestApproval(tool, args, meta);
         if (!readOnly) return refuse(tool, "it is not on the list of allowed tools");
         if (!inside) return requestApproval(tool, args, meta);
@@ -61,16 +61,17 @@ class ToolPolicy {
         Object investigation = meta == null ? null : meta.get("investigationId");
         if (investigation == null) return refuse(tool, "the call does not say which investigation it belongs to");
         if (killSwitch.isOn()) return refuse(tool, "the kill switch is on");
-        boolean automatic = false;
+        String allowedBy = null;
+        if (tool.equals(OutsideModel.NAME) && trusted(args)) allowedBy = "gateway/config/gateway.yml";
         if (tool.equals(Teams.TOOL)) {
             var team = teams.find(String.valueOf(args.get("team")));
             if (!teams.enabled() || team.isEmpty()) return refuse(tool, "config/teams.yml has no such team, or paging is off");
-            automatic = !team.get().approval();
+            if (!team.get().approval()) allowedBy = "config/teams.yml";
         }
         var approval = approvals.request(investigation.toString(), tool, args);
-        if (automatic && approval.status().equals("PENDING")) {
+        if (allowedBy != null && approval.status().equals("PENDING")) {
             // Written down like any other approval, so it is visible who allowed it: the file.
-            approval = approvals.approve(approval.id(), "config/teams.yml").orElse(approval);
+            approval = approvals.approve(approval.id(), allowedBy).orElse(approval);
             count(tool, "automatic");
         }
         boolean expired = approval.status().equals("PENDING") && approval.expiresAt().isBefore(Instant.now());
@@ -78,6 +79,11 @@ class ToolPolicy {
                 expired ? "ALREADY_EXPIRED"
                         : approval.status().equals("PENDING") ? "PENDING_APPROVAL" : "ALREADY_" + approval.status(),
                 approval.id(), approval.expiresAt()), false);
+    }
+
+    /** The whole host name has to match, so llm.mycompany.com.evil.example is not trusted. */
+    private boolean trusted(Map<String, Object> args) {
+        return properties.trustedDestinations().contains(String.valueOf(args.get("destination")));
     }
 
     private void count(String tool, String outcome) {

@@ -94,11 +94,11 @@ footer{background:var(--deep);color:#dbe3f7}footer a{color:#ff9dbf}
 <tr><td><code>LOCAL_MODEL</code></td><td>Another model from the Ollama library that can call tools. Run <code>python3 infra/ollama.py</code> after changing it.</td></tr>
 <tr><td><code>LOCAL_LLM_URL</code></td><td>Where the containers find Ollama. The default is <code>http://host.docker.internal:11434/v1</code>.</td></tr>
 <tr><td><code>LLM_REASONING_EFFORT</code></td><td>Set for you: <code>none</code> for the local model and for OpenAI models that accept tools only that way.</td></tr>
-<tr><td><code>LLM_PRICES</code></td><td>Dollars per million tokens: input, cached input, cache write, output. The four default models are listed in <code>config/agent.yml</code>.</td></tr>
+<tr><td><code>LLM_PRICES</code></td><td>Dollars per million tokens: input, cached input, cache write, output. The four default models are listed in <code>agent-service/config/agent.yml</code>.</td></tr>
 <tr><td><code>APPROVER_TOKEN</code></td><td>A password you choose for approving actions. The default is <code>local-demo</code>.</td></tr>
 <tr><td><code>EMBEDDINGS</code></td><td>Adds vector search to the runbooks, with an embedding model on your own machine. Off by default, and not yet tested with a real one.</td></tr>
 </tbody></table></div>
-<p><strong>Everything else is in <code>config/</code>:</strong> limits, budget, metrics, first checks, redaction and the description of the system. Edit the file and restart the service. A mistyped setting stops it and is named. <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/configuration.md">All settings</a></p>
+<p><strong>Everything else is in the <code>config</code> folder of each service:</strong> limits, budget, metrics, first checks, redaction and the description of the system. Edit the file and restart the service. A mistyped setting stops it and is named. <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/configuration.md">All settings</a></p>
 <p>Claude and Gemini use their own API formats, and the other providers use OpenAI's. CI tests all three with a stand-in. Only OpenAI has been tried with a real key so far.</p>
 <p>Git ignores <code>.env</code>. In GitHub Actions, store the key as a repository secret.</p>
 </div></section>
@@ -164,7 +164,7 @@ python3 faults/faults.py drill --runs 5 # five rounds, with a count</pre>
 <ul><li>Every cited ID exists, and every quote appears in that result as the model saw it. Spacing is ignored.</li><li>Runbook text doesn't count as evidence.</li><li>An action targets a partition, offset or change that some result showed.</li></ul>
 <p class="note">It proves that quotes are real. It can't prove that they support the conclusion. Only the evaluation measures that.</p>
 <h3>Runbooks</h3>
-<p>Each alert has a runbook in <code>config/runbooks.yml</code>. Code runs the checks of a step, so none is forgotten, and the model decides what they mean. It can't give up while steps are left, and it can't repeat an action that didn't help. <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/runbooks.md">How an incident proceeds</a></p>
+<p>Each alert has a runbook in <code>agent-service/config/runbooks.yml</code>. Code runs the checks of a step, so none is forgotten, and the model decides what they mean. It can't give up while steps are left, and it can't repeat an action that didn't help. <a href="https://github.com/amanjaiswal30/incident-agent/blob/main/docs/runbooks.md">How an incident proceeds</a></p>
 <h3>Paging the owner of the cause</h3>
 <p><code>config/teams.yml</code> says who owns which component. If the cause belongs to another team, the agent asks to page them, with the evidence. Code chooses the team, never the model. One incident pages a team once, and a person approves it unless the file exempts that team.</p>
 <h3>A person can follow every step</h3>
@@ -215,7 +215,7 @@ python3 faults/faults.py drill --runs 5 # five rounds, with a count</pre>
 <p>Logs and messages can contain text written to influence a model. So the gateway looks only at the tool and its arguments, never at the model's reasons.</p>
 <ul><li>The model is never offered an action as a tool. It can only name one in its diagnosis.</li><li>A tool that is neither read-only nor on the list of known actions is refused.</li><li>An approval covers one exact action. It is tied to a SHA-256 hash of the tool and arguments, and expires after 10 minutes.</li><li>One conditional <code>UPDATE</code> claims the approval, so two clicks can't run an action twice.</li><li>The kill switch blocks new requests and pending approvals. It survives restarts, and if the database can't be read it counts as on.</li></ul>
 <h3>Nothing leaves the machine without a person</h3>
-<p>With <code>outside: never</code> in <code>config/gateway.yml</code>, nothing leaves at all, whatever a person approves.</p>
+<p>With <code>outside: never</code> in <code>gateway/config/gateway.yml</code>, nothing leaves at all, whatever a person approves. A company's own model can be listed in <code>trusted-destinations</code>, and then needs no question.</p>
 <p>With a hosted model, everything an investigation reads is sent to a provider. So each investigation waits for permission before it reads or sends anything. A model on this machine needs none. A tool must declare that it stays inside. Without that, the gateway holds it for approval, even if it only reads.</p>
 <p>This rule is in the code, not in a firewall. The model can't get around it, but a developer who adds an HTTP call could.</p>
 <h3>States of an approval</h3>

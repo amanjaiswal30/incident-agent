@@ -15,7 +15,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
 
 /**
- * The values and their explanations are in config/agent.yml. Addresses and secrets come from the environment, and
+ * The values and their explanations are in agent-service/config/agent.yml. Addresses and secrets come from the environment, and
  * {@link ModelChoice} fills in the model.
  *
  * @param gatewayToken     sent to the gateway

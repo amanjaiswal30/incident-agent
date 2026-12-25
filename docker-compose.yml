@@ -5,7 +5,7 @@ name: incident-agent
 # Networks enforce who can reach what. The agent shares a network with the gateway but not with the
 # tools server, so it can't get around the approval step.
 #
-# How the agent, the gateway and the tools behave is set in config/. For production see infra/compose.prod.yml.
+# How the agent, the gateway and the tools behave is set in the config folder of each service. For production see infra/compose.prod.yml.
 
 x-java: &java
   init: true
@@ -199,6 +199,7 @@ services:
       MANAGEMENT_PORT: 9100
       TOOLS_TOKEN: ${TOOLS_TOKEN:-}
       CONFIG_DIR: /config
+      SHARED_CONFIG_DIR: /shared-config
       DB_URL: jdbc:postgresql://postgres:5432/demo
       DB_PASSWORD: ${TOOLS_DB_PASSWORD:-tools}
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
@@ -215,7 +216,7 @@ services:
       EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-not-set}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
     extra_hosts: ["host.docker.internal:host-gateway"]
-    volumes: ["runtime:/runtime", "./knowledge:/knowledge:ro", "./config:/config:ro"]
+    volumes: ["runtime:/runtime", "./knowledge:/knowledge:ro", "./tools-server/config:/config:ro", "./config:/shared-config:ro"]
     ports: ["127.0.0.1:8082:8082"]
     networks: [demo, tools]
     depends_on:
@@ -233,11 +234,12 @@ services:
       GATEWAY_TOKEN: ${GATEWAY_TOKEN:-}
       UI_ORIGIN: ${UI_ORIGIN:-http://localhost:8083}
       CONFIG_DIR: /config
+      SHARED_CONFIG_DIR: /shared-config
       DB_URL: jdbc:postgresql://postgres:5432/demo
       DB_PASSWORD: ${GATEWAY_DB_PASSWORD:-gateway}
       TOOLS_URL: http://tools-server:8082
       APPROVER_TOKEN: ${APPROVER_TOKEN:-local-demo}
-    volumes: ["./config:/config:ro"]
+    volumes: ["./gateway/config:/config:ro", "./config:/shared-config:ro"]
     ports: ["127.0.0.1:8084:8084"]
     networks: [agent, tools]
     depends_on:
@@ -255,6 +257,7 @@ services:
       AGENT_API_TOKEN: ${AGENT_API_TOKEN:-}
       PUBLIC_GATEWAY_URL: ${PUBLIC_GATEWAY_URL:-http://localhost:8084}
       CONFIG_DIR: /config
+      SHARED_CONFIG_DIR: /shared-config
       DB_URL: jdbc:postgresql://postgres:5432/demo
       DB_PASSWORD: ${AGENT_DB_PASSWORD:-agent}
       GATEWAY_URL: http://gateway:8084
@@ -270,7 +273,7 @@ services:
       LLM_TIMEOUT: ${LLM_TIMEOUT:-}
       MAX_DURATION: ${MAX_DURATION:-}
     extra_hosts: ["host.docker.internal:host-gateway"]
-    volumes: ["./config:/config:ro"]
+    volumes: ["./agent-service/config:/config:ro", "./config:/shared-config:ro"]
     ports: ["127.0.0.1:8083:8083"]
     networks: [agent]
     depends_on:
