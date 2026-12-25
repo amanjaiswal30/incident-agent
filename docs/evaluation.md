@@ -38,7 +38,7 @@ The table shows counts next to percentages. With 8 held-out faults, one case is 
 
 Score the development cases before and after, with the same model, and choose the first run under **Compare with** in the report. Compare **Root cause correct** first and **Cost per correct answer**
 second. Results from different prompt versions are different experiments. The version ends in a
-checksum of the settings in `config/agent.yml` that influence a result, so changing a limit changes it too.
+checksum of the settings in `agent-service/config/agent.yml` that influence a result, so changing a limit changes it too.
 
 ## Read the report
 

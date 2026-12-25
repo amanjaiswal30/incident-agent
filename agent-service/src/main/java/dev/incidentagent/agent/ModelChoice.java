@@ -64,7 +64,7 @@ record ModelChoice(boolean local, Provider provider, String baseUrl, String apiK
                 "agent.model.prices", prices,
                 "agent.model.host", Destination.host(destination),
                 "agent.model.outside", Destination.isOutside(destination)));
-        // Otherwise config/agent.yml decides.
+        // Otherwise agent-service/config/agent.yml decides.
         if (!maxDuration.isEmpty()) properties.put("agent.limits." + (local ? "local-" : "") + "max-duration", maxDuration);
         String prefix = switch (provider.format) {
             case OPENAI -> "spring.ai.openai";

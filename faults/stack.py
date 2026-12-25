@@ -156,6 +156,17 @@ def check_started() -> None:
         raise StackError("Nothing is running. Start it with: docker compose up -d --build")
 
 
+def outside_model() -> dict:
+    """The model, if using it takes a person's permission. Otherwise an empty dictionary."""
+    model = request("GET", f"{AGENT}/api/model")
+    policy = request("GET", f"{GATEWAY}/api/policy")
+    if not model["outside"] or model["host"] in policy["trustedDestinations"]:
+        return {}
+    if policy["outside"] == "NEVER":
+        raise StackError(f"{model['host']} is outside, and gateway/config/gateway.yml allows nothing to leave this machine")
+    return model
+
+
 def wait_until_up() -> None:
     for name, url in (("tools-server", f"{TOOLS}/actuator/health"), ("prometheus", f"{PROMETHEUS}/api/v1/alerts"),
                       ("payments", f"{PAYMENTS}/metrics"), ("the load generator", f"{LOAD}/config")):

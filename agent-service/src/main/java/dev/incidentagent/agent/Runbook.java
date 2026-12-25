@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-/** What to check for one alert, in order. From config/runbooks.yml. */
+/** What to check for one alert, in order. From agent-service/config/runbooks.yml. */
 public record Runbook(@NotBlank String alert, @Valid @NotEmpty List<Step> steps) {
 
     /**

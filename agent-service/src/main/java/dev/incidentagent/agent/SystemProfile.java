@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * The system that is investigated, from config/agent.yml. The components and fault types are closed lists, so a
+ * The system that is investigated, from agent-service/config/agent.yml. The components and fault types are closed lists, so a
  * diagnosis can be scored by comparing values instead of asking another model.
  *
  * @param restartable services that restart_service may be proposed for

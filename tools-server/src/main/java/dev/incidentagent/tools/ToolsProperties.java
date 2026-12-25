@@ -13,7 +13,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 /**
- * The values and their explanations are in config/tools.yml. Addresses and secrets come from the environment.
+ * The values and their explanations are in tools-server/config/tools.yml. Addresses and secrets come from the environment.
  *
  * @param accessToken    what the gateway must send; empty turns the check off
  * @param managementUrls actuator base URL of each service that can be restarted

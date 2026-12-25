@@ -28,11 +28,11 @@ flowchart TD
 | Reading logs, metrics, records or the database | No. Nothing changes |
 | Every action, each time, in every round | **Yes**, with the reason, the proof, what was ruled out and what the action costs |
 | Paging a team | **Yes**, unless [`teams.yml`](../config/teams.yml) says `approval: false` for that team |
-| Sending data to a hosted model | **Yes**, once per round. Never possible with `outside: never` in `config/gateway.yml` |
+| Sending data to a hosted model | **Yes**, once per round. Never possible with `outside: never` in `gateway/config/gateway.yml` |
 
 ## Runbooks
 
-[`config/runbooks.yml`](../config/runbooks.yml) has one runbook per alert. A step has a question, the checks that answer it, how to read
+[`agent-service/config/runbooks.yml`](../agent-service/config/runbooks.yml) has one runbook per alert. A step has a question, the checks that answer it, how to read
 the results, the causes it can show and the usual action.
 
 **Code follows the runbook, and the model reads the results.** The agent runs a step's checks itself. The model decides whether to go
@@ -47,7 +47,7 @@ It may conclude early if one cause is clear, because running more checks would o
 
 ### Add or change one
 
-1. Edit `config/runbooks.yml`. Use the exact alert name, and causes from `system.fault-types` in `agent.yml`.
+1. Edit `agent-service/config/runbooks.yml`. Use the exact alert name, and causes from `system.fault-types` in `agent.yml`.
 2. Keep the checks of all steps together below `limits.max-tool-calls`, with a few to spare. Each check counts as one, and a check
    that two steps share runs once.
 3. `docker compose restart agent-service`. An unknown cause stops the service and is named.
@@ -90,8 +90,8 @@ another when it works again. The top of the web page shows the state now, `GET /
 
 **This also covers a silent failure: without Prometheus no alert can fire.** The agent notices that by itself.
 
-Both times are in [`agent.yml`](../config/agent.yml) under `source-checks`. How long a source may take is `check-timeout` in
-[`tools.yml`](../config/tools.yml).
+Both times are in [`agent.yml`](../agent-service/config/agent.yml) under `source-checks`. How long a source may take is `check-timeout` in
+[`tools.yml`](../tools-server/config/tools.yml).
 
 **What this can't tell you:**
 

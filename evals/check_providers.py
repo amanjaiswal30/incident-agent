@@ -7,6 +7,7 @@ about how good a real model is. Needs the stack with infra/compose.fake-model.ym
 import os
 import sys
 import time
+from pathlib import Path
 
 import run
 import stack
@@ -48,6 +49,29 @@ def check_permission(case: dict) -> None:
     print("permission: ok, nothing was read or sent before a yes, or after a no")
 
 
+def check_policy(case: dict) -> None:
+    """With "never" an outside model is refused, unless the file names its address."""
+    file = Path(stack.ROOT) / "gateway" / "config" / "gateway.yml"
+    original = file.read_text()
+
+    def restart_gateway(text: str) -> None:
+        file.write_text(text)
+        stack.compose("restart", "gateway")
+        stack.wait_for("the gateway", lambda: stack.responds(f"{stack.GATEWAY}/api/policy"), 120)
+
+    never = original.replace("  outside: ask", "  outside: never")
+    try:
+        restart_gateway(never)
+        refused = run.finish(run.start(case, "AGENT", True), 90)
+        assert refused["status"] == "DECLINED" and "nothing may leave" in refused["failure"] and refused["toolCalls"] == 0, refused
+        restart_gateway(never.replace("trusted-destinations: []", "trusted-destinations: [llm.outside.test]"))
+        assert run.finish(run.start(case, "AGENT", True), 120)["status"] == "DIAGNOSED"
+        assert stack.outside_model() == {}, "a trusted model needs no question"
+    finally:
+        restart_gateway(original)
+    print("policy: ok, never means never, except for an address that the file trusts")
+
+
 def main() -> int:
     case = run.load(CASE)
     try:
@@ -66,6 +90,7 @@ def main() -> int:
             print(f"{provider}: ok, {result['toolCalls']} tool calls, {result['cacheReadTokens']} of "
                   f"{result['inputTokens']} input tokens from the cache")
         check_permission(case)
+        check_policy(case)
     finally:
         stack.request("DELETE", f"{stack.TOOLS}/admin/snapshot")
         restart_agent()

@@ -1,0 +1,16 @@
+# Runs everything in Docker except agent-service, which you start from your IDE or with ./gradlew :agent-service:bootRun
+#
+#   docker compose rm -sf agent-service
+#   export COMPOSE_FILE=docker-compose.yml:infra/compose.dev.yml
+#   docker compose up -d --build
+#
+# docs/kt.md, "Run the agent from your IDE", has the whole way.
+services:
+  agent-service:
+    profiles: !override ["in-docker"]
+  postgres:
+    # Not 5432, which a Postgres of your own may use.
+    ports: ["127.0.0.1:5433:5432"]
+  alertmanager:
+    # Alerts go to the same name as before, which is now your machine.
+    extra_hosts: ["agent-service:host-gateway"]

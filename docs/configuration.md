@@ -4,9 +4,9 @@ Settings are in three places, by kind:
 
 | Kind | Where | Example |
 | --- | --- | --- |
-| **Behaviour** | `config/*.yml`, in Git | Limits, budget, metrics, the description of the system |
+| **Behaviour** | `config/*.yml` in the folder of each service, in Git | Limits, budget, metrics, the description of the system |
 | **Secrets and the choice of model** | `.env`, never in Git | `LLM_API_KEY`, `APPROVER_TOKEN` |
-| **May data leave?** | `outside` in `config/gateway.yml` | `ask` a person each time, or `never` |
+| **May data leave?** | `outside` in `gateway/config/gateway.yml` | `ask` a person each time, or `never`. `trusted-destinations` lists models that count as inside |
 | **Addresses** | `docker-compose.yml` | Where Kafka or Prometheus is |
 
 ## Change a value
@@ -15,10 +15,10 @@ Settings are in three places, by kind:
 2. Restart that service. No build is needed.
 
 ```
-docker compose restart agent-service          # config/agent.yml
-docker compose restart gateway                # config/gateway.yml
-docker compose restart tools-server gateway   # config/tools.yml; the gateway reads the tool list at start
-docker compose restart agent-service          # config/runbooks.yml
+docker compose restart agent-service          # agent-service/config/agent.yml
+docker compose restart gateway                # gateway/config/gateway.yml
+docker compose restart tools-server gateway   # tools-server/config/tools.yml; the gateway reads the tool list at start
+docker compose restart agent-service          # agent-service/config/runbooks.yml
 docker compose restart tools-server gateway agent-service   # config/teams.yml
 ```
 
@@ -27,20 +27,24 @@ docker compose restart tools-server gateway agent-service   # config/teams.yml
 
 ## The files
 
+**Each service owns its settings, and its container sees no other service's.** The agent can't even read what the gateway allows. Only `teams.yml` is
+shared: the agent looks up who owns a cause, the gateway whether a message needs approval, and the tools server where to send it. Three copies
+would drift apart, so there is one, in `config/`.
+
 | File | Most useful settings |
 | --- | --- |
-| [`agent.yml`](../config/agent.yml) | `limits` (calls, tokens, time), `queue` (workers, attempts), `daily-budget-usd`, `repeat-after`, `retention`, `prices`, `checks`, `system` |
-| [`runbooks.yml`](../config/runbooks.yml) | The steps for each alert. See [Runbooks and paging](runbooks.md) |
+| [`agent.yml`](../agent-service/config/agent.yml) | `limits` (calls, tokens, time), `queue` (workers, attempts), `daily-budget-usd`, `repeat-after`, `retention`, `prices`, `checks`, `system` |
+| [`runbooks.yml`](../agent-service/config/runbooks.yml) | The steps for each alert. See [Runbooks and paging](runbooks.md) |
 | [`teams.yml`](../config/teams.yml) | Who owns which component, how to reach them, and whether a page needs approval |
-| [`gateway.yml`](../config/gateway.yml) | `write-tools`, `approval-ttl`, `redact` |
-| [`tools.yml`](../config/tools.yml) | `kafka`, `metrics`, `logs`, `database`, `max-minutes` |
+| [`gateway.yml`](../gateway/config/gateway.yml) | `outside`, `trusted-destinations`, `write-tools`, `approval-ttl`, `redact` |
+| [`tools.yml`](../tools-server/config/tools.yml) | `kafka`, `metrics`, `logs`, `database`, `max-minutes` |
 | `*-prod.yml` | The few values that differ in production. Used with `SPRING_PROFILES_ACTIVE=prod` |
 
 The files are also packed into each service, so it runs without the folder. **Which value wins**, strongest first:
 
 1. An environment variable, such as `AGENT_LIMITS_MAXTOOLCALLS=8`
-2. `config/<name>-prod.yml`, with the `prod` profile
-3. `config/<name>.yml`
+2. `<name>-prod.yml`, with the `prod` profile
+3. `<name>.yml`
 4. The packed copy
 
 A list is always replaced as a whole. To add one metric, keep the others in the file.

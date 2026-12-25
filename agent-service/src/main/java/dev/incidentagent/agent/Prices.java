@@ -9,7 +9,7 @@ import java.util.List;
 record Prices(BigDecimal input, BigDecimal cacheRead, BigDecimal cacheWrite, BigDecimal output) {
 
     static final String FREE = "0,0,0,0";
-    /** Use the list in config/agent.yml. */
+    /** Use the list in agent-service/config/agent.yml. */
     static final String LISTED = "listed";
 
     /** Null if the price of this model isn't known. A wrong price would be worse than none. */

@@ -1,4 +1,4 @@
-# How the parts are connected. What the gateway allows is in config/gateway.yml.
+# How the parts are connected. What the gateway allows is in gateway/config/gateway.yml.
 server:
   port: 8084
   shutdown: graceful
@@ -13,7 +13,7 @@ spring:
       - classpath:defaults/gateway.yml
       - optional:file:${CONFIG_DIR:config}/gateway.yml
       - classpath:defaults/teams.yml
-      - optional:file:${CONFIG_DIR:config}/teams.yml
+      - optional:file:${SHARED_CONFIG_DIR:../config}/teams.yml
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
     username: gateway

@@ -74,7 +74,7 @@ def check_stuck_action() -> None:
 
 def check_config_file() -> None:
     """A changed value is used after a restart, and a mistyped name stops the service with a clear message."""
-    file = Path(stack.ROOT) / "config" / "agent.yml"
+    file = Path(stack.ROOT) / "agent-service" / "config" / "agent.yml"
     original = file.read_text()
     try:
         file.write_text(original.replace("max-tool-calls: 15", "max-tool-calls: 3"))
