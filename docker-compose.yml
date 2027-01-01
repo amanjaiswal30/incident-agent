@@ -31,12 +31,12 @@ x-agent-java: &agent-java
 services:
   # --- the system that breaks ---
   runtime-init:
-    image: busybox:1.37
+    image: busybox:1.38
     command: sh -c "mkdir -p /runtime/logs /runtime/config && chmod -R 777 /runtime"
     volumes: ["runtime:/runtime"]
 
   kafka:
-    image: apache/kafka:4.1.0
+    image: apache/kafka:4.4.0
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -98,7 +98,7 @@ services:
       postgres: { condition: service_healthy }
 
   redis:
-    image: redis:7.4-alpine
+    image: redis:8.12-alpine
     networks: [demo]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -106,7 +106,7 @@ services:
       retries: 20
 
   payments:
-    image: python:3.12-alpine
+    image: python:3.15-alpine
     command: ["python", "-u", "/payments.py"]
     environment: { RUNTIME_DIR: /runtime }
     volumes: ["./demo-system/scripts/payments.py:/payments.py:ro", "runtime:/runtime"]
@@ -153,7 +153,7 @@ services:
       runtime-init: { condition: service_completed_successfully }
 
   load-generator:
-    image: python:3.12-alpine
+    image: python:3.15-alpine
     command: ["python", "-u", "/load.py"]
     environment: { TARGET: "http://order-api:8080/orders" }
     volumes: ["./demo-system/scripts/load.py:/load.py:ro"]
@@ -164,7 +164,7 @@ services:
   # --- monitoring ---
   kafka-exporter:
     # Measures lag from the broker's side, so it still works when the worker is down.
-    image: danielqsj/kafka-exporter:v1.9.0
+    image: danielqsj/kafka-exporter:v1.12.0
     command: ["--kafka.server=kafka:9092"]
     restart: unless-stopped
     networks: [demo]
@@ -172,12 +172,12 @@ services:
       kafka: { condition: service_healthy }
 
   redis-exporter:
-    image: oliver006/redis_exporter:v1.79.0
+    image: oliver006/redis_exporter:v1.100.0
     command: ["--redis.addr=redis://redis:6379"]
     networks: [demo]
 
   prometheus:
-    image: prom/prometheus:v3.5.0
+    image: prom/prometheus:v3.17.0
     volumes:
       - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./infra/alerts.yml:/etc/prometheus/alerts.yml:ro
@@ -186,7 +186,7 @@ services:
     networks: [demo, agent]
 
   alertmanager:
-    image: prom/alertmanager:v0.28.1
+    image: prom/alertmanager:v0.35.1
     volumes: ["./infra/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
     ports: ["127.0.0.1:9093:9093"]
     networks: [demo, agent]
